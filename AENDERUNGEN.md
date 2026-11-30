@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 28.11.2026 · Version v12.89 · neueste Version oben
+Stand: 30.11.2026 · Version v12.90 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## November 2026
+
+### v12.90 · 30.11.2026 · Kunden bearbeiten
+- In der Kundenliste steht in jeder Zeile der Knopf **Bearbeiten** (vorher nur ein kleines Stift-Symbol am rechten Rand). Auf dem Tablet bleibt er rechts stehen, auch wenn die Tabelle seitlich scrollt.
+- Die Kundenakte hat oben neben dem Schließen-Knopf ebenfalls **Bearbeiten**. Es öffnet dasselbe Fenster wie beim Anlegen, mit allen gespeicherten Werten: Anschrift, Lieferadresse, Rabatt, Zahlungsart, E-Rechnung, Leitweg-ID und Newsletter.
+- Nach **Kunde speichern** zeigt die Akte die neuen Daten. Recht: „Kunden verwalten“ (wie beim Anlegen). Den Rabatt ändern weiterhin nur Benutzer mit „Rabatt gewähren“.
+- Simuliert: Wie alle Kundenänderungen gilt die Änderung nur bis zum Neuladen.
 
 ### v12.89 · 28.11.2026 · EAN-Feld am Artikel
 - Jeder Artikel hat jetzt das Feld **EAN / GTIN**. Es steht in der Artikelkarte unter der Artikelnummer und im Fenster **Neuer Artikel**.

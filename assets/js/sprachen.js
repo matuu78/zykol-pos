@@ -3832,7 +3832,7 @@ Noch kein Artikel mit EAN|Ainda nenhum artigo com EAN
     [/^Nein, abgemeldet am (\S+)$/, {en: 'No, unsubscribed on $1', fr: 'Non, désinscrit le $1', es: 'No, baja el $1', pt: 'Não, cancelado em $1'}],
     [/^(\d+) von (\d+)$/, {en: '$1 of $2', fr: '$1 sur $2', es: '$1 de $2', pt: '$1 de $2'}]
   ].forEach(function (m) { I.muster.push(m); });
-  // v12.91 – Mahnung per E-Mail aus der OP-Liste
+  // v12.92 – Mahnung per E-Mail aus der OP-Liste
   [
     ['Per E-Mail senden', 'Send by email', 'Envoyer par e-mail', 'Enviar por correo', 'Enviar por e-mail'],
     ['Mahnung als PDF per E-Mail an den Kunden senden', 'Email the dunning letter to the customer as PDF', 'Envoyer la relance au client par e-mail en PDF', 'Enviar la reclamación al cliente por correo en PDF', 'Enviar a cobrança ao cliente por e-mail em PDF'],

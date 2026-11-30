@@ -3873,3 +3873,13 @@ Noch kein Artikel mit EAN|Ainda nenhum artigo com EAN
     [/^(.+) ist kommissioniert\. Jetzt packen und das Etikett drucken\.$/, {en: '$1 is picked. Now pack it and print the label.', fr: '$1 est préparé. Emballez-le et imprimez l’étiquette.', es: '$1 está preparado. Embálelo e imprima la etiqueta.', pt: '$1 está preparado. Embale e imprima a etiqueta.'}]
   ].forEach(function (m) { I.muster.push(m); });
 })();
+(function () {
+  // v12.95 / neutral v1.34 – QR-Etikettendrucker Zebra ZD411t, ein Format 51 × 25 mm
+  var I = window.ZYKOL_I18N; if (!I) return;
+  var D = I.dict;
+  [
+    ['Preisetiketten mit Barcode für die Verkaufsfläche', 'Price tags with barcode for the sales floor', 'Étiquettes de prix avec code-barres pour la surface de vente', 'Etiquetas de precio con código de barras para la tienda', 'Etiquetas de preço com código de barras para a loja'],
+    ['Ein Format für Paddel, Boote und Lager: QR-Etikett 51 × 25 mm, wasserfest, wird beim Erstellen der Rechnung angesteuert', 'One format for paddles, boats and warehouse: QR label 51 × 25 mm, waterproof, printed when the invoice is created', 'Un seul format pour pagaies, bateaux et stock : étiquette QR 51 × 25 mm, étanche, imprimée à la création de la facture', 'Un formato para palas, barcos y almacén: etiqueta QR de 51 × 25 mm, resistente al agua, se imprime al crear la factura', 'Um formato para pagaias, barcos e armazém: etiqueta QR 51 × 25 mm, à prova de água, impressa ao criar a fatura'],
+    ['Ein Format für Etiketten: QR-Etikett 51 × 25 mm, wasserfest', 'One label format: QR label 51 × 25 mm, waterproof', 'Un seul format d’étiquette : étiquette QR 51 × 25 mm, étanche', 'Un formato de etiqueta: etiqueta QR de 51 × 25 mm, resistente al agua', 'Um formato de etiqueta: etiqueta QR 51 × 25 mm, à prova de água']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+})();

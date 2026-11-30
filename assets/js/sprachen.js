@@ -3873,3 +3873,15 @@ Noch kein Artikel mit EAN|Ainda nenhum artigo com EAN
     [/^(.+) ist kommissioniert\. Jetzt packen und das Etikett drucken\.$/, {en: '$1 is picked. Now pack it and print the label.', fr: '$1 est préparé. Emballez-le et imprimez l’étiquette.', es: '$1 está preparado. Embálelo e imprima la etiqueta.', pt: '$1 está preparado. Embale e imprima a etiqueta.'}]
   ].forEach(function (m) { I.muster.push(m); });
 })();
+(function () {
+  // v12.94 / neutral v1.33 – Lieferung an DHL-Packstation schaltbar
+  var I = window.ZYKOL_I18N; if (!I) return;
+  var D = I.dict;
+  [
+    ['Lieferung an DHL-Packstation', 'Delivery to DHL Packstation', 'Livraison en Packstation DHL', 'Entrega en Packstation DHL', 'Entrega em Packstation DHL'],
+    ['An: Beim Versandauftrag lässt sich „DHL Packstation“ mit Packstation-Nummer und DHL-Postnummer als Lieferziel wählen.', 'On: “DHL Packstation” with locker number and DHL post number can be chosen as destination in the shipping order.', 'Activé : « DHL Packstation » avec numéro de consigne et numéro postal DHL peut être choisi comme destination.', 'Activado: «DHL Packstation» con número de taquilla y número postal DHL se puede elegir como destino.', 'Ligado: «DHL Packstation» com número do cacifo e número postal DHL pode ser escolhido como destino.'],
+    ['Aus: Lieferziel ist eine Hausanschrift oder eine DHL-Postfiliale. „DHL Packstation“ ist nicht wählbar.', 'Off: the destination is a street address or a DHL post office. “DHL Packstation” cannot be chosen.', 'Désactivé : la destination est une adresse ou un bureau de poste DHL. « DHL Packstation » n’est pas disponible.', 'Desactivado: el destino es una dirección o una oficina DHL. «DHL Packstation» no se puede elegir.', 'Desligado: o destino é uma morada ou uma loja DHL. «DHL Packstation» não pode ser escolhido.'],
+    ['Lieferung an DHL-Packstationen ist ausgeschaltet (Einstellungen › Versand).', 'Delivery to DHL Packstations is switched off (Settings › Shipping).', 'La livraison en Packstation DHL est désactivée (Paramètres › Expédition).', 'La entrega en Packstation DHL está desactivada (Ajustes › Envíos).', 'A entrega em Packstation DHL está desligada (Definições › Envios).'],
+    [' · Die DHL-Postnummer des Empfängers prüft DHL auch in der Sandbox. Bitte im Auftrag die echte Postnummer eintragen.', ' · DHL checks the recipient’s post number even in the sandbox. Please enter the real post number in the order.', ' · DHL vérifie le numéro postal du destinataire même en sandbox. Saisissez le vrai numéro dans l’ordre.', ' · DHL comprueba el número postal también en la sandbox. Introduzca el número real en la orden.', ' · A DHL verifica o número postal também na sandbox. Introduza o número real na ordem.']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+})();

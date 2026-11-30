@@ -13,10 +13,11 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 
 ## November 2026
 
-### v12.94 · 30.11.2026 · DHL-Etikett an Packstation-Adresse
-- Fehler behoben: Beim Demo-Auftrag **V-1030** (Emma Rippe, Lieferung an eine DHL-Packstation) lehnte die DHL-Sandbox das Etikett ab („Die verwendete Postnummer ist nicht gültig“). Die Postnummer war ausgedacht; DHL prüft sie auch in der Sandbox. Der Auftrag nutzt jetzt die Test-Postnummer aus der DHL-Entwicklerdoku (871902603).
+### v12.94 · 30.11.2026 · Lieferung an DHL-Packstation schaltbar
+- Neuer Schalter **Lieferung an DHL-Packstation** unter **Einstellungen › Versand**, Standard **aus**. Aus: Beim Versandauftrag sind nur Hausanschrift und DHL-Postfiliale wählbar. An: zusätzlich „DHL Packstation“ mit Packstation-Nummer und DHL-Postnummer.
+- Anlass: Beim Demo-Auftrag **V-1030** lehnte die DHL-Sandbox das Etikett ab („Die verwendete Postnummer ist nicht gültig“), weil er an eine DHL-Packstation mit ausgedachter Postnummer ging. V-1030 hat jetzt eine normale Hausanschrift.
 - Lehnt DHL eine Postnummer ab, sagt der Hinweis jetzt, dass im Auftrag die echte Postnummer des Empfängers stehen muss.
-- Mit dem Schalter „Packstation“ aus v12.93 hat der Fehler nichts zu tun: Er kam von der Lieferadresse (DHL-Packstation), nicht von der Packstation im Laden.
+- Das ist ein anderer Schalter als „Packstation“ aus v12.93 (Packplatz im Laden).
 
 ### v12.93 · 30.11.2026 · Packstation ein- und ausschaltbar
 - Neuer Schalter **Packstation** unter **Einstellungen › Versand** (wer Versanddienstleister konfigurieren darf) und unter **Einstellungen › Module** (root).

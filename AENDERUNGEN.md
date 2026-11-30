@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 30.11.2026 · Version v12.90 · neueste Version oben
+Stand: 30.11.2026 · Version v12.91 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,11 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## November 2026
+
+### v12.91 · 30.11.2026 · Angebot als PDF
+- Fehler behoben: **PDF erzeugen** in der Angebotsvorschau zeigte nur die Meldung „… .pdf erzeugt und im Kundenordner abgelegt“, erzeugte aber kein PDF. Auf dem iPad lag die Meldung hinter der Vorschau, der Knopf wirkte deshalb tot.
+- Der Knopf öffnet jetzt die PDF-Vorschau des Angebots (A4, wie bei Rechnungen) mit **PDF speichern** und **In neuem Tab**. Das PDF ist immer hell, auch im Dunkelmodus.
+- Simuliert: Das PDF wird nicht im Kundenordner abgelegt, sondern nur angezeigt bzw. gespeichert.
 
 ### v12.90 · 30.11.2026 · Kunden bearbeiten
 - In der Kundenliste steht in jeder Zeile der Knopf **Bearbeiten** (vorher nur ein kleines Stift-Symbol am rechten Rand). Auf dem Tablet bleibt er rechts stehen, auch wenn die Tabelle seitlich scrollt.

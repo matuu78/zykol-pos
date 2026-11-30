@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 30.11.2026 · Version v12.94 · neueste Version oben
+Stand: 30.11.2026 · Version v12.95 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## November 2026
+
+### v12.95 · 30.11.2026 · QR-Etikettendrucker Zebra ZD411t, ein Format 51 × 25 mm
+- Unter **Einstellungen › Drucker** ist der QR-Etikettendrucker jetzt ein **Zebra ZD411t** (Thermotransfer von der Rolle, 300 dpi, LAN) statt des Brother PT-P950NW. Ein zweiter ZD411t steht im **Lager**.
+- Ein Etikettenformat für Paddel, Boote und Lager: **51 × 25 mm** Polyester mit Harzband, wasserfest (Standardrolle 2 × 1 Zoll). Der eigene Lagerdrucker mit 57 × 32 mm ist entfernt.
+- QR-Etiketten drucken und die PDF-Vorschau nutzen das neue Format; der QR-Code ist etwas größer (21 mm).
+- Simuliert: Der Prototyp druckt weiter über den Druckdialog bzw. die PDF-Vorschau, nicht direkt an den Zebra.
 
 ### v12.94 · 30.11.2026 · Lieferung an DHL-Packstation schaltbar
 - Neuer Schalter **Lieferung an DHL-Packstation** unter **Einstellungen › Versand**, Standard **aus**. Aus: Beim Versandauftrag sind nur Hausanschrift und DHL-Postfiliale wählbar. An: zusätzlich „DHL Packstation“ mit Packstation-Nummer und DHL-Postnummer.

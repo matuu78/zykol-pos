@@ -3885,3 +3885,13 @@ Noch kein Artikel mit EAN|Ainda nenhum artigo com EAN
     [' · Die DHL-Postnummer des Empfängers prüft DHL auch in der Sandbox. Bitte im Auftrag die echte Postnummer eintragen.', ' · DHL checks the recipient’s post number even in the sandbox. Please enter the real post number in the order.', ' · DHL vérifie le numéro postal du destinataire même en sandbox. Saisissez le vrai numéro dans l’ordre.', ' · DHL comprueba el número postal también en la sandbox. Introduzca el número real en la orden.', ' · A DHL verifica o número postal também na sandbox. Introduza o número real na ordem.']
   ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
 })();
+(function () {
+  // v12.95 / neutral v1.34 – QR-Etikettendrucker Zebra ZD411t, ein Format 51 × 25 mm
+  var I = window.ZYKOL_I18N; if (!I) return;
+  var D = I.dict;
+  [
+    ['Preisetiketten mit Barcode für die Verkaufsfläche', 'Price tags with barcode for the sales floor', 'Étiquettes de prix avec code-barres pour la surface de vente', 'Etiquetas de precio con código de barras para la tienda', 'Etiquetas de preço com código de barras para a loja'],
+    ['Ein Format für Paddel, Boote und Lager: QR-Etikett 51 × 25 mm, wasserfest, wird beim Erstellen der Rechnung angesteuert', 'One format for paddles, boats and warehouse: QR label 51 × 25 mm, waterproof, printed when the invoice is created', 'Un seul format pour pagaies, bateaux et stock : étiquette QR 51 × 25 mm, étanche, imprimée à la création de la facture', 'Un formato para palas, barcos y almacén: etiqueta QR de 51 × 25 mm, resistente al agua, se imprime al crear la factura', 'Um formato para pagaias, barcos e armazém: etiqueta QR 51 × 25 mm, à prova de água, impressa ao criar a fatura'],
+    ['Ein Format für Etiketten: QR-Etikett 51 × 25 mm, wasserfest', 'One label format: QR label 51 × 25 mm, waterproof', 'Un seul format d’étiquette : étiquette QR 51 × 25 mm, étanche', 'Un formato de etiqueta: etiqueta QR de 51 × 25 mm, resistente al agua', 'Um formato de etiqueta: etiqueta QR 51 × 25 mm, à prova de água']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+})();

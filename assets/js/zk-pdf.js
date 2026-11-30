@@ -1,4 +1,4 @@
-/* zykol.POS – Drucken als PDF-Vorschau: Bon (80 mm), Etiketten (50 × 24 mm), A4-Dokumente.
+/* zykol.POS – Drucken als PDF-Vorschau: Bon (80 mm), Etiketten (51 × 25 mm), A4-Dokumente.
    Statt des Druckdialogs wird das Dokument im richtigen Format gerendert und als PDF angezeigt.
    Öffentlich: window.ZK_PDF = {zeigen({url|html, format, titel, auswahl}), erzeugen(...) -> Promise<Blob>}
    format: 'bon' | 'etikett' | 'a4' (ohne Angabe: aus der URL bzw. aus @page im HTML erkannt) */
@@ -9,7 +9,7 @@
   var SKALA = 3, JPEG_Q = 0;                          // Renderschärfe: Bon/Etikett ≈ 290 dpi, A4 ≈ 190 dpi (siehe erzeugen)
   var FORMATE = {
     bon: {breite: 80, label: function () { return t('bon') + ' · 80 mm'; }},
-    etikett: {breite: 50, hoehe: 24, label: function () { return t('etikett') + ' · 50 × 24 mm'; }},
+    etikett: {breite: 51, hoehe: 25, label: function () { return t('etikett') + ' · 51 × 25 mm'; }},
     paket: {breite: 100, hoehe: 150, label: function () { return 'Paketlabel · 100 × 150 mm'; }},
     a4: {breite: 210, hoehe: 297, label: function () { return 'A4'; }}
   };

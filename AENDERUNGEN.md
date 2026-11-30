@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 30.11.2026 · Version v12.90 · neueste Version oben
+Stand: 30.11.2026 · Version v12.91 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## November 2026
+
+### v12.91 · 30.11.2026 · Mahnung per E-Mail
+- In der **OP-Liste** steht neben „… drucken“ jetzt **Per E-Mail senden**. Es öffnet ein Fenster mit Empfänger, Betreff und Text; die Mahnung hängt als PDF an (**Ansehen** zeigt sie).
+- Die E-Mail-Adresse des Kunden ist vorbelegt (allgemeine E-Mail, sonst die E-Rechnungs-Adresse). Fehlt sie, erscheint ein Hinweis und die Adresse lässt sich eintragen. **Senden** geht erst mit gültiger Adresse.
+- Nach dem Senden zeigt die Zeile „… per E-Mail am …“ und im Verlauf, an wen sie ging. Die Mahnstufe zählt wie bei einer gedruckten Mahnung weiter; Mahnsperre gilt auch hier.
+- Simuliert: Im Prototyp geht keine E-Mail raus, die Mahnung wird nur in der Liste vermerkt (bis zum Neuladen).
 
 ### v12.90 · 30.11.2026 · Kunden bearbeiten
 - In der Kundenliste steht in jeder Zeile der Knopf **Bearbeiten** (vorher nur ein kleines Stift-Symbol am rechten Rand). Auf dem Tablet bleibt er rechts stehen, auch wenn die Tabelle seitlich scrollt.

@@ -3832,4 +3832,28 @@ Noch kein Artikel mit EAN|Ainda nenhum artigo com EAN
     [/^Nein, abgemeldet am (\S+)$/, {en: 'No, unsubscribed on $1', fr: 'Non, désinscrit le $1', es: 'No, baja el $1', pt: 'Não, cancelado em $1'}],
     [/^(\d+) von (\d+)$/, {en: '$1 of $2', fr: '$1 sur $2', es: '$1 de $2', pt: '$1 de $2'}]
   ].forEach(function (m) { I.muster.push(m); });
+  // v12.91 – Mahnung per E-Mail aus der OP-Liste
+  [
+    ['Per E-Mail senden', 'Send by email', 'Envoyer par e-mail', 'Enviar por correo', 'Enviar por e-mail'],
+    ['Mahnung als PDF per E-Mail an den Kunden senden', 'Email the dunning letter to the customer as PDF', 'Envoyer la relance au client par e-mail en PDF', 'Enviar la reclamación al cliente por correo en PDF', 'Enviar a cobrança ao cliente por e-mail em PDF'],
+    ['Offene Posten · E-Mail', 'Open items · Email', 'Postes ouverts · E-mail', 'Partidas abiertas · Correo', 'Partidas em aberto · E-mail'],
+    ['Empfänger', 'Recipient', 'Destinataire', 'Destinatario', 'Destinatário'],
+    ['Betreff', 'Subject', 'Objet', 'Asunto', 'Assunto'],
+    ['Ansehen', 'View', 'Voir', 'Ver', 'Ver'],
+    ['Senden', 'Send', 'Envoyer', 'Enviar', 'Enviar'],
+    ['Beim Kunden ist keine E-Mail-Adresse hinterlegt. Bitte hier eingeben – dauerhaft speichern geht unter Kunden › Bearbeiten.', 'No email address is stored for this customer. Enter one here – to save it permanently use Customers › Edit.', 'Aucune adresse e-mail n’est enregistrée pour ce client. Saisissez-la ici – pour l’enregistrer durablement : Clients › Modifier.', 'El cliente no tiene correo guardado. Introdúzcalo aquí; para guardarlo de forma permanente: Clientes › Editar.', 'O cliente não tem e-mail guardado. Introduza-o aqui – para o guardar de vez: Clientes › Editar.'],
+    ['Bitte eine gültige E-Mail-Adresse eingeben.', 'Please enter a valid email address.', 'Veuillez saisir une adresse e-mail valide.', 'Introduzca un correo válido.', 'Introduza um e-mail válido.'],
+    ['Simuliert: Im Prototyp wird keine E-Mail verschickt. Die Mahnung wird in der OP-Liste vermerkt.', 'Simulated: the prototype sends no email. The dunning letter is noted in the open items list.', 'Simulé : le prototype n’envoie aucun e-mail. La relance est notée dans les postes ouverts.', 'Simulado: el prototipo no envía correos. La reclamación se anota en las partidas abiertas.', 'Simulado: o protótipo não envia e-mails. A cobrança fica registada nas partidas em aberto.'],
+    ['Zahlungserinnerung', 'Payment reminder', 'Rappel de paiement', 'Recordatorio de pago', 'Lembrete de pagamento'],
+    ['1. Mahnung', '1st dunning letter', '1re relance', '1.ª reclamación', '1.ª cobrança'],
+    ['2. Mahnung', '2nd dunning letter', '2e relance', '2.ª reclamación', '2.ª cobrança'],
+    ['Letzte Mahnung', 'Final notice', 'Dernière relance', 'Último aviso', 'Último aviso']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^(Zahlungserinnerung|1\. Mahnung|2\. Mahnung|Letzte Mahnung) per E-Mail$/, {en: '§1 by email', fr: '§1 par e-mail', es: '§1 por correo', pt: '§1 por e-mail'}],
+    [/^Anhang: (.+)$/, {en: 'Attachment: $1', fr: 'Pièce jointe : $1', es: 'Adjunto: $1', pt: 'Anexo: $1'}],
+    [/^(.+) per E-Mail am (\S+)$/, {en: '§1 sent by email on $2', fr: '§1 envoyée par e-mail le $2', es: '§1 enviada por correo el $2', pt: '§1 enviada por e-mail em $2'}],
+    [/^(.+) per E-Mail an (\S+) gesendet · (.+)$/, {en: '§1 emailed to $2 · $3', fr: '§1 envoyée à $2 · $3', es: '§1 enviada a $2 · $3', pt: '§1 enviada para $2 · $3'}],
+    [/^(Zahlungserinnerung|1\. Mahnung|2\. Mahnung|Letzte Mahnung) (\S+) an (\S+) gesendet \(simuliert, im Prototyp geht keine E-Mail raus\)\.$/, {en: '§1 $2 sent to $3 (simulated, the prototype sends no email).', fr: '§1 $2 envoyée à $3 (simulé, le prototype n’envoie aucun e-mail).', es: '§1 $2 enviada a $3 (simulado, el prototipo no envía correos).', pt: '§1 $2 enviada para $3 (simulado, o protótipo não envia e-mails).'}]
+  ].forEach(function (m) { I.muster.push(m); });
 })();

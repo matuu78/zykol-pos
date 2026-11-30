@@ -460,6 +460,7 @@ window.ZYKOL_ANLEITUNG = {
             "Nach Kunde oder Rechnungsnummer suchen oder nach Fälligkeit und Mahnstufe filtern. Jede Zeile zeigt Rechnungsdatum, Fälligkeit und Tage überfällig.",
             "Ist das Geld eingegangen, die Zahlung erfassen. Der Posten verschwindet aus der Liste und die Rechnung gilt als bezahlt.",
             "Überfällige Posten mahnen: Die Mahnstufen folgen nacheinander (Zahlungserinnerung, 1. und 2. Mahnung, letzte Mahnung). Die Mahnung wird als A4-Schreiben gedruckt; die Fristen stammen aus den Dokumentvorlagen.",
+            "Mahnung per E-Mail: In der Zeile „Per E-Mail senden“ antippen. Die Adresse des Kunden ist vorbelegt, Betreff und Text lassen sich ändern, die Mahnung hängt als PDF an („Ansehen“ zeigt sie). Fehlt die Adresse, erscheint ein Hinweis und Sie tragen sie ein. „Senden“ vermerkt die Mahnung in der Liste (im Prototyp simuliert, es geht keine E-Mail raus).",
             "„OP-Liste als CSV“ exportiert die Liste für die Buchhaltung."
           ],
           "tipp": "In die OP-Liste kommen Verkäufe mit Zahlart Rechnung. Bestellbelege mit offener Restzahlung kassieren Sie unter „Bestellungen“."
@@ -853,6 +854,7 @@ window.ZYKOL_ANLEITUNG = {
             "Search by customer or invoice number or filter by due date and dunning level. Each line shows invoice date, due date and days overdue.",
             "When the money has arrived, record the payment. The item leaves the list and the invoice counts as paid.",
             "Dun overdue items: the levels follow one after another (payment reminder, 1st and 2nd reminder, final reminder). The reminder is printed as an A4 letter; the deadlines come from the document templates.",
+            "Dunning by email: tap “Send by email” in the row. The customer’s address is filled in, subject and text can be changed, and the letter is attached as PDF (“View” shows it). If the address is missing, a note appears and you enter it. “Send” notes the letter in the list (simulated in the prototype, no email is sent).",
             "“OI list as CSV” exports the list for accounting."
           ],
           "tipp": "Sales with payment method invoice go into the OI list. Collect order receipts with an open final payment under “Orders”."
@@ -1246,6 +1248,7 @@ window.ZYKOL_ANLEITUNG = {
             "Cherchez par client ou numéro de facture, ou filtrez par échéance et niveau de relance. Chaque ligne montre date de facture, échéance et jours de retard.",
             "Quand l’argent est arrivé, enregistrez le paiement. Le poste quitte la liste et la facture est payée.",
             "Relancer les postes en retard : les niveaux se suivent (rappel, 1re et 2e relance, dernière relance). La relance s’imprime en lettre A4 ; les délais viennent des modèles de documents.",
+            "Relance par e-mail : touchez « Envoyer par e-mail » dans la ligne. L’adresse du client est préremplie, objet et texte sont modifiables, la relance est jointe en PDF (« Voir » l’affiche). Si l’adresse manque, un avis s’affiche et vous la saisissez. « Envoyer » note la relance dans la liste (simulé dans le prototype, aucun e-mail n’est envoyé).",
             "« Liste OP en CSV » exporte la liste pour la comptabilité."
           ],
           "tipp": "Les ventes payées par facture entrent dans la liste OP. Les bons de commande avec solde ouvert s’encaissent sous « Commandes »."
@@ -1639,6 +1642,7 @@ window.ZYKOL_ANLEITUNG = {
             "Busque por cliente o número de factura o filtre por vencimiento y nivel de reclamación. Cada línea muestra fecha, vencimiento y días de retraso.",
             "Cuando llegue el dinero, registre el pago. La partida sale de la lista y la factura queda pagada.",
             "Reclamar partidas vencidas: los niveles van uno tras otro (recordatorio, 1.ª y 2.ª reclamación, última reclamación). Se imprime como carta A4; los plazos vienen de las plantillas de documentos.",
+            "Reclamación por correo: pulse «Enviar por correo» en la fila. El correo del cliente ya está puesto, asunto y texto se pueden cambiar y la reclamación va adjunta en PDF («Ver» la muestra). Si falta la dirección, aparece un aviso y la introduce. «Enviar» anota la reclamación en la lista (simulado en el prototipo, no se envía ningún correo).",
             "«Lista OP en CSV» exporta la lista para contabilidad."
           ],
           "tipp": "Las ventas con pago por factura entran en la lista OP. Los comprobantes de pedido con pago final pendiente se cobran en «Pedidos»."
@@ -2032,6 +2036,7 @@ window.ZYKOL_ANLEITUNG = {
             "Pesquise por cliente ou número de fatura ou filtre por vencimento e nível de cobrança. Cada linha mostra data, vencimento e dias de atraso.",
             "Quando o dinheiro chegar, registe o pagamento. O item sai da lista e a fatura fica paga.",
             "Cobrar itens vencidos: os níveis seguem-se (lembrete, 1.ª e 2.ª cobrança, última cobrança). Imprime-se como carta A4; os prazos vêm dos modelos de documentos.",
+            "Cobrança por e-mail: toque em «Enviar por e-mail» na linha. O e-mail do cliente já vem preenchido, assunto e texto podem ser alterados e a cobrança segue em anexo em PDF («Ver» mostra-a). Se faltar o endereço, aparece um aviso e introduz-o. «Enviar» regista a cobrança na lista (simulado no protótipo, não é enviado nenhum e-mail).",
             "«Lista OP em CSV» exporta a lista para a contabilidade."
           ],
           "tipp": "As vendas pagas por fatura entram na lista OP. Os comprovativos de encomenda com pagamento final em aberto cobram-se em «Encomendas»."

@@ -19,6 +19,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - QR-Etiketten drucken und die PDF-Vorschau nutzen das neue Format; der QR-Code ist etwas größer (21 mm).
 - Simuliert: Der Prototyp druckt weiter über den Druckdialog bzw. die PDF-Vorschau, nicht direkt an den Zebra.
 
+### v12.94 · 30.11.2026 · Lieferung an DHL-Packstation schaltbar
+- Neuer Schalter **Lieferung an DHL-Packstation** unter **Einstellungen › Versand**, Standard **aus**. Aus: Beim Versandauftrag sind nur Hausanschrift und DHL-Postfiliale wählbar. An: zusätzlich „DHL Packstation“ mit Packstation-Nummer und DHL-Postnummer.
+- Anlass: Beim Demo-Auftrag **V-1030** lehnte die DHL-Sandbox das Etikett ab („Die verwendete Postnummer ist nicht gültig“), weil er an eine DHL-Packstation mit ausgedachter Postnummer ging. V-1030 hat jetzt eine normale Hausanschrift.
+- Lehnt DHL eine Postnummer ab, sagt der Hinweis jetzt, dass im Auftrag die echte Postnummer des Empfängers stehen muss.
+- Das ist ein anderer Schalter als „Packstation“ aus v12.93 (Packplatz im Laden).
+
 ### v12.93 · 30.11.2026 · Packstation ein- und ausschaltbar
 - Neuer Schalter **Packstation** unter **Einstellungen › Versand** (wer Versanddienstleister konfigurieren darf) und unter **Einstellungen › Module** (root).
 - **An** (Standard bei Kanu): Im Menü gibt es den eigenen Bereich **Packstation** mit Pickliste, Artikel-Scan, Verpackung, „Paket fertig“ und Etikettdruck. Der bisherige Reiter „Kommissionieren & Packen“ im Versand entfällt dafür; „Zur Packstation“ und die Kachel „Zu packen“ führen in den neuen Bereich.

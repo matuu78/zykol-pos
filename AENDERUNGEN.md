@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 30.11.2026 · Version v12.92 · neueste Version oben
+Stand: 30.11.2026 · Version v12.93 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## November 2026
+
+### v12.93 · 30.11.2026 · Packstation ein- und ausschaltbar
+- Neuer Schalter **Packstation** unter **Einstellungen › Versand** (wer Versanddienstleister konfigurieren darf) und unter **Einstellungen › Module** (root).
+- **An** (Standard bei Kanu): Im Menü gibt es den eigenen Bereich **Packstation** mit Pickliste, Artikel-Scan, Verpackung, „Paket fertig“ und Etikettdruck. Der bisherige Reiter „Kommissionieren & Packen“ im Versand entfällt dafür; „Zur Packstation“ und die Kachel „Zu packen“ führen in den neuen Bereich.
+- **Aus** (für Läden ohne Packplatz): kein Packschritt. Im Versandauftrag Verpackung wählen und **Gepackt – Etikett erstellen und drucken** antippen; die Etikett-Vorschau geht schon vorher. Die Pickliste steht dann unter „Aufträge“.
+- Die Einstellung gilt je Browser (wie alle Module).
 
 ### v12.92 · 30.11.2026 · Mahnung per E-Mail
 - In der **OP-Liste** steht neben „… drucken“ jetzt **Per E-Mail senden**. Es öffnet ein Fenster mit Empfänger, Betreff und Text; die Mahnung hängt als PDF an (**Ansehen** zeigt sie).

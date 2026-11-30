@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 30.11.2026 · Version v12.93 · neueste Version oben
+Stand: 30.11.2026 · Version v12.94 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,11 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## November 2026
+
+### v12.94 · 30.11.2026 · Packstation-Versand mit gültiger Postnummer
+- Fehler behoben: Beim Demo-Versandauftrag **V-1030** (Emma Rippe, Packstation 115 Oldenburg) lehnte die DHL-Sandbox das Etikett ab („Die verwendete Postnummer ist nicht gültig“ in `consignee.name2`). Die Demo-Postnummer 84523617 besteht die Prüfziffernkontrolle von DHL nicht. Sie ist jetzt **12345678**, eine Postnummer, die die DHL-Sandbox annimmt.
+- Der Fehler zeigte sich vor allem mit ausgeschalteter Packstation, weil man dort das Etikett direkt im Versandauftrag erstellt. Mit eingeschalteter Packstation wäre derselbe Fehler beim Etikettdruck nach dem Packen gekommen, denn beide Wege schicken dieselben Empfängerdaten an DHL.
+- Lehnt DHL eine Postnummer ab, sagt der Hinweis jetzt zusätzlich, dass die Postnummer im Versandauftrag zu prüfen ist.
 
 ### v12.93 · 30.11.2026 · Packstation ein- und ausschaltbar
 - Neuer Schalter **Packstation** unter **Einstellungen › Versand** (wer Versanddienstleister konfigurieren darf) und unter **Einstellungen › Module** (root).

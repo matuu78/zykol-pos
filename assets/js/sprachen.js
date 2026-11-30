@@ -3873,3 +3873,11 @@ Noch kein Artikel mit EAN|Ainda nenhum artigo com EAN
     [/^(.+) ist kommissioniert\. Jetzt packen und das Etikett drucken\.$/, {en: '$1 is picked. Now pack it and print the label.', fr: '$1 est préparé. Emballez-le et imprimez l’étiquette.', es: '$1 está preparado. Embálelo e imprima la etiqueta.', pt: '$1 está preparado. Embale e imprima a etiqueta.'}]
   ].forEach(function (m) { I.muster.push(m); });
 })();
+(function () {
+  // v12.94 – Hinweis bei ungültiger DHL-Postnummer
+  var I = window.ZYKOL_I18N; if (!I) return;
+  var D = I.dict;
+  [
+    ['Bitte die Postnummer im Versandauftrag prüfen (in der DHL-Sandbox z. B. 12345678).', 'Please check the DHL Postnummer in the shipping order (in the DHL sandbox e.g. 12345678).', 'Veuillez vérifier le Postnummer DHL dans l’ordre d’expédition (dans la sandbox DHL, p. ex. 12345678).', 'Compruebe el Postnummer de DHL en el pedido de envío (en la sandbox de DHL, p. ej. 12345678).', 'Verifique o Postnummer DHL na ordem de envio (na sandbox DHL, p. ex. 12345678).']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+})();

@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 30.11.2026 · Version v12.93 · neueste Version oben
+Stand: 30.11.2026 · Version v12.94 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## November 2026
+
+### v12.94 · 30.11.2026 · Lieferung an DHL-Packstation schaltbar
+- Neuer Schalter **Lieferung an DHL-Packstation** unter **Einstellungen › Versand**, Standard **aus**. Aus: Beim Versandauftrag sind nur Hausanschrift und DHL-Postfiliale wählbar. An: zusätzlich „DHL Packstation“ mit Packstation-Nummer und DHL-Postnummer.
+- Anlass: Beim Demo-Auftrag **V-1030** lehnte die DHL-Sandbox das Etikett ab („Die verwendete Postnummer ist nicht gültig“), weil er an eine DHL-Packstation mit ausgedachter Postnummer ging. V-1030 hat jetzt eine normale Hausanschrift.
+- Lehnt DHL eine Postnummer ab, sagt der Hinweis jetzt, dass im Auftrag die echte Postnummer des Empfängers stehen muss.
+- Das ist ein anderer Schalter als „Packstation“ aus v12.93 (Packplatz im Laden).
 
 ### v12.93 · 30.11.2026 · Packstation ein- und ausschaltbar
 - Neuer Schalter **Packstation** unter **Einstellungen › Versand** (wer Versanddienstleister konfigurieren darf) und unter **Einstellungen › Module** (root).

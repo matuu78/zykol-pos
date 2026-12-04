@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 30.11.2026 · Version v12.95 · neueste Version oben
+Stand: 04.12.2026 · Version v12.96 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,14 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## November 2026
+
+### v12.96 · 04.12.2026 · Newsletter über Brevo
+- Neuer Einstellungsreiter **Newsletter (Brevo)**. Die Kasse hält weiter fest, wer wann eingewilligt hat (DSGVO-Nachweis). Versand, Abmeldelink und Double-Opt-in laufen bei Brevo.
+- **Brevo-Verbindung:** API-Schlüssel eintragen (beginnt mit „xkeysib-“) und **Verbindung testen**. Für Vorführungen gibt es **Beispielschlüssel**. Dazu Liste in Brevo, Absendername, Absender-E-Mail und die ID der Double-Opt-in-Vorlage.
+- **Abgleich in beide Richtungen:** Kunden mit Einwilligung kommen auf die Brevo-Liste, Abmeldungen aus der Kasse werden dort abgemeldet, und Abmeldungen über den Link im Newsletter kommen in die Kundenakte zurück (Eintrag im Newsletter-Verlauf, Benutzer „Brevo“). Mit **Automatisch: An** geht jede geänderte Einwilligung sofort an Brevo, sonst über **Jetzt abgleichen**. Kacheln zeigen Kunden mit Einwilligung, offene Änderungen und den letzten Abgleich, darunter ein Protokoll.
+- Die **Feldzuordnung** zeigt, welche Kundendaten an Brevo gehen (keine Umsätze, keine Belege). Die Kundenakte hat die Zeile **Brevo** mit dem Stand des Abgleichs.
+- Unter Einstellungen › Module als **Newsletter (Brevo)** abschaltbar.
+- Simuliert: Im Prototyp geht nichts an Brevo und der API-Schlüssel wird nicht gespeichert. Beim ersten Abgleich meldet Brevo zur Vorführung eine Abmeldung (Clara Tietjen, K-1476). Im Betrieb ruft der Server die Brevo-API auf, der Schlüssel liegt nie im Browser.
 
 ### v12.95 · 30.11.2026 · QR-Etikettendrucker Zebra ZD411t, ein Format 51 × 25 mm
 - Unter **Einstellungen › Drucker** ist der QR-Etikettendrucker jetzt ein **Zebra ZD411t** (Thermotransfer von der Rolle, 300 dpi, LAN) statt des Brother PT-P950NW. Ein zweiter ZD411t steht im **Lager**.

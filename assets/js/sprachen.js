@@ -3895,3 +3895,67 @@ Noch kein Artikel mit EAN|Ainda nenhum artigo com EAN
     ['Ein Format für Etiketten: QR-Etikett 51 × 25 mm, wasserfest', 'One label format: QR label 51 × 25 mm, waterproof', 'Un seul format d’étiquette : étiquette QR 51 × 25 mm, étanche', 'Un formato de etiqueta: etiqueta QR de 51 × 25 mm, resistente al agua', 'Um formato de etiqueta: etiqueta QR 51 × 25 mm, à prova de água']
   ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
 })();
+(function () {
+  // v12.96 – Newsletter über Brevo (Einstellungen › Newsletter (Brevo))
+  var I = window.ZYKOL_I18N; if (!I) return;
+  var D = I.dict;
+  [
+    ['Newsletter (Brevo)', 'Newsletter (Brevo)', 'Newsletter (Brevo)', 'Newsletter (Brevo)', 'Newsletter (Brevo)'],
+    ['Einwilligungen mit Brevo abgleichen', 'Sync consents with Brevo', 'Synchroniser les consentements avec Brevo', 'Sincronizar consentimientos con Brevo', 'Sincronizar consentimentos com o Brevo'],
+    ['Einwilligungen der Kunden mit einer Brevo-Liste abgleichen, Abmeldungen aus Brevo übernehmen. Aus: Einwilligungen werden weiter in der Kundenakte festgehalten, aber nicht übertragen.', 'Sync customer consents with a Brevo list and take over unsubscribes from Brevo. Off: consents are still recorded in the customer file but not transferred.', 'Synchroniser les consentements clients avec une liste Brevo et reprendre les désinscriptions de Brevo. Désactivé : les consentements restent enregistrés dans la fiche client, sans transfert.', 'Sincronizar los consentimientos de clientes con una lista de Brevo y adoptar las bajas de Brevo. Desactivado: los consentimientos se siguen registrando en la ficha del cliente, pero no se transfieren.', 'Sincronizar os consentimentos dos clientes com uma lista do Brevo e assumir os cancelamentos do Brevo. Desligado: os consentimentos continuam registados na ficha do cliente, mas não são transferidos.'],
+    ['Brevo-Verbindung', 'Brevo connection', 'Connexion Brevo', 'Conexión con Brevo', 'Ligação ao Brevo'],
+    ['Die Kasse hält fest, wer wann eingewilligt hat. Versand, Abmeldelink und Double-Opt-in laufen bei Brevo. Abmeldungen aus Brevo kommen in die Kundenakte zurück.', 'The POS records who consented and when. Sending, the unsubscribe link and double opt-in run at Brevo. Unsubscribes from Brevo come back into the customer file.', 'La caisse enregistre qui a consenti et quand. L’envoi, le lien de désinscription et le double opt-in se font chez Brevo. Les désinscriptions Brevo reviennent dans la fiche client.', 'La caja registra quién dio su consentimiento y cuándo. El envío, el enlace de baja y el doble opt-in se gestionan en Brevo. Las bajas de Brevo vuelven a la ficha del cliente.', 'A caixa regista quem consentiu e quando. O envio, o link de cancelamento e o duplo opt-in correm no Brevo. Os cancelamentos do Brevo voltam para a ficha do cliente.'],
+    ['API-Schlüssel', 'API key', 'Clé API', 'Clave API', 'Chave API'],
+    ['Beispielschlüssel', 'Sample key', 'Clé d’exemple', 'Clave de ejemplo', 'Chave de exemplo'],
+    ['Trennen', 'Disconnect', 'Déconnecter', 'Desconectar', 'Desligar'],
+    ['Nicht verbunden', 'Not connected', 'Non connecté', 'No conectado', 'Não ligado'],
+    ['Verbunden', 'Connected', 'Connecté', 'Conectado', 'Ligado'],
+    ['Liste in Brevo', 'List in Brevo', 'Liste dans Brevo', 'Lista en Brevo', 'Lista no Brevo'],
+    ['Absendername', 'Sender name', 'Nom de l’expéditeur', 'Nombre del remitente', 'Nome do remetente'],
+    ['Absender-E-Mail (in Brevo bestätigt)', 'Sender e-mail (verified in Brevo)', 'E-mail de l’expéditeur (validé dans Brevo)', 'Correo del remitente (verificado en Brevo)', 'E-mail do remetente (verificado no Brevo)'],
+    ['Double-Opt-in-Vorlage (ID)', 'Double opt-in template (ID)', 'Modèle double opt-in (ID)', 'Plantilla de doble opt-in (ID)', 'Modelo de duplo opt-in (ID)'],
+    ['Die Absender-E-Mail ist ungültig.', 'The sender e-mail is invalid.', 'L’e-mail de l’expéditeur n’est pas valide.', 'El correo del remitente no es válido.', 'O e-mail do remetente é inválido.'],
+    ['Anmeldungen über die Website laufen über ein Brevo-Formular mit Double-Opt-in. In der Kasse steht dann der Weg „Online-Formular (Double-Opt-in)“.', 'Sign-ups on the website go through a Brevo form with double opt-in. The POS then shows the channel “Online form (double opt-in)”.', 'Les inscriptions sur le site passent par un formulaire Brevo avec double opt-in. La caisse indique alors le canal « Formulaire en ligne (double opt-in) ».', 'Las altas en la web pasan por un formulario de Brevo con doble opt-in. En la caja figura entonces el canal «Formulario online (doble opt-in)».', 'As inscrições no site passam por um formulário do Brevo com duplo opt-in. Na caixa aparece então o canal «Formulário online (duplo opt-in)».'],
+    ['Abgleich', 'Sync', 'Synchronisation', 'Sincronización', 'Sincronização'],
+    ['Jede Änderung einer Einwilligung geht sofort an Brevo.', 'Every change to a consent goes to Brevo right away.', 'Chaque modification d’un consentement part aussitôt chez Brevo.', 'Cada cambio de un consentimiento se envía de inmediato a Brevo.', 'Cada alteração de um consentimento vai de imediato para o Brevo.'],
+    ['Änderungen gehen nur mit „Jetzt abgleichen“ an Brevo.', 'Changes only go to Brevo with “Sync now”.', 'Les modifications ne partent chez Brevo qu’avec « Synchroniser ».', 'Los cambios solo llegan a Brevo con «Sincronizar ahora».', 'As alterações só vão para o Brevo com «Sincronizar agora».'],
+    ['Automatisch:', 'Automatic:', 'Automatique :', 'Automático:', 'Automático:'],
+    ['Automatisch: An', 'Automatic: On', 'Automatique : activé', 'Automático: activado', 'Automático: ligado'],
+    ['Automatisch: Aus', 'Automatic: Off', 'Automatique : désactivé', 'Automático: desactivado', 'Automático: desligado'],
+    ['Automatischer Abgleich', 'Automatic sync', 'Synchronisation automatique', 'Sincronización automática', 'Sincronização automática'],
+    ['Kunden mit Einwilligung', 'Customers with consent', 'Clients ayant consenti', 'Clientes con consentimiento', 'Clientes com consentimento'],
+    ['Offen für Brevo', 'Pending for Brevo', 'En attente pour Brevo', 'Pendiente para Brevo', 'Pendente para o Brevo'],
+    ['Letzter Abgleich', 'Last sync', 'Dernière synchronisation', 'Última sincronización', 'Última sincronização'],
+    ['noch nie', 'never', 'jamais', 'nunca', 'nunca'],
+    ['Alles abgeglichen', 'All in sync', 'Tout est synchronisé', 'Todo sincronizado', 'Tudo sincronizado'],
+    ['Jetzt abgleichen', 'Sync now', 'Synchroniser', 'Sincronizar ahora', 'Sincronizar agora'],
+    ['Kunden mit Einwilligung zeigen', 'Show customers with consent', 'Afficher les clients ayant consenti', 'Mostrar clientes con consentimiento', 'Mostrar clientes com consentimento'],
+    ['Protokoll', 'Log', 'Journal', 'Registro', 'Registo'],
+    ['Feldzuordnung', 'Field mapping', 'Correspondance des champs', 'Asignación de campos', 'Mapeamento de campos'],
+    ['Diese Kundendaten gehen an Brevo. Mehr nicht: keine Umsätze, keine Belege.', 'These customer data go to Brevo. Nothing else: no sales, no receipts.', 'Ces données client vont chez Brevo. Rien d’autre : ni chiffre d’affaires, ni tickets.', 'Estos datos del cliente van a Brevo. Nada más: ni ventas ni tiques.', 'Estes dados do cliente vão para o Brevo. Mais nada: nem vendas, nem talões.'],
+    ['Name / Firma', 'Name / company', 'Nom / société', 'Nombre / empresa', 'Nome / empresa'],
+    ['Kundentyp', 'Customer type', 'Type de client', 'Tipo de cliente', 'Tipo de cliente'],
+    ['Eingewilligt am', 'Consent given on', 'Consentement le', 'Consentimiento el', 'Consentimento em'],
+    ['Weg der Einwilligung', 'Consent channel', 'Canal du consentement', 'Canal del consentimiento', 'Canal do consentimento'],
+    ['email (Schlüssel)', 'email (key)', 'email (clé)', 'email (clave)', 'email (chave)'],
+    ['NACHNAME bzw. FIRMA', 'NACHNAME or FIRMA', 'NACHNAME ou FIRMA', 'NACHNAME o FIRMA', 'NACHNAME ou FIRMA'],
+    ['Simuliert: Im Prototyp wird nichts an Brevo gesendet und der API-Schlüssel nicht gespeichert. Im Betrieb liegt der Schlüssel nur auf dem Server, nie im Browser.', 'Simulated: the prototype sends nothing to Brevo and does not store the API key. In operation the key lives only on the server, never in the browser.', 'Simulé : le prototype n’envoie rien à Brevo et n’enregistre pas la clé API. En production, la clé reste uniquement sur le serveur, jamais dans le navigateur.', 'Simulado: el prototipo no envía nada a Brevo ni guarda la clave API. En producción, la clave solo está en el servidor, nunca en el navegador.', 'Simulado: o protótipo não envia nada para o Brevo nem guarda a chave API. Em produção, a chave fica só no servidor, nunca no navegador.'],
+    ['Bitte zuerst den API-Schlüssel eintragen und die Verbindung testen.', 'Please enter the API key and test the connection first.', 'Veuillez d’abord saisir la clé API et tester la connexion.', 'Introduzca primero la clave API y pruebe la conexión.', 'Introduza primeiro a chave API e teste a ligação.'],
+    ['Das ist kein Brevo-API-Schlüssel. Er beginnt mit „xkeysib-“ (Brevo › SMTP & API › API-Schlüssel).', 'This is not a Brevo API key. It starts with “xkeysib-” (Brevo › SMTP & API › API keys).', 'Ce n’est pas une clé API Brevo. Elle commence par « xkeysib- » (Brevo › SMTP & API › Clés API).', 'No es una clave API de Brevo. Empieza por «xkeysib-» (Brevo › SMTP & API › Claves API).', 'Não é uma chave API do Brevo. Começa por «xkeysib-» (Brevo › SMTP & API › Chaves API).'],
+    ['Verbindung wird geprüft …', 'Checking connection …', 'Vérification de la connexion …', 'Comprobando la conexión …', 'A verificar a ligação …'],
+    ['Verbunden (simuliert). Listen und Absender wurden geladen.', 'Connected (simulated). Lists and senders were loaded.', 'Connecté (simulé). Listes et expéditeurs chargés.', 'Conectado (simulado). Se han cargado las listas y los remitentes.', 'Ligado (simulado). Listas e remetentes carregados.'],
+    ['Verbindung steht (simuliert).', 'Connection is up (simulated).', 'La connexion est établie (simulé).', 'La conexión está activa (simulado).', 'A ligação está ativa (simulado).'],
+    ['Verbindung getrennt. Die Einwilligungen bleiben in der Kasse erhalten.', 'Disconnected. The consents stay in the POS.', 'Déconnecté. Les consentements restent dans la caisse.', 'Desconectado. Los consentimientos se conservan en la caja.', 'Desligado. Os consentimentos ficam na caixa.'],
+    ['Noch nicht übertragen', 'Not transferred yet', 'Pas encore transféré', 'Aún no transferido', 'Ainda não transferido'],
+    ['Abgemeldet (Link im Newsletter, über Brevo)', 'Unsubscribed (link in the newsletter, via Brevo)', 'Désinscrit (lien dans la newsletter, via Brevo)', 'Baja (enlace en la newsletter, vía Brevo)', 'Cancelado (link na newsletter, via Brevo)']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Verbunden · (.+)$/, {en: 'Connected · $1', fr: 'Connecté · $1', es: 'Conectado · $1', pt: 'Ligado · $1'}],
+    [/^(\d+) neu, (\d+) abzumelden$/, {en: '$1 new, $2 to unsubscribe', fr: '$1 nouveaux, $2 à désinscrire', es: '$1 nuevos, $2 por dar de baja', pt: '$1 novos, $2 a cancelar'}],
+    [/^Abgleich fertig: (\d+) übertragen · (\d+) abgemeldet · (\d+) Abmeldungen aus Brevo\.$/, {en: 'Sync done: $1 transferred · $2 unsubscribed · $3 unsubscribes from Brevo.', fr: 'Synchronisation terminée : $1 transférés · $2 désinscrits · $3 désinscriptions venant de Brevo.', es: 'Sincronización terminada: $1 transferidos · $2 dados de baja · $3 bajas desde Brevo.', pt: 'Sincronização concluída: $1 transferidos · $2 cancelados · $3 cancelamentos do Brevo.'}],
+    [/^(\d+) übertragen · (\d+) abgemeldet · (\d+) Abmeldungen aus Brevo$/, {en: '$1 transferred · $2 unsubscribed · $3 unsubscribes from Brevo', fr: '$1 transférés · $2 désinscrits · $3 désinscriptions venant de Brevo', es: '$1 transferidos · $2 dados de baja · $3 bajas desde Brevo', pt: '$1 transferidos · $2 cancelados · $3 cancelamentos do Brevo'}],
+    [/^(\d+) übertragen · (\d+) abgemeldet · (\d+) Abmeldungen aus Brevo \(automatisch\)$/, {en: '$1 transferred · $2 unsubscribed · $3 unsubscribes from Brevo (automatic)', fr: '$1 transférés · $2 désinscrits · $3 désinscriptions venant de Brevo (automatique)', es: '$1 transferidos · $2 dados de baja · $3 bajas desde Brevo (automático)', pt: '$1 transferidos · $2 cancelados · $3 cancelamentos do Brevo (automático)'}],
+    [/^Auf der Liste „(.+)“ · Abgleich (.+)$/, {en: 'On the list “$1” · synced $2', fr: 'Sur la liste « $1 » · synchronisé $2', es: 'En la lista «$1» · sincronizado $2', pt: 'Na lista «$1» · sincronizado $2'}],
+    [/^Abgemeldet · Abgleich (.+)$/, {en: 'Unsubscribed · synced $1', fr: 'Désinscrit · synchronisé $1', es: 'Baja · sincronizado $1', pt: 'Cancelado · sincronizado $1'}]
+  ].forEach(function (m) { I.muster.push(m); });
+})();

@@ -1,10 +1,20 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
-<html><head><script>window.__resources = {"zlogo": "assets/img/zykol-logo.png", "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "assets/js/react.production.min.js", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "assets/js/react-dom.production.min.js"};</script>
+<html><head><script>window.__resources = {"zlogo": "assets/img/zykol-logo.png", "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "assets/js/react.production.min.js?v=aa77ae4c49", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "assets/js/react-dom.production.min.js?v=feb8ddc9d0"};</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zykol.POS</title>
 <meta name="robots" content="noindex, nofollow">
+<!-- Ladetempo (seit v12.97 / neutral v1.36): React, QR-Bibliothek und Startschriften sofort parallel laden -->
+<link rel="preload" as="script" href="assets/js/react.production.min.js?v=aa77ae4c49">
+<link rel="preload" as="script" href="assets/js/react-dom.production.min.js?v=feb8ddc9d0">
+<link rel="preload" as="script" href="assets/js/qrcode.js">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-400-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/barlow-400.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/barlow-600.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/barlow-700.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/poppins-600-latin.woff2">
+<link rel="preload" as="image" href="assets/img/zykol-logo.png">
 
 </head>
 <body>
@@ -12,43 +22,43 @@
 <x-dc></x-dc>
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;featureLeiste&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}"></script>
 <noscript>zykol.POS benötigt JavaScript.</noscript>
-<script>window.ZK_V = '12.96'; window.ZK_H = {bedienungsanleitung: '0c5afb6f84', sprachen: 'ff3e725346'};</script>
+<script>window.ZK_V = '12.97'; window.ZK_H = {bedienungsanleitung: '5894e9e9c6', sprachen: '21e28f04ba'};</script>
 <!--zk-teile-->
-<script src="assets/app/01-stile.js?v=12.96"></script>
-<script src="assets/app/02-anmeldung-navigation.js?v=12.96"></script>
-<script src="assets/app/03-kasse-bis-boote.js?v=12.96"></script>
-<script src="assets/app/03b-opliste.js?v=12.96"></script>
-<script src="assets/app/04-dashboard-kalender-angebote.js?v=12.96"></script>
-<script src="assets/app/045-werkstatt.js?v=12.96"></script>
-<script src="assets/app/046-ausschreibungen.js?v=12.96"></script>
-<script src="assets/app/047-versand.js?v=12.96"></script>
-<script src="assets/app/048-kassenabschluss.js?v=12.96"></script>
-<script src="assets/app/049-inventur.js?v=12.96"></script>
-<script src="assets/app/05-einstellungen.js?v=12.96"></script>
-<script src="assets/app/05a-einstellungen-personal.js?v=12.96"></script>
-<script src="assets/app/06-dialoge.js?v=12.96"></script>
-<script src="assets/app/07-fusszeile-overlays.js?v=12.96"></script>
-<script src="assets/app/11-daten-artikel-lieferanten.js?v=12.96"></script>
-<script src="assets/app/12-daten-transaktionen.js?v=12.96"></script>
-<script src="assets/app/13-daten-kunden-kalender-rechte.js?v=12.96"></script>
-<script src="assets/app/14-umsatz-dashboard.js?v=12.96"></script>
-<script src="assets/app/145-werkstatt.js?v=12.96"></script>
-<script src="assets/app/146-versand.js?v=12.96"></script>
-<script src="assets/app/147-erechnung.js?v=12.96"></script>
-<script src="assets/app/148-ausschreibungen.js?v=12.96"></script>
-<script src="assets/app/149-urlaub.js?v=12.96"></script>
-<script src="assets/app/149b-brevo.js?v=12.96"></script>
-<script src="assets/app/149e-einkauf.js?v=12.96"></script>
-<script src="assets/app/149i-inventur.js?v=12.96"></script>
-<script src="assets/app/149k-kassenabschluss.js?v=12.96"></script>
-<script src="assets/app/149m-module.js?v=12.96"></script>
-<script src="assets/app/149n-news.js?v=12.96"></script>
-<script src="assets/app/149o-opliste.js?v=12.96"></script>
-<script src="assets/app/149p-personal.js?v=12.96"></script>
-<script src="assets/app/149w-wetter.js?v=12.96"></script>
-<script src="assets/app/15-komponente.js?v=12.96"></script>
-<script src="assets/app/16-ansichtswerte.js?v=12.96"></script>
-<script src="assets/app/16b-ansichtswerte.js?v=12.96"></script>
+<script src="assets/app/01-stile.js?v=692138c7c1"></script>
+<script src="assets/app/02-anmeldung-navigation.js?v=14e0a3a3f9"></script>
+<script src="assets/app/03-kasse-bis-boote.js?v=e9b5eed5d0"></script>
+<script src="assets/app/03b-opliste.js?v=eedfdf9e57"></script>
+<script src="assets/app/04-dashboard-kalender-angebote.js?v=10fb4db3bd"></script>
+<script src="assets/app/045-werkstatt.js?v=c956892679"></script>
+<script src="assets/app/046-ausschreibungen.js?v=271ad5cd51"></script>
+<script src="assets/app/047-versand.js?v=0640ea4542"></script>
+<script src="assets/app/048-kassenabschluss.js?v=e564b32839"></script>
+<script src="assets/app/049-inventur.js?v=8ed406c568"></script>
+<script src="assets/app/05-einstellungen.js?v=9801714dfb"></script>
+<script src="assets/app/05a-einstellungen-personal.js?v=8460d5f9e4"></script>
+<script src="assets/app/06-dialoge.js?v=0e48a04b15"></script>
+<script src="assets/app/07-fusszeile-overlays.js?v=c9ecc9f5e6"></script>
+<script src="assets/app/11-daten-artikel-lieferanten.js?v=6a6db0d7eb"></script>
+<script src="assets/app/12-daten-transaktionen.js?v=f14fa8ac7b"></script>
+<script src="assets/app/13-daten-kunden-kalender-rechte.js?v=07b485892f"></script>
+<script src="assets/app/14-umsatz-dashboard.js?v=460f95ce8c"></script>
+<script src="assets/app/145-werkstatt.js?v=a40f27eaa3"></script>
+<script src="assets/app/146-versand.js?v=3350c08404"></script>
+<script src="assets/app/147-erechnung.js?v=3f8240f222"></script>
+<script src="assets/app/148-ausschreibungen.js?v=797f40bff9"></script>
+<script src="assets/app/149-urlaub.js?v=8d930724fa"></script>
+<script src="assets/app/149b-brevo.js?v=0380242db5"></script>
+<script src="assets/app/149e-einkauf.js?v=48a85ba97f"></script>
+<script src="assets/app/149i-inventur.js?v=821e3e878e"></script>
+<script src="assets/app/149k-kassenabschluss.js?v=06d9ea1147"></script>
+<script src="assets/app/149m-module.js?v=3b7a264c0a"></script>
+<script src="assets/app/149n-news.js?v=00c6f18cca"></script>
+<script src="assets/app/149o-opliste.js?v=34cc358215"></script>
+<script src="assets/app/149p-personal.js?v=94bbc7f42f"></script>
+<script src="assets/app/149w-wetter.js?v=a63f0367f5"></script>
+<script src="assets/app/15-komponente.js?v=4104ed3e0d"></script>
+<script src="assets/app/16-ansichtswerte.js?v=e2aa00ba9f"></script>
+<script src="assets/app/16b-ansichtswerte.js?v=6d8afef4b0"></script>
 <!--/zk-teile-->
 <script>
 /* zykol.POS – Lader: Teile aus assets/app/ zu Oberfläche und Logik zusammensetzen, dann die Laufzeit starten */
@@ -61,10 +71,10 @@
   window.ZK_TEILE = null;
 })();
 </script>
-<script src="assets/js/zk-dsfinvk.js?v=af7241c2bf"></script>
-<script src="assets/js/zk-tse.js?v=fec584165a"></script>
-<script src="assets/js/dc-runtime.js?v=ac91dd262c"></script>
-<script src="assets/js/zk-pdf.js?v=12.96cbdbaea35"></script>
+<script src="assets/js/zk-dsfinvk.js?v=e2a2e2e06b"></script>
+<script src="assets/js/zk-tse.js?v=c1d0968517"></script>
+<script src="assets/js/dc-runtime.js?v=ee4a33f0ac"></script>
+<script src="assets/js/zk-pdf.js?v=90d0fc3141"></script>
 </body></html>
 
 </body></html>

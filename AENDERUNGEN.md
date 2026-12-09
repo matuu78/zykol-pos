@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 04.12.2026 · Version v12.96 · neueste Version oben
+Stand: 09.12.2026 · Version v12.97 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,10 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## November 2026
+
+### v12.97 · 09.12.2026 · Schnellerer Start
+- React, QR-Bibliothek, Startschriften und Logo werden sofort beim Seitenaufruf parallel geladen statt erst nach dem Start der Laufzeit.
+- Alle Programmteile und Bibliotheken tragen einen Inhalts-Hash in der Adresse: Unveränderte Dateien bleiben nach einem Update ein Jahr im Browser-Cache, nur geänderte werden neu geladen.
 
 ### v12.96 · 04.12.2026 · Newsletter über Brevo
 - Neuer Einstellungsreiter **Newsletter (Brevo)**. Die Kasse hält weiter fest, wer wann eingewilligt hat (DSGVO-Nachweis). Versand, Abmeldelink und Double-Opt-in laufen bei Brevo.

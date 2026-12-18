@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 09.12.2026 · Version v12.97 · neueste Version oben
+Stand: 18.12.2026 · Version v12.98 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -10,6 +10,19 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - „Simuliert“ heißt: Die Funktion ist im Prototyp nachgebildet. Zahlung, TSE (fiskaly), ERP und Offline-Betrieb sind im Prototyp nicht echt angebunden.
 
 ---
+
+## Dezember 2026
+
+### v12.98 · 18.12.2026 · Eingangsrechnungen zu Lieferantenbestellungen
+- In **Bestellungen › Lieferantenbestellungen** hat jede aufgeklappte Bestellung den Block **Eingangsrechnungen** mit allen gebuchten Rechnungen (Format, Fälligkeit, Status) und dem Knopf **Eingangsrechnung erfassen**.
+- Drei Wege: **E-Rechnung** (XRechnung als XML in UBL oder CII, ZUGFeRD/Factur-X als PDF mit eingebetteter XML), **PDF-Rechnung** und **Scan / Foto** (am Handy oder iPad direkt fotografieren). Jeder Weg hat **Beispiel verwenden** für Vorführungen.
+- E-Rechnung: Nummer, Daten, Lieferant, USt-IdNr., Bestellbezug, Positionen und Summen kommen aus der XML und sind gesperrt. Eine Prüfung zeigt fehlende Pflichtangaben und Summenfehler. Steckt in einer PDF keine XML, wird sie automatisch als PDF-Rechnung erfasst.
+- PDF und Scan: Rechnungsnummer, Datum, Fälligkeit, Positionen (Bezeichnung, Art.-Nr., Menge, EK netto, USt) und der Rechnungsbetrag laut Beleg lassen sich korrigieren, Positionen hinzufügen und entfernen. Gebucht wird erst, wenn die Positionen den Rechnungsbetrag ergeben. Jede Korrektur steht mit altem und neuem Wert im Verlauf; gebuchte PDF/Scan-Rechnungen lassen sich bis zur Zahlung **korrigieren**.
+- Abgleich mit der Bestellung: mehr berechnet als offen, abweichender Preis, nicht bestellter Artikel. Buchen geht trotzdem, die Rechnung bekommt die Marke **Abweichung**. Doppelte Rechnungsnummern beim selben Lieferanten werden abgelehnt.
+- **OP-Liste** hat die Reiter **Kundenrechnungen** und **Eingangsrechnungen**. Eingangsrechnungen mit Kennzahlen (offen, überfällig, fällig in 7 Tagen), Filtern, Suche, CSV, **Rechnung ansehen**, **Zur Bestellung** und **Zahlung erfasst**.
+- Neue Rechte unter Einstellungen › Benutzer: **Eingangsrechnungen erfassen** (Admin, Filialleitung, Einkauf), **Eingangsrechnungen in der OP-Liste sehen** und **Eingangsrechnungen bezahlen** (beide Admin, Filialleitung). Wer nur das zweite Recht hat, sieht die OP-Liste nur mit Eingangsrechnungen. Die Rechte hängen am Modul Lager & Bestand.
+- Steuer: Lieferanten mit Sitz im Ausland ohne deutsche USt (Hinweis innergemeinschaftlicher Erwerb bzw. Einfuhr), Inland 19 %.
+- Simuliert: Die Texterkennung bei PDF und Scan liest den Beleg nicht wirklich, sondern belegt die Werte aus der Bestellung vor (beim Scan ist zur Vorführung ein Preis „unsicher“ falsch gelesen). Dateien bleiben im Browser; nach dem Neuladen sind neu erfasste Rechnungen weg. Das Einlesen der XML aus XRechnung- und ZUGFeRD-Dateien ist echt.
 
 ## November 2026
 

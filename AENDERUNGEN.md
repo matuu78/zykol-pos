@@ -16,7 +16,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ### v13.00 · 18.12.2026 · Selbst angelegte Lieferanten überall nutzbar
 - Unter **Warenwirtschaft › Lieferanten** neu angelegte Lieferanten erscheinen jetzt auch in **Neue Bestellung**, im **Bestellvorschlag**, bei **Neuer Artikel** und in der **Eingangsrechnung** – mit ihrem Einkaufsrabatt (EK) und Zahlungsziel (Fälligkeit). Vorher kannte nur die Lieferantenliste sie.
 - **Neue Bestellung** ohne Lieferant: Hinweis statt „Lieferzeit — · undefined“. Lieferanten-Übersicht: Ø Einkaufsrabatt „—“ statt „NaN %“, wenn kein Lieferant da ist.
-- **Liquidität**: ungültiger Kontostand oder ungültige Reserve wird rot markiert („Keine gültige Zahl – gerechnet wird mit 0 €“). Neue Texte in EN/FR/ES/PT.
+- Neuer Hinweistext in EN/FR/ES/PT. (Die Prüfung ungültiger Annahmen in der Liquidität kam schon mit dem v12.99-Nachtrag.)
 - Wie bisher nur im Browser-Zustand (nach Neuladen weg). Gleich im neutralen POS v1.39.
 
 ### v12.99 · 18.12.2026 · Liquiditäts-Dashboard
@@ -28,6 +28,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - **Erwartete Zahlungen**: Liste mit Suche und Filtern (Zuflüsse, Abflüsse, überfällig), **Öffnen** springt in OP-Liste, Bestellung oder Lieferantenbestellung. **Planung als CSV**.
 - **Annahmen**: Kontostand Bank, Reserve, Ladenumsatz je Woche (ein/aus), überfällige Kundenzahlungen ein/aus und regelmäßige Zahlungen mit Betrag und Tag im Monat.
 - Neue Rechte unter Einstellungen › Benutzer: **Liquidität einsehen** und **Liquiditätsplanung bearbeiten** (beide Admin, Filialleitung).
+- Ungültige Eingaben bei den Annahmen werden rot markiert und erklärt (Betrag zählt als 0 € bzw. Zahlung fällt weg, Monatstag außerhalb 1–31). Die Rückfrage bei **Beispielwerte** bestätigt mit **Zurücksetzen**.
 - Simuliert: Kontostand und regelmäßige Zahlungen sind Beispielwerte (keine Bankanbindung), gespeichert nur im Browser. Überfällige Posten werden für heute eingeplant.
 
 ### v12.98 · 18.12.2026 · Eingangsrechnungen zu Lieferantenbestellungen

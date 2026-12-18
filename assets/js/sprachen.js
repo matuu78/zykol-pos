@@ -863,6 +863,38 @@ Keine Änderung.|No change.|Aucune modification.|Sin cambios.
 EAN entfernt.|EAN removed.|EAN supprimé.|EAN eliminado.
 Noch kein EAN-Scan in dieser Sitzung|No EAN scan in this session yet|Aucun scan EAN dans cette session|Aún no hay escaneos EAN en esta sesión
 Noch kein Artikel mit EAN|No product with an EAN yet|Aucun article avec EAN|Aún no hay artículos con EAN
+Eingangsrechnungen|Supplier invoices|Factures fournisseurs|Facturas de proveedores
+Eingangsrechnung erfassen|Record supplier invoice|Saisir une facture fournisseur|Registrar factura de proveedor
+Eingangsrechnung buchen|Post supplier invoice|Comptabiliser la facture fournisseur|Contabilizar factura de proveedor
+Kundenrechnungen|Customer invoices|Factures clients|Facturas de clientes
+Wie ist die Rechnung gekommen?|How did the invoice arrive?|Comment la facture est-elle arrivée ?|¿Cómo llegó la factura?
+E-Rechnung|E-invoice|Facture électronique|Factura electrónica
+PDF-Rechnung|PDF invoice|Facture PDF|Factura PDF
+Scan / Foto|Scan / photo|Scan / photo|Escaneo / foto
+Datei wählen|Choose file|Choisir un fichier|Elegir archivo
+Beispiel verwenden|Use example|Utiliser un exemple|Usar ejemplo
+Andere Datei|Other file|Autre fichier|Otro archivo
+XML ansehen|View XML|Voir le XML|Ver XML
+Rechnungsnummer *|Invoice number *|Numéro de facture *|Número de factura *
+Rechnungsdatum *|Invoice date *|Date de facture *|Fecha de factura *
+Fällig am *|Due on *|Échéance *|Vence el *
++ Position|+ Line|+ Ligne|+ Línea
+EK netto €|Net cost €|Prix d'achat HT €|Coste neto €
+Netto (Positionen)|Net (lines)|HT (lignes)|Neto (líneas)
+Brutto (Positionen)|Gross (lines)|TTC (lignes)|Bruto (líneas)
+Rechnungsbetrag laut Beleg (brutto) *|Invoice amount per document (gross) *|Montant selon facture (TTC) *|Importe según factura (bruto) *
+Rechnungsbetrag laut Beleg|Invoice amount per document|Montant selon facture|Importe según factura
+Rechnung ansehen|View invoice|Voir la facture|Ver factura
+Zur Bestellung|Go to order|Vers la commande|Ir al pedido
+Korrigieren|Correct|Corriger|Corregir
+Korrektur speichern|Save correction|Enregistrer la correction|Guardar corrección
+Eingangsrechnungen als CSV|Supplier invoices as CSV|Factures fournisseurs en CSV|Facturas de proveedores en CSV
+Offene Rechnungen von Lieferanten zu den Lieferantenbestellungen.|Open supplier invoices for supplier orders.|Factures fournisseurs ouvertes liées aux commandes fournisseurs.|Facturas de proveedores abiertas de los pedidos a proveedores.
+Offene Eingangsrechnungen|Open supplier invoices|Factures fournisseurs ouvertes|Facturas de proveedores abiertas
+Abweichung zur Bestellung|Differs from order|Écart avec la commande|Diferencia con el pedido
+Abweichung|Difference|Écart|Diferencia
+Preis unsicher erkannt – bitte mit dem Beleg vergleichen.|Price recognised with low confidence – please compare with the document.|Prix reconnu avec incertitude – veuillez comparer avec la facture.|Precio reconocido con dudas – compárelo con el documento.
+Verlauf|History|Historique|Historial
 `;
   var P = `
 Anmelden|Iniciar sessão
@@ -1731,6 +1763,38 @@ Keine Änderung.|Sem alteração.
 EAN entfernt.|EAN removido.
 Noch kein EAN-Scan in dieser Sitzung|Ainda sem leitura EAN nesta sessão
 Noch kein Artikel mit EAN|Ainda nenhum artigo com EAN
+Eingangsrechnungen|Faturas de fornecedores
+Eingangsrechnung erfassen|Registar fatura de fornecedor
+Eingangsrechnung buchen|Lançar fatura de fornecedor
+Kundenrechnungen|Faturas de clientes
+Wie ist die Rechnung gekommen?|Como chegou a fatura?
+E-Rechnung|Fatura eletrónica
+PDF-Rechnung|Fatura PDF
+Scan / Foto|Digitalização / foto
+Datei wählen|Escolher ficheiro
+Beispiel verwenden|Usar exemplo
+Andere Datei|Outro ficheiro
+XML ansehen|Ver XML
+Rechnungsnummer *|Número da fatura *
+Rechnungsdatum *|Data da fatura *
+Fällig am *|Vence em *
++ Position|+ Linha
+EK netto €|Custo líquido €
+Netto (Positionen)|Líquido (linhas)
+Brutto (Positionen)|Bruto (linhas)
+Rechnungsbetrag laut Beleg (brutto) *|Valor segundo a fatura (bruto) *
+Rechnungsbetrag laut Beleg|Valor segundo a fatura
+Rechnung ansehen|Ver fatura
+Zur Bestellung|Ir para a encomenda
+Korrigieren|Corrigir
+Korrektur speichern|Guardar correção
+Eingangsrechnungen als CSV|Faturas de fornecedores em CSV
+Offene Rechnungen von Lieferanten zu den Lieferantenbestellungen.|Faturas de fornecedores em aberto das encomendas a fornecedores.
+Offene Eingangsrechnungen|Faturas de fornecedores em aberto
+Abweichung zur Bestellung|Diferença face à encomenda
+Abweichung|Diferença
+Preis unsicher erkannt – bitte mit dem Beleg vergleichen.|Preço reconhecido com incerteza – compare com o documento.
+Verlauf|Histórico
 `;
   var dict = {};
   L.split('\n').forEach(function (l) {

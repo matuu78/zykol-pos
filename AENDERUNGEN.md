@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 18.12.2026 · Version v12.98 · neueste Version oben
+Stand: 18.12.2026 · Version v12.99 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,18 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v12.99 · 18.12.2026 · Liquiditäts-Dashboard
+- Neuer Reiter **Dashboard › Liquidität** (ohne Dashboard-Recht als eigener Menüpunkt): liquide Mittel heute, erwartete Zu- und Abflüsse und Prognose für **30, 60 oder 90 Tage**.
+- Kennzahlen: liquide Mittel heute (Bank + Bargeld der aktiven Kasse wie im Kassenabschluss), Zuflüsse, Abflüsse, Stand am Ende des Zeitraums, tiefster Stand. Rote Warnung, wenn der Stand unter die **Reserve** fällt, mit Datum.
+- **Verlauf je Woche**: Zuflüsse und Abflüsse als Balken, Stand als Linie, Reserve gestrichelt (am Handy seitlich wischbar).
+- **Fälligkeiten**: Raster überfällig / bis 7 / 8–30 / 31–60 / 61–90 Tage je Quelle mit Summen und Saldo.
+- Quellen: offene **Kundenrechnungen** (OP-Liste), Restzahlungen offener **Kundenbestellungen**, erwarteter **Ladenumsatz** (Ø der letzten 4 Wochen, bar und Karte), offene **Eingangsrechnungen**, **Bestellobligo** (bestellte Ware ohne Eingangsrechnung, fällig nach Liefertermin + Zahlungsziel) und **regelmäßige Zahlungen** (Miete, USt, Versicherungen, Löhne). Lieferantenseite nur mit Modul Lager & Bestand.
+- **Erwartete Zahlungen**: Liste mit Suche und Filtern (Zuflüsse, Abflüsse, überfällig), **Öffnen** springt in OP-Liste, Bestellung oder Lieferantenbestellung. **Planung als CSV**.
+- **Annahmen**: Kontostand Bank, Reserve, Ladenumsatz je Woche (ein/aus), überfällige Kundenzahlungen ein/aus und regelmäßige Zahlungen mit Betrag und Tag im Monat.
+- Neue Rechte unter Einstellungen › Benutzer: **Liquidität einsehen** und **Liquiditätsplanung bearbeiten** (beide Admin, Filialleitung).
+- Ungültige Eingaben bei den Annahmen werden rot markiert und erklärt (Betrag zählt als 0 € bzw. Zahlung fällt weg, Monatstag außerhalb 1–31). Die Rückfrage bei **Beispielwerte** bestätigt mit **Zurücksetzen**.
+- Simuliert: Kontostand und regelmäßige Zahlungen sind Beispielwerte (keine Bankanbindung), gespeichert nur im Browser. Überfällige Posten werden für heute eingeplant.
 
 ### v12.98 · 18.12.2026 · Eingangsrechnungen zu Lieferantenbestellungen
 - In **Bestellungen › Lieferantenbestellungen** hat jede aufgeklappte Bestellung den Block **Eingangsrechnungen** mit allen gebuchten Rechnungen (Format, Fälligkeit, Status) und dem Knopf **Eingangsrechnung erfassen**.

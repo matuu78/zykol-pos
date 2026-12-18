@@ -22,6 +22,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - **Erwartete Zahlungen**: Liste mit Suche und Filtern (Zuflüsse, Abflüsse, überfällig), **Öffnen** springt in OP-Liste, Bestellung oder Lieferantenbestellung. **Planung als CSV**.
 - **Annahmen**: Kontostand Bank, Reserve, Ladenumsatz je Woche (ein/aus), überfällige Kundenzahlungen ein/aus und regelmäßige Zahlungen mit Betrag und Tag im Monat.
 - Neue Rechte unter Einstellungen › Benutzer: **Liquidität einsehen** und **Liquiditätsplanung bearbeiten** (beide Admin, Filialleitung).
+- Ungültige Eingaben bei den Annahmen werden rot markiert und erklärt (Betrag zählt als 0 € bzw. Zahlung fällt weg, Monatstag außerhalb 1–31). Die Rückfrage bei **Beispielwerte** bestätigt mit **Zurücksetzen**.
 - Simuliert: Kontostand und regelmäßige Zahlungen sind Beispielwerte (keine Bankanbindung), gespeichert nur im Browser. Überfällige Posten werden für heute eingeplant.
 
 ### v12.98 · 18.12.2026 · Eingangsrechnungen zu Lieferantenbestellungen

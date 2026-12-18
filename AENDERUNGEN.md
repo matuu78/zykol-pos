@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 18.12.2026 · Version v12.99 · neueste Version oben
+Stand: 18.12.2026 · Version v13.00 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.00 · 18.12.2026 · Selbst angelegte Lieferanten überall nutzbar
+- Unter **Warenwirtschaft › Lieferanten** neu angelegte Lieferanten erscheinen jetzt auch in **Neue Bestellung**, im **Bestellvorschlag**, bei **Neuer Artikel** und in der **Eingangsrechnung** – mit ihrem Einkaufsrabatt (EK) und Zahlungsziel (Fälligkeit). Vorher kannte nur die Lieferantenliste sie.
+- **Neue Bestellung** ohne Lieferant: Hinweis statt „Lieferzeit — · undefined“. Lieferanten-Übersicht: Ø Einkaufsrabatt „—“ statt „NaN %“, wenn kein Lieferant da ist.
+- **Liquidität**: ungültiger Kontostand oder ungültige Reserve wird rot markiert („Keine gültige Zahl – gerechnet wird mit 0 €“). Neue Texte in EN/FR/ES/PT.
+- Wie bisher nur im Browser-Zustand (nach Neuladen weg). Gleich im neutralen POS v1.39.
 
 ### v12.99 · 18.12.2026 · Liquiditäts-Dashboard
 - Neuer Reiter **Dashboard › Liquidität** (ohne Dashboard-Recht als eigener Menüpunkt): liquide Mittel heute, erwartete Zu- und Abflüsse und Prognose für **30, 60 oder 90 Tage**.

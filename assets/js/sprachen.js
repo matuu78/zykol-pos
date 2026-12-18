@@ -864,6 +864,8 @@ EAN entfernt.|EAN removed.|EAN supprimé.|EAN eliminado.
 Noch kein EAN-Scan in dieser Sitzung|No EAN scan in this session yet|Aucun scan EAN dans cette session|Aún no hay escaneos EAN en esta sesión
 Noch kein Artikel mit EAN|No product with an EAN yet|Aucun article avec EAN|Aún no hay artículos con EAN
 Eingangsrechnungen|Supplier invoices|Factures fournisseurs|Facturas de proveedores
+Noch kein Lieferant angelegt – zuerst unter Warenwirtschaft › Lieferanten „Lieferant hinzufügen“.|No supplier yet – first use “Add supplier” under Inventory › Suppliers.|Aucun fournisseur – utilisez d’abord « Ajouter un fournisseur » sous Gestion des stocks › Fournisseurs.|Aún no hay proveedores: primero «Añadir proveedor» en Inventario › Proveedores.|Ainda sem fornecedor – primeiro «Adicionar fornecedor» em Gestão de stock › Fornecedores.
+Keine gültige Zahl – gerechnet wird mit 0 €. Beispiel: 12.500,00|Not a valid number – 0 € is used. Example: 12,500.00|Nombre non valide – calcul avec 0 €. Exemple : 12 500,00|Número no válido: se calcula con 0 €. Ejemplo: 12.500,00|Número inválido – calcula-se com 0 €. Exemplo: 12 500,00
 Eingangsrechnung erfassen|Record supplier invoice|Saisir une facture fournisseur|Registrar factura de proveedor
 Eingangsrechnung buchen|Post supplier invoice|Comptabiliser la facture fournisseur|Contabilizar factura de proveedor
 Kundenrechnungen|Customer invoices|Factures clients|Facturas de clientes

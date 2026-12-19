@@ -16,7 +16,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ### v13.01 · 19.12.2026 · Hausschrift Libertad Mono
 - Die ganze Oberfläche der Kasse nutzt jetzt **Libertad Mono** (ATK Studio). Die Schrift hat nur Großbuchstaben-Formen, Texte erscheinen deshalb durchgehend in Versalien.
 - Belege, Rechnungen, Etiketten und PDFs behalten ihre bisherigen Schriften.
-- Die Schriftdateien (`assets/fonts/libertad-mono-*.woff2`) sind eine Kaufschrift und liegen nicht im öffentlichen Repo, nur im Webspace-ZIP. Gleich im neutralen POS v1.40.
+- Schriftdateien: `assets/fonts/libertad-mono-*.woff2` (Kaufschrift, laut Marko im Repo erlaubt). Gleich im neutralen POS v1.40.
 
 ### v13.00 · 18.12.2026 · Selbst angelegte Lieferanten überall nutzbar
 - Unter **Warenwirtschaft › Lieferanten** neu angelegte Lieferanten erscheinen jetzt auch in **Neue Bestellung**, im **Bestellvorschlag**, bei **Neuer Artikel** und in der **Eingangsrechnung** – mit ihrem Einkaufsrabatt (EK) und Zahlungsziel (Fälligkeit). Vorher kannte nur die Lieferantenliste sie.

@@ -2,5 +2,3 @@
 __MACOSX/
 *.zip
 api/dhl-konfig.php
-# Kaufschrift Libertad Mono (ATK Studio): nicht im öffentlichen Repo, nur im Webspace-ZIP
-assets/fonts/libertad-mono-*.woff2

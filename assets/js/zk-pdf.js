@@ -117,8 +117,8 @@
       if (url) f.src = url;
       else { var d = f.contentDocument; d.open(); d.write(html); d.close(); if (d.readyState === 'complete') setTimeout(ok, 0); }
     }).then(function () {
-      var d = f.contentDocument;
-      return (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(function () {
+      var d = f.contentDocument, zs = d.defaultView && d.defaultView.ZK_SCHRIFTEN;
+      return Promise.resolve(zs && zs.bereit).then(function () { return d.fonts && d.fonts.ready; }).then(function () {
         return Promise.all(Array.prototype.map.call(d.images, function (i) {
           return i.complete ? 0 : new Promise(function (ok) { i.onload = i.onerror = ok; });
         }));
@@ -466,6 +466,11 @@
     return aus;
   }
   function schriftLaden(k) {
+    // eigene Schrift (Einstellungen › Schriften, seit Kanu v13.03 / neutral v1.42); geht das schief, Inter
+    var ZS = window.ZK_SCHRIFTEN;
+    if (/^u/.test(k) && !schriftCache[k]) schriftCache[k] = (ZS ? ZS.pdfPuffer(k) : Promise.reject(new Error('Schrift fehlt'))).then(function (b) {
+      var f = ttfLesen(b); f.name = ZS.pdfName(k); f.key = k; return f;
+    }).catch(function () { return schriftLaden('r').then(function (f) { var g = {}; for (var x in f) g[x] = f[x]; g.key = k; return g; }); });
     if (!schriftCache[k]) schriftCache[k] = fetch(SCHRIFT_BASIS + SCHRIFT[k] + '.ttf').then(function (r) {
       if (!r.ok) throw new Error('Schrift ' + SCHRIFT[k] + ' fehlt');
       return r.arrayBuffer();
@@ -474,6 +479,8 @@
   }
   function schriftWahl(cs) {
     var fam = cs.fontFamily || '', w = parseInt(cs.fontWeight, 10) || 400;
+    var eigen = window.ZK_SCHRIFTEN && window.ZK_SCHRIFTEN.pdfSchluessel(fam, w);
+    if (eigen) return eigen;
     if (/poppins/i.test(fam)) return 'p';
     if (/libertad/i.test(fam)) return w >= 550 ? 'lb' : 'l';   // Bon in Libertad Mono (seit Kanu v13.02 / neutral v1.41)
     return w >= 650 ? 'b' : w >= 550 ? 's' : w >= 450 ? 'm' : 'r';

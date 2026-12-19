@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 19.12.2026 · Version v13.02 · neueste Version oben
+Stand: 19.12.2026 · Version v13.03 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.03 · 19.12.2026 · Eigene Schriften hochladen und zuordnen
+- Neuer Reiter **Einstellungen › Schriften**: Betreiber laden eigene Schriftdateien hoch (WOFF2, WOFF, TTF, OTF, je höchstens 3 MB) und legen fest, welche Schrift wo erscheint: **Oberfläche, Überschriften, Artikelnummern, Preise und Summen, Statusanzeigen, Eingabefelder, Bons**. Vorschau je Bereich, „Vorgabe“ je Bereich und „Alles auf Vorgabe“. Vorgabe ist der Stand v13.02.
+- Schnitte einer Familie (z. B. Regular und Bold) werden zusammengefasst; Name, Gewicht und Einbettungsrecht kommen aus der Datei. Hinweis, wenn die Datei das Einbetten verbietet.
+- Bon-PDF bettet eigene **TTF**-Schriften ein; WOFF/WOFF2/OTF zeigt der Bon, im PDF steht dann Inter. Rechnungen und andere A4-Dokumente behalten ihre Schrift.
+- Simuliert: Schriften und Zuordnung liegen nur im Browser (IndexedDB/localStorage). Im Betrieb gehören sie auf den Server. Gleich im neutralen POS v1.42.
 
 ### v13.02 · 19.12.2026 · Libertad Mono nur noch gezielt
 - **Libertad Mono** nur noch für **Artikelnummern, Preise, Summen, Statusanzeigen** (Status-Pillen, Statusleiste unten), **Eingabefelder** und **Bons** (Kassenbon und Z-Bericht als Bon, auch im PDF). Menü, Überschriften und Fließtext wieder in Inter/Poppins.

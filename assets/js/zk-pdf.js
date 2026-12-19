@@ -365,7 +365,7 @@
   // kleiner – und als PDF/A-3b aufgebaut (Schriften eingebettet, sRGB-Ausgabeprofil, XMP), damit eine
   // ZUGFeRD- oder XRechnung-XML als Anhang hinein kann. Schlägt etwas fehl, greift der alte Bildweg.
   var PX = 0.75;                                       // PDF-Punkte je CSS-Pixel
-  var SCHRIFT = {r: 'ZKInterRegular', m: 'ZKInterMedium', s: 'ZKInterSemiBold', b: 'ZKInterBold', p: 'ZKPoppinsSemiBold'};
+  var SCHRIFT = {r: 'ZKInterRegular', m: 'ZKInterMedium', s: 'ZKInterSemiBold', b: 'ZKInterBold', p: 'ZKPoppinsSemiBold', l: 'ZKLibertadRegular', lb: 'ZKLibertadBold'};
   var SCHRIFT_BASIS = BASIS.replace(/js\/?$/, 'fonts/pdf/');
   var schriftCache = {};
   // sRGB-Profil (Compact-ICC-Profiles, CC0) für das PDF/A-Ausgabeprofil
@@ -475,6 +475,7 @@
   function schriftWahl(cs) {
     var fam = cs.fontFamily || '', w = parseInt(cs.fontWeight, 10) || 400;
     if (/poppins/i.test(fam)) return 'p';
+    if (/libertad/i.test(fam)) return w >= 550 ? 'lb' : 'l';   // Bon in Libertad Mono (seit Kanu v13.02 / neutral v1.41)
     return w >= 650 ? 'b' : w >= 550 ? 's' : w >= 450 ? 'm' : 'r';
   }
 

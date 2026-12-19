@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 19.12.2026 · Version v13.01 · neueste Version oben
+Stand: 19.12.2026 · Version v13.02 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,10 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.02 · 19.12.2026 · Libertad Mono nur noch gezielt
+- **Libertad Mono** nur noch für **Artikelnummern, Preise, Summen, Statusanzeigen** (Status-Pillen, Statusleiste unten), **Eingabefelder** und **Bons** (Kassenbon und Z-Bericht als Bon, auch im PDF). Menü, Überschriften und Fließtext wieder in Inter/Poppins.
+- Bon-PDF bettet Libertad Mono ein (`assets/fonts/pdf/ZKLibertadRegular.ttf`, `ZKLibertadBold.ttf`, aus den OTF umgewandelt). Gleich im neutralen POS v1.41.
 
 ### v13.01 · 19.12.2026 · Hausschrift Libertad Mono
 - Die ganze Oberfläche der Kasse nutzt jetzt **Libertad Mono** (ATK Studio). Die Schrift hat nur Großbuchstaben-Formen, Texte erscheinen deshalb durchgehend in Versalien.

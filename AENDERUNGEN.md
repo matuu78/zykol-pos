@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 20.12.2026 · Version v13.06 · neueste Version oben
+Stand: 20.12.2026 · Version v13.08 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,16 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.08 · 20.12.2026 · Kasse, E-Rechnung, Zahlungseingang, Eingangsrechnungen und Liquidität als Module
+- **Neue Module** (Einstellungen › Module, nur root): **Kasse**, **E-Rechnung**, **Zahlungseingang & Mahnwesen**, **Eingangsrechnungen** und **Liquidität** lassen sich jetzt ein- und ausschalten. Standard: alles an, gespeicherte Modul-Einstellungen bleiben gültig.
+- **Kasse aus:** kein Menüpunkt Kasse, kein Kasse-Knopf und kein Warenkorb in der Fußleiste, Start auf dem Dashboard. Der Kassenabschluss geht mit aus (braucht Kasse). Ausgeblendet werden auch „Im Warenkorb zusammenstellen“ und „In Kasse übernehmen“ bei Angeboten, „Restzahlung … an der Kasse kassieren“ und „Ändern“ bei Kundenbestellungen, „Für aktuellen Vorgang wählen“ beim Kunden und „In Warenkorb laden“ bei Ausschreibungen mit Zuschlag. Rechte „Verkauf kassieren“, „Angebote in Kasse übernehmen“ und „Kassen anlegen & bearbeiten“ verschwinden aus der Rechte-Tabelle. Ist die Kasse gerade offen, springt die Ansicht auf den ersten erlaubten Bereich.
+- **E-Rechnung aus:** Rechnungen nur als PDF (kein ZUGFeRD/XRechnung), Reiter „E-Rechnung“ in den Einstellungen und Recht „E-Rechnung konfigurieren“ weg, im Kunden keine Felder Rechnungsformat, E-Rechnungs-E-Mail, Leitweg-ID und Käuferreferenz (keine Leitweg-Pflicht mehr für Öffentliche Hand).
+- **Zahlungseingang & Mahnwesen aus:** OP-Liste ohne Reiter Kundenrechnungen (Zahlungseingang, Mahnstufen, Mahnung). Sind auch Eingangsrechnungen aus, verschwindet die OP-Liste ganz.
+- **Eingangsrechnungen** sind jetzt ein eigenes Modul (vorher an Lager & Bestand gekoppelt) und brauchen weiterhin Lager & Bestand.
+- **Liquidität aus:** Reiter „Liquidität“ im Dashboard und die Rechte dazu weg.
+- **Ausgangsrechnungen bleiben Kern** (immer an), ebenso Kunden, Artikel, Belege, Dashboard, Versand, Kundenbestellungen & Angebote, Kalender.
+- Übersetzungen EN/FR/ES/PT ergänzt. Geprüft als root auf 360, 390, 820 und 1440 px.
 
 ### v13.06 · 20.12.2026 · OP-Liste mit Brutto und Netto
 - **OP-Liste › Kundenrechnungen:** Der große Betrag je Posten ist wie bisher der offene **Bruttobetrag**; darunter steht jetzt „brutto · … € netto“. Netto wird je Steuersatz aus den Positionen gerechnet (19 %, 7 %, 0 %).

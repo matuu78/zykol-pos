@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 19.12.2026 · Version v13.03 · neueste Version oben
+Stand: 19.12.2026 · Version v13.04 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,13 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.04 · 19.12.2026 · Demodaten bis heute
+- Die Demo-Vorgänge reichen jetzt bis **18.12.2026** (vorher 26.11.); heute zeigt wie bisher den Demo-Kassentag im Kassenabschluss. Neu sind **144 Belege B-2026-1742 bis B-2026-1885**: Verkäufe im Verkaufsraum (Adventszeit mit mehr Bekleidung und Zubehör, samstags mehr Betrieb), Sammelrechnungen an Vereine und Firmen, Teileverkäufe an der Werkstattkasse, Weihnachtsmarkt mit der mobilen Kasse (5.12. und 12.12.) und zwei Stornos.
+- Werkstatt: 7 neue abgerechnete Aufträge (WA-2026-0028 bis -0034), 2 in Arbeit (-0035, -0036). Abgerechnete Aufträge stehen jetzt mit festem Datum passend zum Beleg (vorher lag der Eingang teils nach der Abrechnung).
+- Lager: Wareneingänge BEST-2026-1042 (Zhik) und -1043 (Wassersport Großhandel Nord), Umlagerungen und eine Inventurkorrektur.
+- Offene Posten und Mahnungen rechnen mit Stichtag 19.12.2026: ältere Rechnungen sind bezahlt oder gemahnt, die neuen Rechnungen sind offen. Inhalt und Nummern der Vorgänge bis 26.11. sind unverändert, die PDFs auf beleg.zykol.de passen weiter.
+- PDFs der neuen Belege für beleg.zykol.de: `beleg-zykol-de-pdfs-v13.04.zip` (Bons als B-…, Rechnungen zusätzlich als R-…). Hochladen macht Marko.
 
 ### v13.03 · 19.12.2026 · Eigene Schriften hochladen und zuordnen
 - Neuer Reiter **Einstellungen › Schriften**: Betreiber laden eigene Schriftdateien hoch (WOFF2, WOFF, TTF, OTF, je höchstens 3 MB) und legen fest, welche Schrift wo erscheint: **Oberfläche, Überschriften, Artikelnummern, Preise und Summen, Statusanzeigen, Eingabefelder, Bons**. Vorschau je Bereich, „Vorgabe“ je Bereich und „Alles auf Vorgabe“. Vorgabe ist der Stand v13.02.

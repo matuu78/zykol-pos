@@ -4341,3 +4341,16 @@ Verlauf|Histórico
     [/^(.+) gehen vom Rücklagenkonto zurück auf das Bankkonto\. Im Prototyp werden nur die Annahmen angepasst, es wird nichts überwiesen\.$/, {en: '$1 move from the reserve account back to the bank account. In the prototype only the assumptions are adjusted, nothing is transferred.', fr: '$1 reviennent du compte de réserve au compte bancaire. Dans le prototype, seules les hypothèses sont modifiées, rien n’est viré.', es: '$1 vuelven de la cuenta de reserva a la cuenta bancaria. En el prototipo solo se ajustan los supuestos, no se transfiere nada.', pt: '$1 voltam da conta de reserva para a conta bancária. No protótipo só os pressupostos são ajustados, nada é transferido.'}]
   ].forEach(function (m) { I.muster.push(m); });
 })();
+// Kanu v13.10 / neutral v1.48: Rücklagen manuell anlegen, Herkunft
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  var D = I.dict;
+  [
+    ['Rückstellungen & Rücklagen', 'Provisions & reserves', 'Provisions & réserves', 'Provisiones y reservas', 'Provisões e reservas'],
+    ['Rücklage manuell anlegen', 'Add reserve manually', 'Créer une réserve manuellement', 'Crear reserva manualmente', 'Criar reserva manualmente'],
+    ['Noch keine Rückstellungen oder Rücklagen eingetragen.', 'No provisions or reserves entered yet.', 'Aucune provision ni réserve saisie.', 'Todavía no hay provisiones ni reservas.', 'Ainda sem provisões nem reservas.'],
+    ['aus Bestellung', 'from order', 'de commande', 'de pedido', 'de encomenda'],
+    ['manuell', 'manual', 'manuel', 'manual', 'manual'],
+    ['Neue Rücklage', 'New reserve', 'Nouvelle réserve', 'Nueva reserva', 'Nova reserva']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+})();

@@ -4368,3 +4368,15 @@ Verlauf|Histórico
     [/^Noch zu zahlen (.+) \(ohne Einfuhrumsatzsteuer – fällt beim Zoll an, hier nicht eingerechnet\), voraussichtlich am (\S+)\. Eine Rücklage bindet den Betrag bis dahin in der Liquidität\.$/, {en: 'Still to pay $1 (without import VAT – due at customs, not included here), expected on $2. A reserve ties up the amount in liquidity until then.', fr: 'Reste à payer $1 (sans TVA à l’importation – due en douane, non comprise ici), prévu le $2. Une réserve immobilise le montant dans la trésorerie jusque-là.', es: 'Pendiente de pago $1 (sin IVA de importación – se paga en aduana, no incluido aquí), previsto el $2. Una reserva compromete el importe en la liquidez hasta entonces.', pt: 'Ainda a pagar $1 (sem IVA de importação – pago na alfândega, não incluído aqui), previsto em $2. Uma reserva retém o valor na liquidez até lá.'}]
   ].forEach(function (m) { I.muster.push(m); });
 })();
+// Kanu v13.12 / neutral v1.50: manuelle Rücklagen sofort sichtbar
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  var D = I.dict;
+  [
+    ['heute noch nichts gebunden – erst der Aufbau zählt', 'nothing tied up yet today – only the build-up counts', 'rien d’immobilisé aujourd’hui – seule la constitution compte', 'hoy aún no hay nada comprometido: solo cuenta la dotación', 'hoje ainda nada retido – só conta a constituição']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Zahlung liegt nach dem gewählten Zeitraum \(bis (\S+)\) – längeren Zeitraum wählen$/, {en: 'payment falls after the selected period (until $1) – choose a longer period', fr: 'le paiement tombe après la période choisie (jusqu’au $1) – choisir une période plus longue', es: 'el pago cae después del periodo elegido (hasta $1): elija un periodo más largo', pt: 'o pagamento fica depois do período escolhido (até $1) – escolher um período mais longo'}],
+    [/^Rückstellungen \((\d+)\)$/, {en: 'Provisions ($1)', fr: 'Provisions ($1)', es: 'Provisiones ($1)', pt: 'Provisões ($1)'}]
+  ].forEach(function (m) { I.muster.push(m); });
+})();

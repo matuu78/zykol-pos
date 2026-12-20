@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 20.12.2026 · Version v13.11 · neueste Version oben
+Stand: 20.12.2026 · Version v13.12 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,13 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.12 · 20.12.2026 · Manuell angelegte Rücklagen sofort sichtbar
+- **Fehler behoben:** „Rücklage manuell anlegen“ legte die Rücklage mit „Monatlich ansparen“ ab 0 € und Fälligkeit in 12 Monaten an. Dadurch war heute nichts gebunden („Frei verfügbar heute“ blieb gleich) und die Zahlung lag außerhalb von 30/60/90 Tagen (nicht in Fälligkeiten und „Erwartete Zahlungen“). Es sah aus, als würde die Rücklage nicht übernommen.
+- Neu angelegt jetzt: **sofort voll gebunden**, fällig am Ende des nächsten Monats, Zahlung eingeplant. Die neue Zeile wird angesprungen, das Feld Bezeichnung ist markiert.
+- Hinweis an der Rücklage, wenn die Zahlung nach dem gewählten Zeitraum liegt oder beim Ansparen heute noch nichts gebunden ist.
+- „Erwartete Zahlungen“ hat einen Filter **„Rückstellungen“**.
+- Test: Rücklage anlegen, 5.000 € eintippen → „Frei verfügbar heute“ −5.000 €, Zeile in Fälligkeiten und im Filter, nach Neuladen gespeichert (in v13.11 schlugen die ersten drei Prüfungen fehl).
 
 ### v13.11 · 20.12.2026 · Korrekturen Rückstellungen und Rücklagen
 - **Negativer Betrag** bei einer Rückstellung: jetzt Hinweis „Kein gültiger Betrag – negative Beträge werden nicht eingerechnet.“ und roter Rand (vorher still als 0 gerechnet). Negativer Wert bei „Schon angespart“ zeigt ebenfalls den Hinweis.

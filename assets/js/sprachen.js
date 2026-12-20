@@ -4290,3 +4290,54 @@ Verlauf|Histórico
     [/^Frei verfügbar Ende Woche ab (\d\d\.\d\d\.): (.+)$/, {en: 'Freely available end of week from $1: $2', fr: 'Disponible fin de la semaine du $1 : $2', es: 'Disponible al final de la semana desde $1: $2', pt: 'Disponível no fim da semana a partir de $1: $2'}]
   ].forEach(function (m) { I.muster.push(m); });
 })();
+// Kanu v13.10 / neutral v1.48: Rücklage für eine Lieferantenbestellung
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  var D = I.dict;
+  [
+    ['Wareneinkauf', 'Purchasing', 'Achats de marchandises', 'Compra de mercancía', 'Compra de mercadoria'],
+    ['Rücklage für diese Bestellung', 'Reserve for this order', 'Réserve pour cette commande', 'Reserva para este pedido', 'Reserva para esta encomenda'],
+    ['Rücklage bilden', 'Set up reserve', 'Constituer une réserve', 'Crear reserva', 'Criar reserva'],
+    ['In Liquidität ansehen', 'View in liquidity', 'Voir dans la trésorerie', 'Ver en liquidez', 'Ver na liquidez'],
+    ['Bestellung öffnen', 'Open order', 'Ouvrir la commande', 'Abrir pedido', 'Abrir encomenda'],
+    ['wird bei Zahlung der Bestellung aufgelöst', 'released when the order is paid', 'reprise au paiement de la commande', 'se libera al pagar el pedido', 'libertada no pagamento da encomenda'],
+    ['Bestellung storniert', 'order cancelled', 'commande annulée', 'pedido anulado', 'encomenda anulada'],
+    ['Bestellung bezahlt', 'order paid', 'commande payée', 'pedido pagado', 'encomenda paga'],
+    ['Bestellung nicht gefunden', 'order not found', 'commande introuvable', 'pedido no encontrado', 'encomenda não encontrada']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Noch zu zahlen (.+) brutto, voraussichtlich am (\S+)\. Eine Rücklage bindet den Betrag bis dahin in der Liquidität\.$/, {en: 'Still to pay $1 gross, expected on $2. A reserve ties up the amount in liquidity until then.', fr: 'Reste à payer $1 TTC, prévu le $2. Une réserve immobilise le montant dans la trésorerie jusque-là.', es: 'Pendiente de pago $1 bruto, previsto el $2. Una reserva compromete el importe en la liquidez hasta entonces.', pt: 'Ainda a pagar $1 bruto, previsto em $2. Uma reserva retém o valor na liquidez até lá.'}],
+    [/^(.+) als Rücklage gebunden$/, {en: '$1 tied up as reserve', fr: '$1 immobilisé en réserve', es: '$1 comprometido como reserva', pt: '$1 retido como reserva'}],
+    [/^wird aufgelöst, sobald die Bestellung bezahlt ist \(voraussichtlich (\S+)\)\.$/, {en: 'released once the order is paid (expected $1).', fr: 'reprise dès que la commande est payée (prévu le $1).', es: 'se libera cuando se pague el pedido (previsto el $1).', pt: 'libertada quando a encomenda for paga (previsto em $1).'}],
+    [/^Rücklage aufgelöst – (.+)\.$/, {en: 'Reserve released – §1.', fr: 'Réserve reprise – §1.', es: 'Reserva liberada: §1.', pt: 'Reserva libertada – §1.'}],
+    [/^aufgelöst – (.+)$/, {en: 'released – §1', fr: 'reprise – §1', es: 'liberada: §1', pt: 'libertada – §1'}],
+    [/^Rücklage (\S+)$/, {en: 'Reserve $1', fr: 'Réserve $1', es: 'Reserva $1', pt: 'Reserva $1'}],
+    [/^Bestellung (\S+-\d{4}-\d+)$/, {en: 'Order $1', fr: 'Commande $1', es: 'Pedido $1', pt: 'Encomenda $1'}]
+  ].forEach(function (m) { I.muster.push(m); });
+})();
+// Kanu v13.10 / neutral v1.48: Rücklagenkonto mit Umbuchungsvorschlag
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  var D = I.dict;
+  [
+    ['Rücklagenkonto (€)', 'Reserve account (€)', 'Compte de réserve (€)', 'Cuenta de reserva (€)', 'Conta de reserva (€)'],
+    ['Umbuchung vermerken', 'Record transfer', 'Noter le virement', 'Registrar traspaso', 'Registar transferência'],
+    ['Rückbuchung vermerken', 'Record transfer back', 'Noter le retour', 'Registrar devolución', 'Registar devolução'],
+    ['Umbuchung vermerken?', 'Record transfer?', 'Noter le virement ?', '¿Registrar traspaso?', 'Registar transferência?'],
+    ['Rückbuchung vermerken?', 'Record transfer back?', 'Noter le retour ?', '¿Registrar devolución?', 'Registar devolução?'],
+    ['im Prototyp simuliert, keine echte Überweisung', 'simulated in the prototype, no real transfer', 'simulé dans le prototype, aucun virement réel', 'simulado en el prototipo, sin transferencia real', 'simulado no protótipo, sem transferência real']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Vorschlag: (.+?) auf das Rücklagenkonto umbuchen, damit das gebundene Geld nicht für den laufenden Betrieb ausgegeben wird\. Danach monatlich (.+) per Dauerauftrag\.$/, {en: 'Suggestion: transfer $1 to the reserve account so the tied-up money is not spent on day-to-day business. Then $2 monthly by standing order.', fr: 'Suggestion : virer $1 sur le compte de réserve pour que l’argent immobilisé ne soit pas dépensé dans l’exploitation courante. Ensuite $2 par mois par virement permanent.', es: 'Sugerencia: traspasar $1 a la cuenta de reserva para que el dinero comprometido no se gaste en la actividad diaria. Después $2 al mes por orden permanente.', pt: 'Sugestão: transferir $1 para a conta de reserva para que o dinheiro retido não seja gasto na atividade corrente. Depois $2 por mês por ordem permanente.'}],
+    [/^Vorschlag: (.+?) auf das Rücklagenkonto umbuchen, damit das gebundene Geld nicht für den laufenden Betrieb ausgegeben wird\.$/, {en: 'Suggestion: transfer $1 to the reserve account so the tied-up money is not spent on day-to-day business.', fr: 'Suggestion : virer $1 sur le compte de réserve pour que l’argent immobilisé ne soit pas dépensé dans l’exploitation courante.', es: 'Sugerencia: traspasar $1 a la cuenta de reserva para que el dinero comprometido no se gaste en la actividad diaria.', pt: 'Sugestão: transferir $1 para a conta de reserva para que o dinheiro retido não seja gasto na atividade corrente.'}],
+    [/^Auf dem Rücklagenkonto liegen (.+) mehr als gebunden – Vorschlag: zurück auf das Geschäftskonto umbuchen\.$/, {en: 'The reserve account holds $1 more than is tied up – suggestion: transfer it back to the business account.', fr: 'Le compte de réserve contient $1 de plus que le montant immobilisé – suggestion : le reverser sur le compte professionnel.', es: 'La cuenta de reserva tiene $1 más de lo comprometido: sugerencia, devolverlo a la cuenta de la empresa.', pt: 'A conta de reserva tem $1 a mais do que o retido – sugestão: devolver à conta da empresa.'}],
+    [/^Rücklagenkonto deckt die gebundenen (.+?)\. Monatlich (.+) nachbuchen\.$/, {en: 'The reserve account covers the $1 tied up. Add $2 monthly.', fr: 'Le compte de réserve couvre les $1 immobilisés. Ajouter $2 par mois.', es: 'La cuenta de reserva cubre los $1 comprometidos. Añadir $2 al mes.', pt: 'A conta de reserva cobre os $1 retidos. Acrescentar $2 por mês.'}],
+    [/^Rücklagenkonto deckt die gebundenen (.+)\.$/, {en: 'The reserve account covers the $1 tied up.', fr: 'Le compte de réserve couvre les $1 immobilisés.', es: 'La cuenta de reserva cubre los $1 comprometidos.', pt: 'A conta de reserva cobre os $1 retidos.'}],
+    [/^Rücklagenkonto heute (.+)$/, {en: 'Reserve account today $1', fr: 'Compte de réserve aujourd’hui $1', es: 'Cuenta de reserva hoy $1', pt: 'Conta de reserva hoje $1'}],
+    [/^Rücklagenkonto ([−\d.,]+ €)$/, {en: 'reserve account $1', fr: 'compte de réserve $1', es: 'cuenta de reserva $1', pt: 'conta de reserva $1'}],
+    [/^Bank ([−\d.,]+ €)$/, {en: 'Bank $1', fr: 'Banque $1', es: 'Banco $1', pt: 'Banco $1'}],
+    [/^Kasse ([−\d.,]+ €)$/, {en: 'till $1', fr: 'caisse $1', es: 'caja $1', pt: 'caixa $1'}],
+    [/^(.+) gehen vom Bankkonto auf das Rücklagenkonto\. Im Prototyp werden nur die Annahmen angepasst, es wird nichts überwiesen\.$/, {en: '$1 move from the bank account to the reserve account. In the prototype only the assumptions are adjusted, nothing is transferred.', fr: '$1 passent du compte bancaire au compte de réserve. Dans le prototype, seules les hypothèses sont modifiées, rien n’est viré.', es: '$1 pasan de la cuenta bancaria a la cuenta de reserva. En el prototipo solo se ajustan los supuestos, no se transfiere nada.', pt: '$1 passam da conta bancária para a conta de reserva. No protótipo só os pressupostos são ajustados, nada é transferido.'}],
+    [/^(.+) gehen vom Rücklagenkonto zurück auf das Bankkonto\. Im Prototyp werden nur die Annahmen angepasst, es wird nichts überwiesen\.$/, {en: '$1 move from the reserve account back to the bank account. In the prototype only the assumptions are adjusted, nothing is transferred.', fr: '$1 reviennent du compte de réserve au compte bancaire. Dans le prototype, seules les hypothèses sont modifiées, rien n’est viré.', es: '$1 vuelven de la cuenta de reserva a la cuenta bancaria. En el prototipo solo se ajustan los supuestos, no se transfiere nada.', pt: '$1 voltam da conta de reserva para a conta bancária. No protótipo só os pressupostos são ajustados, nada é transferido.'}]
+  ].forEach(function (m) { I.muster.push(m); });
+})();

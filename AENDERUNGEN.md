@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 20.12.2026 · Version v13.09 · neueste Version oben
+Stand: 20.12.2026 · Version v13.10 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.10 · 20.12.2026 · Rücklagen für große Bestellungen und Rücklagenkonto
+- **Warenwirtschaft › Bestellungen:** In der aufgeklappten Lieferantenbestellung zeigt ein neuer Kasten „Rücklage für diese Bestellung“, was noch zu zahlen ist (brutto, Bestellobligo plus offene Eingangsrechnungen) und wann voraussichtlich. Knopf **„Rücklage bilden“** legt eine Rückstellung der Art „Wareneinkauf“ an, danach „In Liquidität ansehen“.
+- Die Rücklage fließt in die **Liquiditätsplanung** ein: gebunden in Kennzahlen, Wochenverlauf („Frei verfügbar“) und Fälligkeiten. Fälligkeit = letzte erwartete Zahlung der Bestellung (folgt Liefertermin und Eingangsrechnungen automatisch). Sie wird **aufgelöst**, sobald die Bestellung bezahlt oder storniert ist. Die Zahlung selbst steht weiter als Bestellobligo bzw. Eingangsrechnung im Plan (nicht doppelt). Betrag und Aufbau (sofort/monatlich) bleiben in der Liquidität änderbar, dort mit „Bestellung öffnen“.
+- **Rücklagenkonto:** neues Feld unter Annahmen (Start 0 €), zählt zu den liquiden Mitteln. In der Karte Rückstellungen steht ein **Vorschlag**, den gebundenen Betrag auf das Rücklagenkonto umzubuchen (plus monatlicher Dauerauftrag beim Ansparen), bzw. zurückzubuchen, wenn dort mehr liegt. „Umbuchung vermerken“ verschiebt nach Rückfrage nur die Annahmen Bank → Rücklagenkonto – simuliert, es wird nichts überwiesen.
+- Übersetzungen EN/FR/ES/PT ergänzt. Geprüft als root auf 390 und 1440 px.
 
 ### v13.09 · 20.12.2026 · Rückstellungen in der Liquidität
 - **Dashboard › Liquidität › Rückstellungen** (neue Karte): Geld für eine bekannte spätere Zahlung, z. B. Steuern, Urlaub & Überstunden, Gewährleistung, Jahresabschluss & Beratung. Je Rückstellung: Bezeichnung, Art, Betrag, Fällig am (TT.MM.JJJJ), Aufbau **„Sofort voll binden“** oder **„Monatlich ansparen“** (mit „Schon angespart“; der Monatsbetrag wird bis zur Fälligkeit errechnet) und **„Zahlung einplanen“** oder **„Nur binden“** (ohne Abfluss, z. B. Gewährleistung).

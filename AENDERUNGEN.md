@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 20.12.2026 · Version v13.08 · neueste Version oben
+Stand: 20.12.2026 · Version v13.09 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,15 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.09 · 20.12.2026 · Rückstellungen in der Liquidität
+- **Dashboard › Liquidität › Rückstellungen** (neue Karte): Geld für eine bekannte spätere Zahlung, z. B. Steuern, Urlaub & Überstunden, Gewährleistung, Jahresabschluss & Beratung. Je Rückstellung: Bezeichnung, Art, Betrag, Fällig am (TT.MM.JJJJ), Aufbau **„Sofort voll binden“** oder **„Monatlich ansparen“** (mit „Schon angespart“; der Monatsbetrag wird bis zur Fälligkeit errechnet) und **„Zahlung einplanen“** oder **„Nur binden“** (ohne Abfluss, z. B. Gewährleistung).
+- **Frei verfügbar** = Stand minus gebundene Rückstellungen. Neue Kennzahlen „Frei verfügbar heute“ und „Tiefster Wert frei verfügbar“; „Stand am …“ nennt zusätzlich den frei verfügbaren Betrag. Im Wochenverlauf eine blaue Linie „Frei verfügbar“.
+- **Fälligkeiten:** neue Abfluss-Zeile „Rückstellungen“ (eingeplante Zahlungen), darunter „Stand am Spaltenende“, „Gebunden in Rückstellungen“ und „Frei verfügbar“. Eingeplante Zahlungen stehen auch unter „Erwartete Zahlungen“ und im CSV.
+- **Reserve-Warnung** prüft jetzt den frei verfügbaren Betrag (ohne Rückstellungen wie bisher den Kontostand).
+- Bearbeiten nur mit Recht „Liquiditätsplanung bearbeiten“ (Admin, Filialleitung), sonst Leseansicht. Gehört zum Modul Liquidität. Gespeichert wie die Annahmen nur im Browser (zykolPOS.liquiditaet), „Beispielwerte“ setzt auch die Rückstellungen zurück.
+- Die vier eingetragenen Rückstellungen sind **Beispielwerte** (erfunden, simuliert) und als solche gekennzeichnet.
+- Übersetzungen EN/FR/ES/PT ergänzt. Geprüft als root auf 390 und 1440 px.
 
 ### v13.08 · 20.12.2026 · Kasse, E-Rechnung, Zahlungseingang, Eingangsrechnungen und Liquidität als Module
 - **Neue Module** (Einstellungen › Module, nur root): **Kasse**, **E-Rechnung**, **Zahlungseingang & Mahnwesen**, **Eingangsrechnungen** und **Liquidität** lassen sich jetzt ein- und ausschalten. Standard: alles an, gespeicherte Modul-Einstellungen bleiben gültig.

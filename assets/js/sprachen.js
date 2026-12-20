@@ -4151,3 +4151,18 @@ Verlauf|Histórico
     ['Schnitt entfernen', 'Remove weight', 'Retirer la graisse', 'Quitar peso', 'Remover peso']
   ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
 })();
+
+/* v13.06 OP-Liste: Brutto und Netto */
+(function () {
+  var I = window.ZYKOL_I18N; if (!I) return;
+  var D = I.dict;
+  [
+    ['brutto', 'gross', 'TTC', 'bruto', 'bruto'],
+    ['netto', 'net', 'HT', 'neto', 'líquido']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^(.+ €) brutto$/, {en: '$1 gross', fr: '$1 TTC', es: '$1 bruto', pt: '$1 bruto'}],
+    [/^(.+ €) netto$/, {en: '$1 net', fr: '$1 HT', es: '$1 neto', pt: '$1 líquido'}],
+    [/^Rechnung vom (\S+) · fällig (\S+)$/, {en: 'Invoice of $1 · due $2', fr: 'Facture du $1 · échéance $2', es: 'Factura del $1 · vence $2', pt: 'Fatura de $1 · vence $2'}]
+  ].forEach(function (m) { I.muster.push(m); });
+})();

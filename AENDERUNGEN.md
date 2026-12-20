@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 20.12.2026 · Version v13.05 · neueste Version oben
+Stand: 20.12.2026 · Version v13.06 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,13 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.06 · 20.12.2026 · OP-Liste mit Brutto und Netto
+- **OP-Liste › Kundenrechnungen:** Der große Betrag je Posten ist wie bisher der offene **Bruttobetrag**; darunter steht jetzt „brutto · … € netto“. Netto wird je Steuersatz aus den Positionen gerechnet (19 %, 7 %, 0 %).
+- Summenzeile über der Liste und Kennzahl „Summe offen“ zeigen brutto und netto (Summenzeile richtet sich nach Filter und Suche).
+- **OP-Liste › Eingangsrechnungen:** gleiche Anzeige (Rechnungsbetrag laut Beleg brutto, Netto aus den Positionen), Netto steht nicht mehr in der Datumszeile, sondern unter dem Betrag. Summenzeile und „Summe offen“ ebenfalls mit brutto und netto.
+- CSV-Export beider Reiter: Spalten **Netto, USt, Brutto** (vorher nur „Betrag“ bzw. „Netto, Betrag“).
+- Übersetzungen EN/FR/ES/PT für die neuen Angaben ergänzt. Handy, Tablet und Desktop geprüft (root).
 
 ### v13.05 · 20.12.2026 · Hausschrift nur in der Kasse
 - Libertad Mono (bzw. die unter Einstellungen › Schriften gewählte Schrift für Artikelnummern, Preise, Status und Eingabefelder) gilt nur noch im Bereich **Kasse** mit Warenkorb und Bezahlen. Dashboard, Kalender und alle anderen Bereiche zeigen wieder Inter. Bons bleiben wie bisher.

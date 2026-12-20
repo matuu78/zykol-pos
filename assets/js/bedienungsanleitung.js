@@ -439,7 +439,7 @@ window.ZYKOL_ANLEITUNG = {
             "Die Paddel-ID entsteht beim Abschluss mit Rechnung aus Datum und Nummer (z. B. ZKP-261011-416-01) und steht auf der Rechnung.",
             "Enthält ein Abschluss, eine Rechnung oder ein angenommenes Angebot ein Paddel, erscheint „QR-Etiketten drucken“.",
             "Wird ein Boot verkauft, zeigt der Bezahldialog seine Seriennummer mit „QR-Etiketten drucken“. Hat das Boot im Warenkorb noch keine Seriennummer, wird die nächste freie genommen.",
-            "Unter „Verkaufte Boote“ steht jede Bootsakte mit Seriennummer, Garantie und Servicehistorie. Von dort ist jederzeit ein Nachdruck des Etiketts möglich.",
+            "Unter „Verkaufte Artikel“ steht jede Bootsakte mit Seriennummer, Garantie und Servicehistorie. Von dort ist jederzeit ein Nachdruck des Etiketts möglich.",
             "Gedruckt wird auf dem QR-Etikettendrucker Zebra ZD411t (Kasse und Lager) im einheitlichen Format 51 × 25 mm, wasserfest. Die PDF-Vorschau zeigt das Etikett in diesem Format."
           ],
           "tipp": "Jeder Druck wird protokolliert, auch Nachdrucke. Im Prototyp läuft der Druck über den Druckdialog bzw. die PDF-Vorschau, nicht direkt an den Zebra."
@@ -477,7 +477,7 @@ window.ZYKOL_ANLEITUNG = {
             "Mit „Bearbeiten“ einen Termin ändern oder löschen, mit „+ Termin an diesem Tag“ einen neuen anlegen. Auslaufende Angebote ändern Sie im Angebot.",
             "Sonntage und Feiertage sind grau und tragen „Laden geschlossen“. Dort sind nur Regatten möglich. Regatten kommen mit ihren echten Daten aus Kai Kalender und werden nie verschoben.",
             "Genehmigter Urlaub und Ausschreibungsfristen erscheinen automatisch.",
-            "Reiter „Schichtplan“: zeigt, wer wann arbeitet. Er ist nur zur Ansicht; geplant wird unter Einstellungen → Benutzer & Rollen."
+            "Reiter „Schichtplan“: zeigt, wer wann arbeitet. Er ist nur zur Ansicht; geplant wird unter Einstellungen → Schichtplanung."
           ],
           "tipp": "Den Kalender der mobilen Kasse sehen Sie, wenn Sie in der Fußleiste die Kasse wechseln. Den Ort für das Wetter legen Admins unter Einstellungen → Lagerorte & Standorte fest. Je Kasse lässt sich ein eigener Wetter-Standort festlegen, per Ortssuche (Name oder PLZ) oder Koordinaten; ohne Auswahl gilt der Standard-Ort. Das Dashboard zeigt das Wetter als Kachel mit Ortsnamen. Ohne Internet erscheint nur ein kurzer Hinweis."
         },
@@ -553,7 +553,7 @@ window.ZYKOL_ANLEITUNG = {
             "Drucker, Barcode-Scanner, TSE & Kassensicherung, ERP-Anbindung sowie Webshops & API einrichten. Unter Drucker steht als QR-Etikettendrucker der Zebra ZD411t (51 × 25 mm), unter Barcode-Scanner zeigt „Letzte Scans“ die EAN-Scans der Sitzung. Verbindungen sind im Prototyp simuliert.",
             "Benutzer & Rollen: Benutzer anlegen, Kassen zuordnen, PINs vergeben und Rechte in der Matrix setzen. Rollen: Admin, Filialleitung, Teamleitung, Verkauf, Aushilfe, Einkauf und Werkstatt (Technik).",
             "Firma & Kasse: Firmendaten, Logo, Akzentfarbe, Nummernkreise und Texte für alle Belege. Öffnungszeiten je Wochentag (z. B. „9–18 Uhr“, mit Mittagspause „9–13, 14–18 Uhr“ oder „geschlossen“) und „Sondertage“ mit einer Zeile je Tag, z. B. „24.12. 9–12 Uhr“ (ohne Jahr: jedes Jahr) oder „31.12.2026 geschlossen“. Bestellbeleg und Abholschein nennen Öffnungszeiten und die Sondertage der nächsten 30 Tage. Dokumentvorlagen: Belege, Rechnungen, Mahnung und Etiketten prüfen.",
-            "Lagerorte & Standorte: Lagerorte in bis zu vier Ebenen, Werkstatt (Stundensatz, Freigabegrenze, Arbeitsschritte), Standorte & Feiertage, „Kanu-News im Dashboard“ (n8n-Adresse, Verbindung testen) und „Wetter im Kalender“ (Ort, An/Aus).",
+            "Lagerorte & Standorte: Lagerorte in bis zu vier Ebenen, Standorte & Feiertage, „Kanu-News im Dashboard“ (n8n-Adresse, Verbindung testen) und „Wetter im Kalender“ (Ort, An/Aus).",
             "Versand: DHL, UPS und DPD anbinden und die Verbindung testen, Versandpreise je Versandart („Uns kostet“, „Kunde zahlt“) sowie die Schalter „Packstation“ und „Lieferung an DHL-Packstation“ (Kapitel Versanddienstleister anbinden).",
             "Zahlungsarten: Karte, Bar, PayPal, Rechnung, Gutschein und Vorkasse ein- und ausschalten, sortieren und die Anbindung testen. E-Rechnung: ZUGFeRD-Profil, XRechnung-Syntax und Übermittlung.",
             "Admin (nur root): Systemsprache und Sprache je Benutzer, Systemprotokoll, Datenbank & Backup.",
@@ -915,7 +915,7 @@ window.ZYKOL_ANLEITUNG = {
             "The paddle ID is created on completion with invoice from date and number (e.g. ZKP-261011-416-01) and appears on the invoice.",
             "If a sale, an invoice or an accepted quote contains a paddle, “Print QR labels” appears.",
             "When a boat is sold, the payment dialog shows its serial number with “Print QR labels”. If the boat in the cart has no serial number yet, the next free one is used.",
-            "“Boats sold” holds every boat file with serial number, warranty and service history. A label can be reprinted from there at any time.",
+            "“Sold items” holds every boat file with serial number, warranty and service history. A label can be reprinted from there at any time.",
             "Labels are printed on the QR label printer Zebra ZD411t (register and warehouse) in the single format 51 × 25 mm, waterproof. The PDF preview shows the label in this format."
           ],
           "tipp": "Every print is logged, reprints too. In the prototype printing goes through the print dialog or PDF preview, not directly to the Zebra."
@@ -953,7 +953,7 @@ window.ZYKOL_ANLEITUNG = {
             "Use “Edit” to change or delete an appointment and “+ Appointment on this day” to create one. Expiring quotes are changed in the quote.",
             "Sundays and public holidays are grey and marked “Shop closed”; only regattas are possible there. Regattas come with their real dates from Kai Kalender and are never moved.",
             "Approved leave and tender deadlines appear automatically.",
-            "Tab “Shift plan”: shows who works when. It is view-only; planning is done under Settings → Users & roles."
+            "Tab “Shift plan”: shows who works when. It is view-only; planning is done under Settings → Shift planning."
           ],
           "tipp": "To see the calendar of the mobile register, switch register in the footer. Admins set the weather location under Settings → Storage locations & sites. Each register can have its own weather location, found by place search (name or postcode) or coordinates; without one the default location applies. The dashboard shows the weather as a tile with the place name. Without internet only a short notice appears."
         },
@@ -1029,7 +1029,7 @@ window.ZYKOL_ANLEITUNG = {
             "Set up printers, barcode scanner, TSE & register security, ERP connection and webshops & API. Under Printers the QR label printer is the Zebra ZD411t (51 × 25 mm), under Barcode scanner “Recent scans” shows the EAN scans of the session. Connections are simulated in the prototype.",
             "Users & roles: create users, assign registers, set PINs and rights in the matrix. Roles: Admin, Branch management, Team lead, Sales, Temp, Purchasing and Workshop (technical).",
             "Company & POS: company data, logo, accent colour, number ranges and texts for all receipts. Opening hours per weekday (e.g. “9–18 Uhr”, with lunch break “9–13, 14–18 Uhr” or “geschlossen”) and “Special days” with one line per day, e.g. “24.12. 9–12 Uhr” (without year: every year) or “31.12.2026 geschlossen”. Order slip and pick-up note show the opening hours and the special days of the next 30 days. Document templates: check receipts, invoices, dunning letter and labels.",
-            "Storage locations & sites: storage locations in up to four levels, workshop (hourly rate, approval limit, work steps), locations & public holidays, “Canoe news on the dashboard” (n8n address, test connection) and “Weather in the calendar” (location, on/off).",
+            "Storage locations & sites: storage locations in up to four levels, locations & public holidays, “Canoe news on the dashboard” (n8n address, test connection) and “Weather in the calendar” (location, on/off).",
             "Shipping: connect DHL, UPS and DPD and test the connection, shipping prices per method (“Our cost”, “Customer pays”) and the switches “Packing station” and “Delivery to DHL Packstation” (chapter Connect carriers).",
             "Payment methods: switch card, cash, PayPal, invoice, voucher and prepayment on or off, sort them and test the connection. E-invoice: ZUGFeRD profile, XRechnung syntax and transmission.",
             "Admin (root only): system language and language per user, system log, database & backup.",
@@ -1391,7 +1391,7 @@ window.ZYKOL_ANLEITUNG = {
             "L’ID de pagaie est créé à la clôture avec facture à partir de la date et du numéro (p. ex. ZKP-261011-416-01) et figure sur la facture.",
             "Si une vente, une facture ou un devis accepté contient une pagaie, « Imprimer des étiquettes QR » apparaît.",
             "Lors de la vente d’un bateau, la fenêtre de paiement affiche son numéro de série avec « Imprimer des étiquettes QR ». Si le bateau n’a pas encore de numéro de série dans le panier, le prochain libre est pris.",
-            "« Bateaux vendus » contient chaque dossier bateau avec numéro de série, garantie et historique d’entretien. Une étiquette peut y être réimprimée à tout moment.",
+            "« Articles vendus » contient chaque dossier bateau avec numéro de série, garantie et historique d’entretien. Une étiquette peut y être réimprimée à tout moment.",
             "L’impression se fait sur l’imprimante d’étiquettes QR Zebra ZD411t (caisse et entrepôt) au format unique 51 × 25 mm, résistant à l’eau. L’aperçu PDF montre l’étiquette dans ce format."
           ],
           "tipp": "Chaque impression est enregistrée, réimpressions comprises. Dans le prototype, l’impression passe par la boîte de dialogue d’impression ou l’aperçu PDF, pas directement par la Zebra."
@@ -1429,7 +1429,7 @@ window.ZYKOL_ANLEITUNG = {
             "Avec « Modifier », changez ou supprimez un rendez-vous, avec « + Rendez-vous ce jour » créez-en un. Les devis qui expirent se modifient dans le devis.",
             "Les dimanches et jours fériés sont gris et portent « Magasin fermé » ; seules les régates y sont possibles. Les régates viennent avec leurs vraies dates de Kai Kalender et ne sont jamais déplacées.",
             "Les congés approuvés et les délais d’appels d’offres apparaissent automatiquement.",
-            "Onglet « Planning » : montre qui travaille quand. Il est en lecture seule ; la planification se fait sous Paramètres → Utilisateurs & rôles."
+            "Onglet « Planning » : montre qui travaille quand. Il est en lecture seule ; la planification se fait sous Paramètres → Planning."
           ],
           "tipp": "Pour voir le calendrier de la caisse mobile, changez de caisse dans le pied de page. Les admins définissent le lieu pour la météo sous Paramètres → Emplacements & sites. Chaque caisse peut avoir son propre lieu météo, par recherche de lieu (nom ou code postal) ou coordonnées ; sinon le lieu par défaut s’applique. Le tableau de bord affiche la météo sous forme de tuile avec le nom du lieu. Sans internet, seul un court message apparaît."
         },
@@ -1505,7 +1505,7 @@ window.ZYKOL_ANLEITUNG = {
             "Configurez imprimantes, lecteurs de codes-barres, TSE & sécurité de caisse, connexion ERP ainsi que boutiques en ligne & API. Sous Imprimantes, l’imprimante d’étiquettes QR est la Zebra ZD411t (51 × 25 mm) ; sous Lecteur de codes-barres, « Derniers scans » montre les scans EAN de la session. Les connexions sont simulées dans le prototype.",
             "Utilisateurs & rôles : créer des utilisateurs, attribuer les caisses, définir PIN et droits dans la matrice. Rôles : Admin, Direction de filiale, Chef d’équipe, Vente, Auxiliaire, Achats et Atelier (technique).",
             "Entreprise & caisse : coordonnées, logo, couleur d’accent, séries de numéros et textes de tous les documents. Horaires par jour de la semaine (p. ex. « 9–18 Uhr », avec pause « 9–13, 14–18 Uhr » ou « geschlossen ») et « Jours spéciaux », une ligne par jour, p. ex. « 24.12. 9–12 Uhr » (sans année : chaque année) ou « 31.12.2026 geschlossen ». Bon de commande et bon de retrait indiquent les horaires et les jours spéciaux des 30 prochains jours. Modèles de documents : vérifier tickets, factures, relance et étiquettes.",
-            "Emplacements & sites : emplacements sur jusqu’à quatre niveaux, atelier (taux horaire, seuil d’accord, opérations), sites et jours fériés, « Actus canoë sur le tableau de bord » (adresse n8n, tester la connexion) et « Météo dans le calendrier » (lieu, activé/désactivé).",
+            "Emplacements & sites : emplacements sur jusqu’à quatre niveaux, sites et jours fériés, « Actus canoë sur le tableau de bord » (adresse n8n, tester la connexion) et « Météo dans le calendrier » (lieu, activé/désactivé).",
             "Expédition : connecter DHL, UPS et DPD et tester la connexion, tarifs par mode d’expédition (« Coût pour nous », « Le client paie ») ainsi que les interrupteurs « Poste d’emballage » et « Livraison en Packstation DHL » (chapitre Connecter les transporteurs).",
             "Moyens de paiement : activez ou désactivez carte, espèces, PayPal, facture, bon d’achat et paiement anticipé, triez-les et testez la connexion. Facture électronique : profil ZUGFeRD, syntaxe XRechnung et transmission.",
             "Admin (root uniquement) : langue du système et langue par utilisateur, journal système, base de données & sauvegarde.",
@@ -1867,7 +1867,7 @@ window.ZYKOL_ANLEITUNG = {
             "El ID de la pala se crea al cerrar con factura a partir de fecha y número (p. ej. ZKP-261011-416-01) y aparece en la factura.",
             "Si una venta, una factura o un presupuesto aceptado incluye una pala, aparece «Imprimir etiquetas QR».",
             "Al vender un barco, el diálogo de pago muestra su número de serie con «Imprimir etiquetas QR». Si el barco del carrito aún no tiene número de serie, se toma el siguiente libre.",
-            "«Barcos vendidos» contiene cada ficha de barco con número de serie, garantía e historial de servicio. Desde allí se puede reimprimir la etiqueta en cualquier momento.",
+            "«Artículos vendidos» contiene cada ficha de barco con número de serie, garantía e historial de servicio. Desde allí se puede reimprimir la etiqueta en cualquier momento.",
             "Se imprime en la impresora de etiquetas QR Zebra ZD411t (caja y almacén) en el formato único de 51 × 25 mm, resistente al agua. La vista previa PDF muestra la etiqueta en este formato."
           ],
           "tipp": "Cada impresión queda registrada, también las reimpresiones. En el prototipo se imprime mediante el diálogo de impresión o la vista previa PDF, no directamente en la Zebra."
@@ -1905,7 +1905,7 @@ window.ZYKOL_ANLEITUNG = {
             "Con «Editar» cambie o borre una cita y con «+ Cita en este día» cree una nueva. Los presupuestos que caducan se cambian en el presupuesto.",
             "Los domingos y festivos son grises y llevan «Tienda cerrada»; allí solo hay regatas. Las regatas llegan con sus fechas reales de Kai Kalender y nunca se mueven.",
             "Las vacaciones aprobadas y los plazos de licitaciones aparecen automáticamente.",
-            "Pestaña «Turnos»: muestra quién trabaja y cuándo. Es solo de consulta; se planifica en Ajustes → Usuarios y roles."
+            "Pestaña «Turnos»: muestra quién trabaja y cuándo. Es solo de consulta; se planifica en Ajustes → Turnos."
           ],
           "tipp": "Para ver el calendario de la caja móvil, cambie de caja en el pie. Los administradores fijan la localidad del tiempo en Ajustes → Ubicaciones y sedes. Cada caja puede tener su propia ubicación del tiempo, mediante búsqueda de lugar (nombre o código postal) o coordenadas; si no, se usa la ubicación predeterminada. El panel muestra el tiempo como mosaico con el nombre del lugar. Sin internet solo aparece un breve aviso."
         },
@@ -1981,7 +1981,7 @@ window.ZYKOL_ANLEITUNG = {
             "Configure impresoras, lectores de códigos de barras, TSE y seguridad de caja, conexión ERP y tiendas online y API. En Impresoras, la impresora de etiquetas QR es la Zebra ZD411t (51 × 25 mm); en Escáner de códigos, «Últimos escaneos» muestra los escaneos EAN de la sesión. Las conexiones están simuladas en el prototipo.",
             "Usuarios y roles: crear usuarios, asignar cajas, definir PIN y derechos en la matriz. Roles: Admin, Dirección de sucursal, Jefe de equipo, Venta, Auxiliar, Compras y Taller (técnico).",
             "Empresa y caja: datos de la empresa, logotipo, color de acento, series de numeración y textos de todos los documentos. Horario por día de la semana (p. ej. «9–18 Uhr», con pausa «9–13, 14–18 Uhr» o «geschlossen») y «Días especiales», una línea por día, p. ej. «24.12. 9–12 Uhr» (sin año: cada año) o «31.12.2026 geschlossen». La hoja de pedido y el comprobante de recogida indican el horario y los días especiales de los próximos 30 días. Plantillas de documentos: revisar tickets, facturas, reclamación y etiquetas.",
-            "Ubicaciones y sedes: ubicaciones en hasta cuatro niveles, taller (tarifa por hora, límite de aprobación, trabajos), sedes y festivos, «Noticias de canoa en el panel» (dirección n8n, probar conexión) y «Tiempo en el calendario» (localidad, activado/desactivado).",
+            "Ubicaciones y sedes: ubicaciones en hasta cuatro niveles, sedes y festivos, «Noticias de canoa en el panel» (dirección n8n, probar conexión) y «Tiempo en el calendario» (localidad, activado/desactivado).",
             "Envíos: conectar DHL, UPS y DPD y probar la conexión, precios por método de envío («Nos cuesta», «Paga el cliente») y los interruptores «Puesto de embalaje» y «Entrega en Packstation DHL» (capítulo Conectar transportistas).",
             "Formas de pago: active o desactive tarjeta, efectivo, PayPal, factura, vale y pago por adelantado, ordénelas y pruebe la conexión. Factura electrónica: perfil ZUGFeRD, sintaxis XRechnung y transmisión.",
             "Admin (solo root): idioma del sistema e idioma por usuario, registro del sistema, base de datos y copia de seguridad.",
@@ -2343,7 +2343,7 @@ window.ZYKOL_ANLEITUNG = {
             "O ID da pagaia é criado no fecho com fatura a partir da data e do número (p. ex. ZKP-261011-416-01) e aparece na fatura.",
             "Se uma venda, uma fatura ou um orçamento aceite incluir uma pagaia, surge «Imprimir etiquetas QR».",
             "Ao vender um barco, o diálogo de pagamento mostra o número de série com «Imprimir etiquetas QR». Se o barco no carrinho ainda não tiver número de série, é usado o próximo livre.",
-            "«Barcos vendidos» contém cada ficha de barco com número de série, garantia e histórico de serviço. A partir daí a etiqueta pode ser reimpressa a qualquer momento.",
+            "«Artigos vendidos» contém cada ficha de barco com número de série, garantia e histórico de serviço. A partir daí a etiqueta pode ser reimpressa a qualquer momento.",
             "A impressão é feita na impressora de etiquetas QR Zebra ZD411t (caixa e armazém) no formato único de 51 × 25 mm, resistente à água. A pré-visualização PDF mostra a etiqueta neste formato."
           ],
           "tipp": "Cada impressão fica registada, também as reimpressões. No protótipo a impressão passa pelo diálogo de impressão ou pela pré-visualização PDF, não diretamente pela Zebra."
@@ -2381,7 +2381,7 @@ window.ZYKOL_ANLEITUNG = {
             "Com «Editar» altere ou apague uma marcação e com «+ Marcação neste dia» crie uma nova. Os orçamentos a expirar alteram-se no orçamento.",
             "Domingos e feriados estão a cinzento e indicam «Loja fechada»; aí só há regatas. As regatas vêm com as datas reais do Kai Kalender e nunca são movidas.",
             "As férias aprovadas e os prazos de concursos aparecem automaticamente.",
-            "Separador «Escala»: mostra quem trabalha e quando. É só de consulta; o planeamento faz-se em Definições → Utilizadores e funções."
+            "Separador «Escala»: mostra quem trabalha e quando. É só de consulta; o planeamento faz-se em Definições → Turnos."
           ],
           "tipp": "Para ver o calendário da caixa móvel, mude de caixa no rodapé. Os administradores definem a localidade da meteorologia em Definições → Localizações e locais. Cada caixa pode ter o seu próprio local do tempo, por pesquisa de local (nome ou código postal) ou coordenadas; sem escolha aplica-se o local predefinido. O painel mostra o tempo como mosaico com o nome do local. Sem internet aparece só um aviso curto."
         },
@@ -2457,7 +2457,7 @@ window.ZYKOL_ANLEITUNG = {
             "Configure impressoras, leitores de códigos de barras, TSE e segurança da caixa, ligação ERP e lojas online e API. Em Impressoras, a impressora de etiquetas QR é a Zebra ZD411t (51 × 25 mm); em Leitor de códigos de barras, «Últimas leituras» mostra as leituras EAN da sessão. As ligações são simuladas no protótipo.",
             "Utilizadores & funções: criar utilizadores, atribuir caixas, definir PIN e direitos na matriz. Funções: Admin, Gerência de filial, Chefe de equipa, Venda, Auxiliar, Compras e Oficina (técnica).",
             "Empresa e caixa: dados da empresa, logótipo, cor de destaque, séries de numeração e textos de todos os documentos. Horário por dia da semana (p. ex. «9–18 Uhr», com pausa «9–13, 14–18 Uhr» ou «geschlossen») e «Dias especiais», uma linha por dia, p. ex. «24.12. 9–12 Uhr» (sem ano: todos os anos) ou «31.12.2026 geschlossen». A nota de encomenda e o talão de levantamento indicam o horário e os dias especiais dos próximos 30 dias. Modelos de documentos: verificar talões, faturas, carta de cobrança e etiquetas.",
-            "Localizações e locais: localizações em até quatro níveis, oficina (preço por hora, limite de aprovação, trabalhos), locais e feriados, «Notícias de canoagem no painel» (endereço n8n, testar ligação) e «Meteorologia no calendário» (localidade, ligado/desligado).",
+            "Localizações e locais: localizações em até quatro níveis, locais e feriados, «Notícias de canoagem no painel» (endereço n8n, testar ligação) e «Meteorologia no calendário» (localidade, ligado/desligado).",
             "Envios: ligar DHL, UPS e DPD e testar a ligação, preços por método de envio («Custa-nos», «O cliente paga») e os interruptores «Posto de embalagem» e «Entrega em Packstation DHL» (capítulo Ligar transportadoras).",
             "Meios de pagamento: ative ou desative cartão, numerário, PayPal, fatura, vale e pré-pagamento, ordene-os e teste a ligação. Fatura eletrónica: perfil ZUGFeRD, sintaxe XRechnung e transmissão.",
             "Admin (só root): idioma do sistema e idioma por utilizador, registo do sistema, base de dados e cópia de segurança.",

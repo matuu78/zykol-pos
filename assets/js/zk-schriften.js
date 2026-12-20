@@ -26,10 +26,10 @@
   var BEREICHE = [
     {id: 'ui', name: 'Oberfläche', text: 'Menüs, Beschriftungen, Fließtext', std: 'inter', rest: "'Inter', sans-serif", probe: 'Kasse · Artikel · Kunden · Bestellungen'},
     {id: 'titel', name: 'Überschriften', text: 'Seiten-, Karten- und Dialogtitel', std: 'poppins', rest: "'Inter', sans-serif", probe: 'Tagesumsatz Dezember'},
-    {id: 'sku', name: 'Artikelnummern', text: 'SKU in Listen, Kasse und Bestellungen', std: 'libertad', rest: MONO, var: true, probe: 'ART-10023 · KJ-450-RT'},
-    {id: 'preis', name: 'Preise und Summen', text: 'Beträge, Mengen, Kennzahlen', std: 'libertad', rest: MONO, var: true, probe: '1.249,00 € · Summe 3.870,50 €'},
-    {id: 'status', name: 'Statusanzeigen', text: 'Status-Pillen und Statusleiste', std: 'libertad', rest: MONO, var: true, probe: 'Bezahlt · Offen · Versendet'},
-    {id: 'eingabe', name: 'Eingabefelder', text: 'Textfelder, Auswahllisten, Suche', std: 'libertad', rest: MONO, var: true, probe: 'Suche: Paddel 210 cm'},
+    {id: 'sku', name: 'Artikelnummern', text: 'SKU in der Kasse', std: 'libertad', rest: MONO, var: true, probe: 'ART-10023 · KJ-450-RT'},
+    {id: 'preis', name: 'Preise und Summen', text: 'Beträge und Mengen in der Kasse', std: 'libertad', rest: MONO, var: true, probe: '1.249,00 € · Summe 3.870,50 €'},
+    {id: 'status', name: 'Statusanzeigen', text: 'Status-Pillen in der Kasse', std: 'libertad', rest: MONO, var: true, probe: 'Bezahlt · Offen · Versendet'},
+    {id: 'eingabe', name: 'Eingabefelder', text: 'Textfelder und Suche in der Kasse', std: 'libertad', rest: MONO, var: true, probe: 'Suche: Paddel 210 cm'},
     {id: 'bon', name: 'Bons', text: 'Kassenbon, Z-Bon und Bon-PDF', std: 'libertad', rest: "'Inter', sans-serif", probe: 'BON 2026-004711 · 2 × 24,90 €'}
   ];
 

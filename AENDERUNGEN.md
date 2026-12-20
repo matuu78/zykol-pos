@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 19.12.2026 · Version v13.04 · neueste Version oben
+Stand: 20.12.2026 · Version v13.05 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,11 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.05 · 20.12.2026 · Hausschrift nur in der Kasse
+- Libertad Mono (bzw. die unter Einstellungen › Schriften gewählte Schrift für Artikelnummern, Preise, Status und Eingabefelder) gilt nur noch im Bereich **Kasse** mit Warenkorb und Bezahlen. Dashboard, Kalender und alle anderen Bereiche zeigen wieder Inter. Bons bleiben wie bisher.
+- Dashboard: In „Heute“ und „Bis nächsten Sonntag“ überlappt „ganztägig“ den Titel nicht mehr (auch auf dem Handy und in FR/ES/PT). Die Uhrzeitspalte wächst bei längeren Angaben mit.
+- Einstellungen › Schriften: Beschreibungen der Bereiche sagen jetzt „in der Kasse“.
 
 ### v13.04 · 19.12.2026 · Demodaten bis heute
 - Die Demo-Vorgänge reichen jetzt bis **18.12.2026** (vorher 26.11.); heute zeigt wie bisher den Demo-Kassentag im Kassenabschluss. Neu sind **144 Belege B-2026-1742 bis B-2026-1885**: Verkäufe im Verkaufsraum (Adventszeit mit mehr Bekleidung und Zubehör, samstags mehr Betrieb), Sammelrechnungen an Vereine und Firmen, Teileverkäufe an der Werkstattkasse, Weihnachtsmarkt mit der mobilen Kasse (5.12. und 12.12.) und zwei Stornos.

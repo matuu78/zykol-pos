@@ -365,7 +365,7 @@ window.ZYKOL_ANLEITUNG = {
             "Wird es mehr als freigegeben (Standard: ab 15 %), muss der Kunde erneut zustimmen: „Kunde genehmigt Abweichung“.",
             "Übergabe: „Übergabeprotokoll drucken“ und „Zur Abrechnung an Kasse übergeben“. Der Verkauf bekommt die Aufgabe „Werkstatt abrechnen“ auf dem Dashboard und kassiert in der Kasse. Danach Bon oder Rechnung wählen; bei Zahlart Rechnung ist die Rechnung Pflicht, „Rechnung zum Bon“ erzeugt nachträglich eine Rechnung ohne neue Buchung."
           ],
-          "tipp": "Für Fremdprodukte druckt „QR-Etikett drucken“ ein Etikett nur mit QR-Code und Shopname. Der Scan öffnet die Produktakte. Stundensatz, Freigabegrenze und Arbeitsschritt-Katalog stehen unter Einstellungen → Lagerorte & Standorte."
+          "tipp": "Für Fremdprodukte druckt „QR-Etikett drucken“ ein Etikett nur mit QR-Code und Shopname. Der Scan öffnet die Produktakte. Stundensatz, Freigabegrenze und Arbeitsschritt-Katalog stehen unter Einstellungen → Werkstatt."
         },
         "versand": {
           "titel": "Versand",
@@ -402,7 +402,7 @@ window.ZYKOL_ANLEITUNG = {
         },
         "artikel": {
           "titel": "Artikel, Bestand und Lieferanten",
-          "intro": "Unter „Warenwirtschaft“ liegen Artikel & Bestand, Lieferanten und Verkaufte Boote. Ein Tipp auf „Warenwirtschaft“ zeigt alle Bereiche als Kacheln.",
+          "intro": "Unter „Warenwirtschaft“ liegen Artikel & Bestand, Lieferanten und Verkaufte Artikel. Ein Tipp auf „Warenwirtschaft“ zeigt alle Bereiche als Kacheln.",
           "schritte": [
             "„Artikel & Bestand“, Reiter Artikel: Artikel suchen (auch per EAN), nach Rubrik, Hersteller oder Lagerort filtern. Mit „Neuer Artikel“ anlegen (Admin, Filialleitung, Einkauf): Hersteller, Preise, Steuersatz, EAN / GTIN, Varianten und Standardplatz. Selbst angelegte Lieferanten stehen hier mit ihrem Einkaufsrabatt zur Wahl.",
             "Der Bestand ändert sich nur durch Verkauf, Wareneingang oder eine Buchung mit Grund. Plus- und Minus-Knöpfe gibt es bewusst nicht.",
@@ -841,7 +841,7 @@ window.ZYKOL_ANLEITUNG = {
             "If the cost exceeds the approved amount (default: from 15 %), the customer has to approve again: “Customer approves deviation”.",
             "Handover: “Print handover report” and “Hand over to till for billing”. Sales gets the task “Bill workshop orders” on the dashboard and charges in the register. Then choose receipt or invoice; with payment method invoice the invoice is mandatory, and “Invoice for receipt” creates an invoice afterwards without a new booking."
           ],
-          "tipp": "For third-party products, “Print QR label” prints a label with just a QR code and the shop name. Scanning it opens the product file. Hourly rate, approval limit and work-step catalogue are under Settings → Storage locations & sites."
+          "tipp": "For third-party products, “Print QR label” prints a label with just a QR code and the shop name. Scanning it opens the product file. Hourly rate, approval limit and work-step catalogue are under Settings → Workshop."
         },
         "versand": {
           "titel": "Shipping",
@@ -878,7 +878,7 @@ window.ZYKOL_ANLEITUNG = {
         },
         "artikel": {
           "titel": "Products, stock and suppliers",
-          "intro": "“Inventory” contains Products & stock, Suppliers and Boats sold. Tapping “Inventory” shows all areas as tiles.",
+          "intro": "“Inventory” contains Products & stock, Suppliers and Sold items. Tapping “Inventory” shows all areas as tiles.",
           "schritte": [
             "“Products & stock”, tab Products: search products (also by EAN), filter by category, manufacturer or location. Create with “New product” (admin, store manager, purchasing): manufacturer, prices, VAT rate, EAN / GTIN, variants and default location. Suppliers you created yourself are available here with their purchase discount.",
             "Stock only changes through sales, goods receipt or a booking with a reason. There are deliberately no plus and minus buttons.",
@@ -1317,7 +1317,7 @@ window.ZYKOL_ANLEITUNG = {
             "Si le coût dépasse le montant accepté (par défaut dès 15 %), le client doit accepter à nouveau : « Le client accepte l’écart ».",
             "Remise : « Imprimer le procès-verbal de remise » et « Transmettre à la caisse pour facturation ». La vente reçoit la tâche « Facturer l’atelier » sur le tableau de bord et encaisse en caisse. Choisissez ensuite ticket ou facture ; avec le paiement sur facture, la facture est obligatoire, et « Facture pour le ticket » crée une facture après coup sans nouvelle écriture."
           ],
-          "tipp": "Pour les produits tiers, « Imprimer l’étiquette QR » imprime une étiquette avec seulement un QR code et le nom de la boutique. Le scan ouvre la fiche produit. Taux horaire, seuil d’accord et catalogue d’opérations se trouvent sous Paramètres → Emplacements & sites."
+          "tipp": "Pour les produits tiers, « Imprimer l’étiquette QR » imprime une étiquette avec seulement un QR code et le nom de la boutique. Le scan ouvre la fiche produit. Taux horaire, seuil d’accord et catalogue d’opérations se trouvent sous Paramètres → Atelier."
         },
         "versand": {
           "titel": "Expédition",
@@ -1354,7 +1354,7 @@ window.ZYKOL_ANLEITUNG = {
         },
         "artikel": {
           "titel": "Articles, stock et fournisseurs",
-          "intro": "« Gestion des stocks » regroupe Articles & stock, Fournisseurs et Bateaux vendus. Toucher « Gestion des stocks » affiche toutes les zones sous forme de tuiles.",
+          "intro": "« Gestion des stocks » regroupe Articles & stock, Fournisseurs et Articles vendus. Toucher « Gestion des stocks » affiche toutes les zones sous forme de tuiles.",
           "schritte": [
             "« Articles & stock », onglet Articles : recherchez des articles (aussi par EAN), filtrez par rubrique, fabricant ou emplacement. Créez avec « Nouvel article » (admin, responsable de magasin, achats) : fabricant, prix, taux de TVA, EAN / GTIN, variantes et emplacement par défaut. Les fournisseurs créés par vous-même y sont proposés avec leur remise d’achat.",
             "Le stock ne change que par une vente, une réception ou une écriture avec motif. Il n’y a volontairement pas de boutons plus et moins.",
@@ -1793,7 +1793,7 @@ window.ZYKOL_ANLEITUNG = {
             "Si el coste supera lo aprobado (por defecto, a partir del 15 %), el cliente debe aprobar de nuevo: «El cliente aprueba la desviación».",
             "Entrega: «Imprimir acta de entrega» y «Pasar a caja para cobrar». Ventas recibe la tarea «Cobrar taller» en el panel y cobra en caja. Después elija ticket o factura; con forma de pago factura, la factura es obligatoria, y «Factura del ticket» crea después una factura sin nuevo asiento."
           ],
-          "tipp": "Para productos de terceros, «Imprimir etiqueta QR» imprime una etiqueta solo con código QR y nombre de la tienda. Al escanearla se abre la ficha del producto. Tarifa por hora, límite de aprobación y catálogo de trabajos están en Ajustes → Ubicaciones y sedes."
+          "tipp": "Para productos de terceros, «Imprimir etiqueta QR» imprime una etiqueta solo con código QR y nombre de la tienda. Al escanearla se abre la ficha del producto. Tarifa por hora, límite de aprobación y catálogo de trabajos están en Ajustes → Taller."
         },
         "versand": {
           "titel": "Envíos",
@@ -1830,7 +1830,7 @@ window.ZYKOL_ANLEITUNG = {
         },
         "artikel": {
           "titel": "Artículos, existencias y proveedores",
-          "intro": "«Gestión de inventario» reúne Artículos y existencias, Proveedores y Barcos vendidos. Al tocar «Gestión de inventario» aparecen todas las áreas como mosaicos.",
+          "intro": "«Gestión de inventario» reúne Artículos y existencias, Proveedores y Artículos vendidos. Al tocar «Gestión de inventario» aparecen todas las áreas como mosaicos.",
           "schritte": [
             "«Artículos y existencias», pestaña Artículos: busque artículos (también por EAN) y filtre por categoría, fabricante o ubicación. Cree con «Nuevo artículo» (administración, encargado de tienda, compras): fabricante, precios, tipo de IVA, EAN / GTIN, variantes y ubicación por defecto. Los proveedores creados por usted aparecen aquí con su descuento de compra.",
             "Las existencias solo cambian por venta, entrada de mercancía o un registro con motivo. A propósito no hay botones de más y menos.",
@@ -2269,7 +2269,7 @@ window.ZYKOL_ANLEITUNG = {
             "Se o custo ultrapassar o aprovado (por defeito, a partir de 15 %), o cliente tem de aprovar de novo: «Cliente aprova o desvio».",
             "Entrega: «Imprimir auto de entrega» e «Passar à caixa para faturar». As vendas recebem a tarefa «Faturar oficina» no painel e cobram na caixa. Depois escolha talão ou fatura; com o meio de pagamento fatura, a fatura é obrigatória, e «Fatura do talão» cria depois uma fatura sem novo lançamento."
           ],
-          "tipp": "Para produtos de terceiros, «Imprimir etiqueta QR» imprime uma etiqueta só com código QR e nome da loja. A leitura abre a ficha do produto. Preço por hora, limite de aprovação e catálogo de trabalhos estão em Definições → Localizações e locais."
+          "tipp": "Para produtos de terceiros, «Imprimir etiqueta QR» imprime uma etiqueta só com código QR e nome da loja. A leitura abre a ficha do produto. Preço por hora, limite de aprovação e catálogo de trabalhos estão em Definições → Oficina."
         },
         "versand": {
           "titel": "Envios",
@@ -2306,7 +2306,7 @@ window.ZYKOL_ANLEITUNG = {
         },
         "artikel": {
           "titel": "Artigos, stock e fornecedores",
-          "intro": "«Gestão de stock» reúne Artigos e stock, Fornecedores e Barcos vendidos. Ao tocar em «Gestão de stock» aparecem todas as áreas como mosaicos.",
+          "intro": "«Gestão de stock» reúne Artigos e stock, Fornecedores e Artigos vendidos. Ao tocar em «Gestão de stock» aparecem todas as áreas como mosaicos.",
           "schritte": [
             "«Artigos e stock», separador Artigos: procure artigos (também por EAN) e filtre por categoria, fabricante ou localização. Crie com «Novo artigo» (administração, gerente de loja, compras): fabricante, preços, taxa de IVA, EAN / GTIN, variantes e localização predefinida. Os fornecedores criados por si aparecem aqui com o seu desconto de compra.",
             "O stock só muda por venda, entrada de mercadoria ou registo com motivo. Propositadamente não há botões de mais e menos.",

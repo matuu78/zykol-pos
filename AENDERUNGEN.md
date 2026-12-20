@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 18.12.2026 · Version v12.99 · neueste Version oben
+Stand: 19.12.2026 · Version v13.03 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,27 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.03 · 19.12.2026 · Eigene Schriften hochladen und zuordnen
+- Neuer Reiter **Einstellungen › Schriften**: Betreiber laden eigene Schriftdateien hoch (WOFF2, WOFF, TTF, OTF, je höchstens 3 MB) und legen fest, welche Schrift wo erscheint: **Oberfläche, Überschriften, Artikelnummern, Preise und Summen, Statusanzeigen, Eingabefelder, Bons**. Vorschau je Bereich, „Vorgabe“ je Bereich und „Alles auf Vorgabe“. Vorgabe ist der Stand v13.02.
+- Schnitte einer Familie (z. B. Regular und Bold) werden zusammengefasst; Name, Gewicht und Einbettungsrecht kommen aus der Datei. Hinweis, wenn die Datei das Einbetten verbietet.
+- Bon-PDF bettet eigene **TTF**-Schriften ein; WOFF/WOFF2/OTF zeigt der Bon, im PDF steht dann Inter. Rechnungen und andere A4-Dokumente behalten ihre Schrift.
+- Simuliert: Schriften und Zuordnung liegen nur im Browser (IndexedDB/localStorage). Im Betrieb gehören sie auf den Server. Gleich im neutralen POS v1.42.
+
+### v13.02 · 19.12.2026 · Libertad Mono nur noch gezielt
+- **Libertad Mono** nur noch für **Artikelnummern, Preise, Summen, Statusanzeigen** (Status-Pillen, Statusleiste unten), **Eingabefelder** und **Bons** (Kassenbon und Z-Bericht als Bon, auch im PDF). Menü, Überschriften und Fließtext wieder in Inter/Poppins.
+- Bon-PDF bettet Libertad Mono ein (`assets/fonts/pdf/ZKLibertadRegular.ttf`, `ZKLibertadBold.ttf`, aus den OTF umgewandelt). Gleich im neutralen POS v1.41.
+
+### v13.01 · 19.12.2026 · Hausschrift Libertad Mono
+- Die ganze Oberfläche der Kasse nutzt jetzt **Libertad Mono** (ATK Studio). Die Schrift hat nur Großbuchstaben-Formen, Texte erscheinen deshalb durchgehend in Versalien.
+- Belege, Rechnungen, Etiketten und PDFs behalten ihre bisherigen Schriften.
+- Schriftdateien: `assets/fonts/libertad-mono-*.woff2` (Kaufschrift, laut Marko im Repo erlaubt). Gleich im neutralen POS v1.40.
+
+### v13.00 · 18.12.2026 · Selbst angelegte Lieferanten überall nutzbar
+- Unter **Warenwirtschaft › Lieferanten** neu angelegte Lieferanten erscheinen jetzt auch in **Neue Bestellung**, im **Bestellvorschlag**, bei **Neuer Artikel** und in der **Eingangsrechnung** – mit ihrem Einkaufsrabatt (EK) und Zahlungsziel (Fälligkeit). Vorher kannte nur die Lieferantenliste sie.
+- **Neue Bestellung** ohne Lieferant: Hinweis statt „Lieferzeit — · undefined“. Lieferanten-Übersicht: Ø Einkaufsrabatt „—“ statt „NaN %“, wenn kein Lieferant da ist.
+- Neuer Hinweistext in EN/FR/ES/PT. (Die Prüfung ungültiger Annahmen in der Liquidität kam schon mit dem v12.99-Nachtrag.)
+- Wie bisher nur im Browser-Zustand (nach Neuladen weg). Gleich im neutralen POS v1.39.
 
 ### v12.99 · 18.12.2026 · Liquiditäts-Dashboard
 - Neuer Reiter **Dashboard › Liquidität** (ohne Dashboard-Recht als eigener Menüpunkt): liquide Mittel heute, erwartete Zu- und Abflüsse und Prognose für **30, 60 oder 90 Tage**.

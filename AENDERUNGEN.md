@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 20.12.2026 · Version v13.10 · neueste Version oben
+Stand: 20.12.2026 · Version v13.11 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,14 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.11 · 20.12.2026 · Korrekturen Rückstellungen und Rücklagen
+- **Negativer Betrag** bei einer Rückstellung: jetzt Hinweis „Kein gültiger Betrag – negative Beträge werden nicht eingerechnet.“ und roter Rand (vorher still als 0 gerechnet). Negativer Wert bei „Schon angespart“ zeigt ebenfalls den Hinweis.
+- **„Monatlich ansparen“ mit erreichter Fälligkeit** und „Zahlung einplanen“: Der Hinweis sagt jetzt richtig, dass nichts mehr gebunden ist und die Zahlung für heute eingeplant ist (vorher hieß es fälschlich „sofort voll gebunden“).
+- **Rückfrage „Umbuchung vermerken?“ / „Rückbuchung vermerken?“:** Knopf heißt „Vermerken“ statt „Speichern“.
+- **Rücklage aus Bestellung:** Betrag auf den Cent genau (vorher auf ganze Euro gerundet). Hinweis „brutto“ nur bei deutschen Lieferanten; bei EU-Lieferanten „ohne deutsche USt, Lieferant in …“, bei Lieferanten außerhalb der EU (z. B. Brača, Serbien) „ohne Einfuhrumsatzsteuer – fällt beim Zoll an, hier nicht eingerechnet“.
+- Vom Programm erzeugte Werte (neue Rücklage, Umbuchung) werden als Zahl gespeichert. Eingabefelder speichern weiter den getippten Text, gerechnet wird wie bisher daraus.
+- Geprüft im Browser als root und ohne Planungsrecht: Rücklage wird aufgelöst, wenn beide Eingangsrechnungen der Bestellung bezahlt sind. Übersetzungen EN/FR/ES/PT ergänzt.
 
 ### v13.10 · 20.12.2026 · Rücklagen für große Bestellungen und Rücklagenkonto
 - **Warenwirtschaft › Bestellungen:** In der aufgeklappten Lieferantenbestellung zeigt ein neuer Kasten „Rücklage für diese Bestellung“, was noch zu zahlen ist (brutto, Bestellobligo plus offene Eingangsrechnungen) und wann voraussichtlich. Knopf **„Rücklage bilden“** legt eine Rückstellung der Art „Wareneinkauf“ an, danach „In Liquidität ansehen“.

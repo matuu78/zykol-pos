@@ -4354,3 +4354,17 @@ Verlauf|Histórico
     ['Neue Rücklage', 'New reserve', 'Nouvelle réserve', 'Nueva reserva', 'Nova reserva']
   ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
 })();
+// Kanu v13.11 / neutral v1.49: Korrekturen Rückstellungen (negativer Betrag, Fälligkeit erreicht, Knopf „Vermerken“, Steuerhinweis Rücklage)
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  var D = I.dict;
+  [
+    ['Vermerken', 'Record', 'Noter', 'Registrar', 'Registar'],
+    ['Kein gültiger Betrag – negative Beträge werden nicht eingerechnet.', 'Not a valid amount – negative amounts are not included.', 'Montant non valide – les montants négatifs ne sont pas pris en compte.', 'Importe no válido: los importes negativos no se incluyen.', 'Valor inválido – valores negativos não são incluídos.'],
+    ['Fälligkeit ist erreicht – monatlich ansparen entfällt. Die Zahlung ist für heute eingeplant, gebunden ist nichts mehr.', 'Due date reached – no more monthly saving. The payment is planned for today, nothing is tied up any more.', 'Échéance atteinte – plus de constitution mensuelle. Le paiement est prévu pour aujourd’hui, plus rien n’est immobilisé.', 'Vencimiento alcanzado: ya no se ahorra cada mes. El pago está previsto para hoy, ya no hay nada comprometido.', 'Vencimento atingido – deixa de haver poupança mensal. O pagamento está previsto para hoje, já nada está retido.']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Noch zu zahlen (.+) \(ohne deutsche USt, Lieferant in (.+)\), voraussichtlich am (\S+)\. Eine Rücklage bindet den Betrag bis dahin in der Liquidität\.$/, {en: 'Still to pay $1 (no German VAT, supplier in §2), expected on $3. A reserve ties up the amount in liquidity until then.', fr: 'Reste à payer $1 (sans TVA allemande, fournisseur en §2), prévu le $3. Une réserve immobilise le montant dans la trésorerie jusque-là.', es: 'Pendiente de pago $1 (sin IVA alemán, proveedor en §2), previsto el $3. Una reserva compromete el importe en la liquidez hasta entonces.', pt: 'Ainda a pagar $1 (sem IVA alemão, fornecedor em §2), previsto em $3. Uma reserva retém o valor na liquidez até lá.'}],
+    [/^Noch zu zahlen (.+) \(ohne Einfuhrumsatzsteuer – fällt beim Zoll an, hier nicht eingerechnet\), voraussichtlich am (\S+)\. Eine Rücklage bindet den Betrag bis dahin in der Liquidität\.$/, {en: 'Still to pay $1 (without import VAT – due at customs, not included here), expected on $2. A reserve ties up the amount in liquidity until then.', fr: 'Reste à payer $1 (sans TVA à l’importation – due en douane, non comprise ici), prévu le $2. Une réserve immobilise le montant dans la trésorerie jusque-là.', es: 'Pendiente de pago $1 (sin IVA de importación – se paga en aduana, no incluido aquí), previsto el $2. Una reserva compromete el importe en la liquidez hasta entonces.', pt: 'Ainda a pagar $1 (sem IVA de importação – pago na alfândega, não incluído aqui), previsto em $2. Uma reserva retém o valor na liquidez até lá.'}]
+  ].forEach(function (m) { I.muster.push(m); });
+})();

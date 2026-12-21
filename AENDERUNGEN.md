@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 21.12.2026 · Version v13.15 · neueste Version oben
+Stand: 21.12.2026 · Version v13.16 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,15 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.16 · 21.12.2026 · Bedienungsanleitung mit FIBU, Rückstellungen und Modulen
+- Enthält die Anleitung aus v13.07 (PR #43) und bringt sie auf den Stand v13.15. Jetzt 33 Kapitel in Deutsch, Englisch, Französisch, Spanisch und Portugiesisch.
+- **Neues Kapitel „FIBU (Finanzbuchhaltung)“:** Übersicht mit Kacheln, Unterpunkte Liquidität, Offene Posten und Rückstellungen, wer was sieht.
+- **Neues Kapitel „Rückstellungen und Rücklagen“:** Kennzahlen, Nach Art, Liste mit Filtern, Rücklage manuell anlegen, Sofort voll binden / Monatlich ansparen, Zahlung einplanen / Nur binden, Rücklage aus einer Lieferantenbestellung, Vorschlag Rücklagenkonto mit „Umbuchung vermerken“.
+- **Liquidität:** jetzt unter FIBU; Frei verfügbar, blaue Linie, Rückstellungen in den Fälligkeiten, Kurzkarte, Filter „Rückstellungen“, Annahme Rücklagenkonto.
+- **Offene Posten:** Aufruf über FIBU, Hinweis auf die Module Zahlungseingang & Mahnwesen und Eingangsrechnungen. **Dashboard:** ohne Reiter Liquidität.
+- **Einstellungen › Module:** neue Module Kasse, E-Rechnung, Zahlungseingang & Mahnwesen, Eingangsrechnungen, Liquidität und was beim Ausschalten passiert; Kern = Ausgangsrechnungen, Kunden, Artikel, Dashboard, Versand, Bestellungen & Angebote, Kalender.
+- Nur die Anleitung geändert, keine Funktion.
 
 ### v13.15 · 21.12.2026 · Korrekturen FIBU
 - FIBU-Übersicht: der Untertitel nennt nur die Bereiche, die man sehen darf (z. B. Verkauf: „Finanzbuchhaltung: Offene Posten.“).
@@ -71,6 +80,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - **Liquidität aus:** Reiter „Liquidität“ im Dashboard und die Rechte dazu weg.
 - **Ausgangsrechnungen bleiben Kern** (immer an), ebenso Kunden, Artikel, Belege, Dashboard, Versand, Kundenbestellungen & Angebote, Kalender.
 - Übersetzungen EN/FR/ES/PT ergänzt. Geprüft als root auf 360, 390, 820 und 1440 px.
+
+### v13.07 · 20.12.2026 · Bedienungsanleitung auf aktuellem Stand
+- Die Bedienungsanleitung (Einstellungen › Bedienungsanleitung, alle fünf Sprachen) beschreibt jetzt den Stand v13.06. Vorher stand sie auf v12.88 (mit Nachträgen bis v12.93).
+- **Neue Kapitel:** Eingangsrechnungen, Liquidität, TSE & Kassensicherung (DSFinV-K-Export, TSE-Ausfall), Newsletter über Brevo, Schriften. Jetzt 31 Kapitel.
+- **Ergänzt:** Dashboard (Reiter Liquidität), Kasse (Suche per EAN, Versandkosten als freie Position, Steuersatz), Bezahlen (Rechnungsformat und E-Rechnungsdaten, TSE-Angaben auf Bon und Rechnung), Kassenabschluss (Barzahlungen, Z-Bericht an fiskaly), Bestellungen (Eingangsrechnungen, eigene Lieferanten), Angebote (PDF erzeugen), Kunden (Rechnungsformat, Brevo), Versand (Packstation mit Etikett, Lieferziel DHL-Packstation, Kundenpreis), Versanddienstleister (DHL immer Sandbox, Versandpreise, Schalter), Artikel (EAN / GTIN, Optionen je Rubrik), QR-Etiketten (Zebra ZD411t, 51 × 25 mm), E-Rechnung (PDF/A-3b), Transaktionen (Storno-Gegenbeleg, Stornorechnung), OP-Liste (brutto/netto, Mahnstufe von Hand, Mahnsperre, Reiter Eingangsrechnungen), Einstellungen (Öffnungszeiten je Wochentag, Sondertage, Module, neue Rechte).
+- Am Prototyp selbst ändert sich nichts.
 
 ### v13.06 · 20.12.2026 · OP-Liste mit Brutto und Netto
 - **OP-Liste › Kundenrechnungen:** Der große Betrag je Posten ist wie bisher der offene **Bruttobetrag**; darunter steht jetzt „brutto · … € netto“. Netto wird je Steuersatz aus den Positionen gerechnet (19 %, 7 %, 0 %).

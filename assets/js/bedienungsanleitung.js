@@ -1,6 +1,6 @@
-// zykol.POS – Bedienungsanleitung (DE, EN, FR, ES, PT). Quelle für die Ansicht in Einstellungen und für das PDF. Stand v12.88.
+// zykol.POS – Bedienungsanleitung (DE, EN, FR, ES, PT). Quelle für die Ansicht in Einstellungen und für das PDF. Stand v13.16.
 window.ZYKOL_ANLEITUNG = {
-  "version": "v12.88",
+  "version": "v13.16",
   "meta": [
     {
       "id": "anmelden",
@@ -36,6 +36,11 @@ window.ZYKOL_ANLEITUNG = {
       "id": "bestellbelege",
       "view": "bestellbelege",
       "recht": "Bestellbeleg personalisiert drucken"
+    },
+    {
+      "id": "eingangsrechnungen",
+      "view": "lfBestellungen",
+      "recht": "Eingangsrechnungen erfassen"
     },
     {
       "id": "angebote",
@@ -103,9 +108,24 @@ window.ZYKOL_ANLEITUNG = {
       "recht": "Journal & Transaktionen einsehen"
     },
     {
+      "id": "fibu",
+      "view": "fibu",
+      "recht": "Journal & Transaktionen einsehen"
+    },
+    {
+      "id": "liquiditaet",
+      "view": "liquiditaet",
+      "recht": "Liquidität einsehen"
+    },
+    {
       "id": "opliste",
       "view": "opListe",
       "recht": "Journal & Transaktionen einsehen"
+    },
+    {
+      "id": "rueckstellungen",
+      "view": "rueckstellungen",
+      "recht": "Liquidität einsehen"
     },
     {
       "id": "berichte",
@@ -114,6 +134,21 @@ window.ZYKOL_ANLEITUNG = {
     },
     {
       "id": "einstellungen",
+      "view": "einstellungen",
+      "recht": "Einstellungen & Benutzer"
+    },
+    {
+      "id": "tse",
+      "view": "einstellungen",
+      "recht": "Einstellungen & Benutzer"
+    },
+    {
+      "id": "newsletter",
+      "view": "einstellungen",
+      "recht": "Einstellungen & Benutzer"
+    },
+    {
+      "id": "schriften",
       "view": "einstellungen",
       "recht": "Einstellungen & Benutzer"
     },
@@ -172,7 +207,9 @@ window.ZYKOL_ANLEITUNG = {
         "Versanddienstleister konfigurieren": "Versanddienstleister konfigurieren",
         "Geräte & Kassenbindung verwalten": "Geräte & Kassenbindung verwalten",
         "Filialen verwalten": "Filialen verwalten",
-        "Anlagevermögen verwalten": "Anlagevermögen verwalten"
+        "Anlagevermögen verwalten": "Anlagevermögen verwalten",
+        "Eingangsrechnungen erfassen": "Eingangsrechnungen erfassen",
+        "Liquidität einsehen": "Liquidität einsehen"
       },
       "kapitel": {
         "anmelden": {
@@ -191,7 +228,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Dashboard",
           "intro": "Das Dashboard zeigt, was heute zu tun ist, und bündelt Umsatz, Berichte und Transaktionen in Reitern.",
           "schritte": [
-            "Oben zwischen den Reitern „Übersicht“, „Umsatz“, „Berichte“ und „Transaktionen“ wechseln. Sie sehen nur die Reiter, für die Sie das Recht haben.",
+            "Oben zwischen den Reitern „Übersicht“, „Umsatz“, „Berichte“ und „Transaktionen“ wechseln. Sie sehen nur die Reiter, für die Sie das Recht haben. Die Liquidität steht unter „FIBU“.",
             "Unter der Begrüßung läuft der Newsticker „Kanu-News“ mit aktuellen Meldungen aus dem Kanusport. Fährt die Maus darüber, hält er an. Eine Schlagzeile antippen öffnet den Artikel, „Alle News“ zeigt alle Meldungen mit Kurzfassung.",
             "Läuft in weniger als 7 Tagen eine Ausschreibungsfrist ab, erscheint ein gelber Hinweis. Antippen öffnet die Ausschreibung.",
             "Kacheln antippen, um zu filtern: Überfällig, Termine heute, Offene Aufgaben heute, Termine bis Sonntag.",
@@ -205,7 +242,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Verkaufen an der Kasse",
           "intro": "Artikel suchen, Variante wählen, in den Warenkorb legen.",
           "schritte": [
-            "Oben eine Rubrik wählen (z. B. Boote, Paddel) oder nach Name oder Hersteller suchen. Ein gescannter Barcode findet den Artikel sofort.",
+            "Oben eine Rubrik wählen (z. B. Boote, Paddel) oder nach Name, Hersteller oder EAN suchen. Ein gescannter Barcode (EAN) findet den Artikel sofort.",
             "Artikel antippen und die Variante wählen, z. B. Länge, Blatt, Größe, Farbe oder Seriennummer.",
             "Im Warenkorb Mengen ändern oder Positionen entfernen. Auf Tablet und Handy öffnet der Warenkorb-Knopf in der Fußleiste den Warenkorb – von jeder Seite aus.",
             "Kunden zuordnen: Namen oder Nummer eingeben oder „Kundenliste öffnen“. Ein hinterlegter Kundenrabatt wird automatisch abgezogen. Ohne Kundendaten „Barkunde (ohne Kundendaten)“ wählen.",
@@ -213,7 +250,8 @@ window.ZYKOL_ANLEITUNG = {
             "„Kasse“ in der Fußleiste bringt Sie von jeder Seite zurück zur Kasse und schließt offene Fenster.",
             "Über der Artikelliste stehen die Warengruppen als Chips; ein Tipp filtert danach. „+ Freier Betrag“ fügt einen frei eingetragenen Betrag hinzu, z. B. einen Gutschein. Der Artikel „Lieferung“ fragt beim Antippen nach dem Preis für die Bootslieferung.",
             "„Retoure“ schaltet den Warenkorb auf Rücknahme: Die Preise werden negativ, beim Abschluss geht der Bestand zurück ins Lager und der Betrag wird ausgezahlt. „Verwerfen“ leert den Warenkorb nach einer Rückfrage.",
-            "Hat ein Artikel Zusatzbedarf hinterlegt (z. B. Spritzdecke zum Boot), erscheint er als Vorschlag direkt unter der Position."
+            "Hat ein Artikel Zusatzbedarf hinterlegt (z. B. Spritzdecke zum Boot), erscheint er als Vorschlag direkt unter der Position.",
+            "Versandkosten: „+ Freier Betrag“ antippen und „Versand“ wählen. Die Versandarten stehen mit dem Kundenpreis aus Einstellungen › Versand zur Auswahl; den Betrag können Sie noch ändern. Bei jeder freien Position wählen Sie den Steuersatz (19, 7 oder 0 %), ein Gutscheinverkauf ist nicht steuerbar."
           ],
           "tipp": "Auf dem Handy sind Eingabefelder und Knöpfe so groß, dass Safari beim Antippen nicht mehr heranzoomt. Jede Kasse hat ihren eigenen Warenkorb. Ein Wechsel der Kasse löscht ihn nicht. Verkäufe buchen den Bestand zuerst von der Verkaufsfläche ab."
         },
@@ -229,7 +267,9 @@ window.ZYKOL_ANLEITUNG = {
             "Zahlart Rechnung: Es gibt keinen Bon, die Rechnung ist Pflicht. Für Firmen, Vereine und öffentliche Auftraggeber entsteht sie als E-Rechnung (Kapitel E-Rechnung).",
             "„Abschließen“ antippen. Ein Hinweis bestätigt den Abschluss; „Öffnen“ zeigt den Vorgang in den Transaktionen.",
             "Teilzahlung: Im Dialog „Teilbetrag“ wählen, den Betrag eintragen und „Teilbetrag buchen“. Den Rest zahlt der Kunde mit einer weiteren Zahlart, z. B. 500 € bar und den Rest mit Karte.",
-            "Bei Karte und PayPal öffnet sich ein Dialog wie am Terminal bzw. mit QR-Code; nach der Bestätigung geht es weiter. Bei Karte kann der Kunde zusätzlich Bargeld abheben (Bargeldauszahlung bis 200 €); der Betrag wird im Kassenabschluss als Entnahme gezählt."
+            "Bei Karte und PayPal öffnet sich ein Dialog wie am Terminal bzw. mit QR-Code; nach der Bestätigung geht es weiter. Bei Karte kann der Kunde zusätzlich Bargeld abheben (Bargeldauszahlung bis 200 €); der Betrag wird im Kassenabschluss als Entnahme gezählt.",
+            "Kauf auf Rechnung: Das Rechnungsformat (Automatisch, ZUGFeRD, XRechnung oder PDF/A) kommt aus dem Kunden und lässt sich ändern. Dazu tragen Sie bei Bedarf Leitweg-ID bzw. Käuferreferenz (bei XRechnung Pflicht), Bestellnummer, Vertragsnummer, Vergabe-/Losnummer und Leistungsdatum ein. Die Angaben stehen auf der Rechnung und in der E-Rechnung.",
+            "Bon und Rechnung tragen die TSE-Angaben im Klartext und einen TSE-QR-Code nach DSFinV-K, dazu die Steuer je Position (19, 7 oder 0 %). Bei Kauf auf Rechnung steht der TSE-Kasten auf der Rechnung, weil es keinen Bon gibt."
           ],
           "tipp": "Der Kassenbon trägt einen QR-Code, über den Kunden ihn online abrufen. Auf Rechnungen steht dieser Code nicht mehr. Offene Rechnungen mit Zahlart Rechnung tragen stattdessen einen GiroCode „Online bezahlen“. Mit der Banking-App gescannt, sind IBAN, Betrag und Rechnungsnummer schon eingetragen. Der GiroCode erscheint erst, wenn unter Firma & Kasse eine gültige IBAN steht. TSE, Kartenterminal, PayPal, Drucker und E-Mail-Versand sind im Prototyp simuliert."
         },
@@ -238,14 +278,15 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Am Ende des Tages unbare Zahlungen abgleichen, Bargeld zählen und den Z-Bericht drucken.",
           "schritte": [
             "In der Navigation „Kassenabschluss“ öffnen. Oben stehen die Umsätze des Tages je Zahlart und die Zahl der Belege.",
-            "Reiter „1 · Zahlungen“: zeigt alle Bar-, Karten- und PayPal-Zahlungen des Tages (bei geteilter Zahlung den jeweiligen Teil). Für Karte und PayPal die Summe laut Terminal- bzw. PayPal-Tagesbericht eintragen. Die Differenz zur Kasse erscheint sofort.",
+            "Reiter „1 · Zahlungen“: zeigt Barzahlungen, Karten- und PayPal-Zahlungen des Tages einzeln (bei geteilter Zahlung nur den Teil dieser Zahlart, markiert mit „Teilzahlung“). Für Karte und PayPal die Summe laut Terminal- bzw. PayPal-Tagesbericht eintragen; die Differenz zur Kasse erscheint sofort. Bargeld wird im nächsten Schritt gezählt.",
             "Reiter „2 · Bargeld zählen“: Für jeden Schein und jede Münze die Anzahl mit − und + oder per Eingabe erfassen, bei Münzen auch ganze Rollen. Unten stehen Soll, Ist und Differenz. „Zwischenspeichern“ sichert den Stand, „Zurücksetzen“ leert die Zählung.",
             "Reiter „3 · Abschluss“: Bei einer Differenz die Begründung eintragen (Pflicht). Wechselgeld für morgen angeben; die Bankeinzahlung wird daraus berechnet. Entnahmen und Auszahlungen des Tages mit Betrag und Grund über „+ Entnahme“ erfassen.",
             "„Tag abschließen & Z-Bericht drucken“ antippen. Danach ist der Tag gesperrt.",
             "Reiter „Verlauf“: frühere Abschlüsse ansehen und den Z-Bericht als „Z-Bon“ oder „A4-Bericht“ erneut drucken.",
-            "Oben unter „Anfangsbestand“ das Bargeld bei Kassenöffnung prüfen und bei Bedarf korrigieren. Soll-Bestand und Differenz rechnen damit. Stornierte Belege zählen nicht zum Umsatz."
+            "Oben unter „Anfangsbestand“ das Bargeld bei Kassenöffnung prüfen und bei Bedarf korrigieren. Soll-Bestand und Differenz rechnen damit. Stornierte Belege zählen nicht zum Umsatz.",
+            "Der Z-Bericht (Bon und A4) zeigt Umsatz nach Steuersatz, Storni, Retouren, Gutscheine, jede Entnahme einzeln, den Belegnummernbereich und die TSE-Angaben. Beim Abschluss geht er an die TSE (fiskaly); Status und Closing-ID stehen im Bericht."
           ],
-          "tipp": "Verkauf und Aushilfen machen nur den Kassensturz (Bargeld zählen). Den Tagesabschluss machen Admin, Filialleitung oder Teamleitung."
+          "tipp": "Verkauf und Aushilfen machen nur den Kassensturz (Bargeld zählen). Den Tagesabschluss machen Admin, Filialleitung oder Teamleitung. Die Übertragung an fiskaly ist im Prototyp simuliert."
         },
         "bestellbeleg": {
           "titel": "Bestellbeleg",
@@ -272,9 +313,23 @@ window.ZYKOL_ANLEITUNG = {
             "Reiter „Lieferantenbestellungen“ (Recht „Lieferanten verwalten“): mit „Neue Bestellung“ Ware beim Lieferanten bestellen oder den „Bestellvorschlag“ für Artikel unter Mindestbestand übernehmen. „Bestellung als PDF“ erzeugt das Bestellschreiben.",
             "Kommt die Ware an, wird sie unter Artikel & Bestand mit „Wareneingang buchen“ zu dieser Bestellung gebucht – auch als Teillieferung.",
             "Im Detail einer Kundenbestellung zeigt „Vorgang“ die Schritte bis zur Übergabe. Von dort: „Bedarf anfordern“ (Ware beim Einkauf anfordern), Versand- oder Lieferauftrag anlegen, „Rechnungsentwurf“, „Ändern“ und „Stornieren“. Der Zahlstatus (offen, Anzahlung erhalten, bezahlt) steht an jeder Bestellung und lässt sich filtern.",
-            "Lieferantenbestellungen: Bei „Bestellt“ die Auftragsbestätigung des Lieferanten erfassen; der Liefertermin lässt sich jederzeit ändern, der Verlauf bleibt sichtbar. Artikel mit Varianten werden je Variante bestellt und eingebucht."
+            "Lieferantenbestellungen: Bei „Bestellt“ die Auftragsbestätigung des Lieferanten erfassen; der Liefertermin lässt sich jederzeit ändern, der Verlauf bleibt sichtbar. Artikel mit Varianten werden je Variante bestellt und eingebucht.",
+            "Jede aufgeklappte Lieferantenbestellung hat den Block „Eingangsrechnungen“ mit den gebuchten Rechnungen des Lieferanten und dem Knopf „Eingangsrechnung erfassen“ (Kapitel Eingangsrechnungen). Selbst angelegte Lieferanten stehen in „Neue Bestellung“ und im Bestellvorschlag mit ihrem Einkaufsrabatt und Zahlungsziel zur Wahl."
           ],
           "tipp": "Im Prototyp setzt „Bezahlt mit Karte“ nur den Status; es wird kein Kassenbeleg erzeugt."
+        },
+        "eingangsrechnungen": {
+          "titel": "Eingangsrechnungen",
+          "intro": "Rechnungen von Lieferanten zur Lieferantenbestellung erfassen – als E-Rechnung, PDF oder Foto – und mit der Bestellung abgleichen.",
+          "schritte": [
+            "„Bestellungen“ öffnen, Reiter „Lieferantenbestellungen“, die Bestellung aufklappen und im Block „Eingangsrechnungen“ „Eingangsrechnung erfassen“ antippen.",
+            "Den Weg wählen: „E-Rechnung“ (XRechnung als XML oder ZUGFeRD/Factur-X als PDF mit eingebetteter XML), „PDF-Rechnung“ oder „Scan / Foto“ (am Handy oder iPad direkt fotografieren). „Beispiel verwenden“ lädt eine Vorführ-Rechnung.",
+            "E-Rechnung: Nummer, Daten, Lieferant, USt-IdNr., Bestellbezug, Positionen und Summen kommen aus der XML und sind gesperrt. Die Prüfung nennt fehlende Pflichtangaben und Summenfehler. Steckt in einer PDF keine XML, wird sie als PDF-Rechnung erfasst.",
+            "PDF und Scan: Rechnungsnummer, Datum, Fälligkeit, Positionen (Bezeichnung, Art.-Nr., Menge, EK netto, USt) und den Rechnungsbetrag laut Beleg prüfen und korrigieren, Positionen hinzufügen oder entfernen. Gebucht wird erst, wenn die Positionen den Rechnungsbetrag ergeben.",
+            "Abgleich mit der Bestellung: mehr berechnet als offen, abweichender Preis oder nicht bestellter Artikel werden angezeigt. Buchen geht trotzdem, die Rechnung bekommt die Marke „Abweichung“. Eine doppelte Rechnungsnummer beim selben Lieferanten wird abgelehnt.",
+            "Gebuchte Rechnungen stehen in der OP-Liste unter „Eingangsrechnungen“. PDF- und Scan-Rechnungen lassen sich bis zur Zahlung korrigieren; jede Korrektur steht mit altem und neuem Wert im Verlauf."
+          ],
+          "tipp": "Lieferanten im Ausland berechnen keine deutsche USt (innergemeinschaftlicher Erwerb bzw. Einfuhr). Im Prototyp ist die Texterkennung bei PDF und Scan simuliert (die Werte kommen aus der Bestellung), das Einlesen der XML ist echt. Neu erfasste Rechnungen sind nach dem Neuladen weg."
         },
         "angebote": {
           "titel": "Angebote",
@@ -287,7 +342,8 @@ window.ZYKOL_ANLEITUNG = {
             "Aus dem Warenkorb: „Als Angebot speichern“ legt den Inhalt als Angebot (Entwurf) ab. Ohne Kunde wird das Angebot für einen Barkunden gespeichert.",
             "Später in der Kasse „Angebote aus der Kasse“ öffnen und beim gewünschten Angebot „In Warenkorb laden“ antippen.",
             "Kundendaten im Angebot lassen sich ändern, ohne den Kundenstamm anzufassen; „In den Kundenstamm übernehmen“ speichert sie dauerhaft. Die Zahlungsbedingung wählen Sie aus Vorschlägen oder tragen sie frei ein.",
-            "Varianten (Farbe, Größe, Länge) direkt an der Position wählen – ohne Umweg über den Warenkorb. Ein „Sonderrabatt“ in Prozent gilt zusätzlich auf die ganze Summe und erscheint auf dem Angebot."
+            "Varianten (Farbe, Größe, Länge) direkt an der Position wählen – ohne Umweg über den Warenkorb. Ein „Sonderrabatt“ in Prozent gilt zusätzlich auf die ganze Summe und erscheint auf dem Angebot.",
+            "„PDF erzeugen“ in der Angebotsvorschau öffnet das Angebot als A4-PDF mit „PDF speichern“ und „In neuem Tab“. Das PDF ist immer hell, auch im Dunkelmodus."
           ],
           "tipp": "Die Gültigkeit ergibt sich aus den Shop-Einstellungen. Auslaufende Angebote stehen im Kalender und auf dem Dashboard."
         },
@@ -296,13 +352,14 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Kundendaten pflegen, damit Kasse, Belege und Rechnungen stimmen.",
           "schritte": [
             "Unter „Kunden“ einen Kunden anlegen oder suchen und nach Typ filtern: Privat, Verein, Firma, Verband, Schule oder Öffentliche Hand.",
-            "Rabatt, Zahlungsbedingung und Rechnungsanschrift hinterlegen. Bei Öffentlicher Hand zusätzlich die Leitweg-ID für die XRechnung eintragen.",
+            "Rabatt, Zahlungsbedingung, Rechnungsanschrift und Rechnungsformat (Automatisch, ZUGFeRD, XRechnung oder PDF/A) hinterlegen. Bei Öffentlicher Hand zusätzlich die Leitweg-ID für die XRechnung eintragen.",
             "Die Kundenakte zeigt Käufe, Umsatz, Belege und gekaufte Boote.",
             "Kundendaten ändern: in der Liste oder oben in der Kundenakte „Bearbeiten“ antippen, die Felder ändern und „Kunde speichern“ antippen.",
             "Unter „Produkte des Kunden“ stehen auch Fremdprodukte, die der Kunde zur Werkstatt gebracht hat – mit Etikett und Werkstatthistorie.",
             "Eine abweichende Lieferadresse im Kunden hinterlegen; Bestellbeleg und Versand schlagen sie vor.",
             "Kunden, die nicht mehr kaufen, „Archivieren“: Sie verschwinden aus Suche und Kasse, ihre Belege bleiben. Ohne Belege lässt sich ein Kunde auch endgültig löschen.",
-            "Newsletter: Im Kunden den Schalter „Newsletter“ einschalten und wählen, wie die Einwilligung erteilt wurde. Beim Speichern werden Datum, Uhrzeit und Benutzer festgehalten, ebenso bei der Abmeldung. Der Filter „Newsletter“ zeigt alle Kunden mit Einwilligung, „Newsletter-Liste (CSV)“ lädt ihre E-Mail-Adressen herunter."
+            "Newsletter: Im Kunden den Schalter „Newsletter“ einschalten und wählen, wie die Einwilligung erteilt wurde. Beim Speichern werden Datum, Uhrzeit und Benutzer festgehalten, ebenso bei der Abmeldung. Der Filter „Newsletter“ zeigt alle Kunden mit Einwilligung, „Newsletter-Liste (CSV)“ lädt ihre E-Mail-Adressen herunter.",
+            "Ist Brevo angebunden (Kapitel Newsletter über Brevo), zeigt die Kundenakte die Zeile „Brevo“ mit dem Stand des Abgleichs. Abmeldungen über den Link im Newsletter erscheinen im Newsletter-Verlauf mit dem Benutzer „Brevo“."
           ],
           "tipp": "Auf dem Handy erscheinen Tabellen als Karten, damit nichts abgeschnitten wird."
         },
@@ -318,7 +375,7 @@ window.ZYKOL_ANLEITUNG = {
             "Wird es mehr als freigegeben (Standard: ab 15 %), muss der Kunde erneut zustimmen: „Kunde genehmigt Abweichung“.",
             "Übergabe: „Übergabeprotokoll drucken“ und „Zur Abrechnung an Kasse übergeben“. Der Verkauf bekommt die Aufgabe „Werkstatt abrechnen“ auf dem Dashboard und kassiert in der Kasse. Danach Bon oder Rechnung wählen; bei Zahlart Rechnung ist die Rechnung Pflicht, „Rechnung zum Bon“ erzeugt nachträglich eine Rechnung ohne neue Buchung."
           ],
-          "tipp": "Für Fremdprodukte druckt „QR-Etikett drucken“ ein Etikett nur mit QR-Code und Shopname. Der Scan öffnet die Produktakte. Stundensatz, Freigabegrenze und Arbeitsschritt-Katalog stehen unter Einstellungen → Lagerorte & Standorte."
+          "tipp": "Für Fremdprodukte druckt „QR-Etikett drucken“ ein Etikett nur mit QR-Code und Shopname. Der Scan öffnet die Produktakte. Stundensatz, Freigabegrenze und Arbeitsschritt-Katalog stehen unter Einstellungen → Werkstatt."
         },
         "versand": {
           "titel": "Versand",
@@ -326,14 +383,16 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "In der Navigation „Versand“ öffnen. Die Kacheln Zu packen, Versandbereit, Heute übergeben und Retouren offen führen direkt zum passenden Reiter.",
             "Reiter „Aufträge“: Versandaufträge aus Kasse, Webshop und Bestellungen. Mit „Versandauftrag anlegen“ einen neuen Auftrag erfassen. Aus einem angenommenen Angebot entsteht ein Versandauftrag direkt am Angebot (Kapitel Angebote).",
-            "Packstation (Schalter unter Einstellungen › Versand): An – im Menü „Packstation“ Ware entnehmen („Alles entnommen“), Artikel scannen, Verpackung wählen, „Paket fertig“ und gleich dort „Etikett erstellen und drucken“; „Etikett drucken“ öffnet es erneut. Aus – kein eigener Packschritt: im Versandauftrag Verpackung wählen und „Gepackt – Etikett erstellen und drucken“ antippen; die Pickliste steht dann unter „Aufträge“.",
+            "Packstation (Schalter unter Einstellungen › Versand): An – im Menü „Packstation“ Ware entnehmen („Alles entnommen“), Artikel scannen (auch per EAN), Verpackung wählen, „Paket fertig“ und gleich dort „Etikett erstellen und drucken“; danach stehen Sendungsnummer und „Etikett drucken“ an der Packstation. Aus – kein eigener Packschritt: im Versandauftrag Verpackung wählen und „Gepackt – Etikett erstellen und drucken“ antippen; die Pickliste steht dann unter „Aufträge“.",
             "Reiter „Etiketten & Tracking“: „Etikett erstellen“, mit „Etikett-Vorschau“ prüfen und „Etikett drucken“. Am Ende „Tagesabschluss und übergeben“; „Sendungsstatus abrufen“ zeigt den Stand der Sendungen.",
             "Reiter „Retouren“: „Retoure anlegen“ oder „Retoure mit Etikett anlegen“. Beim Eintreffen „Eingang buchen“ und die Ware als „Einwandfrei“ (zurück ins Lager) oder „Beschädigt“ einstufen.",
             "Reiter „Dienstleister“: Zugänge zu DHL, UPS und DPD eintragen und „Verbindung testen“.",
             "Kommissionieren: Mit „Ich übernehme“ ordnen Sie sich einen Auftrag zu; der Filter „Mir zugewiesen“ zeigt nur Ihre. „Pickliste drucken / PDF“ druckt alle offenen Positionen nach Lagerplatz. Ein Auftrag aus einer Bestellung führt per Link zurück zur Bestellung.",
-            "Boote liefern wir selbst aus: „Selbst ausliefern“ wählt die eigene Auslieferung (Bootsverpackung), nach der Übergabe „Als ausgeliefert markieren“. Eine Spedition gibt es nicht."
+            "Boote liefern wir selbst aus: „Selbst ausliefern“ wählt die eigene Auslieferung (Bootsverpackung), nach der Übergabe „Als ausgeliefert markieren“. Eine Spedition gibt es nicht.",
+            "Lieferziel: Neben der Hausanschrift sind „DHL Postfiliale“ und, wenn unter Einstellungen › Versand „Lieferung an DHL-Packstation“ eingeschaltet ist, „DHL Packstation“ mit Packstation-Nummer und DHL-Postnummer wählbar. Lehnt DHL die Postnummer ab, muss im Auftrag die echte Postnummer des Empfängers stehen.",
+            "Jede Versandart zeigt im Auftrag unseren Preis und darunter in Grün den Kundenpreis (Einstellungen › Versand)."
           ],
-          "tipp": "Die Etiketten sind Nachbildungen der Dienstleister-Vorlagen mit dem Aufdruck MUSTER. UPS und DPD sind im Prototyp simuliert. DHL lässt sich unter Einstellungen → Versand mit der echten DHL-Sandbox testen."
+          "tipp": "UPS, DPD und Retourenetiketten sind Nachbildungen der Dienstleister-Vorlagen mit dem Aufdruck MUSTER. DHL-Etiketten und die Etikett-Vorschau kommen immer als Original-PDF aus der DHL-Sandbox (nicht versandfähig)."
         },
         "versandanbieter": {
           "titel": "Versanddienstleister anbinden",
@@ -341,19 +400,21 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "„Einstellungen“ öffnen und ganz vorne den Reiter oder die Kachel „Versand“ wählen.",
             "Je Dienstleister mit „Aktiv“ oder „Inaktiv“ festlegen, ob er im Versand zur Auswahl steht. Neu eingerichtet ist nur DHL aktiv, UPS und DPD sind aus.",
-            "DHL: unter „Anbindung“ „Simuliert“ (Muster-Etiketten) oder „DHL-Sandbox (echt)“ wählen. Die Sandbox spricht über den Server mit der DHL Developer API, die Zugangsdaten liegen nur auf dem Server.",
+            "DHL läuft immer über die echte DHL-Developer-Sandbox. Die Kasse spricht über den Server mit der DHL-API, die Zugangsdaten liegen nur auf dem Server. Ist die Sandbox nicht erreichbar, erscheint eine Meldung statt eines Ersatzetiketts.",
             "„Verbindung testen“ antippen. Grün heißt: Zugang geprüft. Eine rote Meldung nennt, was fehlt oder was DHL zurückmeldet.",
             "Versandarten je Dienstleister an- oder abwählen und die Uhrzeit der täglichen Abholung eintragen.",
-            "Im Versand unter „Etiketten & Tracking“ „Etikett erstellen“: Mit „DHL-Sandbox (echt)“ kommt das Etikett als PDF von DHL, mit dem Aufdruck der Sandbox, nicht versandfähig.",
-            "DHL Kleinpaket: Im Versand die Verpackung „Kleinpaket-Karton“ (35 × 25 × 8 cm) oder „Versandtasche“ wählen. Erlaubt sind bis 35,3 × 25 × 8 cm und 1 kg. Das Etikettformat 100 × 70 mm gibt es nur für Kleinpaket."
+            "Im Versand unter „Etiketten & Tracking“ „Etikett erstellen“: Das Etikett kommt als PDF von DHL, mit dem Aufdruck der Sandbox, nicht versandfähig. Auch die „Etikett-Vorschau“ ist das Original von DHL (die Probesendung wird gleich wieder storniert).",
+            "DHL Kleinpaket: Im Versand die Verpackung „Kleinpaket-Karton“ (35 × 25 × 8 cm) oder „Versandtasche“ wählen. Erlaubt sind bis 35,3 × 25 × 8 cm und 1 kg. Das Etikettformat 100 × 70 mm gibt es nur für Kleinpaket.",
+            "Versandpreise: Jede aktive Versandart hat die Felder „Uns kostet (€ netto)“ und „Kunde zahlt (€ brutto)“, darunter steht Aufschlag oder Zuschuss. Der Kundenpreis erscheint im Versandauftrag, als freie Position „Versand“ in der Kasse und als Versandkosten im Bestellbeleg.",
+            "Schalter „Packstation“: An zeigt den eigenen Menüpunkt Packstation, Aus lässt direkt im Versandauftrag packen. Schalter „Lieferung an DHL-Packstation“ (Standard aus) erlaubt DHL-Packstationen als Lieferziel."
           ],
           "tipp": "Unter „Etikettformat (Original von DHL)“ wählen Sie das DHL-Format, voreingestellt ist der DHL-Aufkleber A5 (910-300-700), alternativ z. B. A4 oder Thermo 103 × 199 mm; das PDF kommt unverändert von DHL. Mit „Testetikett erstellen“ legt die Kasse in der DHL-Sandbox eine Probesendung mit Testadressen im gewählten Format an, storniert sie sofort wieder und öffnet das PDF über „Testetikett öffnen (PDF)“. Live-Versand ist im Prototyp gesperrt. Dieselben Angaben stehen auch im Versand unter „Dienstleister“."
         },
         "artikel": {
           "titel": "Artikel, Bestand und Lieferanten",
-          "intro": "Unter „Warenwirtschaft“ liegen Artikel & Bestand, Lieferanten und Verkaufte Boote. Ein Tipp auf „Warenwirtschaft“ zeigt alle Bereiche als Kacheln.",
+          "intro": "Unter „Warenwirtschaft“ liegen Artikel & Bestand, Lieferanten und Verkaufte Artikel. Ein Tipp auf „Warenwirtschaft“ zeigt alle Bereiche als Kacheln.",
           "schritte": [
-            "„Artikel & Bestand“, Reiter Artikel: Artikel suchen, nach Rubrik, Hersteller oder Lagerort filtern. Mit „Neuer Artikel“ anlegen (Admin, Filialleitung, Einkauf): Hersteller, Preise, Steuersatz, Varianten und Standardplatz.",
+            "„Artikel & Bestand“, Reiter Artikel: Artikel suchen (auch per EAN), nach Rubrik, Hersteller oder Lagerort filtern. Mit „Neuer Artikel“ anlegen (Admin, Filialleitung, Einkauf): Hersteller, Preise, Steuersatz, EAN / GTIN, Varianten und Standardplatz. Selbst angelegte Lieferanten stehen hier mit ihrem Einkaufsrabatt zur Wahl.",
             "Der Bestand ändert sich nur durch Verkauf, Wareneingang oder eine Buchung mit Grund. Plus- und Minus-Knöpfe gibt es bewusst nicht.",
             "„Buchen“: Schwund, Defekt oder Sonstiges mit Grund (Pflicht) buchen. Das dürfen Admin, Filialleitung und Teamleitung.",
             "„Wareneingang buchen“: immer zu einer offenen Lieferantenbestellung, auch als Teillieferung und auf mehrere Lagerorte verteilt. Das darf zusätzlich der Einkauf.",
@@ -361,9 +422,11 @@ window.ZYKOL_ANLEITUNG = {
             "„Lieferanten“: Stammdaten, Ansprechpartner, Konditionen, Lieferzeit und offene Bestellungen je Hersteller. „Lieferant hinzufügen“ legt einen neuen an.",
             "Varianten: Im Artikeldetail unter „Varianten“ eine weitere Farbe oder Größe hinzufügen. Jede Variante hat eigenen Bestand und Lagerplatz. Unter „Zusatzbedarf“ legen Sie passendes Zubehör fest, das die Kasse vorschlägt; „Nachbestellen beim Lieferanten“ legt eine Lieferantenbestellung an.",
             "Im Bestand öffnet „Bestellvorschlag“ alle Artikel unter Mindestbestand. „Umlagerung“ legt einen Umlagerungsauftrag an (Angelegt → Unterwegs → Eingelagert), z. B. zwischen Filialen.",
-            "Lieferanten: mehrere Ansprechpartner je Lieferant, die Bestellungen des Lieferanten und eine durchsuchbare Produktliste nach Warengruppen."
+            "Lieferanten: mehrere Ansprechpartner je Lieferant, die Bestellungen des Lieferanten und eine durchsuchbare Produktliste nach Warengruppen.",
+            "EAN / GTIN: In der Artikelkarte unter der Artikelnummer die EAN eintragen, ändern oder entfernen („Übernehmen“ oder Enter, Recht „Artikel & Bestände pflegen“). Erlaubt sind 8, 12, 13 oder 14 Ziffern mit richtiger Prüfziffer, jede EAN nur einmal. Kasse, Inventur, Packstation, Angebote, Werkstatt und Einkauf finden Artikel über die EAN.",
+            "Optionen und Varianten: Unter „Rubriken verwalten“ pflegen Sie die Optionen zentral (z. B. Farbe, Größe, Paddellänge, Schafthärte), jeweils mit Name und Werten. Über „Auswahl“ an der Rubrik ordnen Sie ihr Optionen zu, mit „+ Weitere Option“ beliebig viele. Am Artikel entstehen die Varianten als Kombinationen, z. B. Länge × Schafthärte, jede mit eigenem Bestand und Lagerplatz."
           ],
-          "tipp": "Die Lagerorte richten Admin und Filialleitung unter Einstellungen → Lagerorte & Standorte ein. Orte lassen sich nur deaktivieren, nicht löschen, damit die Historie erhalten bleibt."
+          "tipp": "Die Lagerorte richten Admin und Filialleitung unter Einstellungen → Lagerorte & Standorte ein. Orte lassen sich nur deaktivieren, nicht löschen, damit die Historie erhalten bleibt. Die Zuordnung der Optionen wird im Prototyp nur im Browser gespeichert."
         },
         "inventur": {
           "titel": "Inventur & Import",
@@ -386,9 +449,10 @@ window.ZYKOL_ANLEITUNG = {
             "Die Paddel-ID entsteht beim Abschluss mit Rechnung aus Datum und Nummer (z. B. ZKP-261011-416-01) und steht auf der Rechnung.",
             "Enthält ein Abschluss, eine Rechnung oder ein angenommenes Angebot ein Paddel, erscheint „QR-Etiketten drucken“.",
             "Wird ein Boot verkauft, zeigt der Bezahldialog seine Seriennummer mit „QR-Etiketten drucken“. Hat das Boot im Warenkorb noch keine Seriennummer, wird die nächste freie genommen.",
-            "Unter „Verkaufte Boote“ steht jede Bootsakte mit Seriennummer, Garantie und Servicehistorie. Von dort ist jederzeit ein Nachdruck des Etiketts möglich."
+            "Unter „Verkaufte Artikel“ steht jede Bootsakte mit Seriennummer, Garantie und Servicehistorie. Von dort ist jederzeit ein Nachdruck des Etiketts möglich.",
+            "Gedruckt wird auf dem QR-Etikettendrucker Zebra ZD411t (Kasse und Lager) im einheitlichen Format 51 × 25 mm, wasserfest. Die PDF-Vorschau zeigt das Etikett in diesem Format."
           ],
-          "tipp": "Jeder Druck wird protokolliert, auch Nachdrucke."
+          "tipp": "Jeder Druck wird protokolliert, auch Nachdrucke. Im Prototyp läuft der Druck über den Druckdialog bzw. die PDF-Vorschau, nicht direkt an den Zebra."
         },
         "ausschreibungen": {
           "titel": "Ausschreibungen",
@@ -407,11 +471,12 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Rechnungen an Firmen, Vereine, Schulen und öffentliche Auftraggeber entstehen als elektronische Rechnung nach EN 16931.",
           "schritte": [
             "Für Firmen, Vereine, Verbände und Schulen entsteht eine ZUGFeRD-Rechnung: ein PDF mit eingebetteter XML-Datei.",
-            "Für Kunden vom Typ „Öffentliche Hand“ entsteht eine XRechnung. Dafür muss in der Kundenakte die Leitweg-ID eingetragen sein.",
+            "Für Kunden vom Typ „Öffentliche Hand“ entsteht eine XRechnung. Dafür muss in der Kundenakte die Leitweg-ID eingetragen sein. Das Format lässt sich am Kunden fest einstellen (Automatisch, ZUGFeRD, XRechnung, PDF/A) und beim Kauf auf Rechnung in der Kasse ändern.",
             "In der Rechnungsliste zeigt ein Haken, ob die E-Rechnung gültig ist.",
-            "Unter Einstellungen → E-Rechnung sehen Admins das ZUGFeRD-Profil, die XRechnung-Syntax, die Pflichtangaben des Verkäufers (aus Einstellungen → Firma & Kasse) und die Übermittlung."
+            "Unter Einstellungen → E-Rechnung sehen Admins das ZUGFeRD-Profil, die XRechnung-Syntax, die Pflichtangaben des Verkäufers (aus Einstellungen → Firma & Kasse) und die Übermittlung.",
+            "Alle PDFs der Kasse enthalten echten Text und sind als PDF/A-3b aufgebaut. ZUGFeRD-Rechnungen tragen die factur-x.xml, XRechnung-Rechnungen die xrechnung.xml im PDF – auch beim normalen Rechnungsdruck."
           ],
-          "tipp": "Die Prüfung (KoSIT) und der Versand über Peppol sind im Prototyp simuliert. Das ZUGFeRD-PDF ist noch nicht PDF/A-3-konform."
+          "tipp": "Die Prüfung (KoSIT) und der Versand über Peppol sind im Prototyp simuliert. Eine Prüfung der PDF/A-3-Dateien mit einem Validator steht noch aus."
         },
         "kalender": {
           "titel": "Kalender",
@@ -422,7 +487,7 @@ window.ZYKOL_ANLEITUNG = {
             "Mit „Bearbeiten“ einen Termin ändern oder löschen, mit „+ Termin an diesem Tag“ einen neuen anlegen. Auslaufende Angebote ändern Sie im Angebot.",
             "Sonntage und Feiertage sind grau und tragen „Laden geschlossen“. Dort sind nur Regatten möglich. Regatten kommen mit ihren echten Daten aus Kai Kalender und werden nie verschoben.",
             "Genehmigter Urlaub und Ausschreibungsfristen erscheinen automatisch.",
-            "Reiter „Schichtplan“: zeigt, wer wann arbeitet. Er ist nur zur Ansicht; geplant wird unter Einstellungen → Benutzer & Rollen."
+            "Reiter „Schichtplan“: zeigt, wer wann arbeitet. Er ist nur zur Ansicht; geplant wird unter Einstellungen → Schichtplanung."
           ],
           "tipp": "Den Kalender der mobilen Kasse sehen Sie, wenn Sie in der Fußleiste die Kasse wechseln. Den Ort für das Wetter legen Admins unter Einstellungen → Lagerorte & Standorte fest. Je Kasse lässt sich ein eigener Wetter-Standort festlegen, per Ortssuche (Name oder PLZ) oder Koordinaten; ohne Auswahl gilt der Standard-Ort. Das Dashboard zeigt das Wetter als Kachel mit Ortsnamen. Ohne Internet erscheint nur ein kurzer Hinweis."
         },
@@ -448,22 +513,62 @@ window.ZYKOL_ANLEITUNG = {
             "Eine Zeile öffnen, um Positionen, TSE-Daten und den digitalen Beleg zu sehen.",
             "Unter „Angehängte Dokumente“ stehen Bon und Rechnung des Vorgangs. „Ansehen“ zeigt das Dokument, „Drucken“ druckt es erneut.",
             "Storno oder Retoure aus dem Belegdetail starten (Recht „Storno / Retoure“).",
-            "„Stornieren“ im Belegdetail setzt den Beleg auf „Storniert“, bucht den Bestand zurück und nimmt den Betrag aus dem Kassenabschluss. Den Status (z. B. Bezahlt, Offen) ändern Admin und Filialleitung."
+            "„Stornieren“ im Belegdetail erzeugt einen eigenen Gegenbeleg mit neuer Nummer und Minusbeträgen; das Original bleibt unverändert und steht als „Storniert“ im Journal. Bei einer Rechnung druckt die Kasse eine Stornorechnung („Storno zu Rechnung R-…“, ohne Zahlungsziel und GiroCode). Der Bestand wird zurückgebucht, der Betrag zählt nicht zum Umsatz. Den Status (z. B. Bezahlt, Offen) ändern Admin und Filialleitung."
           ],
-          "tipp": "Jede Kasse hat ein eigenes Journal. Den Tagesabschluss machen Sie im Kassenabschluss."
+          "tipp": "Jede Kasse hat ein eigenes Journal. Den Tagesabschluss machen Sie im Kassenabschluss. Ist unter Einstellungen › TSE „Kasse ohne TSE sperren“ an, sind bei TSE-Ausfall weder Verkauf noch Storno möglich."
+        },
+        "fibu": {
+          "titel": "FIBU (Finanzbuchhaltung)",
+          "intro": "Die Menügruppe „FIBU“ bündelt, was die Buchhaltung braucht: Liquidität, Offene Posten und Rückstellungen.",
+          "schritte": [
+            "In der Navigation „FIBU“ antippen. Die Übersicht zeigt eine Kachel je Bereich mit kurzer Beschreibung; „Öffnen“ springt hinein.",
+            "Die Unterpunkte stehen auch direkt im Menü unter „FIBU“: „Liquidität“, „Offene Posten“ und „Rückstellungen“.",
+            "Sie sehen nur die Unterpunkte, für die Sie Recht und Modul haben: „Offene Posten“ mit „Journal & Transaktionen einsehen“, „Liquidität“ und „Rückstellungen“ mit „Liquidität einsehen“. Fehlt alles, verschwindet FIBU aus dem Menü."
+          ],
+          "tipp": "Seit v13.13 ist die Liquidität kein Reiter im Dashboard mehr und die OP-Liste kein eigener Menüpunkt. Kassenabschluss, DSFinV-K-Export und Transaktionen bleiben an ihrem bisherigen Platz."
+        },
+        "liquiditaet": {
+          "titel": "Liquidität",
+          "intro": "Wie viel Geld ist heute da, wie viel davon ist frei verfügbar, was kommt herein, was geht hinaus – mit Prognose für 30, 60 oder 90 Tage.",
+          "schritte": [
+            "Unter „FIBU“ „Liquidität“ öffnen. Oben „30 Tage“, „60 Tage“ oder „90 Tage“ wählen.",
+            "Die Kennzahlen zeigen liquide Mittel heute (Bank, Rücklagenkonto und Bargeld der Kasse), „Frei verfügbar heute“ (nach Rückstellungen), Zuflüsse, Abflüsse, den Stand am Ende des Zeitraums und den „Tiefsten Wert frei verfügbar“. Fällt der frei verfügbare Betrag unter die Reserve, erscheint eine rote Warnung mit Datum.",
+            "„Verlauf je Woche“ zeigt Zu- und Abflüsse als Balken, den Kontostand als Linie, „Frei verfügbar“ als blaue Linie und die Reserve gestrichelt. Auf dem Handy seitlich wischen.",
+            "„Fälligkeiten“ ordnet alle Beträge nach überfällig, bis 7 Tage, 8–30, 31–60 und 61–90 Tage – je Quelle: Kundenrechnungen, Kundenbestellungen, erwarteter Ladenumsatz, Eingangsrechnungen, Bestellobligo, regelmäßige Zahlungen und Rückstellungen (eingeplante Zahlungen). Darunter stehen „Stand am Spaltenende“, „Gebunden in Rückstellungen“ und „Frei verfügbar“.",
+            "Die Karte „Rückstellungen & Rücklagen“ nennt Summe, heute gebundenen und frei verfügbaren Betrag. „Alle Rückstellungen ansehen“ öffnet FIBU › Rückstellungen (eigenes Kapitel).",
+            "„Erwartete Zahlungen“: Liste mit Suche und den Filtern Zuflüsse, Abflüsse, Überfällig und Rückstellungen. „Öffnen“ springt in Offene Posten, Bestellung oder Lieferantenbestellung. „Planung als CSV“ lädt die Planung herunter.",
+            "„Annahmen“ (Recht „Liquiditätsplanung bearbeiten“): Kontostand Bank, Rücklagenkonto, Reserve, Ladenumsatz je Woche, überfällige Kundenzahlungen ein- oder ausrechnen und regelmäßige Zahlungen mit Betrag und Tag im Monat („Zahlung hinzufügen“). Ungültige Eingaben werden rot markiert. „Beispielwerte“ setzt Annahmen und Rückstellungen zurück."
+          ],
+          "tipp": "Frei verfügbar = Stand minus Geld, das in Rückstellungen gebunden ist. Überfällige Posten sind für heute eingeplant. Bestellobligo ist bestellte Ware ohne Eingangsrechnung, fällig nach Liefertermin und Zahlungsziel; die Lieferantenseite gibt es nur mit dem Modul Lager & Bestand. Im Prototyp sind Kontostand, Rücklagenkonto und regelmäßige Zahlungen Beispielwerte ohne Bankanbindung und nur im Browser gespeichert."
         },
         "opliste": {
           "titel": "Offene Posten (OP-Liste)",
-          "intro": "Alle offenen Rechnungen mit Fälligkeit, Tagen überfällig und Mahnstufe an einem Ort.",
+          "intro": "Alle offenen Rechnungen – von Kunden und von Lieferanten – mit Fälligkeit, Tagen überfällig und Mahnstufe, brutto und netto.",
           "schritte": [
-            "In der Navigation „OP-Liste“ öffnen. Oben stehen Summe offen, davon überfällig und die Zahl der Posten.",
-            "Nach Kunde oder Rechnungsnummer suchen oder nach Fälligkeit und Mahnstufe filtern. Jede Zeile zeigt Rechnungsdatum, Fälligkeit und Tage überfällig.",
-            "Ist das Geld eingegangen, die Zahlung erfassen. Der Posten verschwindet aus der Liste und die Rechnung gilt als bezahlt.",
+            "Unter „FIBU“ „Offene Posten“ öffnen. Reiter „Kundenrechnungen“: Oben stehen Summe offen (brutto, darunter netto), davon überfällig und die Zahl der Posten.",
+            "Nach Kunde oder Rechnungsnummer suchen oder filtern: Noch nicht fällig, Überfällig, Mahnung fällig, Mahnsperre. Jede Zeile zeigt Rechnungsdatum, Fälligkeit, Tage überfällig und den offenen Betrag brutto mit Netto darunter; die Summenzeile über der Liste richtet sich nach Filter und Suche.",
+            "Ist das Geld eingegangen, „Zahlung erfasst“ antippen. Der Posten verschwindet aus der Liste und die Rechnung gilt als bezahlt.",
             "Überfällige Posten mahnen: Die Mahnstufen folgen nacheinander (Zahlungserinnerung, 1. und 2. Mahnung, letzte Mahnung). Die Mahnung wird als A4-Schreiben gedruckt; die Fristen stammen aus den Dokumentvorlagen.",
+            "Mahnstufe von Hand: In jeder Zeile „Automatisch“, „Keine Mahnung“, „1. Mahnung“, „2. Mahnung“ oder „Letzte Mahnung“ wählen; die Stufe gilt bis zur nächsten gedruckten Mahnung. „Mahnsperre“ nimmt die Rechnung aus dem Mahnlauf. Jede Änderung wird mit Datum, Uhrzeit und Benutzer protokolliert (Recht „Transaktionsstatus ändern“).",
             "Mahnung per E-Mail: In der Zeile „Per E-Mail senden“ antippen. Die Adresse des Kunden ist vorbelegt, Betreff und Text lassen sich ändern, die Mahnung hängt als PDF an („Ansehen“ zeigt sie). Fehlt die Adresse, erscheint ein Hinweis und Sie tragen sie ein. „Senden“ vermerkt die Mahnung in der Liste (im Prototyp simuliert, es geht keine E-Mail raus).",
-            "„OP-Liste als CSV“ exportiert die Liste für die Buchhaltung."
+            "„OP-Liste als CSV“ exportiert die Liste für die Buchhaltung, mit den Spalten Netto, USt und Brutto.",
+            "Reiter „Eingangsrechnungen“: offene Rechnungen von Lieferanten mit Kennzahlen (Summe offen, davon überfällig, fällig in 7 Tagen), Filtern und Suche. „Rechnung ansehen“, „Zur Bestellung“ und „Zahlung erfasst“; „Eingangsrechnungen als CSV“ exportiert sie. Den Reiter sehen Benutzer mit dem Recht „Eingangsrechnungen in der OP-Liste sehen“."
           ],
-          "tipp": "In die OP-Liste kommen Verkäufe mit Zahlart Rechnung. Bestellbelege mit offener Restzahlung kassieren Sie unter „Bestellungen“."
+          "tipp": "In die OP-Liste kommen Verkäufe mit Zahlart Rechnung und erfasste Eingangsrechnungen. Netto wird je Steuersatz aus den Positionen gerechnet. Bestellbelege mit offener Restzahlung kassieren Sie unter „Bestellungen“. Der Reiter „Kundenrechnungen“ gehört zum Modul „Zahlungseingang & Mahnwesen“, der Reiter „Eingangsrechnungen“ zum Modul „Eingangsrechnungen“. Sind beide aus, gibt es keine Offenen Posten."
+        },
+        "rueckstellungen": {
+          "titel": "Rückstellungen und Rücklagen",
+          "intro": "Geld für eine bekannte spätere Zahlung – z. B. Steuern, Urlaub & Überstunden, Gewährleistung, Jahresabschluss oder eine große Lieferantenbestellung. Es zählt zum Kontostand, ist aber nicht frei verfügbar.",
+          "schritte": [
+            "Unter „FIBU“ „Rückstellungen“ öffnen. Oben stehen Summe offen, Gebunden heute (mit „frei verfügbar heute“), Fällig in 90 Tagen, Aufbau je Monat und Rücklagenkonto. „Zur Liquidität“ wechselt in die Planung, „Liste als CSV“ lädt die Liste herunter.",
+            "„Nach Art“ zeigt je Art (Steuern, Urlaub & Überstunden, Gewährleistung, Jahresabschluss & Beratung, Wareneinkauf, Sonstiges) die Summe und den heute gebundenen Teil.",
+            "„Alle Rückstellungen“: nach Alle, Offen, Fällig in 90 Tagen, Ohne Fälligkeit, Aus Bestellungen und Aufgelöst filtern oder nach Bezeichnung, Art oder Bestellnummer suchen. Jede Zeile zeigt Art, Herkunft („manuell“ oder „aus Bestellung“), Status, Fälligkeit, Betrag und den heute gebundenen Teil. Bei Rücklagen aus Bestellungen führt „Bestellung öffnen“ zur Lieferantenbestellung.",
+            "Anlegen (Recht „Liquiditätsplanung bearbeiten“): Unter „Rückstellungen bearbeiten“ „Rücklage manuell anlegen“ antippen. Die neue Rücklage ist sofort voll gebunden, fällig am Ende des nächsten Monats, die Zahlung ist eingeplant. Bezeichnung, Art, „Betrag (€)“ und „Fällig am“ (TT.MM.JJJJ) eintragen; „×“ entfernt eine Rückstellung.",
+            "Aufbau: „Sofort voll binden“ bindet den ganzen Betrag ab heute, „Monatlich ansparen“ baut ihn von „Schon angespart (€)“ bis zur Fälligkeit gleichmäßig auf. Bei Fälligkeit: „Zahlung einplanen“ bucht den Betrag am Fälligkeitstag als Abfluss in der Liquidität, danach ist er nicht mehr gebunden; „Nur binden“ hält ihn ohne Zahlung gebunden. Unter jeder Rückstellung steht, was heute gebunden ist, und ein Hinweis bei ungültigem Datum oder negativem Betrag.",
+            "Rücklage für eine große Bestellung: „Bestellungen“ öffnen, Reiter „Lieferantenbestellungen“, Bestellung aufklappen. Der Kasten „Rücklage für diese Bestellung“ nennt, was noch zu zahlen ist (Bestellobligo plus offene Eingangsrechnungen) und wann. „Rücklage bilden“ legt eine Rücklage der Art Wareneinkauf an, „Unter Rückstellungen ansehen“ öffnet die Liste gefiltert auf die Bestellung. Die Fälligkeit folgt Liefertermin und Eingangsrechnungen; ist die Bestellung bezahlt oder storniert, wird die Rücklage aufgelöst.",
+            "Rücklagenkonto: Der Vorschlag nennt, wie viel vom Bankkonto auf das Rücklagenkonto umzubuchen ist (beim Ansparen mit monatlichem Dauerauftrag) oder wie viel zurück, wenn dort mehr liegt. Vorgeschlagen wird höchstens, was auf dem Bankkonto liegt; fehlt etwas, steht „es fehlen noch …“ dabei. „Umbuchung vermerken“ bzw. „Rückbuchung vermerken“ und dann „Vermerken“ übernimmt den Betrag in die Annahmen."
+          ],
+          "tipp": "Sehen mit „Liquidität einsehen“, ändern mit „Liquiditätsplanung bearbeiten“; gehört zum Modul Liquidität. Liquiditätssicht, keine Buchung nach HGB – Beträge mit dem Steuerberater abstimmen. Rücklage aus Bestellung: brutto bei deutschen Lieferanten, ohne deutsche USt bei EU-Lieferanten, ohne Einfuhrumsatzsteuer bei Lieferanten außerhalb der EU. Im Prototyp sind die vier eingetragenen Rückstellungen Beispielwerte, die Umbuchung ist simuliert (keine echte Überweisung) und alles wird nur im Browser gespeichert."
         },
         "berichte": {
           "titel": "Berichte und Umsatz",
@@ -480,18 +585,56 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Einstellungen und Rechte",
           "intro": "Geräte, Benutzer, Shop-Daten und Schnittstellen verwalten. Die Bedienungsanleitung sehen alle Benutzer, alle anderen Bereiche nur mit Recht.",
           "schritte": [
-            "Drucker, Barcode-Scanner, TSE & Kassensicherung, ERP-Anbindung sowie Webshops & API einrichten. Verbindungen sind im Prototyp simuliert.",
+            "Drucker, Barcode-Scanner, TSE & Kassensicherung, ERP-Anbindung sowie Webshops & API einrichten. Unter Drucker steht als QR-Etikettendrucker der Zebra ZD411t (51 × 25 mm), unter Barcode-Scanner zeigt „Letzte Scans“ die EAN-Scans der Sitzung. Verbindungen sind im Prototyp simuliert.",
             "Benutzer & Rollen: Benutzer anlegen, Kassen zuordnen, PINs vergeben und Rechte in der Matrix setzen. Rollen: Admin, Filialleitung, Teamleitung, Verkauf, Aushilfe, Einkauf und Werkstatt (Technik).",
-            "Firma & Kasse: Firmendaten, Logo, Akzentfarbe, Öffnungszeiten, Nummernkreise und Texte für alle Belege. Dokumentvorlagen: Belege, Rechnungen und Etiketten prüfen.",
-            "Lagerorte & Standorte: Lagerorte in bis zu vier Ebenen, Werkstatt (Stundensatz, Freigabegrenze, Arbeitsschritte), Standorte & Feiertage, „Kanu-News im Dashboard“ (n8n-Adresse, Verbindung testen) und „Wetter im Kalender“ (Ort, An/Aus).",
-            "Versand: DHL, UPS und DPD mit Zugangsdaten anbinden, Sandbox oder Live wählen und die Verbindung testen. Dieselben Angaben stehen im Versand unter „Dienstleister“.",
+            "Firma & Kasse: Firmendaten, Logo, Akzentfarbe, Nummernkreise und Texte für alle Belege. Öffnungszeiten je Wochentag (z. B. „9–18 Uhr“, mit Mittagspause „9–13, 14–18 Uhr“ oder „geschlossen“) und „Sondertage“ mit einer Zeile je Tag, z. B. „24.12. 9–12 Uhr“ (ohne Jahr: jedes Jahr) oder „31.12.2026 geschlossen“. Bestellbeleg und Abholschein nennen Öffnungszeiten und die Sondertage der nächsten 30 Tage. Dokumentvorlagen: Belege, Rechnungen, Mahnung und Etiketten prüfen.",
+            "Lagerorte & Standorte: Lagerorte in bis zu vier Ebenen, Standorte & Feiertage, „Kanu-News im Dashboard“ (n8n-Adresse, Verbindung testen) und „Wetter im Kalender“ (Ort, An/Aus).",
+            "Versand: DHL, UPS und DPD anbinden und die Verbindung testen, Versandpreise je Versandart („Uns kostet“, „Kunde zahlt“) sowie die Schalter „Packstation“ und „Lieferung an DHL-Packstation“ (Kapitel Versanddienstleister anbinden).",
             "Zahlungsarten: Karte, Bar, PayPal, Rechnung, Gutschein und Vorkasse ein- und ausschalten, sortieren und die Anbindung testen. E-Rechnung: ZUGFeRD-Profil, XRechnung-Syntax und Übermittlung.",
             "Admin (nur root): Systemsprache und Sprache je Benutzer, Systemprotokoll, Datenbank & Backup.",
-            "Module (nur root): Bereiche wie Lager & Bestand, Personal & Urlaub, Arbeitszeiterfassung, Werkstatt, Ausschreibungen, Kassenabschluss, ERP-Anbindung, Kanu-News sowie Boote & Paddel und Regatten mit „An“ oder „Aus“ schalten, oder mit „Alle an“ und „Alle aus“ auf einmal. Ausgeschaltete Module verschwinden aus Menü, Dashboard, Kalender und Rechte-Tabelle, die Daten bleiben erhalten. Kasse, Kunden, Artikel, Belege, Versand, E-Rechnung, Angebote und Kalender sind immer an. Ohne Lager & Bestand buchen Verkauf und Werkstatt keinen Bestand, ohne Personal & Urlaub gibt es keinen Urlaub. Großhandel ist in Vorbereitung und braucht Lager & Bestand.",
+            "Module (nur root): Bereiche mit „An“ oder „Aus“ schalten, oder mit „Alle an“ und „Alle aus“ auf einmal: Kasse, Lager & Bestand, Personal & Urlaub, Arbeitszeiterfassung, Kanu-News, Ausschreibungen, Werkstatt, Packstation, Kassenabschluss, E-Rechnung, Zahlungseingang & Mahnwesen, Eingangsrechnungen, Liquidität, Newsletter (Brevo), ERP-Anbindung sowie Boote & Paddel und Regatten. Ausgeschaltete Module verschwinden aus Menü, Dashboard, Kalender und Rechte-Tabelle, die Daten bleiben erhalten. Immer an (Kern) sind Kunden, Artikel, Belege mit Ausgangsrechnungen, Dashboard, Versand, Kundenbestellungen & Angebote und Kalender.",
+            "Was beim Ausschalten passiert: Kasse aus – kein Menüpunkt Kasse, kein Warenkorb in der Fußleiste, Start auf dem Dashboard; der Kassenabschluss ist dann ebenfalls aus. E-Rechnung aus – Rechnungen nur als PDF, am Kunden keine Felder Rechnungsformat und Leitweg-ID. Zahlungseingang & Mahnwesen aus – kein Reiter „Kundenrechnungen“ in den Offenen Posten. Liquidität aus – keine Liquidität und keine Rückstellungen unter FIBU. Eingangsrechnungen und Großhandel (in Vorbereitung) brauchen Lager & Bestand; ohne Lager & Bestand buchen Verkauf und Werkstatt keinen Bestand, ohne Personal & Urlaub gibt es keinen Urlaub.",
             "Die Reihenfolge des Menüs ändern Sie unten in der Seitenleiste mit „Menü sortieren“; „Standard wiederherstellen“ setzt sie zurück. Das Dashboard bleibt immer oben.",
-            "Werkstatt: Stundensatz und Werkstattleistungen stehen im eigenen Reiter „Werkstatt“. Schichtplanung, Geräte & Kassenbindung, Filialen und Anlagevermögen haben eigene Reiter (eigene Kapitel)."
+            "Werkstatt: Stundensatz und Werkstattleistungen stehen im eigenen Reiter „Werkstatt“. TSE & Kassensicherung, Newsletter (Brevo), Schriften, Schichtplanung, Geräte & Kassenbindung, Filialen und Anlagevermögen haben eigene Reiter (eigene Kapitel).",
+            "Neue Rechte unter Benutzer & Rollen: „Eingangsrechnungen erfassen“ (Admin, Filialleitung, Einkauf), „Eingangsrechnungen in der OP-Liste sehen“ und „Eingangsrechnungen bezahlen“, „Liquidität einsehen“ und „Liquiditätsplanung bearbeiten“ (jeweils Admin, Filialleitung)."
           ],
           "tipp": "Die Rolle Werkstatt (Technik) hat ein festes Menü (Dashboard, Werkstatt, Kalender, Zeiterfassung) und darf nicht kassieren."
+        },
+        "tse": {
+          "titel": "TSE & Kassensicherung",
+          "intro": "Die Technische Sicherheitseinrichtung (TSE) signiert jeden Vorgang. Hier sehen Sie ihren Zustand und erzeugen den DSFinV-K-Export für die Kassenprüfung.",
+          "schritte": [
+            "Einstellungen → „TSE & Kassensicherung“ öffnen. Oben stehen TSE-Typ (z. B. Cloud-TSE fiskaly), Seriennummer, Zertifikat, Kassen-ID, Signaturzähler und Status. „Selbsttest starten“ prüft die TSE.",
+            "Unter „Pflichtfunktionen“ stehen Belegausgabepflicht, QR-Code auf dem Beleg, Offline-Signaturen, täglicher DSFinV-K-Export und „Kasse ohne TSE sperren“.",
+            "„DSFinV-K exportieren (ZIP)“ lädt den Export herunter (20 Tabellen und index.xml). „Exportprotokoll“ zeigt die Kennzahlen des erzeugten Exports. Für einen Zeitraum gibt es „DSFinV-K (Zeitraum)“ unter Admin → Datenbank & Backup.",
+            "Zum Testen: „TSE-Ausfall simulieren“ erzeugt Belege ohne Signatur mit Ausfall-Hinweis. Ist zusätzlich „Kasse ohne TSE sperren“ an, sind weder Verkauf noch Storno möglich.",
+            "„TSE-Konfiguration speichern“ übernimmt die Änderungen."
+          ],
+          "tipp": "Im Prototyp ist die TSE eine Simulation von fiskaly SIGN DE. Signaturen und Werte sind nicht kryptografisch gültig, eine Meldung ans Finanzamt erfolgt nicht."
+        },
+        "newsletter": {
+          "titel": "Newsletter über Brevo",
+          "intro": "Die Kasse hält fest, wer wann in den Newsletter eingewilligt hat. Versand, Abmeldelink und Double-Opt-in laufen bei Brevo.",
+          "schritte": [
+            "Einstellungen → „Newsletter (Brevo)“ öffnen. Den API-Schlüssel eintragen (beginnt mit „xkeysib-“) und „Verbindung testen“ antippen. Für Vorführungen gibt es „Beispielschlüssel“.",
+            "Die „Liste in Brevo“ wählen sowie Absendername, Absender-E-Mail (in Brevo bestätigt) und die ID der Double-Opt-in-Vorlage eintragen.",
+            "Abgleich: Mit „Automatisch: An“ geht jede geänderte Einwilligung sofort an Brevo, sonst über „Jetzt abgleichen“. Kunden mit Einwilligung kommen auf die Liste, Abmeldungen aus der Kasse werden dort abgemeldet, Abmeldungen über den Newsletter-Link kommen in die Kundenakte zurück.",
+            "Die Kacheln zeigen Kunden mit Einwilligung, offene Änderungen und den letzten Abgleich, darunter steht ein Protokoll. „Feldzuordnung“ zeigt, welche Kundendaten an Brevo gehen – keine Umsätze, keine Belege.",
+            "Die Einwilligung selbst erfassen Sie am Kunden (Kapitel Kunden). Root kann das Modul „Newsletter (Brevo)“ unter Module ausschalten; die Einwilligungen bleiben dann in der Kundenakte."
+          ],
+          "tipp": "Im Prototyp geht nichts an Brevo und der API-Schlüssel wird nicht gespeichert. Beim ersten Abgleich meldet Brevo zur Vorführung eine Abmeldung. Im Betrieb liegt der Schlüssel nur auf dem Server."
+        },
+        "schriften": {
+          "titel": "Schriften",
+          "intro": "Eigene Schriften hochladen und festlegen, wo sie in der Kasse erscheinen.",
+          "schritte": [
+            "Einstellungen → „Schriften“ öffnen. „Schrift hochladen“ nimmt WOFF2, WOFF, TTF oder OTF bis 3 MB je Datei. Schnitte einer Familie (z. B. Regular und Bold) werden zusammengefasst; Name, Gewicht und Einbettungsrecht kommen aus der Datei.",
+            "Unter „Wo welche Schrift“ je Bereich eine Schrift wählen: Oberfläche, Überschriften, Artikelnummern, Preise und Summen, Statusanzeigen, Eingabefelder und Bons. Jede Zeile zeigt eine Vorschau.",
+            "Artikelnummern, Preise und Summen, Statusanzeigen und Eingabefelder gelten nur im Bereich Kasse (mit Warenkorb und Bezahlen); Vorgabe ist dort Libertad Mono. Alle anderen Bereiche nutzen Inter und Poppins.",
+            "„Vorgabe“ setzt einen Bereich zurück, „Alles auf Vorgabe“ alle.",
+            "Bons: Kassenbon, Z-Bon und Bon-PDF. Ins PDF wird nur eine TTF-Schrift eingebettet; bei WOFF, WOFF2 und OTF steht im PDF Inter. Rechnungen und andere A4-Dokumente behalten ihre Schrift."
+          ],
+          "tipp": "Laden Sie nur Schriften hoch, deren Lizenz die Einbettung erlaubt (Webfont-Lizenz); verbietet die Datei das Einbetten, erscheint ein Hinweis. Im Prototyp liegen Schriften und Zuordnung nur in diesem Browser."
         },
         "geraete": {
           "titel": "Geräte & Kassenbindung",
@@ -566,7 +709,9 @@ window.ZYKOL_ANLEITUNG = {
         "Versanddienstleister konfigurieren": "Configure carriers",
         "Geräte & Kassenbindung verwalten": "Manage devices & register binding",
         "Filialen verwalten": "Manage branches",
-        "Anlagevermögen verwalten": "Manage fixed assets"
+        "Anlagevermögen verwalten": "Manage fixed assets",
+        "Eingangsrechnungen erfassen": "Record supplier invoices",
+        "Liquidität einsehen": "View liquidity"
       },
       "kapitel": {
         "anmelden": {
@@ -585,7 +730,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Dashboard",
           "intro": "The dashboard shows what needs doing today and groups sales, reports and transactions in tabs.",
           "schritte": [
-            "Switch between the tabs “Overview”, “Sales”, “Reports” and “Transactions” at the top. You only see the tabs you have permission for.",
+            "Switch between the tabs “Overview”, “Sales”, “Reports” and “Transactions” at the top. You only see the tabs you have the permission for. Liquidity is under “Accounting”.",
             "Below the greeting, the “Canoe news” ticker shows current news from canoe sport. It pauses when the mouse is over it. Tap a headline to open the article; “All news” shows every item with a summary.",
             "If a tender deadline is less than 7 days away, a yellow notice appears. Tap it to open the tender.",
             "Tap the tiles to filter: Overdue, Appointments today, Open tasks today, Appointments until Sunday.",
@@ -599,7 +744,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Selling at the register",
           "intro": "Find products, choose a variant, add them to the cart.",
           "schritte": [
-            "Choose a category at the top (e.g. Boats, Paddles) or search by name or manufacturer. A scanned barcode finds the product instantly.",
+            "Choose a category at the top (e.g. boats, paddles) or search by name, manufacturer or EAN. A scanned barcode (EAN) finds the item immediately.",
             "Tap the product and choose the variant, e.g. length, blade, size, colour or serial number.",
             "Change quantities or remove items in the cart. On tablet and phone, the cart button in the footer opens the cart from any page.",
             "Assign a customer: enter a name or number or tap “Open customer list”. A stored customer discount is deducted automatically. Without customer data choose “Walk-in customer (no customer data)”.",
@@ -607,7 +752,8 @@ window.ZYKOL_ANLEITUNG = {
             "“Register” in the footer takes you back to the register from any page and closes open windows.",
             "Product groups appear as chips above the item list; a tap filters by them. “+ Free amount” adds an amount you type in, e.g. a voucher. The “Delivery” item asks for the price of the boat delivery when tapped.",
             "“Return” switches the cart to a return: prices turn negative, on completion the stock goes back to storage and the amount is paid out. “Discard” empties the cart after a confirmation.",
-            "If an item has add-ons stored (e.g. a spray deck for a boat), they appear as suggestions right below the line."
+            "If an item has add-ons stored (e.g. a spray deck for a boat), they appear as suggestions right below the line.",
+            "Shipping costs: tap “+ Custom amount” and choose “Shipping”. The shipping methods are offered with the customer price from Settings › Shipping; you can still change the amount. For every custom item you choose the VAT rate (19, 7 or 0 %); selling a voucher is not taxable."
           ],
           "tipp": "On the phone, input fields and buttons are large enough that Safari no longer zooms in when you tap them. Each register has its own cart; switching registers does not clear it. Sales take stock from the sales floor first."
         },
@@ -623,7 +769,9 @@ window.ZYKOL_ANLEITUNG = {
             "Payment method invoice: there is no receipt and the invoice is mandatory. For companies, clubs and public-sector buyers it is created as an e-invoice (chapter E-invoice).",
             "Tap “Complete”. A notice confirms the sale; “Open” shows it in Transactions.",
             "Partial payment: in the dialog choose “Partial amount”, enter the amount and tap “Book partial amount”. The customer pays the rest with another method, e.g. €500 cash and the rest by card.",
-            "For card and PayPal a dialog opens as on the terminal or with a QR code; continue after confirmation. With card payment the customer can also withdraw cash (cash-back up to €200); it counts as a withdrawal in the cash closing."
+            "For card and PayPal a dialog opens as on the terminal or with a QR code; continue after confirmation. With card payment the customer can also withdraw cash (cash-back up to €200); it counts as a withdrawal in the cash closing.",
+            "Purchase on invoice: the invoice format (Automatic, ZUGFeRD, XRechnung or PDF/A) comes from the customer and can be changed. If needed, enter the routing ID or buyer reference (required for XRechnung), order number, contract number, tender/lot number and date of supply. The details appear on the invoice and in the e-invoice.",
+            "Receipt and invoice show the TSE data in plain text and a TSE QR code according to DSFinV-K, plus the VAT per line (19, 7 or 0 %). For purchases on invoice the TSE box is on the invoice, because there is no receipt."
           ],
           "tipp": "The till receipt carries a QR code for online access; invoices no longer have it. Open invoices with payment method invoice carry a GiroCode “Pay online” instead: scanned with a banking app, IBAN, amount and invoice number are pre-filled. The GiroCode only appears once a valid IBAN is entered under Company & POS. TSE, card terminal, PayPal, printers and email are simulated in the prototype."
         },
@@ -632,14 +780,15 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "At the end of the day reconcile non-cash payments, count the cash and print the Z report.",
           "schritte": [
             "Open “Register closing” in the navigation. The top shows today’s sales per payment method and the number of receipts.",
-            "Tab “1 · Payments”: lists all cash, card and PayPal payments of the day (for split payments the respective part). Enter the total from the terminal or PayPal daily report for card and PayPal. The difference to the register appears immediately.",
+            "Tab “1 · Payments”: lists the day’s cash, card and PayPal payments one by one (for split payments only the part paid with that method, marked “Partial payment”). For card and PayPal enter the total from the terminal or PayPal daily report; the difference to the register appears immediately. Cash is counted in the next step.",
             "Tab “2 · Count cash”: record the number of each note and coin with − and + or by typing, for coins also whole rolls. Target, actual and difference are shown at the bottom. “Save draft” keeps the count, “Reset” clears it.",
             "Tab “3 · Closing”: if there is a difference, enter the reason (mandatory). Enter the float for tomorrow; the bank deposit is calculated from it. Record withdrawals and payouts of the day with amount and reason via “+ Withdrawal”.",
             "Tap “Close day & print Z report”. The day is then locked.",
             "Tab “History”: view earlier closings and reprint the Z report as “Z receipt” or “A4 report”.",
-            "At the top under “Opening balance” check the cash at opening and correct it if needed. Expected cash and difference use this figure. Cancelled receipts don’t count towards sales."
+            "At the top under “Opening balance” check the cash at opening and correct it if needed. Expected cash and difference use this figure. Cancelled receipts don’t count towards sales.",
+            "The Z report (receipt and A4) shows revenue by VAT rate, cancellations, returns, vouchers, every withdrawal separately, the receipt number range and the TSE data. On closing it is sent to the TSE (fiskaly); status and closing ID appear in the report."
           ],
-          "tipp": "Sales staff and temps only do the cash count. The daily closing is done by admin, store manager or team lead."
+          "tipp": "Sales staff and temps only do the cash count. The daily closing is done by admin, store manager or team lead. The transfer to fiskaly is simulated in the prototype."
         },
         "bestellbeleg": {
           "titel": "Order slip",
@@ -666,9 +815,23 @@ window.ZYKOL_ANLEITUNG = {
             "Tab “Supplier orders” (permission “Manage suppliers”): order goods with “New order” or apply the “Order suggestion” for products below minimum stock. “Order as PDF” creates the order letter.",
             "When the goods arrive, book them under Products & stock with “Book goods receipt” against this order – partial deliveries too.",
             "In a customer order’s detail, “Process” shows the steps up to handover. From there: “Request stock” (ask purchasing for goods), create a shipping or delivery order, “Draft invoice”, “Edit” and “Cancel”. The payment status (open, deposit received, paid) is shown on every order and can be filtered.",
-            "Supplier orders: at “Ordered”, record the supplier’s order confirmation; the delivery date can be changed at any time and its history stays visible. Items with variants are ordered and received per variant."
+            "Supplier orders: at “Ordered”, record the supplier’s order confirmation; the delivery date can be changed at any time and its history stays visible. Items with variants are ordered and received per variant.",
+            "Each expanded supplier order has the block “Supplier invoices” with the supplier’s booked invoices and the button “Record supplier invoice” (chapter Supplier invoices). Suppliers you created yourself are available in “New order” and in the order proposal with their purchase discount and payment terms."
           ],
           "tipp": "In the prototype “Paid by card” only sets the status; no till receipt is created."
+        },
+        "eingangsrechnungen": {
+          "titel": "Supplier invoices",
+          "intro": "Record supplier invoices for a supplier order – as e-invoice, PDF or photo – and match them against the order.",
+          "schritte": [
+            "Open “Orders”, tab “Supplier orders”, expand the order and tap “Record supplier invoice” in the block “Supplier invoices”.",
+            "Choose the way: “E-invoice” (XRechnung as XML or ZUGFeRD/Factur-X as PDF with embedded XML), “PDF invoice” or “Scan / photo” (take a photo directly on phone or iPad). “Use example” loads a demo invoice.",
+            "E-invoice: number, dates, supplier, VAT ID, order reference, lines and totals come from the XML and are locked. The check lists missing mandatory data and total errors. If a PDF contains no XML, it is recorded as a PDF invoice.",
+            "PDF and scan: check and correct invoice number, date, due date, lines (description, item no., quantity, net purchase price, VAT) and the invoice amount on the document; add or remove lines. Booking is only possible when the lines add up to the invoice amount.",
+            "Matching with the order: more charged than open, a different price or an item not ordered are shown. You can still book; the invoice gets the mark “Difference”. A duplicate invoice number from the same supplier is rejected.",
+            "Booked invoices appear in the OI list under “Supplier invoices”. PDF and scan invoices can be corrected until payment; every correction is logged with old and new value."
+          ],
+          "tipp": "Suppliers abroad charge no German VAT (intra-community acquisition or import). In the prototype the text recognition for PDF and scan is simulated (the values come from the order); reading the XML is real. Newly recorded invoices are gone after reloading."
         },
         "angebote": {
           "titel": "Quotes",
@@ -681,7 +844,8 @@ window.ZYKOL_ANLEITUNG = {
             "From the cart: “Save as quote” stores the contents as a quote (draft). Without a customer it is saved for a walk-in customer.",
             "Later, open “Quotes from the register” in the register and tap “Load into cart” on the quote you want.",
             "Customer details in a quote can be changed without touching the customer record; “Save to customer record” stores them permanently. Choose the payment terms from suggestions or type your own.",
-            "Choose variants (colour, size, length) right on the line – no detour via the cart. A “Special discount” in percent applies on top to the whole total and appears on the quote."
+            "Choose variants (colour, size, length) right on the line – no detour via the cart. A “Special discount” in percent applies on top to the whole total and appears on the quote.",
+            "“Create PDF” in the quote preview opens the quote as an A4 PDF with “Save PDF” and “In new tab”. The PDF is always light, also in dark mode."
           ],
           "tipp": "Validity comes from the shop settings. Expiring quotes appear in the calendar and on the dashboard."
         },
@@ -690,13 +854,14 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Keep customer data up to date so that register, receipts and invoices are correct.",
           "schritte": [
             "Under “Customers”, create or search for a customer and filter by type: private, club, company, association, school or public sector.",
-            "Store discount, payment terms and billing address. For the public sector also enter the routing ID (Leitweg-ID) for XRechnung.",
+            "Store discount, payment terms, billing address and invoice format (Automatic, ZUGFeRD, XRechnung or PDF/A). For the public sector also enter the routing ID (Leitweg-ID) for the XRechnung.",
             "The customer file shows purchases, revenue, receipts and boats bought.",
             "To change customer data, tap “Edit” in the list or at the top of the customer file, change the fields and tap “Save customer”.",
             "“Customer’s products” also lists third-party products the customer brought to the workshop – with label and workshop history.",
             "Store a separate delivery address on the customer; order receipt and shipping suggest it.",
             "“Archive” customers who no longer buy: they disappear from search and the register, their receipts stay. A customer without receipts can also be deleted permanently.",
-            "Newsletter: switch on “Newsletter” in the customer and choose how consent was given. Saving records date, time and user, and the same for unsubscribing. The “Newsletter” filter shows all customers with consent; “Newsletter list (CSV)” downloads their e-mail addresses."
+            "Newsletter: switch on “Newsletter” in the customer and choose how consent was given. Saving records date, time and user, and the same for unsubscribing. The “Newsletter” filter shows all customers with consent; “Newsletter list (CSV)” downloads their e-mail addresses.",
+            "If Brevo is connected (chapter Newsletter via Brevo), the customer file shows the line “Brevo” with the sync status. Unsubscriptions via the link in the newsletter appear in the newsletter history with the user “Brevo”."
           ],
           "tipp": "On the phone, tables appear as cards so nothing is cut off."
         },
@@ -712,7 +877,7 @@ window.ZYKOL_ANLEITUNG = {
             "If the cost exceeds the approved amount (default: from 15 %), the customer has to approve again: “Customer approves deviation”.",
             "Handover: “Print handover report” and “Hand over to till for billing”. Sales gets the task “Bill workshop orders” on the dashboard and charges in the register. Then choose receipt or invoice; with payment method invoice the invoice is mandatory, and “Invoice for receipt” creates an invoice afterwards without a new booking."
           ],
-          "tipp": "For third-party products, “Print QR label” prints a label with just a QR code and the shop name. Scanning it opens the product file. Hourly rate, approval limit and work-step catalogue are under Settings → Storage locations & sites."
+          "tipp": "For third-party products, “Print QR label” prints a label with just a QR code and the shop name. Scanning it opens the product file. Hourly rate, approval limit and work-step catalogue are under Settings → Workshop."
         },
         "versand": {
           "titel": "Shipping",
@@ -720,14 +885,16 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Open “Shipping” in the navigation. The tiles To pack, Ready to ship, Handed over today and Open returns lead straight to the right tab.",
             "Tab “Orders”: shipping orders from register, web shop and orders. “Create shipping order” adds a new one. A shipping order can also be created directly from an accepted quote (chapter Quotes).",
-            "Packing station (switch under Settings › Shipping): On – in the “Packing station” menu take the goods (“All picked”), scan items, choose packaging, “Parcel ready” and then “Create and print label” right there; “Print label” opens it again. Off – no separate packing step: choose the packaging in the shipping order and tap “Packed – create and print label”; the pick list is then under “Orders”.",
+            "Packing station (switch under Settings › Shipping): On – in the menu “Packing station” pick the goods (“All picked”), scan the items (also by EAN), choose the packaging, tap “Parcel ready” and right there “Create and print label”; afterwards tracking number and “Print label” stay at the packing station. Off – no separate packing step: in the shipping order choose the packaging and tap “Packed – create and print label”; the pick list is then under “Orders”.",
             "Tab “Labels & tracking”: “Create label”, check it with “Label preview” and “Print label”. At the end “Daily closing and hand over”; “Get shipment status” shows where shipments are.",
             "Tab “Returns”: “Create return” or “Create return with label”. On arrival “Book receipt” and grade the goods as “Fine” (back to stock) or “Damaged”.",
             "Tab “Carriers”: enter the DHL, UPS and DPD accounts and “Test connection”.",
             "Picking: “I’ll take it” assigns an order to you; the “Assigned to me” filter shows only yours. “Print pick list / PDF” prints all open lines by storage place. An order created from a customer order links back to it.",
-            "We deliver boats ourselves: “Deliver ourselves” selects own delivery (boat packaging); after handover tap “Mark as delivered”. There is no freight forwarder."
+            "We deliver boats ourselves: “Deliver ourselves” selects own delivery (boat packaging); after handover tap “Mark as delivered”. There is no freight forwarder.",
+            "Destination: besides the home address you can choose “DHL post office” and, if “Delivery to DHL Packstation” is switched on under Settings › Shipping, “DHL Packstation” with Packstation number and DHL Postnummer. If DHL rejects the Postnummer, the order must contain the recipient’s real Postnummer.",
+            "Each shipping method in the order shows our price and below it, in green, the customer price (Settings › Shipping)."
           ],
-          "tipp": "The labels are replicas of the carrier templates printed MUSTER (sample). UPS and DPD are simulated in the prototype. DHL can be tested with the real DHL sandbox under Settings → Shipping."
+          "tipp": "UPS, DPD and return labels are replicas of the carriers’ templates marked MUSTER (sample). DHL labels and the label preview always come as the original PDF from the DHL sandbox (not valid for shipping)."
         },
         "versandanbieter": {
           "titel": "Connecting shipping carriers",
@@ -735,19 +902,21 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Open “Settings” and choose the “Shipping” tab or tile at the very front.",
             "For each carrier, choose “Active” or “Inactive” to decide whether it is offered in Shipping. On a new setup only DHL is active, UPS and DPD are off.",
-            "DHL: under “Connection” choose “Simulated” (sample labels) or “DHL sandbox (real)”. The sandbox talks to the DHL Developer API via the server; the credentials are stored on the server only.",
+            "DHL always runs via the real DHL Developer sandbox. The POS talks to the DHL API through the server; the credentials are only stored on the server. If the sandbox cannot be reached, a message appears instead of a substitute label.",
             "Tap “Test connection”. Green means the access was checked. A red message says what is missing or what DHL reports.",
             "Select the shipping products per carrier and enter the daily pickup time.",
-            "In Shipping under “Labels & tracking” tap “Create label”: with “DHL sandbox (real)” the label comes from DHL as a PDF, marked as sandbox and not valid for shipping.",
-            "DHL Kleinpaket (small parcel): in Shipping choose the packaging “Small parcel box” (35 × 25 × 8 cm) or a mailer bag. Allowed up to 35.3 × 25 × 8 cm and 1 kg. The 100 × 70 mm label format is only available for Kleinpaket."
+            "In Shipping under “Labels & tracking” tap “Create label”: the label comes as a PDF from DHL, with the sandbox imprint, not valid for shipping. The “Label preview” is also the DHL original (the test shipment is cancelled right away).",
+            "DHL Kleinpaket (small parcel): in Shipping choose the packaging “Small parcel box” (35 × 25 × 8 cm) or a mailer bag. Allowed up to 35.3 × 25 × 8 cm and 1 kg. The 100 × 70 mm label format is only available for Kleinpaket.",
+            "Shipping prices: every active shipping method has the fields “Our cost (€ net)” and “Customer pays (€ gross)”, with the mark-up or subsidy below. The customer price appears in the shipping order, as custom item “Shipping” at the POS and as shipping costs on the order slip.",
+            "Switch “Packing station”: On shows the separate menu item Packing station, Off lets you pack directly in the shipping order. Switch “Delivery to DHL Packstation” (default off) allows DHL Packstations as destination."
           ],
           "tipp": "Under “Label format (DHL original)” choose the DHL format, default is the DHL sticker A5 (910-300-700), alternatively e.g. A4 or thermal 103 × 199 mm; the PDF comes unchanged from DHL. “Create test label” makes a sample shipment with test addresses in the DHL sandbox in the chosen format, cancels it right away and opens the PDF via “Open test label (PDF)”. Live shipping is locked in the prototype. The same details are also under “Carriers” in Shipping."
         },
         "artikel": {
           "titel": "Products, stock and suppliers",
-          "intro": "“Inventory” contains Products & stock, Suppliers and Boats sold. Tapping “Inventory” shows all areas as tiles.",
+          "intro": "“Inventory” contains Products & stock, Suppliers and Sold items. Tapping “Inventory” shows all areas as tiles.",
           "schritte": [
-            "“Products & stock”, tab Products: search products, filter by category, manufacturer or storage location. Create with “New product” (admin, store manager, purchasing): manufacturer, prices, tax rate, variants and default location.",
+            "“Products & stock”, tab Products: search products (also by EAN), filter by category, manufacturer or location. Create with “New product” (admin, store manager, purchasing): manufacturer, prices, VAT rate, EAN / GTIN, variants and default location. Suppliers you created yourself are available here with their purchase discount.",
             "Stock only changes through sales, goods receipt or a booking with a reason. There are deliberately no plus and minus buttons.",
             "“Book”: book shrinkage, defect or other with a reason (mandatory). Admin, store manager and team lead may do this.",
             "“Book goods receipt”: always against an open supplier order, also as a partial delivery and spread over several locations. Purchasing may do this too.",
@@ -755,9 +924,11 @@ window.ZYKOL_ANLEITUNG = {
             "“Suppliers”: master data, contacts, terms, delivery time and open orders per manufacturer. “Add supplier” creates a new one.",
             "Variants: in the item detail under “Variants” add another colour or size. Each variant has its own stock and storage place. Under “Add-ons” set matching accessories that the register suggests; “Reorder from supplier” creates a supplier order.",
             "In stock, “Order proposal” opens all items below minimum stock. “Transfer” creates a transfer order (Created → In transit → Stored), e.g. between branches.",
-            "Suppliers: several contacts per supplier, the supplier’s orders and a searchable product list by product group."
+            "Suppliers: several contacts per supplier, the supplier’s orders and a searchable product list by product group.",
+            "EAN / GTIN: in the product card below the item number enter, change or remove the EAN (“Apply” or Enter, permission “Maintain products & stock”). Allowed are 8, 12, 13 or 14 digits with a correct check digit, each EAN only once. POS, stocktake, packing station, quotes, workshop and purchasing find products by EAN.",
+            "Options and variants: under “Manage categories” you maintain the options centrally (e.g. colour, size, paddle length, shaft stiffness), each with name and values. Use “Selection” on a category to assign options to it, as many as you like with “+ Further option”. On the product the variants are the combinations, e.g. length × shaft stiffness, each with its own stock and location."
           ],
-          "tipp": "Admin and store manager set up storage locations under Settings → Storage locations & sites. Locations can only be deactivated, not deleted, so the history is kept."
+          "tipp": "Admin and store manager set up storage locations under Settings → Storage locations & sites. Locations can only be deactivated, not deleted, so the history is kept. In the prototype the option assignment is only stored in the browser."
         },
         "inventur": {
           "titel": "Stocktake & import",
@@ -780,9 +951,10 @@ window.ZYKOL_ANLEITUNG = {
             "The paddle ID is created on completion with invoice from date and number (e.g. ZKP-261011-416-01) and appears on the invoice.",
             "If a sale, an invoice or an accepted quote contains a paddle, “Print QR labels” appears.",
             "When a boat is sold, the payment dialog shows its serial number with “Print QR labels”. If the boat in the cart has no serial number yet, the next free one is used.",
-            "“Boats sold” holds every boat file with serial number, warranty and service history. A label can be reprinted from there at any time."
+            "“Sold items” holds every boat file with serial number, warranty and service history. A label can be reprinted from there at any time.",
+            "Labels are printed on the QR label printer Zebra ZD411t (register and warehouse) in the single format 51 × 25 mm, waterproof. The PDF preview shows the label in this format."
           ],
-          "tipp": "Every print is logged, reprints too."
+          "tipp": "Every print is logged, reprints too. In the prototype printing goes through the print dialog or PDF preview, not directly to the Zebra."
         },
         "ausschreibungen": {
           "titel": "Tenders",
@@ -801,11 +973,12 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Invoices to companies, clubs, schools and public-sector buyers are created as electronic invoices according to EN 16931.",
           "schritte": [
             "For companies, clubs, associations and schools a ZUGFeRD invoice is created: a PDF with an embedded XML file.",
-            "For customers of type “Public sector” an XRechnung is created. The routing ID (Leitweg-ID) must be entered in the customer file.",
+            "Customers of type “Public sector” receive an XRechnung. The routing ID (Leitweg-ID) must be entered in the customer file. The format can be fixed per customer (Automatic, ZUGFeRD, XRechnung, PDF/A) and changed at the POS for purchases on invoice.",
             "In the invoice list a tick shows whether the e-invoice is valid.",
-            "Under Settings → E-invoice admins see the ZUGFeRD profile, the XRechnung syntax, the mandatory seller details (from Settings → Company & POS) and the transmission."
+            "Under Settings → E-invoice admins see the ZUGFeRD profile, the XRechnung syntax, the mandatory seller details (from Settings → Company & POS) and the transmission.",
+            "All PDFs from the POS contain real text and are built as PDF/A-3b. ZUGFeRD invoices carry the factur-x.xml, XRechnung invoices the xrechnung.xml inside the PDF – also when printing an invoice normally."
           ],
-          "tipp": "Validation (KoSIT) and Peppol transmission are simulated in the prototype. The ZUGFeRD PDF is not yet PDF/A-3 compliant."
+          "tipp": "Validation (KoSIT) and sending via Peppol are simulated in the prototype. A check of the PDF/A-3 files with a validator is still pending."
         },
         "kalender": {
           "titel": "Calendar",
@@ -816,7 +989,7 @@ window.ZYKOL_ANLEITUNG = {
             "Use “Edit” to change or delete an appointment and “+ Appointment on this day” to create one. Expiring quotes are changed in the quote.",
             "Sundays and public holidays are grey and marked “Shop closed”; only regattas are possible there. Regattas come with their real dates from Kai Kalender and are never moved.",
             "Approved leave and tender deadlines appear automatically.",
-            "Tab “Shift plan”: shows who works when. It is view-only; planning is done under Settings → Users & roles."
+            "Tab “Shift plan”: shows who works when. It is view-only; planning is done under Settings → Shift planning."
           ],
           "tipp": "To see the calendar of the mobile register, switch register in the footer. Admins set the weather location under Settings → Storage locations & sites. Each register can have its own weather location, found by place search (name or postcode) or coordinates; without one the default location applies. The dashboard shows the weather as a tile with the place name. Without internet only a short notice appears."
         },
@@ -842,22 +1015,62 @@ window.ZYKOL_ANLEITUNG = {
             "Open a row to see items, TSE data and the digital receipt.",
             "“Attached documents” lists the receipt and invoice of the transaction. “View” shows the document, “Print” prints it again.",
             "Start a cancellation or return from the receipt details (permission “Cancellation / return”).",
-            "“Cancel” in the receipt detail sets the receipt to “Cancelled”, books the stock back and removes the amount from the cash closing. Admin and branch management change the status (e.g. Paid, Open)."
+            "“Cancel” in the receipt detail creates a separate reversal receipt with a new number and negative amounts; the original stays unchanged and appears as “Cancelled” in the journal. For an invoice the POS prints a cancellation invoice (“Cancellation of invoice R-…”, without payment terms and GiroCode). Stock is booked back, the amount does not count as revenue. Admin and store manager change the status (e.g. Paid, Open)."
           ],
-          "tipp": "Each register has its own journal. The daily closing is done in Register closing."
+          "tipp": "Each register has its own journal. The daily closing is done in Register closing. If “Lock register without TSE” is on under Settings › TSE, neither sales nor cancellations are possible during a TSE failure."
+        },
+        "fibu": {
+          "titel": "Accounting",
+          "intro": "The menu group “Accounting” bundles what bookkeeping needs: liquidity, open items and provisions.",
+          "schritte": [
+            "Tap “Accounting” in the navigation. The overview shows one tile per area with a short description; “Open” takes you there.",
+            "The sub-items are also directly in the menu under “Accounting”: “Liquidity”, “Open items” and “Provisions”.",
+            "You only see the sub-items for which you have the permission and module: “Open items” with “View journal & transactions”, “Liquidity” and “Provisions” with “View liquidity”. If none applies, Accounting disappears from the menu."
+          ],
+          "tipp": "Since v13.13 liquidity is no longer a dashboard tab and the OI list is no longer a separate menu item. End of day, DSFinV-K export and transactions stay where they were."
+        },
+        "liquiditaet": {
+          "titel": "Liquidity",
+          "intro": "How much money is there today, how much of it is freely available, what comes in, what goes out – with a forecast for 30, 60 or 90 days.",
+          "schritte": [
+            "Under “Accounting” open “Liquidity”. At the top choose “30 days”, “60 days” or “90 days”.",
+            "The key figures show liquid funds today (bank, reserve account and cash in the register), “Freely available today” (after provisions), inflows, outflows, the balance at the end of the period and the “Lowest freely available”. If the freely available amount falls below the reserve, a red warning with date appears.",
+            "“Weekly trend” shows inflows and outflows as bars, the account balance as a line, “Freely available” as a blue line and the reserve dashed. On the phone, swipe sideways.",
+            "“Due dates” groups all amounts into overdue, up to 7 days, 8–30, 31–60 and 61–90 days – per source: customer invoices, customer orders, expected store sales, supplier invoices, purchase commitments, recurring payments and provisions (planned payments). Below are “Balance at column end”, “Tied up in provisions” and “Freely available”.",
+            "The card “Provisions & reserves” shows the total, the amount tied up today and the freely available amount. “View all provisions” opens Accounting › Provisions (separate chapter).",
+            "“Expected payments”: list with search and the filters inflows, outflows, overdue and provisions. “Open” jumps to open items, the order or the supplier order. “Plan as CSV” downloads the plan.",
+            "“Assumptions” (permission “Edit liquidity planning”): bank balance, reserve account, reserve, store sales per week, include or exclude overdue customer payments and recurring payments with amount and day of month (“Add payment”). Invalid entries are marked red. “Sample values” resets assumptions and provisions."
+          ],
+          "tipp": "Freely available = balance minus money tied up in provisions. Overdue items are planned for today. Purchase commitments are goods ordered without a supplier invoice, due after delivery date and payment terms; the supplier side only exists with the module warehouse & stock. In the prototype bank balance, reserve account and recurring payments are sample values without a bank connection and only stored in the browser."
         },
         "opliste": {
           "titel": "Open items (OI list)",
-          "intro": "All open invoices with due date, days overdue and dunning level in one place.",
+          "intro": "All open invoices – from customers and from suppliers – with due date, days overdue and dunning level, gross and net.",
           "schritte": [
-            "Open “OI list” in the navigation. At the top: total open, of which overdue, and the number of items.",
-            "Search by customer or invoice number or filter by due date and dunning level. Each line shows invoice date, due date and days overdue.",
-            "When the money has arrived, record the payment. The item leaves the list and the invoice counts as paid.",
+            "Under “Accounting” open “Open items”. Tab “Customer invoices”: at the top total open (gross, net below), of which overdue, and the number of items.",
+            "Search by customer or invoice number or filter: Not yet due, Overdue, Reminder due, Dunning block. Each line shows invoice date, due date, days overdue and the open amount gross with net below; the totals line above the list follows filter and search.",
+            "When the money has arrived, tap “Payment received”. The item leaves the list and the invoice counts as paid.",
             "Dun overdue items: the levels follow one after another (payment reminder, 1st and 2nd reminder, final reminder). The reminder is printed as an A4 letter; the deadlines come from the document templates.",
+            "Dunning level by hand: in each line choose “Automatic”, “No reminder”, “1st reminder”, “2nd reminder” or “Final reminder”; the level applies until the next printed reminder. “Dunning block” takes the invoice out of dunning. Every change is logged with date, time and user (permission “Change transaction status”).",
             "Dunning by email: tap “Send by email” in the row. The customer’s address is filled in, subject and text can be changed, and the letter is attached as PDF (“View” shows it). If the address is missing, a note appears and you enter it. “Send” notes the letter in the list (simulated in the prototype, no email is sent).",
-            "“OI list as CSV” exports the list for accounting."
+            "“Open items as CSV” exports the list for accounting, with the columns net, VAT and gross.",
+            "Tab “Supplier invoices”: open invoices from suppliers with key figures (total open, of which overdue, due in 7 days), filters and search. “View invoice”, “Go to order” and “Payment received”; “Supplier invoices as CSV” exports them. Users with the permission “View supplier invoices in the OI list” see this tab."
           ],
-          "tipp": "Sales with payment method invoice go into the OI list. Collect order receipts with an open final payment under “Orders”."
+          "tipp": "The OI list contains sales with payment method invoice and recorded supplier invoices. Net is calculated per VAT rate from the lines. Order slips with an open balance are settled under “Orders”. The tab “Customer invoices” belongs to the module “Incoming payments & dunning”, the tab “Supplier invoices” to the module “Supplier invoices”. If both are off, there are no open items."
+        },
+        "rueckstellungen": {
+          "titel": "Provisions and reserves",
+          "intro": "Money for a known later payment – e.g. taxes, holidays & overtime, warranty, annual accounts or a large supplier order. It counts towards the account balance but is not freely available.",
+          "schritte": [
+            "Under “Accounting” open “Provisions”. At the top: total open, tied up today (with “freely available today”), due within 90 days, build-up per month and reserve account. “To liquidity” switches to the plan, “List as CSV” downloads the list.",
+            "“By type” shows the total and the part tied up today per type (taxes, holidays & overtime, warranty, annual accounts & advice, purchasing, other).",
+            "“All provisions”: filter by all, open, due within 90 days, no due date, from orders and released, or search by description, type or order number. Each line shows type, origin (“manual” or “from order”), status, due date, amount and the part tied up today. For reserves from orders, “Open order” goes to the supplier order.",
+            "Adding (permission “Edit liquidity planning”): under “Edit provisions” tap “Add reserve manually”. The new reserve is tied up in full immediately, due at the end of next month, with the payment planned. Enter description, type, “Amount (€)” and “Due on” (DD.MM.YYYY); “×” removes a provision.",
+            "Build-up: “Tie up in full now” ties up the whole amount from today, “Set aside monthly” builds it up evenly from “Already set aside (€)” to the due date. When due: “Plan payment” books the amount as an outflow in liquidity on the due date, after which it is no longer tied up; “Tie up only” keeps it tied up without a payment. Below each provision you see what is tied up today, and a hint for an invalid date or a negative amount.",
+            "Reserve for a large order: open “Orders”, tab “Supplier orders”, expand the order. The box “Reserve for this order” shows what is still to be paid (purchase commitment plus open supplier invoices) and when. “Set up reserve” creates a reserve of type purchasing, “View under provisions” opens the list filtered to the order. The due date follows the delivery date and supplier invoices; once the order is paid or cancelled, the reserve is released.",
+            "Reserve account: the suggestion says how much to transfer from the bank account to the reserve account (with a monthly standing order when setting aside) or how much back if more is there. At most what is in the bank account is suggested; if something is missing, “still missing …” is shown. “Record transfer” or “Record transfer back” and then “Record” takes the amount into the assumptions."
+          ],
+          "tipp": "View with “View liquidity”, change with “Edit liquidity planning”; part of the module liquidity. Liquidity view, not an HGB booking – agree the amounts with your tax adviser. Reserve from an order: gross for German suppliers, without German VAT for EU suppliers, without import VAT for suppliers outside the EU. In the prototype the four provisions entered are sample values, the transfer is simulated (no real bank transfer) and everything is only stored in the browser."
         },
         "berichte": {
           "titel": "Reports and sales",
@@ -874,18 +1087,56 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Settings and permissions",
           "intro": "Manage devices, users, shop data and interfaces. All users see the user manual; all other areas require permission.",
           "schritte": [
-            "Set up printers, barcode scanners, TSE & register security, ERP connection and web shops & API. Connections are simulated in the prototype.",
+            "Set up printers, barcode scanner, TSE & register security, ERP connection and webshops & API. Under Printers the QR label printer is the Zebra ZD411t (51 × 25 mm), under Barcode scanner “Recent scans” shows the EAN scans of the session. Connections are simulated in the prototype.",
             "Users & roles: create users, assign registers, set PINs and rights in the matrix. Roles: Admin, Branch management, Team lead, Sales, Temp, Purchasing and Workshop (technical).",
-            "Company & POS: company details, logo, accent colour, opening hours, number ranges and texts for all documents. Document templates: check receipts, invoices and labels.",
-            "Storage locations & sites: storage locations in up to four levels, workshop (hourly rate, approval limit, work steps), locations & public holidays, “Canoe news on the dashboard” (n8n address, test connection) and “Weather in the calendar” (location, on/off).",
-            "Shipping: connect DHL, UPS and DPD with credentials, choose sandbox or live and test the connection. The same details are under “Carriers” in Shipping.",
+            "Company & POS: company data, logo, accent colour, number ranges and texts for all receipts. Opening hours per weekday (e.g. “9–18 Uhr”, with lunch break “9–13, 14–18 Uhr” or “geschlossen”) and “Special days” with one line per day, e.g. “24.12. 9–12 Uhr” (without year: every year) or “31.12.2026 geschlossen”. Order slip and pick-up note show the opening hours and the special days of the next 30 days. Document templates: check receipts, invoices, dunning letter and labels.",
+            "Storage locations & sites: storage locations in up to four levels, locations & public holidays, “Canoe news on the dashboard” (n8n address, test connection) and “Weather in the calendar” (location, on/off).",
+            "Shipping: connect DHL, UPS and DPD and test the connection, shipping prices per method (“Our cost”, “Customer pays”) and the switches “Packing station” and “Delivery to DHL Packstation” (chapter Connect carriers).",
             "Payment methods: switch card, cash, PayPal, invoice, voucher and prepayment on or off, sort them and test the connection. E-invoice: ZUGFeRD profile, XRechnung syntax and transmission.",
             "Admin (root only): system language and language per user, system log, database & backup.",
-            "Modules (root only): switch areas such as warehouse & stock, staff & leave, time tracking, workshop, tenders, end of day, ERP connection, canoe news, boats & paddles and regattas “On” or “Off”, or all at once with “All on” and “All off”. Disabled modules disappear from the menu, dashboard, calendar and permissions table; data is kept. Till, customers, items, receipts, shipping, e-invoicing, quotes and calendar are always on. Without warehouse & stock, sales and workshop do not post stock; without staff & leave there is no leave. Wholesale is in preparation and requires warehouse & stock.",
+            "Modules (root only): switch areas “On” or “Off”, or all at once with “All on” and “All off”: till, warehouse & stock, staff & leave, time tracking, canoe news, tenders, workshop, packing station, end of day, e-invoicing, incoming payments & dunning, supplier invoices, liquidity, newsletter (Brevo), ERP connection as well as boats & paddles and regattas. Disabled modules disappear from the menu, dashboard, calendar and permissions table; data is kept. Always on (core): customers, items, receipts with outgoing invoices, dashboard, shipping, customer orders & quotes and calendar.",
+            "What switching off does: till off – no menu item Checkout, no cart in the footer, start on the dashboard; end of day is then off too. E-invoicing off – invoices only as PDF, no invoice format and routing ID fields on the customer. Incoming payments & dunning off – no tab “Customer invoices” in open items. Liquidity off – no liquidity and no provisions under Accounting. Supplier invoices and wholesale (in preparation) require warehouse & stock; without warehouse & stock, sales and workshop do not post stock; without staff & leave there is no leave.",
             "Change the menu order at the bottom of the sidebar with “Sort menu”; “Restore default” resets it. The dashboard always stays at the top.",
-            "Workshop: hourly rate and workshop services are in their own “Workshop” tab. Shift planning, devices & register binding, branches and fixed assets have their own tabs (own chapters)."
+            "Workshop: hourly rate and workshop services are in their own tab “Workshop”. TSE & register security, Newsletter (Brevo), Fonts, Shift planning, Devices & register binding, Branches and Fixed assets have their own tabs (own chapters).",
+            "New permissions under Users & roles: “Record supplier invoices” (admin, store manager, purchasing), “View supplier invoices in the OI list” and “Pay supplier invoices”, “View liquidity” and “Edit liquidity planning” (each admin, store manager)."
           ],
           "tipp": "The workshop (technician) role has a fixed menu (dashboard, workshop, calendar, time tracking) and cannot charge sales."
+        },
+        "tse": {
+          "titel": "TSE & register security",
+          "intro": "The technical security system (TSE) signs every transaction. Here you see its status and create the DSFinV-K export for tax audits.",
+          "schritte": [
+            "Open Settings → “TSE & register security”. At the top: TSE type (e.g. cloud TSE fiskaly), serial number, certificate, client ID, signature counter and status. “Start self-test” checks the TSE.",
+            "“Mandatory functions” lists mandatory receipt issue, QR code on the receipt, offline signatures, daily DSFinV-K export and “Lock register without TSE”.",
+            "“DSFinV-K exportieren (ZIP)” downloads the export (20 tables and index.xml). “Exportprotokoll” shows the key figures of the created export. For a period use “DSFinV-K (Zeitraum)” under Admin → Database & backup.",
+            "For testing: “TSE-Ausfall simulieren” (simulate TSE failure) creates receipts without signature and with a failure note. If “Lock register without TSE” is on as well, neither sales nor cancellations are possible.",
+            "“Save TSE configuration” applies the changes."
+          ],
+          "tipp": "In the prototype the TSE is a simulation of fiskaly SIGN DE. Signatures and values are not cryptographically valid, and nothing is reported to the tax office."
+        },
+        "newsletter": {
+          "titel": "Newsletter via Brevo",
+          "intro": "The POS records who consented to the newsletter and when. Sending, unsubscribe link and double opt-in run at Brevo.",
+          "schritte": [
+            "Open Settings → “Newsletter (Brevo)”. Enter the API key (starts with “xkeysib-”) and tap “Test connection”. For demos there is “Sample key”.",
+            "Choose the “List in Brevo” and enter sender name, sender email (confirmed in Brevo) and the ID of the double opt-in template.",
+            "Sync: with “Automatic: On” every changed consent goes to Brevo at once, otherwise via “Sync now”. Customers with consent are added to the list, unsubscriptions in the POS are unsubscribed there, and unsubscriptions via the newsletter link come back to the customer file.",
+            "The tiles show customers with consent, pending changes and the last sync, with a log below. “Field mapping” shows which customer data goes to Brevo – no revenue, no receipts.",
+            "You record the consent itself on the customer (chapter Customers). Root can switch off the module “Newsletter (Brevo)” under Modules; the consents then stay in the customer file."
+          ],
+          "tipp": "In the prototype nothing is sent to Brevo and the API key is not saved. On the first sync Brevo reports one unsubscription for the demo. In operation the key is only stored on the server."
+        },
+        "schriften": {
+          "titel": "Fonts",
+          "intro": "Upload your own fonts and decide where they appear in the POS.",
+          "schritte": [
+            "Open Settings → “Fonts”. “Upload font” accepts WOFF2, WOFF, TTF or OTF up to 3 MB per file. Styles of one family (e.g. Regular and Bold) are grouped; name, weight and embedding rights come from the file.",
+            "Under “Which font where” choose a font per area: Interface, Headings, Item numbers, Prices and totals, Status indicators, Input fields and Receipts. Each line shows a preview.",
+            "Item numbers, prices and totals, status indicators and input fields only apply in the POS area (with cart and payment); the default there is Libertad Mono. All other areas use Inter and Poppins.",
+            "“Default” resets one area, “Reset all to default” all of them.",
+            "Receipts: till receipt, Z receipt and receipt PDF. Only a TTF font is embedded in the PDF; with WOFF, WOFF2 and OTF the PDF uses Inter. Invoices and other A4 documents keep their font."
+          ],
+          "tipp": "Only upload fonts whose licence allows embedding (webfont licence); if the file forbids embedding, a note appears. In the prototype fonts and assignment are only stored in this browser."
         },
         "geraete": {
           "titel": "Devices & register binding",
@@ -960,7 +1211,9 @@ window.ZYKOL_ANLEITUNG = {
         "Versanddienstleister konfigurieren": "Configurer les transporteurs",
         "Geräte & Kassenbindung verwalten": "Gérer appareils & liaison caisse",
         "Filialen verwalten": "Gérer les filiales",
-        "Anlagevermögen verwalten": "Gérer les immobilisations"
+        "Anlagevermögen verwalten": "Gérer les immobilisations",
+        "Eingangsrechnungen erfassen": "Saisir les factures fournisseurs",
+        "Liquidität einsehen": "Consulter la trésorerie"
       },
       "kapitel": {
         "anmelden": {
@@ -979,7 +1232,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Tableau de bord",
           "intro": "Le tableau de bord montre ce qu’il faut faire aujourd’hui et regroupe ventes, rapports et transactions dans des onglets.",
           "schritte": [
-            "En haut, passez d’un onglet à l’autre : « Vue d’ensemble », « Ventes », « Rapports » et « Transactions ». Vous ne voyez que les onglets autorisés pour vous.",
+            "En haut, passez d’un onglet à l’autre : « Vue d’ensemble », « Ventes », « Rapports » et « Transactions ». Vous ne voyez que les onglets pour lesquels vous avez le droit. La trésorerie se trouve sous « Comptabilité ».",
             "Sous le message d’accueil défile le fil « Actus canoë » avec l’actualité du canoë-kayak. Il s’arrête quand la souris le survole. Touchez un titre pour ouvrir l’article ; « Toutes les actus » affiche toutes les infos avec un résumé.",
             "Si la date limite d’un appel d’offres tombe dans moins de 7 jours, un avis jaune apparaît. Touchez-le pour ouvrir l’appel d’offres.",
             "Touchez les tuiles pour filtrer : En retard, Rendez-vous aujourd’hui, Tâches ouvertes aujourd’hui, Rendez-vous jusqu’à dimanche.",
@@ -993,7 +1246,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Vendre en caisse",
           "intro": "Rechercher un article, choisir la variante, l’ajouter au panier.",
           "schritte": [
-            "Choisissez une rubrique en haut (p. ex. Bateaux, Pagaies) ou recherchez par nom ou fabricant. Un code-barres scanné trouve l’article immédiatement.",
+            "Choisissez une rubrique en haut (p. ex. bateaux, pagaies) ou cherchez par nom, fabricant ou EAN. Un code-barres scanné (EAN) trouve l’article aussitôt.",
             "Touchez l’article et choisissez la variante, p. ex. longueur, pale, taille, couleur ou numéro de série.",
             "Modifiez les quantités ou supprimez des lignes dans le panier. Sur tablette et téléphone, le bouton panier du pied de page ouvre le panier depuis n’importe quelle page.",
             "Associer un client : saisissez un nom ou un numéro ou touchez « Ouvrir la liste des clients ». Une remise client enregistrée est déduite automatiquement. Sans données client, choisissez « Client de passage (sans données) ».",
@@ -1001,7 +1254,8 @@ window.ZYKOL_ANLEITUNG = {
             "« Caisse » dans le pied de page vous ramène à la caisse depuis n’importe quelle page et ferme les fenêtres ouvertes.",
             "Les groupes d’articles apparaissent en puces au-dessus de la liste ; un toucher filtre. « + Montant libre » ajoute un montant saisi, p. ex. un bon. L’article « Livraison » demande le prix de la livraison du bateau.",
             "« Retour » passe le panier en reprise : les prix deviennent négatifs, à la clôture le stock revient en réserve et le montant est remboursé. « Annuler » vide le panier après confirmation.",
-            "Si un article a des besoins complémentaires (p. ex. jupe pour le bateau), ils apparaissent comme suggestion sous la ligne."
+            "Si un article a des besoins complémentaires (p. ex. jupe pour le bateau), ils apparaissent comme suggestion sous la ligne.",
+            "Frais de port : touchez « + Montant libre » et choisissez « Expédition ». Les modes d’expédition sont proposés avec le prix client défini sous Paramètres › Expédition ; le montant reste modifiable. Pour chaque position libre, choisissez le taux de TVA (19, 7 ou 0 %) ; la vente d’un bon d’achat n’est pas imposable."
           ],
           "tipp": "Sur le téléphone, champs de saisie et boutons sont assez grands pour que Safari ne zoome plus quand on les touche. Chaque caisse a son propre panier ; changer de caisse ne le vide pas. Les ventes déduisent d’abord le stock de la surface de vente."
         },
@@ -1017,7 +1271,9 @@ window.ZYKOL_ANLEITUNG = {
             "Moyen de paiement facture : pas de ticket, la facture est obligatoire. Pour les entreprises, clubs et le secteur public, elle est créée en facture électronique (chapitre Facture électronique).",
             "Touchez « Terminer ». Un message confirme la vente ; « Ouvrir » l’affiche dans les transactions.",
             "Paiement partiel : dans la fenêtre, choisissez « Montant partiel », saisissez le montant et touchez « Enregistrer le montant partiel ». Le client paie le reste par un autre moyen, p. ex. 500 € en espèces et le reste par carte.",
-            "Pour la carte et PayPal, une fenêtre s’ouvre comme au terminal ou avec un QR code ; on continue après confirmation. Par carte, le client peut aussi retirer des espèces (cashback jusqu’à 200 €), compté comme sortie dans la clôture."
+            "Pour la carte et PayPal, une fenêtre s’ouvre comme au terminal ou avec un QR code ; on continue après confirmation. Par carte, le client peut aussi retirer des espèces (cashback jusqu’à 200 €), compté comme sortie dans la clôture.",
+            "Achat sur facture : le format de facture (Automatique, ZUGFeRD, XRechnung ou PDF/A) vient du client et peut être modifié. Saisissez au besoin la Leitweg-ID ou la référence acheteur (obligatoire pour XRechnung), le numéro de commande, de contrat, de marché/lot et la date de prestation. Ces données figurent sur la facture et dans la facture électronique.",
+            "Ticket et facture affichent les données TSE en clair et un QR code TSE selon la DSFinV-K, ainsi que la TVA par ligne (19, 7 ou 0 %). En cas d’achat sur facture, l’encadré TSE figure sur la facture, puisqu’il n’y a pas de ticket."
           ],
           "tipp": "Le ticket de caisse porte un QR code pour le consulter en ligne ; les factures ne l’ont plus. Les factures ouvertes avec le mode de paiement facture portent à la place un GiroCode « Payer en ligne » : scanné avec une application bancaire, IBAN, montant et numéro de facture sont préremplis. Le GiroCode n’apparaît que si un IBAN valide est saisi sous Entreprise & caisse. TSE, terminal de carte, PayPal, imprimantes et e-mail sont simulés dans le prototype."
         },
@@ -1026,14 +1282,15 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "En fin de journée, rapprocher les paiements non espèces, compter les espèces et imprimer le rapport Z.",
           "schritte": [
             "Ouvrez « Clôture de caisse » dans la navigation. En haut figurent les ventes du jour par moyen de paiement et le nombre de tickets.",
-            "Onglet « 1 · Paiements » : liste tous les paiements en espèces, par carte et PayPal du jour (pour un paiement fractionné, la part concernée). Pour la carte et PayPal, saisissez le total du relevé journalier du terminal ou de PayPal. L’écart avec la caisse s’affiche aussitôt.",
+            "Onglet « 1 · Paiements » : liste un par un les paiements du jour en espèces, par carte et PayPal (pour un paiement fractionné, seule la part de ce moyen, marquée « Paiement partiel »). Pour la carte et PayPal, saisissez le total du relevé journalier du terminal ou de PayPal ; l’écart avec la caisse s’affiche aussitôt. Les espèces sont comptées à l’étape suivante.",
             "Onglet « 2 · Compter les espèces » : saisissez le nombre de chaque billet et pièce avec − et + ou au clavier, pour les pièces aussi des rouleaux entiers. En bas : théorique, réel et écart. « Enregistrer » garde le comptage, « Réinitialiser » l’efface.",
             "Onglet « 3 · Clôture » : en cas d’écart, saisissez le motif (obligatoire). Indiquez le fonds de caisse pour demain ; le dépôt bancaire en est calculé. Enregistrez les retraits et sorties du jour avec montant et motif via « + Retrait ».",
             "Touchez « Clôturer la journée et imprimer le rapport Z ». La journée est ensuite verrouillée.",
             "Onglet « Historique » : consultez les clôtures précédentes et réimprimez le rapport Z en « ticket Z » ou « rapport A4 ».",
-            "En haut, sous « Fonds de caisse initial », vérifiez les espèces à l’ouverture et corrigez si besoin. Le solde théorique et l’écart en tiennent compte. Les tickets annulés ne comptent pas dans le chiffre d’affaires."
+            "En haut, sous « Fonds de caisse initial », vérifiez les espèces à l’ouverture et corrigez si besoin. Le solde théorique et l’écart en tiennent compte. Les tickets annulés ne comptent pas dans le chiffre d’affaires.",
+            "Le rapport Z (ticket et A4) indique le chiffre d’affaires par taux de TVA, les annulations, retours, bons d’achat, chaque retrait séparément, la plage de numéros de tickets et les données TSE. À la clôture, il est transmis à la TSE (fiskaly) ; statut et ID de clôture figurent dans le rapport."
           ],
-          "tipp": "La vente et les intérimaires ne font que le comptage de caisse. La clôture journalière est faite par l’admin, le responsable de magasin ou le chef d’équipe."
+          "tipp": "La vente et les intérimaires ne font que le comptage de caisse. La clôture journalière est faite par l’admin, le responsable de magasin ou le chef d’équipe. La transmission à fiskaly est simulée dans le prototype."
         },
         "bestellbeleg": {
           "titel": "Bon de commande",
@@ -1060,9 +1317,23 @@ window.ZYKOL_ANLEITUNG = {
             "Onglet « Commandes fournisseurs » (droit « Gérer les fournisseurs ») : commandez avec « Nouvelle commande » ou reprenez la « proposition de commande » pour les articles sous le stock minimum. « Commande en PDF » crée le courrier de commande.",
             "À l’arrivée, enregistrez la marchandise sous Articles & stock avec « Enregistrer une réception » pour cette commande – aussi en livraison partielle.",
             "Dans le détail d’une commande client, « Suivi » montre les étapes jusqu’à la remise. De là : « Demander le besoin » (aux achats), créer un ordre d’expédition ou de livraison, « Brouillon de facture », « Modifier » et « Annuler ». Le statut de paiement (ouvert, acompte reçu, payé) figure sur chaque commande et se filtre.",
-            "Commandes fournisseurs : au statut « Commandé », saisissez la confirmation de commande ; la date de livraison se modifie à tout moment et l’historique reste visible. Les articles à variantes sont commandés et réceptionnés par variante."
+            "Commandes fournisseurs : au statut « Commandé », saisissez la confirmation de commande ; la date de livraison se modifie à tout moment et l’historique reste visible. Les articles à variantes sont commandés et réceptionnés par variante.",
+            "Chaque commande fournisseur dépliée contient le bloc « Factures fournisseurs » avec les factures déjà comptabilisées et le bouton « Saisir une facture fournisseur » (chapitre Factures fournisseurs). Les fournisseurs créés par vous-même sont proposés dans « Nouvelle commande » et dans la proposition de commande, avec leur remise d’achat et leur délai de paiement."
           ],
           "tipp": "Dans le prototype, « Payé par carte » ne change que le statut ; aucun ticket de caisse n’est créé."
+        },
+        "eingangsrechnungen": {
+          "titel": "Factures fournisseurs",
+          "intro": "Saisir les factures des fournisseurs pour une commande fournisseur – en facture électronique, PDF ou photo – et les rapprocher de la commande.",
+          "schritte": [
+            "Ouvrez « Commandes », onglet « Commandes fournisseurs », dépliez la commande et touchez « Saisir une facture fournisseur » dans le bloc « Factures fournisseurs ».",
+            "Choisissez la voie : « Facture électronique » (XRechnung en XML ou ZUGFeRD/Factur-X en PDF avec XML intégré), « Facture PDF » ou « Scan / photo » (photo directement sur téléphone ou iPad). « Utiliser un exemple » charge une facture de démonstration.",
+            "Facture électronique : numéro, dates, fournisseur, n° de TVA, référence de commande, lignes et totaux viennent du XML et sont verrouillés. Le contrôle signale les mentions obligatoires manquantes et les erreurs de total. Si un PDF ne contient pas de XML, il est saisi comme facture PDF.",
+            "PDF et scan : vérifiez et corrigez numéro, date, échéance, lignes (désignation, réf., quantité, prix d’achat HT, TVA) et le montant de la facture ; ajoutez ou supprimez des lignes. La comptabilisation n’est possible que si les lignes donnent le montant de la facture.",
+            "Rapprochement avec la commande : plus facturé que restant, prix différent ou article non commandé sont signalés. On peut quand même comptabiliser ; la facture reçoit la marque « Écart ». Un numéro de facture en double chez le même fournisseur est refusé.",
+            "Les factures comptabilisées apparaissent dans la liste OP sous « Factures fournisseurs ». Les factures PDF et scan sont corrigeables jusqu’au paiement ; chaque correction est consignée avec l’ancienne et la nouvelle valeur."
+          ],
+          "tipp": "Les fournisseurs étrangers ne facturent pas de TVA allemande (acquisition intracommunautaire ou importation). Dans le prototype, la reconnaissance de texte pour PDF et scan est simulée (les valeurs viennent de la commande) ; la lecture du XML est réelle. Les factures saisies disparaissent au rechargement."
         },
         "angebote": {
           "titel": "Devis",
@@ -1075,7 +1346,8 @@ window.ZYKOL_ANLEITUNG = {
             "Depuis le panier : « Enregistrer comme devis » enregistre le contenu comme devis (brouillon). Sans client, il est enregistré pour un client de passage.",
             "Plus tard, ouvrez « Devis de la caisse » dans la caisse et touchez « Charger dans le panier » sur le devis voulu.",
             "Les données client du devis se modifient sans toucher la fiche ; « Reprendre dans la fiche client » les enregistre. Choisissez les conditions de paiement parmi des propositions ou saisissez-les.",
-            "Choisissez les variantes (couleur, taille, longueur) directement sur la ligne, sans passer par le panier. Une « Remise spéciale » en pourcentage s’applique en plus sur tout le total et figure sur le devis."
+            "Choisissez les variantes (couleur, taille, longueur) directement sur la ligne, sans passer par le panier. Une « Remise spéciale » en pourcentage s’applique en plus sur tout le total et figure sur le devis.",
+            "« Créer le PDF » dans l’aperçu du devis ouvre le devis en PDF A4 avec « Enregistrer le PDF » et « Dans un nouvel onglet ». Le PDF est toujours clair, même en mode sombre."
           ],
           "tipp": "La validité découle des paramètres de la boutique. Les devis qui expirent figurent dans le calendrier et sur le tableau de bord."
         },
@@ -1084,13 +1356,14 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Tenir les données clients à jour pour que caisse, tickets et factures soient justes.",
           "schritte": [
             "Sous « Clients », créez ou recherchez un client et filtrez par type : particulier, club, entreprise, fédération, école ou secteur public.",
-            "Enregistrez remise, conditions de paiement et adresse de facturation. Pour le secteur public, saisissez aussi la Leitweg-ID pour la XRechnung.",
+            "Enregistrez remise, conditions de paiement, adresse de facturation et format de facture (Automatique, ZUGFeRD, XRechnung ou PDF/A). Pour le secteur public, saisissez aussi la Leitweg-ID pour la XRechnung.",
             "Le dossier client montre les achats, le chiffre d’affaires, les tickets et les bateaux achetés.",
             "Pour modifier un client, touchez « Modifier » dans la liste ou en haut du dossier client, modifiez les champs puis touchez « Enregistrer le client ».",
             "« Produits du client » liste aussi les produits tiers que le client a apportés à l’atelier – avec étiquette et historique d’atelier.",
             "Enregistrez une adresse de livraison distincte dans la fiche ; bon de commande et expédition la proposent.",
             "« Archiver » les clients inactifs : ils disparaissent de la recherche et de la caisse, leurs tickets restent. Un client sans tickets peut aussi être supprimé définitivement.",
-            "Newsletter : activer « Newsletter » dans la fiche client et choisir comment le consentement a été donné. L’enregistrement note la date, l’heure et l’utilisateur, de même pour la désinscription. Le filtre « Newsletter » affiche tous les clients ayant consenti ; « Liste newsletter (CSV) » télécharge leurs adresses e-mail."
+            "Newsletter : activer « Newsletter » dans la fiche client et choisir comment le consentement a été donné. L’enregistrement note la date, l’heure et l’utilisateur, de même pour la désinscription. Le filtre « Newsletter » affiche tous les clients ayant consenti ; « Liste newsletter (CSV) » télécharge leurs adresses e-mail.",
+            "Si Brevo est connecté (chapitre Newsletter via Brevo), la fiche client affiche la ligne « Brevo » avec l’état de la synchronisation. Les désinscriptions via le lien de la newsletter apparaissent dans l’historique newsletter avec l’utilisateur « Brevo »."
           ],
           "tipp": "Sur téléphone, les tableaux s’affichent sous forme de cartes pour que rien ne soit coupé."
         },
@@ -1106,7 +1379,7 @@ window.ZYKOL_ANLEITUNG = {
             "Si le coût dépasse le montant accepté (par défaut dès 15 %), le client doit accepter à nouveau : « Le client accepte l’écart ».",
             "Remise : « Imprimer le procès-verbal de remise » et « Transmettre à la caisse pour facturation ». La vente reçoit la tâche « Facturer l’atelier » sur le tableau de bord et encaisse en caisse. Choisissez ensuite ticket ou facture ; avec le paiement sur facture, la facture est obligatoire, et « Facture pour le ticket » crée une facture après coup sans nouvelle écriture."
           ],
-          "tipp": "Pour les produits tiers, « Imprimer l’étiquette QR » imprime une étiquette avec seulement un QR code et le nom de la boutique. Le scan ouvre la fiche produit. Taux horaire, seuil d’accord et catalogue d’opérations se trouvent sous Paramètres → Emplacements & sites."
+          "tipp": "Pour les produits tiers, « Imprimer l’étiquette QR » imprime une étiquette avec seulement un QR code et le nom de la boutique. Le scan ouvre la fiche produit. Taux horaire, seuil d’accord et catalogue d’opérations se trouvent sous Paramètres → Atelier."
         },
         "versand": {
           "titel": "Expédition",
@@ -1114,14 +1387,16 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Ouvrez « Expédition » dans la navigation. Les tuiles À emballer, Prêt à expédier, Remis aujourd’hui et Retours ouverts mènent directement au bon onglet.",
             "Onglet « Ordres » : ordres d’expédition venant de la caisse, de la boutique en ligne et des commandes. « Créer un ordre d’expédition » en ajoute un. Un ordre d’expédition peut aussi être créé directement depuis un devis accepté (chapitre Devis).",
-            "Poste d’emballage (interrupteur sous Paramètres › Expédition) : activé – dans le menu « Poste d’emballage », prélevez la marchandise (« Tout prélevé »), scannez, choisissez l’emballage, « Colis prêt » puis « Créer et imprimer l’étiquette » ; « Imprimer l’étiquette » la rouvre. Désactivé – pas d’étape d’emballage : dans l’ordre d’expédition, choisissez l’emballage et touchez « Emballé – créer et imprimer l’étiquette » ; la liste de prélèvement se trouve alors sous « Ordres ».",
+            "Poste d’emballage (interrupteur sous Paramètres › Expédition) : activé – dans le menu « Poste d’emballage », prélevez la marchandise (« Tout prélevé »), scannez les articles (aussi par EAN), choisissez l’emballage, « Colis terminé » puis, sur place, « Créer et imprimer l’étiquette » ; ensuite le numéro de suivi et « Imprimer l’étiquette » restent affichés au poste. Désactivé – pas d’étape d’emballage : dans l’ordre d’expédition, choisissez l’emballage et touchez « Emballé – créer et imprimer l’étiquette » ; la liste de prélèvement se trouve alors sous « Ordres ».",
             "Onglet « Étiquettes & suivi » : « Créer l’étiquette », la vérifier avec « Aperçu de l’étiquette » et « Imprimer l’étiquette ». En fin de journée « Clôture et remise » ; « Obtenir le statut » montre où en sont les envois.",
             "Onglet « Retours » : « Créer un retour » ou « Créer un retour avec étiquette ». À l’arrivée, « Enregistrer l’entrée » et classez la marchandise « En parfait état » (retour en stock) ou « Endommagée ».",
             "Onglet « Transporteurs » : saisissez les accès DHL, UPS et DPD et « Tester la connexion ».",
             "Préparation : « Je m’en charge » vous attribue une commande ; le filtre « Qui m’est attribué » n’affiche que les vôtres. « Imprimer la liste de préparation / PDF » imprime toutes les lignes ouvertes par emplacement. Un ordre issu d’une commande renvoie à celle-ci.",
-            "Nous livrons les bateaux nous-mêmes : « Livrer nous-mêmes » choisit la livraison propre (emballage bateau) ; après la remise, « Marquer comme livré ». Il n’y a pas de transporteur."
+            "Nous livrons les bateaux nous-mêmes : « Livrer nous-mêmes » choisit la livraison propre (emballage bateau) ; après la remise, « Marquer comme livré ». Il n’y a pas de transporteur.",
+            "Destination : outre l’adresse du domicile, on peut choisir « Bureau de poste DHL » et, si « Livraison en Packstation DHL » est activé sous Paramètres › Expédition, « DHL Packstation » avec numéro de Packstation et Postnummer DHL. Si DHL refuse la Postnummer, l’ordre doit contenir la vraie Postnummer du destinataire.",
+            "Chaque mode d’expédition affiche dans l’ordre notre prix et, en vert en dessous, le prix client (Paramètres › Expédition)."
           ],
-          "tipp": "Les étiquettes reproduisent les modèles des transporteurs avec la mention MUSTER (exemple). UPS et DPD sont simulés dans le prototype. DHL peut être testé avec la vraie sandbox DHL sous Paramètres → Expédition."
+          "tipp": "Les étiquettes UPS, DPD et de retour sont des reproductions des modèles des transporteurs avec la mention MUSTER (spécimen). Les étiquettes DHL et l’aperçu d’étiquette sont toujours le PDF original du sandbox DHL (non valable pour l’envoi)."
         },
         "versandanbieter": {
           "titel": "Connecter les transporteurs",
@@ -1129,19 +1404,21 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Ouvrir « Paramètres » et choisir tout devant l’onglet ou la tuile « Expédition ».",
             "Pour chaque transporteur, choisir « Actif » ou « Inactif » pour décider s’il est proposé dans Expédition. À la mise en place, seul DHL est actif ; UPS et DPD sont désactivés.",
-            "DHL : sous « Connexion », choisir « Simulé » (étiquettes d’exemple) ou « Sandbox DHL (réelle) ». La sandbox communique avec l’API DHL Developer via le serveur ; les identifiants restent sur le serveur.",
+            "DHL passe toujours par le vrai sandbox DHL Developer. La caisse communique avec l’API DHL via le serveur ; les identifiants ne sont stockés que sur le serveur. Si le sandbox est injoignable, un message s’affiche au lieu d’une étiquette de remplacement.",
             "Appuyer sur « Tester la connexion ». Vert : accès vérifié. Un message rouge indique ce qui manque ou ce que DHL répond.",
             "Choisir les services par transporteur et saisir l’heure d’enlèvement quotidienne.",
-            "Dans Expédition, sous « Étiquettes & suivi », « Créer l’étiquette » : avec « Sandbox DHL (réelle) », l’étiquette arrive de DHL en PDF, marquée sandbox et non valable pour l’envoi.",
-            "DHL Kleinpaket (petit colis) : dans Expédition, choisissez l’emballage « Carton petit colis » (35 × 25 × 8 cm) ou une pochette d’expédition. Autorisé jusqu’à 35,3 × 25 × 8 cm et 1 kg. Le format d’étiquette 100 × 70 mm n’existe que pour Kleinpaket."
+            "Dans Expédition, sous « Étiquettes & suivi », touchez « Créer l’étiquette » : l’étiquette arrive de DHL en PDF, avec la mention du sandbox, non valable pour l’envoi. L’« Aperçu de l’étiquette » est lui aussi l’original DHL (l’envoi test est annulé aussitôt).",
+            "DHL Kleinpaket (petit colis) : dans Expédition, choisissez l’emballage « Carton petit colis » (35 × 25 × 8 cm) ou une pochette d’expédition. Autorisé jusqu’à 35,3 × 25 × 8 cm et 1 kg. Le format d’étiquette 100 × 70 mm n’existe que pour Kleinpaket.",
+            "Tarifs d’expédition : chaque mode actif a les champs « Coût pour nous (€ HT) » et « Le client paie (€ TTC) », avec en dessous la majoration ou la participation. Le prix client apparaît dans l’ordre d’expédition, comme position libre « Expédition » en caisse et comme frais de port sur le bon de commande.",
+            "Interrupteur « Poste d’emballage » : activé, le menu Poste d’emballage apparaît ; désactivé, on emballe directement dans l’ordre d’expédition. Interrupteur « Livraison en Packstation DHL » (désactivé par défaut) : autorise les Packstations DHL comme destination."
           ],
           "tipp": "Sous « Format d’étiquette (original DHL) », choisissez le format DHL, par défaut l’étiquette DHL A5 (910-300-700), sinon p. ex. A4 ou thermique 103 × 199 mm ; le PDF arrive de DHL sans modification. « Créer une étiquette test » crée dans la sandbox DHL un envoi d’essai avec des adresses de test au format choisi, l’annule aussitôt et ouvre le PDF via « Ouvrir l’étiquette test (PDF) ». L’expédition réelle (live) est bloquée dans le prototype. Les mêmes données figurent aussi dans Expédition sous « Transporteurs »."
         },
         "artikel": {
           "titel": "Articles, stock et fournisseurs",
-          "intro": "« Gestion des stocks » regroupe Articles & stock, Fournisseurs et Bateaux vendus. Toucher « Gestion des stocks » affiche toutes les zones sous forme de tuiles.",
+          "intro": "« Gestion des stocks » regroupe Articles & stock, Fournisseurs et Articles vendus. Toucher « Gestion des stocks » affiche toutes les zones sous forme de tuiles.",
           "schritte": [
-            "« Articles & stock », onglet Articles : recherchez des articles, filtrez par rubrique, fabricant ou emplacement. Créez avec « Nouvel article » (admin, responsable de magasin, achats) : fabricant, prix, taux de TVA, variantes et emplacement par défaut.",
+            "« Articles & stock », onglet Articles : recherchez des articles (aussi par EAN), filtrez par rubrique, fabricant ou emplacement. Créez avec « Nouvel article » (admin, responsable de magasin, achats) : fabricant, prix, taux de TVA, EAN / GTIN, variantes et emplacement par défaut. Les fournisseurs créés par vous-même y sont proposés avec leur remise d’achat.",
             "Le stock ne change que par une vente, une réception ou une écriture avec motif. Il n’y a volontairement pas de boutons plus et moins.",
             "« Enregistrer » : saisissez démarque, défaut ou autre avec motif (obligatoire). L’admin, le responsable de magasin et le chef d’équipe peuvent le faire.",
             "« Enregistrer une réception » : toujours pour une commande fournisseur ouverte, aussi en livraison partielle et répartie sur plusieurs emplacements. Les achats peuvent aussi le faire.",
@@ -1149,9 +1426,11 @@ window.ZYKOL_ANLEITUNG = {
             "« Fournisseurs » : données de base, contacts, conditions, délai de livraison et commandes ouvertes par fabricant. « Ajouter un fournisseur » en crée un nouveau.",
             "Variantes : dans le détail de l’article, sous « Variantes », ajoutez une couleur ou une taille. Chaque variante a son stock et son emplacement. Sous « Besoins complémentaires », définissez les accessoires que la caisse propose ; « Recommander au fournisseur » crée une commande fournisseur.",
             "Dans le stock, « Proposition de commande » ouvre les articles sous le stock minimum. « Transfert » crée un ordre de transfert (Créé → En route → Stocké), p. ex. entre filiales.",
-            "Fournisseurs : plusieurs interlocuteurs par fournisseur, ses commandes et une liste de produits consultable par groupe."
+            "Fournisseurs : plusieurs interlocuteurs par fournisseur, ses commandes et une liste de produits consultable par groupe.",
+            "EAN / GTIN : dans la fiche article, sous la référence, saisissez, modifiez ou supprimez l’EAN (« Appliquer » ou Entrée, droit « Gérer articles & stocks »). Sont admis 8, 12, 13 ou 14 chiffres avec une clé de contrôle correcte, chaque EAN une seule fois. Caisse, inventaire, poste d’emballage, devis, atelier et achats trouvent les articles par EAN.",
+            "Options et variantes : sous « Gérer les rubriques », vous gérez les options de façon centrale (p. ex. couleur, taille, longueur de pagaie, rigidité du manche), chacune avec nom et valeurs. Avec « Sélection » sur une rubrique, attribuez-lui des options, autant que nécessaire avec « + Autre option ». Sur l’article, les variantes sont les combinaisons, p. ex. longueur × rigidité, chacune avec son stock et son emplacement."
           ],
-          "tipp": "L’admin et le responsable de magasin configurent les emplacements sous Paramètres → Emplacements & sites. Les emplacements peuvent seulement être désactivés, pas supprimés, pour conserver l’historique."
+          "tipp": "L’admin et le responsable de magasin configurent les emplacements sous Paramètres → Emplacements & sites. Les emplacements peuvent seulement être désactivés, pas supprimés, pour conserver l’historique. Dans le prototype, l’attribution des options n’est enregistrée que dans le navigateur."
         },
         "inventur": {
           "titel": "Inventaire & import",
@@ -1174,9 +1453,10 @@ window.ZYKOL_ANLEITUNG = {
             "L’ID de pagaie est créé à la clôture avec facture à partir de la date et du numéro (p. ex. ZKP-261011-416-01) et figure sur la facture.",
             "Si une vente, une facture ou un devis accepté contient une pagaie, « Imprimer des étiquettes QR » apparaît.",
             "Lors de la vente d’un bateau, la fenêtre de paiement affiche son numéro de série avec « Imprimer des étiquettes QR ». Si le bateau n’a pas encore de numéro de série dans le panier, le prochain libre est pris.",
-            "« Bateaux vendus » contient chaque dossier bateau avec numéro de série, garantie et historique d’entretien. Une étiquette peut y être réimprimée à tout moment."
+            "« Articles vendus » contient chaque dossier bateau avec numéro de série, garantie et historique d’entretien. Une étiquette peut y être réimprimée à tout moment.",
+            "L’impression se fait sur l’imprimante d’étiquettes QR Zebra ZD411t (caisse et entrepôt) au format unique 51 × 25 mm, résistant à l’eau. L’aperçu PDF montre l’étiquette dans ce format."
           ],
-          "tipp": "Chaque impression est enregistrée, réimpressions comprises."
+          "tipp": "Chaque impression est enregistrée, réimpressions comprises. Dans le prototype, l’impression passe par la boîte de dialogue d’impression ou l’aperçu PDF, pas directement par la Zebra."
         },
         "ausschreibungen": {
           "titel": "Appels d’offres",
@@ -1195,11 +1475,12 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Les factures aux entreprises, clubs, écoles et au secteur public sont créées en facture électronique selon EN 16931.",
           "schritte": [
             "Pour les entreprises, clubs, fédérations et écoles, une facture ZUGFeRD est créée : un PDF avec un fichier XML intégré.",
-            "Pour les clients de type « Secteur public », une XRechnung est créée. La Leitweg-ID doit être saisie dans le dossier client.",
+            "Les clients de type « Secteur public » reçoivent une XRechnung. La Leitweg-ID doit être saisie dans la fiche client. Le format peut être fixé par client (Automatique, ZUGFeRD, XRechnung, PDF/A) et modifié en caisse lors d’un achat sur facture.",
             "Dans la liste des factures, une coche indique si la facture électronique est valide.",
-            "Sous Paramètres → Facture électronique, les admins voient le profil ZUGFeRD, la syntaxe XRechnung, les mentions obligatoires du vendeur (issues de Paramètres → Entreprise & caisse) et la transmission."
+            "Sous Paramètres → Facture électronique, les admins voient le profil ZUGFeRD, la syntaxe XRechnung, les mentions obligatoires du vendeur (issues de Paramètres → Entreprise & caisse) et la transmission.",
+            "Tous les PDF de la caisse contiennent du vrai texte et sont construits en PDF/A-3b. Les factures ZUGFeRD contiennent le factur-x.xml, les factures XRechnung le xrechnung.xml dans le PDF – même lors d’une impression normale."
           ],
-          "tipp": "La validation (KoSIT) et la transmission via Peppol sont simulées dans le prototype. Le PDF ZUGFeRD n’est pas encore conforme PDF/A-3."
+          "tipp": "La validation (KoSIT) et l’envoi via Peppol sont simulés dans le prototype. Une vérification des fichiers PDF/A-3 avec un validateur reste à faire."
         },
         "kalender": {
           "titel": "Calendrier",
@@ -1210,7 +1491,7 @@ window.ZYKOL_ANLEITUNG = {
             "Avec « Modifier », changez ou supprimez un rendez-vous, avec « + Rendez-vous ce jour » créez-en un. Les devis qui expirent se modifient dans le devis.",
             "Les dimanches et jours fériés sont gris et portent « Magasin fermé » ; seules les régates y sont possibles. Les régates viennent avec leurs vraies dates de Kai Kalender et ne sont jamais déplacées.",
             "Les congés approuvés et les délais d’appels d’offres apparaissent automatiquement.",
-            "Onglet « Planning » : montre qui travaille quand. Il est en lecture seule ; la planification se fait sous Paramètres → Utilisateurs & rôles."
+            "Onglet « Planning » : montre qui travaille quand. Il est en lecture seule ; la planification se fait sous Paramètres → Planning."
           ],
           "tipp": "Pour voir le calendrier de la caisse mobile, changez de caisse dans le pied de page. Les admins définissent le lieu pour la météo sous Paramètres → Emplacements & sites. Chaque caisse peut avoir son propre lieu météo, par recherche de lieu (nom ou code postal) ou coordonnées ; sinon le lieu par défaut s’applique. Le tableau de bord affiche la météo sous forme de tuile avec le nom du lieu. Sans internet, seul un court message apparaît."
         },
@@ -1236,22 +1517,62 @@ window.ZYKOL_ANLEITUNG = {
             "Ouvrez une ligne pour voir les articles, les données TSE et le ticket numérique.",
             "« Documents joints » liste le ticket et la facture de la transaction. « Afficher » montre le document, « Imprimer » le réimprime.",
             "Lancez une annulation ou un retour depuis le détail du ticket (droit « Annulation / retour »).",
-            "« Annuler » dans le détail du ticket le passe en « Annulé », remet le stock et retire le montant de la clôture. Admin et direction de filiale modifient le statut (p. ex. Payé, Ouvert)."
+            "« Annuler » dans le détail du ticket crée un justificatif d’annulation séparé avec un nouveau numéro et des montants négatifs ; l’original reste inchangé et apparaît « Annulé » dans le journal. Pour une facture, la caisse imprime une facture d’annulation (« Annulation de la facture R-… », sans délai de paiement ni GiroCode). Le stock est réintégré, le montant ne compte pas dans le chiffre d’affaires. Admin et direction de filiale modifient le statut (p. ex. Payé, Ouvert)."
           ],
-          "tipp": "Chaque caisse a son propre journal. La clôture journalière se fait dans la Clôture de caisse."
+          "tipp": "Chaque caisse a son propre journal. La clôture journalière se fait dans la Clôture de caisse. Si « Bloquer la caisse sans TSE » est activé sous Paramètres › TSE, ni vente ni annulation ne sont possibles en cas de panne de la TSE."
+        },
+        "fibu": {
+          "titel": "Comptabilité",
+          "intro": "Le groupe de menu « Comptabilité » réunit ce dont la comptabilité a besoin : trésorerie, postes ouverts et provisions.",
+          "schritte": [
+            "Touchez « Comptabilité » dans la navigation. La vue d’ensemble montre une tuile par zone avec une courte description ; « Ouvrir » y mène.",
+            "Les sous-entrées figurent aussi directement dans le menu sous « Comptabilité » : « Trésorerie », « Postes ouverts » et « Provisions ».",
+            "Vous ne voyez que les sous-entrées pour lesquelles vous avez le droit et le module : « Postes ouverts » avec « Consulter journal et transactions », « Trésorerie » et « Provisions » avec « Consulter la trésorerie ». Si rien ne s’applique, Comptabilité disparaît du menu."
+          ],
+          "tipp": "Depuis la v13.13, la trésorerie n’est plus un onglet du tableau de bord et la liste OP n’est plus une entrée de menu à part. Clôture de caisse, export DSFinV-K et transactions restent à leur place."
+        },
+        "liquiditaet": {
+          "titel": "Trésorerie",
+          "intro": "Combien d’argent y a-t-il aujourd’hui, combien est disponible, que rentre-t-il, que sort-il – avec une prévision sur 30, 60 ou 90 jours.",
+          "schritte": [
+            "Sous « Comptabilité », ouvrez « Trésorerie ». En haut, choisissez « 30 jours », « 60 jours » ou « 90 jours ».",
+            "Les indicateurs montrent les liquidités du jour (banque, compte de réserve et espèces de la caisse), « Disponible aujourd’hui » (après provisions), les entrées, les sorties, le solde en fin de période et le « Disponible au plus bas ». Si le montant disponible passe sous la réserve, une alerte rouge avec la date apparaît.",
+            "« Évolution par semaine » montre entrées et sorties en barres, le solde en ligne, « Disponible » en ligne bleue et la réserve en pointillés. Sur téléphone, balayez latéralement.",
+            "« Échéances » classe tous les montants en retard, jusqu’à 7 jours, 8–30, 31–60 et 61–90 jours – par source : factures clients, commandes clients, ventes en magasin prévues, factures fournisseurs, engagements de commande, paiements récurrents et provisions (paiements prévus). En dessous : « Solde en fin de colonne », « Immobilisé en provisions » et « Disponible ».",
+            "La carte « Provisions & réserves » indique le total, le montant immobilisé aujourd’hui et le montant disponible. « Voir toutes les provisions » ouvre Comptabilité › Provisions (chapitre à part).",
+            "« Paiements prévus » : liste avec recherche et filtres entrées, sorties, en retard et provisions. « Ouvrir » mène aux postes ouverts, à la commande ou à la commande fournisseur. « Plan en CSV » télécharge la planification.",
+            "« Hypothèses » (droit « Modifier la planification de trésorerie ») : solde bancaire, compte de réserve, réserve, ventes en magasin par semaine, inclure ou non les paiements clients en retard, et paiements récurrents avec montant et jour du mois (« Ajouter un paiement »). Les saisies invalides sont marquées en rouge. « Valeurs d’exemple » réinitialise hypothèses et provisions."
+          ],
+          "tipp": "Disponible = solde moins l’argent immobilisé en provisions. Les postes en retard sont prévus pour aujourd’hui. Les engagements de commande sont des marchandises commandées sans facture fournisseur, échues après la date de livraison et le délai de paiement ; le côté fournisseurs n’existe qu’avec le module entrepôt & stock. Dans le prototype, solde bancaire, compte de réserve et paiements récurrents sont des valeurs d’exemple sans connexion bancaire, enregistrées seulement dans le navigateur."
         },
         "opliste": {
           "titel": "Postes ouverts (liste OP)",
-          "intro": "Toutes les factures ouvertes avec échéance, jours de retard et niveau de relance au même endroit.",
+          "intro": "Toutes les factures ouvertes – clients et fournisseurs – avec échéance, jours de retard et niveau de relance, TTC et HT.",
           "schritte": [
-            "Ouvrez « Liste OP » dans la navigation. En haut : total ouvert, dont en retard, et nombre de postes.",
-            "Cherchez par client ou numéro de facture, ou filtrez par échéance et niveau de relance. Chaque ligne montre date de facture, échéance et jours de retard.",
-            "Quand l’argent est arrivé, enregistrez le paiement. Le poste quitte la liste et la facture est payée.",
+            "Sous « Comptabilité », ouvrez « Postes ouverts ». Onglet « Factures clients » : en haut, total ouvert (TTC, HT en dessous), dont en retard, et nombre de postes.",
+            "Cherchez par client ou numéro de facture ou filtrez : Pas encore échu, En retard, Relance due, Blocage de relance. Chaque ligne montre date de facture, échéance, jours de retard et le montant ouvert TTC avec le HT en dessous ; la ligne de total au-dessus de la liste suit filtre et recherche.",
+            "Quand l’argent est arrivé, touchez « Paiement reçu ». Le poste quitte la liste et la facture est payée.",
             "Relancer les postes en retard : les niveaux se suivent (rappel, 1re et 2e relance, dernière relance). La relance s’imprime en lettre A4 ; les délais viennent des modèles de documents.",
+            "Niveau de relance manuel : dans chaque ligne, choisissez « Automatique », « Pas de relance », « 1re relance », « 2e relance » ou « Dernière relance » ; le niveau vaut jusqu’à la prochaine relance imprimée. « Blocage de relance » retire la facture des relances. Chaque modification est consignée avec date, heure et utilisateur (droit « Modifier le statut des transactions »).",
             "Relance par e-mail : touchez « Envoyer par e-mail » dans la ligne. L’adresse du client est préremplie, objet et texte sont modifiables, la relance est jointe en PDF (« Voir » l’affiche). Si l’adresse manque, un avis s’affiche et vous la saisissez. « Envoyer » note la relance dans la liste (simulé dans le prototype, aucun e-mail n’est envoyé).",
-            "« Liste OP en CSV » exporte la liste pour la comptabilité."
+            "« Postes ouverts en CSV » exporte la liste pour la comptabilité, avec les colonnes HT, TVA et TTC.",
+            "Onglet « Factures fournisseurs » : factures ouvertes des fournisseurs avec indicateurs (total ouvert, dont en retard, échéance sous 7 jours), filtres et recherche. « Voir la facture », « Vers la commande » et « Paiement reçu » ; « Factures fournisseurs en CSV » les exporte. Les utilisateurs ayant le droit « Voir les factures fournisseurs dans la liste OP » voient cet onglet."
           ],
-          "tipp": "Les ventes payées par facture entrent dans la liste OP. Les bons de commande avec solde ouvert s’encaissent sous « Commandes »."
+          "tipp": "La liste OP contient les ventes payées sur facture et les factures fournisseurs saisies. Le HT est calculé par taux de TVA à partir des lignes. Les bons de commande avec solde ouvert s’encaissent sous « Commandes ». L’onglet « Factures clients » fait partie du module « Encaissements & relances », l’onglet « Factures fournisseurs » du module « Factures fournisseurs ». Si les deux sont désactivés, il n’y a pas de postes ouverts."
+        },
+        "rueckstellungen": {
+          "titel": "Provisions et réserves",
+          "intro": "De l’argent pour un paiement futur connu – p. ex. impôts, congés & heures supplémentaires, garantie, clôture annuelle ou une grosse commande fournisseur. Il compte dans le solde, mais n’est pas disponible.",
+          "schritte": [
+            "Sous « Comptabilité », ouvrez « Provisions ». En haut : total ouvert, immobilisé aujourd’hui (avec « disponible aujourd’hui »), échéance sous 90 jours, constitution par mois et compte de réserve. « Vers la trésorerie » passe à la planification, « Liste en CSV » télécharge la liste.",
+            "« Par type » indique pour chaque type (impôts, congés & heures supplémentaires, garantie, clôture annuelle & conseil, achats de marchandises, autre) le total et la part immobilisée aujourd’hui.",
+            "« Toutes les provisions » : filtrer par toutes, ouvertes, échéance sous 90 jours, sans échéance, de commandes et reprises, ou chercher par désignation, type ou numéro de commande. Chaque ligne montre type, origine (« manuel » ou « de commande »), statut, échéance, montant et part immobilisée aujourd’hui. Pour les réserves de commandes, « Ouvrir la commande » mène à la commande fournisseur.",
+            "Créer (droit « Modifier la planification de trésorerie ») : sous « Modifier les provisions », touchez « Créer une réserve manuellement ». La nouvelle réserve est immobilisée en totalité tout de suite, échue à la fin du mois suivant, avec paiement prévu. Saisissez désignation, type, « Montant (€) » et « Échéance » (JJ.MM.AAAA) ; « × » supprime une provision.",
+            "Constitution : « Immobiliser en totalité » immobilise tout le montant dès aujourd’hui, « Constituer chaque mois » le constitue régulièrement de « Déjà mis de côté (€) » jusqu’à l’échéance. À l’échéance : « Prévoir le paiement » comptabilise le montant en sortie de trésorerie le jour de l’échéance, ensuite il n’est plus immobilisé ; « Immobiliser seulement » le garde immobilisé sans paiement. Sous chaque provision figure ce qui est immobilisé aujourd’hui, et un avis en cas de date invalide ou de montant négatif.",
+            "Réserve pour une grosse commande : ouvrez « Commandes », onglet « Commandes fournisseurs », dépliez la commande. Le cadre « Réserve pour cette commande » indique ce qui reste à payer (engagement de commande plus factures fournisseurs ouvertes) et quand. « Constituer une réserve » crée une réserve de type achats de marchandises, « Voir dans les provisions » ouvre la liste filtrée sur la commande. L’échéance suit la date de livraison et les factures fournisseurs ; une fois la commande payée ou annulée, la réserve est reprise.",
+            "Compte de réserve : la proposition indique combien virer du compte bancaire vers le compte de réserve (avec un ordre permanent mensuel en cas de constitution) ou combien rapatrier s’il y a plus. On ne propose au plus que ce qui est sur le compte bancaire ; s’il manque quelque chose, « il manque encore … » s’affiche. « Noter le virement » ou « Noter le retour » puis « Noter » reporte le montant dans les hypothèses."
+          ],
+          "tipp": "Consulter avec « Consulter la trésorerie », modifier avec « Modifier la planification de trésorerie » ; fait partie du module trésorerie. Vue de trésorerie, pas une écriture selon le HGB – faites valider les montants par votre expert-comptable. Réserve de commande : TTC pour les fournisseurs allemands, sans TVA allemande pour les fournisseurs UE, sans TVA à l’importation hors UE. Dans le prototype, les quatre provisions saisies sont des valeurs d’exemple, le virement est simulé (aucun virement réel) et tout est enregistré seulement dans le navigateur."
         },
         "berichte": {
           "titel": "Rapports et ventes",
@@ -1268,18 +1589,56 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Paramètres et droits",
           "intro": "Gérer appareils, utilisateurs, données de la boutique et interfaces. Le mode d’emploi est visible par tous ; les autres zones nécessitent un droit.",
           "schritte": [
-            "Configurez imprimantes, lecteurs de codes-barres, TSE & sécurité de caisse, connexion ERP ainsi que boutiques en ligne & API. Les connexions sont simulées dans le prototype.",
+            "Configurez imprimantes, lecteurs de codes-barres, TSE & sécurité de caisse, connexion ERP ainsi que boutiques en ligne & API. Sous Imprimantes, l’imprimante d’étiquettes QR est la Zebra ZD411t (51 × 25 mm) ; sous Lecteur de codes-barres, « Derniers scans » montre les scans EAN de la session. Les connexions sont simulées dans le prototype.",
             "Utilisateurs & rôles : créer des utilisateurs, attribuer les caisses, définir PIN et droits dans la matrice. Rôles : Admin, Direction de filiale, Chef d’équipe, Vente, Auxiliaire, Achats et Atelier (technique).",
-            "Entreprise & caisse : coordonnées, logo, couleur d’accent, horaires, séries de numéros et textes de tous les documents. Modèles de documents : vérifier tickets, factures et étiquettes.",
-            "Emplacements & sites : emplacements sur jusqu’à quatre niveaux, atelier (taux horaire, seuil d’accord, opérations), sites et jours fériés, « Actus canoë sur le tableau de bord » (adresse n8n, tester la connexion) et « Météo dans le calendrier » (lieu, activé/désactivé).",
-            "Expédition : connecter DHL, UPS et DPD avec les identifiants, choisir sandbox ou production et tester la connexion. Les mêmes données figurent dans Expédition sous « Transporteurs ».",
+            "Entreprise & caisse : coordonnées, logo, couleur d’accent, séries de numéros et textes de tous les documents. Horaires par jour de la semaine (p. ex. « 9–18 Uhr », avec pause « 9–13, 14–18 Uhr » ou « geschlossen ») et « Jours spéciaux », une ligne par jour, p. ex. « 24.12. 9–12 Uhr » (sans année : chaque année) ou « 31.12.2026 geschlossen ». Bon de commande et bon de retrait indiquent les horaires et les jours spéciaux des 30 prochains jours. Modèles de documents : vérifier tickets, factures, relance et étiquettes.",
+            "Emplacements & sites : emplacements sur jusqu’à quatre niveaux, sites et jours fériés, « Actus canoë sur le tableau de bord » (adresse n8n, tester la connexion) et « Météo dans le calendrier » (lieu, activé/désactivé).",
+            "Expédition : connecter DHL, UPS et DPD et tester la connexion, tarifs par mode d’expédition (« Coût pour nous », « Le client paie ») ainsi que les interrupteurs « Poste d’emballage » et « Livraison en Packstation DHL » (chapitre Connecter les transporteurs).",
             "Moyens de paiement : activez ou désactivez carte, espèces, PayPal, facture, bon d’achat et paiement anticipé, triez-les et testez la connexion. Facture électronique : profil ZUGFeRD, syntaxe XRechnung et transmission.",
             "Admin (root uniquement) : langue du système et langue par utilisateur, journal système, base de données & sauvegarde.",
-            "Modules (root uniquement) : activer ou désactiver des zones comme entrepôt & stock, personnel & congés, saisie du temps, atelier, appels d’offres, clôture de caisse, connexion ERP, actus canoë, bateaux & pagaies et régates, ou toutes avec « Tout activer » et « Tout désactiver ». Les modules désactivés disparaissent du menu, du tableau de bord, du calendrier et du tableau des droits ; les données sont conservées. Caisse, clients, articles, justificatifs, expédition, facture électronique, devis et calendrier restent toujours actifs. Sans entrepôt & stock, ventes et atelier ne mouvementent pas le stock ; sans personnel & congés, pas de congés. La vente en gros est en préparation et nécessite entrepôt & stock.",
+            "Modules (root uniquement) : activer ou désactiver des zones avec « Activé » ou « Désactivé », ou toutes avec « Tout activer » et « Tout désactiver » : caisse, entrepôt & stock, personnel & congés, saisie du temps, actus canoë, appels d’offres, atelier, poste d’emballage, clôture de caisse, facture électronique, encaissements & relances, factures fournisseurs, trésorerie, newsletter (Brevo), connexion ERP ainsi que bateaux & pagaies et régates. Les modules désactivés disparaissent du menu, du tableau de bord, du calendrier et du tableau des droits ; les données sont conservées. Toujours actifs (noyau) : clients, articles, justificatifs avec factures de vente, tableau de bord, expédition, commandes clients & devis et calendrier.",
+            "Effet de la désactivation : caisse désactivée – pas d’entrée Caisse, pas de panier en pied de page, démarrage sur le tableau de bord ; la clôture de caisse est alors désactivée aussi. Facture électronique désactivée – factures uniquement en PDF, pas de champs format de facture et identifiant d’acheminement chez le client. Encaissements & relances désactivés – pas d’onglet « Factures clients » dans les postes ouverts. Trésorerie désactivée – ni trésorerie ni provisions sous Comptabilité. Factures fournisseurs et vente en gros (en préparation) nécessitent entrepôt & stock ; sans entrepôt & stock, ventes et atelier ne mouvementent pas le stock ; sans personnel & congés, pas de congés.",
             "Modifiez l’ordre du menu en bas de la barre latérale avec « Trier le menu » ; « Rétablir par défaut » le réinitialise. Le tableau de bord reste toujours en haut.",
-            "Atelier : taux horaire et prestations ont leur onglet « Atelier ». Planning, appareils & liaison caisse, filiales et immobilisations ont leurs onglets (chapitres dédiés)."
+            "Atelier : taux horaire et prestations ont leur onglet « Atelier ». TSE & sécurité de caisse, Newsletter (Brevo), Polices, planning, appareils & liaison caisse, filiales et immobilisations ont leurs onglets (chapitres dédiés).",
+            "Nouveaux droits sous Utilisateurs et rôles : « Saisir les factures fournisseurs » (admin, direction de filiale, achats), « Voir les factures fournisseurs dans la liste OP » et « Payer les factures fournisseurs », « Consulter la trésorerie » et « Modifier la planification de trésorerie » (admin et direction de filiale)."
           ],
           "tipp": "Le rôle atelier (technique) a un menu fixe (tableau de bord, atelier, calendrier, suivi du temps) et ne peut pas encaisser."
+        },
+        "tse": {
+          "titel": "TSE & sécurité de caisse",
+          "intro": "Le dispositif de sécurité technique (TSE) signe chaque opération. Vous voyez ici son état et créez l’export DSFinV-K pour le contrôle fiscal.",
+          "schritte": [
+            "Ouvrez Paramètres → « TSE et sécurité caisse ». En haut : type de TSE (p. ex. TSE cloud fiskaly), numéro de série, certificat, ID de caisse, compteur de signatures et statut. « Lancer l’autotest » vérifie la TSE.",
+            "« Fonctions obligatoires » liste l’obligation de remise du ticket, le QR code sur le ticket, les signatures hors ligne, l’export DSFinV-K quotidien et « Bloquer la caisse sans TSE ».",
+            "« DSFinV-K exportieren (ZIP) » télécharge l’export (20 tables et index.xml). « Exportprotokoll » affiche les chiffres clés de l’export créé. Pour une période, utilisez « DSFinV-K (Zeitraum) » sous Admin → Base de données et sauvegarde.",
+            "Pour tester : « TSE-Ausfall simulieren » (simuler une panne TSE) crée des tickets sans signature avec mention de la panne. Si « Bloquer la caisse sans TSE » est aussi activé, ni vente ni annulation ne sont possibles.",
+            "« Enregistrer la configuration TSE » applique les modifications."
+          ],
+          "tipp": "Dans le prototype, la TSE est une simulation de fiskaly SIGN DE. Signatures et valeurs ne sont pas valides cryptographiquement, et rien n’est déclaré au fisc."
+        },
+        "newsletter": {
+          "titel": "Newsletter via Brevo",
+          "intro": "La caisse enregistre qui a consenti à la newsletter et quand. Envoi, lien de désinscription et double opt-in se font chez Brevo.",
+          "schritte": [
+            "Ouvrez Paramètres → « Newsletter (Brevo) ». Saisissez la clé API (commence par « xkeysib- ») et touchez « Tester la connexion ». Pour les démonstrations, il existe « Clé d’exemple ».",
+            "Choisissez la « Liste dans Brevo » et saisissez le nom de l’expéditeur, l’e-mail de l’expéditeur (confirmé dans Brevo) et l’ID du modèle de double opt-in.",
+            "Synchronisation : avec « Automatique : activé », chaque consentement modifié part aussitôt vers Brevo, sinon via « Synchroniser ». Les clients consentants sont ajoutés à la liste, les désinscriptions faites en caisse y sont désinscrites, et les désinscriptions via le lien de la newsletter reviennent dans la fiche client.",
+            "Les tuiles montrent les clients consentants, les modifications en attente et la dernière synchronisation, avec un journal en dessous. « Mappage des champs » montre quelles données client partent chez Brevo – ni chiffre d’affaires, ni justificatifs.",
+            "Le consentement lui-même se saisit sur le client (chapitre Clients). Root peut désactiver le module « Newsletter (Brevo) » sous Modules ; les consentements restent alors dans la fiche client."
+          ],
+          "tipp": "Dans le prototype, rien n’est envoyé à Brevo et la clé API n’est pas enregistrée. À la première synchronisation, Brevo signale une désinscription pour la démonstration. En exploitation, la clé n’est stockée que sur le serveur."
+        },
+        "schriften": {
+          "titel": "Polices",
+          "intro": "Importer vos propres polices et décider où elles apparaissent dans la caisse.",
+          "schritte": [
+            "Ouvrez Paramètres → « Polices ». « Importer une police » accepte WOFF2, WOFF, TTF ou OTF jusqu’à 3 Mo par fichier. Les styles d’une même famille (p. ex. Regular et Bold) sont regroupés ; nom, graisse et droit d’intégration viennent du fichier.",
+            "Sous « Quelle police où », choisissez une police par zone : Interface, Titres, Références, Prix et totaux, Indicateurs d’état, Champs de saisie et Tickets. Chaque ligne montre un aperçu.",
+            "Références, prix et totaux, indicateurs d’état et champs de saisie ne s’appliquent que dans la zone Caisse (avec panier et paiement) ; par défaut Libertad Mono. Toutes les autres zones utilisent Inter et Poppins.",
+            "« Par défaut » réinitialise une zone, « Tout par défaut » toutes les zones.",
+            "Tickets : ticket de caisse, ticket Z et PDF du ticket. Seule une police TTF est intégrée au PDF ; avec WOFF, WOFF2 et OTF, le PDF utilise Inter. Factures et autres documents A4 gardent leur police."
+          ],
+          "tipp": "N’importez que des polices dont la licence autorise l’intégration (licence webfont) ; si le fichier l’interdit, un avertissement apparaît. Dans le prototype, polices et attribution ne sont stockées que dans ce navigateur."
         },
         "geraete": {
           "titel": "Appareils & liaison caisse",
@@ -1354,7 +1713,9 @@ window.ZYKOL_ANLEITUNG = {
         "Versanddienstleister konfigurieren": "Configurar transportistas",
         "Geräte & Kassenbindung verwalten": "Gestionar dispositivos y cajas",
         "Filialen verwalten": "Gestionar sucursales",
-        "Anlagevermögen verwalten": "Gestionar activo fijo"
+        "Anlagevermögen verwalten": "Gestionar activo fijo",
+        "Eingangsrechnungen erfassen": "Registrar facturas de proveedores",
+        "Liquidität einsehen": "Ver liquidez"
       },
       "kapitel": {
         "anmelden": {
@@ -1373,7 +1734,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Panel",
           "intro": "El panel muestra lo que hay que hacer hoy y agrupa ventas, informes y transacciones en pestañas.",
           "schritte": [
-            "Arriba, cambie entre las pestañas «Resumen», «Ventas», «Informes» y «Transacciones». Solo ve las pestañas para las que tiene permiso.",
+            "Arriba, cambie entre las pestañas «Resumen», «Ventas», «Informes» y «Transacciones». Solo ve las pestañas para las que tiene permiso. La liquidez está en «Contabilidad».",
             "Bajo el saludo pasa el teletipo «Noticias de canoa» con la actualidad del piragüismo. Se detiene al pasar el ratón por encima. Toque un titular para abrir el artículo; «Todas las noticias» muestra todas con resumen.",
             "Si el plazo de una licitación vence en menos de 7 días, aparece un aviso amarillo. Tóquelo para abrir la licitación.",
             "Toque los mosaicos para filtrar: Vencidas, Citas de hoy, Tareas abiertas hoy, Citas hasta el domingo.",
@@ -1387,7 +1748,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Vender en caja",
           "intro": "Buscar artículos, elegir variante y añadirlos al carrito.",
           "schritte": [
-            "Elija una categoría arriba (p. ej. Barcos, Palas) o busque por nombre o fabricante. Un código de barras escaneado encuentra el artículo al instante.",
+            "Elija una categoría arriba (p. ej. barcos, palas) o busque por nombre, fabricante o EAN. Un código de barras escaneado (EAN) encuentra el artículo al instante.",
             "Toque el artículo y elija la variante, p. ej. longitud, pala, talla, color o número de serie.",
             "En el carrito cambie cantidades o quite líneas. En tableta y móvil, el botón del carrito en el pie abre el carrito desde cualquier página.",
             "Asignar cliente: introduzca nombre o número o toque «Abrir lista de clientes». Un descuento guardado se aplica automáticamente. Sin datos de cliente elija «Cliente de paso (sin datos)».",
@@ -1395,7 +1756,8 @@ window.ZYKOL_ANLEITUNG = {
             "«Caja» en el pie le devuelve a la caja desde cualquier página y cierra las ventanas abiertas.",
             "Los grupos de artículos aparecen como chips sobre la lista; un toque filtra. «+ Importe libre» añade un importe escrito a mano, p. ej. un vale. El artículo «Entrega» pide el precio de la entrega del barco.",
             "«Devolución» cambia el carrito a devolución: los precios pasan a negativo, al cerrar el stock vuelve al almacén y se paga el importe. «Descartar» vacía el carrito tras confirmar.",
-            "Si un artículo tiene complementos guardados (p. ej. cubrebañera para el barco), aparecen como sugerencia bajo la línea."
+            "Si un artículo tiene complementos guardados (p. ej. cubrebañera para el barco), aparecen como sugerencia bajo la línea.",
+            "Gastos de envío: pulse «+ Importe libre» y elija «Envíos». Los métodos de envío aparecen con el precio para el cliente de Ajustes › Envíos; el importe aún se puede cambiar. En cada posición libre elija el tipo de IVA (19, 7 o 0 %); la venta de un vale no está sujeta a impuesto."
           ],
           "tipp": "En el móvil, los campos y botones son lo bastante grandes para que Safari ya no amplíe al tocarlos. Cada caja tiene su propio carrito; cambiar de caja no lo vacía. Las ventas descuentan primero las existencias de la zona de venta."
         },
@@ -1411,7 +1773,9 @@ window.ZYKOL_ANLEITUNG = {
             "Forma de pago factura: no hay ticket y la factura es obligatoria. Para empresas, clubes y sector público se crea como factura electrónica (capítulo Factura electrónica).",
             "Toque «Finalizar». Un aviso confirma la venta; «Abrir» la muestra en Transacciones.",
             "Pago parcial: en el diálogo elija «Importe parcial», escriba el importe y toque «Registrar importe parcial». El cliente paga el resto con otro medio, p. ej. 500 € en efectivo y el resto con tarjeta.",
-            "Con tarjeta y PayPal se abre un diálogo como en el terminal o con código QR; tras confirmar se continúa. Con tarjeta el cliente puede además sacar efectivo (cashback hasta 200 €), que cuenta como retirada en el cierre."
+            "Con tarjeta y PayPal se abre un diálogo como en el terminal o con código QR; tras confirmar se continúa. Con tarjeta el cliente puede además sacar efectivo (cashback hasta 200 €), que cuenta como retirada en el cierre.",
+            "Compra a factura: el formato de factura (Automática, ZUGFeRD, XRechnung o PDF/A) viene del cliente y se puede cambiar. Si hace falta, introduzca el Leitweg-ID o la referencia del comprador (obligatoria en XRechnung), el número de pedido, de contrato, de licitación/lote y la fecha de prestación. Los datos aparecen en la factura y en la factura electrónica.",
+            "Ticket y factura muestran los datos TSE en texto claro y un código QR TSE según DSFinV-K, además del IVA por línea (19, 7 o 0 %). En compras a factura, el recuadro TSE va en la factura, porque no hay ticket."
           ],
           "tipp": "El ticket de caja lleva un código QR para consultarlo en línea; las facturas ya no lo llevan. Las facturas abiertas con forma de pago factura llevan en su lugar un GiroCode «Pagar en línea»: al escanearlo con la app del banco, IBAN, importe y número de factura ya están rellenados. El GiroCode solo aparece si en Empresa y caja hay un IBAN válido. TSE, terminal de tarjeta, PayPal, impresoras y correo están simulados en el prototipo."
         },
@@ -1420,14 +1784,15 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Al final del día, conciliar los pagos no en efectivo, contar el efectivo e imprimir el informe Z.",
           "schritte": [
             "Abra «Cierre de caja» en la navegación. Arriba aparecen las ventas del día por forma de pago y el número de tickets.",
-            "Pestaña «1 · Pagos»: muestra todos los pagos del día en efectivo, con tarjeta y PayPal (en pagos divididos, la parte correspondiente). Para tarjeta y PayPal, introduzca el total del informe diario del terminal o de PayPal. La diferencia con la caja aparece al momento.",
+            "Pestaña «1 · Pagos»: muestra uno a uno los pagos del día en efectivo, con tarjeta y PayPal (en pagos divididos solo la parte de ese medio, marcada «Pago parcial»). Para tarjeta y PayPal introduzca el total del informe diario del terminal o de PayPal; la diferencia con la caja aparece al momento. El efectivo se cuenta en el paso siguiente.",
             "Pestaña «2 · Contar efectivo»: registre la cantidad de cada billete y moneda con − y + o escribiendo; en monedas también cartuchos enteros. Abajo: teórico, real y diferencia. «Guardar borrador» conserva el recuento, «Restablecer» lo borra.",
             "Pestaña «3 · Cierre»: si hay diferencia, indique el motivo (obligatorio). Indique el cambio para mañana; el ingreso en banco se calcula a partir de él. Registre las retiradas y pagos del día con importe y motivo mediante «+ Retirada».",
             "Toque «Cerrar el día e imprimir informe Z». Después el día queda bloqueado.",
             "Pestaña «Historial»: vea cierres anteriores y reimprima el informe Z como «ticket Z» o «informe A4».",
-            "Arriba, en «Saldo inicial», compruebe el efectivo al abrir y corríjalo si hace falta. El saldo previsto y la diferencia lo usan. Los tickets anulados no cuentan como venta."
+            "Arriba, en «Saldo inicial», compruebe el efectivo al abrir y corríjalo si hace falta. El saldo previsto y la diferencia lo usan. Los tickets anulados no cuentan como venta.",
+            "El informe Z (ticket y A4) muestra las ventas por tipo de IVA, anulaciones, devoluciones, vales, cada retirada por separado, el rango de números de ticket y los datos TSE. Al cerrar se envía a la TSE (fiskaly); estado e ID de cierre figuran en el informe."
           ],
-          "tipp": "Ventas y auxiliares solo hacen el arqueo de caja. El cierre diario lo hacen administración, encargado de tienda o jefe de equipo."
+          "tipp": "Ventas y auxiliares solo hacen el arqueo de caja. El cierre diario lo hacen administración, encargado de tienda o jefe de equipo. La transmisión a fiskaly está simulada en el prototipo."
         },
         "bestellbeleg": {
           "titel": "Hoja de pedido",
@@ -1454,9 +1819,23 @@ window.ZYKOL_ANLEITUNG = {
             "Pestaña «Pedidos a proveedores» (permiso «Gestionar proveedores»): pida mercancía con «Nuevo pedido» o adopte la «propuesta de pedido» para artículos bajo el stock mínimo. «Pedido en PDF» crea la carta de pedido.",
             "Cuando llegue la mercancía, regístrela en Artículos y existencias con «Registrar entrada» para ese pedido, también como entrega parcial.",
             "En el detalle de un pedido de cliente, «Proceso» muestra los pasos hasta la entrega. Desde ahí: «Solicitar material» (a compras), crear orden de envío o entrega, «Borrador de factura», «Editar» y «Anular». El estado de pago (abierto, anticipo recibido, pagado) aparece en cada pedido y se puede filtrar.",
-            "Pedidos a proveedores: en «Pedido», registre la confirmación del proveedor; la fecha de entrega se puede cambiar siempre y el historial queda visible. Los artículos con variantes se piden y reciben por variante."
+            "Pedidos a proveedores: en «Pedido», registre la confirmación del proveedor; la fecha de entrega se puede cambiar siempre y el historial queda visible. Los artículos con variantes se piden y reciben por variante.",
+            "Cada pedido a proveedor desplegado tiene el bloque «Facturas de proveedores» con las facturas registradas y el botón «Registrar factura de proveedor» (capítulo Facturas de proveedores). Los proveedores creados por usted aparecen en «Nuevo pedido» y en la propuesta de pedido con su descuento de compra y plazo de pago."
           ],
           "tipp": "En el prototipo, «Pagado con tarjeta» solo cambia el estado; no se crea ticket de caja."
+        },
+        "eingangsrechnungen": {
+          "titel": "Facturas de proveedores",
+          "intro": "Registrar facturas de proveedores para un pedido a proveedor – como factura electrónica, PDF o foto – y cotejarlas con el pedido.",
+          "schritte": [
+            "Abra «Pedidos», pestaña «Pedidos a proveedores», despliegue el pedido y pulse «Registrar factura de proveedor» en el bloque «Facturas de proveedores».",
+            "Elija la vía: «Factura electrónica» (XRechnung como XML o ZUGFeRD/Factur-X como PDF con XML incrustado), «Factura PDF» o «Escaneo / foto» (foto directamente con el móvil o el iPad). «Usar ejemplo» carga una factura de demostración.",
+            "Factura electrónica: número, fechas, proveedor, NIF-IVA, referencia de pedido, líneas y totales vienen del XML y están bloqueados. La comprobación indica datos obligatorios que faltan y errores de suma. Si un PDF no contiene XML, se registra como factura PDF.",
+            "PDF y escaneo: compruebe y corrija número, fecha, vencimiento, líneas (descripción, n.º de artículo, cantidad, precio de compra neto, IVA) y el importe de la factura; añada o quite líneas. Solo se registra cuando las líneas suman el importe de la factura.",
+            "Cotejo con el pedido: se indica si se factura más de lo pendiente, un precio distinto o un artículo no pedido. Se puede registrar igualmente; la factura recibe la marca «Diferencia». Un número de factura repetido del mismo proveedor se rechaza.",
+            "Las facturas registradas aparecen en la lista OP en «Facturas de proveedores». Las facturas PDF y escaneadas se pueden corregir hasta el pago; cada corrección queda en el historial con el valor antiguo y el nuevo."
+          ],
+          "tipp": "Los proveedores extranjeros no cobran IVA alemán (adquisición intracomunitaria o importación). En el prototipo el reconocimiento de texto de PDF y escaneo está simulado (los valores vienen del pedido); la lectura del XML es real. Las facturas registradas desaparecen al recargar."
         },
         "angebote": {
           "titel": "Presupuestos",
@@ -1469,7 +1848,8 @@ window.ZYKOL_ANLEITUNG = {
             "Desde el carrito: «Guardar como presupuesto» guarda el contenido como presupuesto (borrador). Sin cliente se guarda para un cliente de paso.",
             "Más tarde, abra «Presupuestos de la caja» en la caja y toque «Cargar en el carrito» en el presupuesto deseado.",
             "Los datos del cliente en el presupuesto se pueden cambiar sin tocar la ficha; «Guardar en la ficha del cliente» los guarda. Elija las condiciones de pago entre propuestas o escríbalas.",
-            "Elija variantes (color, talla, longitud) en la propia línea, sin pasar por el carrito. Un «Descuento especial» en porcentaje se aplica además sobre el total y aparece en el presupuesto."
+            "Elija variantes (color, talla, longitud) en la propia línea, sin pasar por el carrito. Un «Descuento especial» en porcentaje se aplica además sobre el total y aparece en el presupuesto.",
+            "«Generar PDF» en la vista previa del presupuesto lo abre como PDF A4 con «Guardar PDF» y «En nueva pestaña». El PDF siempre es claro, también en modo oscuro."
           ],
           "tipp": "La validez se toma de los ajustes de la tienda. Los presupuestos que caducan aparecen en el calendario y en el panel."
         },
@@ -1478,13 +1858,14 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Mantener los datos de clientes al día para que caja, tickets y facturas sean correctos.",
           "schritte": [
             "En «Clientes», cree o busque un cliente y filtre por tipo: particular, club, empresa, federación, escuela o sector público.",
-            "Guarde descuento, condiciones de pago y dirección de facturación. Para el sector público, introduzca también el Leitweg-ID para la XRechnung.",
+            "Guarde descuento, condiciones de pago, dirección de facturación y formato de factura (Automática, ZUGFeRD, XRechnung o PDF/A). Para el sector público, introduzca también el Leitweg-ID para la XRechnung.",
             "La ficha del cliente muestra compras, facturación, tickets y barcos comprados.",
             "Para cambiar los datos de un cliente, pulse «Editar» en la lista o arriba en la ficha del cliente, cambie los campos y pulse «Guardar cliente».",
             "«Productos del cliente» incluye también los productos de terceros que el cliente trajo al taller, con etiqueta e historial de taller.",
             "Guarde una dirección de entrega distinta en el cliente; el comprobante de pedido y el envío la proponen.",
             "«Archivar» a los clientes que ya no compran: desaparecen de la búsqueda y la caja, sus tickets se conservan. Un cliente sin tickets también se puede borrar definitivamente.",
-            "Newsletter: activar «Newsletter» en el cliente y elegir cómo se dio el consentimiento. Al guardar se registran fecha, hora y usuario, también al darse de baja. El filtro «Newsletter» muestra todos los clientes con consentimiento; «Lista de newsletter (CSV)» descarga sus direcciones de correo."
+            "Newsletter: activar «Newsletter» en el cliente y elegir cómo se dio el consentimiento. Al guardar se registran fecha, hora y usuario, también al darse de baja. El filtro «Newsletter» muestra todos los clientes con consentimiento; «Lista de newsletter (CSV)» descarga sus direcciones de correo.",
+            "Si Brevo está conectado (capítulo Newsletter con Brevo), la ficha del cliente muestra la línea «Brevo» con el estado de la sincronización. Las bajas mediante el enlace del newsletter aparecen en el historial del newsletter con el usuario «Brevo»."
           ],
           "tipp": "En el móvil, las tablas aparecen como tarjetas para que nada quede cortado."
         },
@@ -1500,7 +1881,7 @@ window.ZYKOL_ANLEITUNG = {
             "Si el coste supera lo aprobado (por defecto, a partir del 15 %), el cliente debe aprobar de nuevo: «El cliente aprueba la desviación».",
             "Entrega: «Imprimir acta de entrega» y «Pasar a caja para cobrar». Ventas recibe la tarea «Cobrar taller» en el panel y cobra en caja. Después elija ticket o factura; con forma de pago factura, la factura es obligatoria, y «Factura del ticket» crea después una factura sin nuevo asiento."
           ],
-          "tipp": "Para productos de terceros, «Imprimir etiqueta QR» imprime una etiqueta solo con código QR y nombre de la tienda. Al escanearla se abre la ficha del producto. Tarifa por hora, límite de aprobación y catálogo de trabajos están en Ajustes → Ubicaciones y sedes."
+          "tipp": "Para productos de terceros, «Imprimir etiqueta QR» imprime una etiqueta solo con código QR y nombre de la tienda. Al escanearla se abre la ficha del producto. Tarifa por hora, límite de aprobación y catálogo de trabajos están en Ajustes → Taller."
         },
         "versand": {
           "titel": "Envíos",
@@ -1508,14 +1889,16 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Abra «Envíos» en la navegación. Los mosaicos Por embalar, Listo para enviar, Entregado hoy y Devoluciones abiertas llevan directamente a la pestaña correspondiente.",
             "Pestaña «Órdenes»: órdenes de envío de caja, tienda online y pedidos. «Crear orden de envío» añade una nueva. También se puede crear una orden de envío directamente desde un presupuesto aceptado (capítulo Presupuestos).",
-            "Puesto de embalaje (interruptor en Ajustes › Envíos): activado – en el menú «Puesto de embalaje» retire la mercancía («Todo retirado»), escanee, elija el embalaje, «Paquete listo» y allí mismo «Crear e imprimir etiqueta»; «Imprimir etiqueta» la vuelve a abrir. Desactivado – sin paso de embalaje: en la orden de envío elija el embalaje y toque «Embalado – crear e imprimir etiqueta»; la lista de picking está entonces en «Órdenes».",
+            "Puesto de embalaje (interruptor en Ajustes › Envíos): activado – en el menú «Puesto de embalaje» retire la mercancía («Todo retirado»), escanee los artículos (también por EAN), elija el embalaje, «Paquete listo» y allí mismo «Crear e imprimir etiqueta»; después el número de seguimiento e «Imprimir etiqueta» quedan en el puesto. Desactivado – sin paso de embalaje: en la orden de envío elija el embalaje y pulse «Embalado – crear e imprimir etiqueta»; la lista de picking está entonces en «Órdenes».",
             "Pestaña «Etiquetas y seguimiento»: «Crear etiqueta», revisarla con «Vista previa de la etiqueta» e «Imprimir etiqueta». Al final «Cierre del día y entrega»; «Consultar estado del envío» muestra dónde están los envíos.",
             "Pestaña «Devoluciones»: «Crear devolución» o «Crear devolución con etiqueta». Al llegar, «Registrar entrada» y clasifique la mercancía como «Perfecta» (vuelve al almacén) o «Dañada».",
             "Pestaña «Transportistas»: introduzca los accesos de DHL, UPS y DPD y «Probar conexión».",
             "Preparación: «Lo cojo yo» le asigna un pedido; el filtro «Asignados a mí» muestra solo los suyos. «Imprimir lista de picking / PDF» imprime las líneas abiertas por ubicación. Una orden creada desde un pedido enlaza de vuelta a él.",
-            "Los barcos los entregamos nosotros: «Entregar nosotros» elige la entrega propia (embalaje de barco); tras la entrega, «Marcar como entregado». No hay agencia de transporte."
+            "Los barcos los entregamos nosotros: «Entregar nosotros» elige la entrega propia (embalaje de barco); tras la entrega, «Marcar como entregado». No hay agencia de transporte.",
+            "Destino: además de la dirección del domicilio se puede elegir «Oficina de correos DHL» y, si «Entrega en Packstation DHL» está activado en Ajustes › Envíos, «DHL Packstation» con número de Packstation y Postnummer de DHL. Si DHL rechaza la Postnummer, la orden debe llevar la Postnummer real del destinatario.",
+            "Cada método de envío muestra en la orden nuestro precio y debajo, en verde, el precio para el cliente (Ajustes › Envíos)."
           ],
-          "tipp": "Las etiquetas son réplicas de las plantillas de los transportistas con la marca MUSTER (muestra). UPS y DPD están simulados en el prototipo. DHL se puede probar con la sandbox real de DHL en Ajustes → Envíos."
+          "tipp": "Las etiquetas de UPS, DPD y de devolución son réplicas de las plantillas de los transportistas con la marca MUSTER (muestra). Las etiquetas DHL y la vista previa son siempre el PDF original del sandbox de DHL (no válido para envío)."
         },
         "versandanbieter": {
           "titel": "Conectar transportistas",
@@ -1523,19 +1906,21 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Abrir «Ajustes» y elegir al principio la pestaña o el mosaico «Envíos».",
             "Para cada transportista, elegir «Activo» o «Inactivo» para decidir si se ofrece en Envíos. En una instalación nueva solo DHL está activo; UPS y DPD están desactivados.",
-            "DHL: en «Conexión» elegir «Simulado» (etiquetas de muestra) o «Sandbox DHL (real)». La sandbox se comunica con la API de DHL Developer a través del servidor; las credenciales solo están en el servidor.",
+            "DHL funciona siempre con el sandbox real de DHL Developer. La caja habla con la API de DHL a través del servidor; las credenciales solo están en el servidor. Si el sandbox no responde, aparece un mensaje en lugar de una etiqueta sustituta.",
             "Pulsar «Probar conexión». Verde significa acceso comprobado. Un mensaje rojo indica qué falta o qué responde DHL.",
             "Elegir los servicios de cada transportista e introducir la hora de recogida diaria.",
-            "En Envíos, en «Etiquetas y seguimiento», «Crear etiqueta»: con «Sandbox DHL (real)» la etiqueta llega de DHL en PDF, marcada como sandbox y no válida para enviar.",
-            "DHL Kleinpaket (paquete pequeño): en Envíos elija el embalaje «Caja de paquete pequeño» (35 × 25 × 8 cm) o un sobre de envío. Permitido hasta 35,3 × 25 × 8 cm y 1 kg. El formato de etiqueta 100 × 70 mm solo existe para Kleinpaket."
+            "En Envíos, en «Etiquetas y seguimiento», pulse «Crear etiqueta»: la etiqueta llega de DHL en PDF, con la marca del sandbox, no válida para envío. La «Vista previa de la etiqueta» también es el original de DHL (el envío de prueba se anula enseguida).",
+            "DHL Kleinpaket (paquete pequeño): en Envíos elija el embalaje «Caja de paquete pequeño» (35 × 25 × 8 cm) o un sobre de envío. Permitido hasta 35,3 × 25 × 8 cm y 1 kg. El formato de etiqueta 100 × 70 mm solo existe para Kleinpaket.",
+            "Precios de envío: cada método activo tiene los campos «Nos cuesta (€ neto)» y «Paga el cliente (€ bruto)», con el recargo o la subvención debajo. El precio para el cliente aparece en la orden de envío, como posición libre «Envíos» en la caja y como gastos de envío en la hoja de pedido.",
+            "Interruptor «Puesto de embalaje»: activado muestra el menú Puesto de embalaje; desactivado, se embala directamente en la orden de envío. Interruptor «Entrega en Packstation DHL» (desactivado por defecto): permite Packstations de DHL como destino."
           ],
           "tipp": "En «Formato de etiqueta (original de DHL)» elija el formato DHL, por defecto la etiqueta DHL A5 (910-300-700), o p. ej. A4 o térmica 103 × 199 mm; el PDF llega de DHL sin cambios. «Crear etiqueta de prueba» crea en la sandbox de DHL un envío de prueba con direcciones de prueba en el formato elegido, lo anula al instante y abre el PDF con «Abrir etiqueta de prueba (PDF)». El envío real (live) está bloqueado en el prototipo. Los mismos datos están también en Envíos, en «Transportistas»."
         },
         "artikel": {
           "titel": "Artículos, existencias y proveedores",
-          "intro": "«Gestión de inventario» reúne Artículos y existencias, Proveedores y Barcos vendidos. Al tocar «Gestión de inventario» aparecen todas las áreas como mosaicos.",
+          "intro": "«Gestión de inventario» reúne Artículos y existencias, Proveedores y Artículos vendidos. Al tocar «Gestión de inventario» aparecen todas las áreas como mosaicos.",
           "schritte": [
-            "«Artículos y existencias», pestaña Artículos: busque artículos y filtre por categoría, fabricante o ubicación. Cree con «Nuevo artículo» (administración, encargado de tienda, compras): fabricante, precios, tipo de IVA, variantes y ubicación por defecto.",
+            "«Artículos y existencias», pestaña Artículos: busque artículos (también por EAN) y filtre por categoría, fabricante o ubicación. Cree con «Nuevo artículo» (administración, encargado de tienda, compras): fabricante, precios, tipo de IVA, EAN / GTIN, variantes y ubicación por defecto. Los proveedores creados por usted aparecen aquí con su descuento de compra.",
             "Las existencias solo cambian por venta, entrada de mercancía o un registro con motivo. A propósito no hay botones de más y menos.",
             "«Registrar»: anote merma, defecto u otro con motivo (obligatorio). Pueden hacerlo administración, encargado de tienda y jefe de equipo.",
             "«Registrar entrada»: siempre para un pedido abierto a proveedor, también como entrega parcial y repartida en varias ubicaciones. Compras también puede hacerlo.",
@@ -1543,9 +1928,11 @@ window.ZYKOL_ANLEITUNG = {
             "«Proveedores»: datos maestros, contactos, condiciones, plazo de entrega y pedidos abiertos por fabricante. «Añadir proveedor» crea uno nuevo.",
             "Variantes: en el detalle del artículo, en «Variantes», añada otro color o talla. Cada variante tiene su stock y ubicación. En «Complementos» defina accesorios que la caja propone; «Volver a pedir al proveedor» crea un pedido.",
             "En stock, «Propuesta de pedido» abre los artículos bajo el mínimo. «Traslado» crea una orden de traslado (Creado → En camino → Almacenado), p. ej. entre sucursales.",
-            "Proveedores: varios contactos por proveedor, sus pedidos y una lista de productos con búsqueda por grupo."
+            "Proveedores: varios contactos por proveedor, sus pedidos y una lista de productos con búsqueda por grupo.",
+            "EAN / GTIN: en la ficha del artículo, bajo el número de artículo, introduzca, cambie o borre el EAN («Aplicar» o Intro, permiso «Mantener artículos y existencias»). Se admiten 8, 12, 13 o 14 dígitos con dígito de control correcto, cada EAN una sola vez. Caja, inventario, puesto de embalaje, presupuestos, taller y compras encuentran los artículos por EAN.",
+            "Opciones y variantes: en «Gestionar categorías» mantiene las opciones de forma central (p. ej. color, talla, longitud de pala, dureza de la caña), cada una con nombre y valores. Con «Selección» en una categoría le asigna opciones, tantas como quiera con «+ Otra opción». En el artículo, las variantes son las combinaciones, p. ej. longitud × dureza, cada una con sus existencias y ubicación."
           ],
-          "tipp": "Administración y encargado de tienda configuran las ubicaciones en Ajustes → Ubicaciones y sedes. Las ubicaciones solo se pueden desactivar, no borrar, para conservar el historial."
+          "tipp": "Administración y encargado de tienda configuran las ubicaciones en Ajustes → Ubicaciones y sedes. Las ubicaciones solo se pueden desactivar, no borrar, para conservar el historial. En el prototipo, la asignación de opciones solo se guarda en el navegador."
         },
         "inventur": {
           "titel": "Inventario e importación",
@@ -1568,9 +1955,10 @@ window.ZYKOL_ANLEITUNG = {
             "El ID de la pala se crea al cerrar con factura a partir de fecha y número (p. ej. ZKP-261011-416-01) y aparece en la factura.",
             "Si una venta, una factura o un presupuesto aceptado incluye una pala, aparece «Imprimir etiquetas QR».",
             "Al vender un barco, el diálogo de pago muestra su número de serie con «Imprimir etiquetas QR». Si el barco del carrito aún no tiene número de serie, se toma el siguiente libre.",
-            "«Barcos vendidos» contiene cada ficha de barco con número de serie, garantía e historial de servicio. Desde allí se puede reimprimir la etiqueta en cualquier momento."
+            "«Artículos vendidos» contiene cada ficha de barco con número de serie, garantía e historial de servicio. Desde allí se puede reimprimir la etiqueta en cualquier momento.",
+            "Se imprime en la impresora de etiquetas QR Zebra ZD411t (caja y almacén) en el formato único de 51 × 25 mm, resistente al agua. La vista previa PDF muestra la etiqueta en este formato."
           ],
-          "tipp": "Cada impresión queda registrada, también las reimpresiones."
+          "tipp": "Cada impresión queda registrada, también las reimpresiones. En el prototipo se imprime mediante el diálogo de impresión o la vista previa PDF, no directamente en la Zebra."
         },
         "ausschreibungen": {
           "titel": "Licitaciones",
@@ -1589,11 +1977,12 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Las facturas a empresas, clubes, escuelas y sector público se crean como factura electrónica según EN 16931.",
           "schritte": [
             "Para empresas, clubes, federaciones y escuelas se crea una factura ZUGFeRD: un PDF con un archivo XML incrustado.",
-            "Para clientes del tipo «Sector público» se crea una XRechnung. Para ello debe estar el Leitweg-ID en la ficha del cliente.",
+            "Los clientes del tipo «Sector público» reciben una XRechnung. Para ello, el Leitweg-ID debe figurar en la ficha del cliente. El formato se puede fijar por cliente (Automática, ZUGFeRD, XRechnung, PDF/A) y cambiar en la caja en las compras a factura.",
             "En la lista de facturas, una marca indica si la factura electrónica es válida.",
-            "En Ajustes → Factura electrónica, los administradores ven el perfil ZUGFeRD, la sintaxis XRechnung, los datos obligatorios del vendedor (de Ajustes → Empresa y caja) y la transmisión."
+            "En Ajustes → Factura electrónica, los administradores ven el perfil ZUGFeRD, la sintaxis XRechnung, los datos obligatorios del vendedor (de Ajustes → Empresa y caja) y la transmisión.",
+            "Todos los PDF de la caja contienen texto real y están construidos como PDF/A-3b. Las facturas ZUGFeRD llevan el factur-x.xml y las XRechnung el xrechnung.xml dentro del PDF, también al imprimir la factura normalmente."
           ],
-          "tipp": "La validación (KoSIT) y el envío por Peppol están simulados en el prototipo. El PDF ZUGFeRD aún no cumple PDF/A-3."
+          "tipp": "La validación (KoSIT) y el envío por Peppol están simulados en el prototipo. Falta todavía comprobar los archivos PDF/A-3 con un validador."
         },
         "kalender": {
           "titel": "Calendario",
@@ -1604,7 +1993,7 @@ window.ZYKOL_ANLEITUNG = {
             "Con «Editar» cambie o borre una cita y con «+ Cita en este día» cree una nueva. Los presupuestos que caducan se cambian en el presupuesto.",
             "Los domingos y festivos son grises y llevan «Tienda cerrada»; allí solo hay regatas. Las regatas llegan con sus fechas reales de Kai Kalender y nunca se mueven.",
             "Las vacaciones aprobadas y los plazos de licitaciones aparecen automáticamente.",
-            "Pestaña «Turnos»: muestra quién trabaja y cuándo. Es solo de consulta; se planifica en Ajustes → Usuarios y roles."
+            "Pestaña «Turnos»: muestra quién trabaja y cuándo. Es solo de consulta; se planifica en Ajustes → Turnos."
           ],
           "tipp": "Para ver el calendario de la caja móvil, cambie de caja en el pie. Los administradores fijan la localidad del tiempo en Ajustes → Ubicaciones y sedes. Cada caja puede tener su propia ubicación del tiempo, mediante búsqueda de lugar (nombre o código postal) o coordenadas; si no, se usa la ubicación predeterminada. El panel muestra el tiempo como mosaico con el nombre del lugar. Sin internet solo aparece un breve aviso."
         },
@@ -1630,22 +2019,62 @@ window.ZYKOL_ANLEITUNG = {
             "Abra una fila para ver líneas, datos TSE y el ticket digital.",
             "En «Documentos adjuntos» están el ticket y la factura de la operación. «Ver» muestra el documento, «Imprimir» lo reimprime.",
             "Inicie una anulación o devolución desde el detalle del ticket (permiso «Anulación / devolución»).",
-            "«Anular» en el detalle del ticket lo pone en «Anulado», devuelve el stock y quita el importe del cierre. Admin y dirección de sucursal cambian el estado (p. ej. Pagado, Abierto)."
+            "«Anular» en el detalle del ticket crea un comprobante de anulación propio con número nuevo e importes negativos; el original no cambia y figura como «Anulado» en el diario. En una factura, la caja imprime una factura de anulación («Anulación de la factura R-…», sin plazo de pago ni GiroCode). Las existencias se devuelven y el importe no cuenta como venta. El estado (p. ej. Pagado, Abierto) lo cambian administración y dirección de sucursal."
           ],
-          "tipp": "Cada caja tiene su propio diario. El cierre diario se hace en Cierre de caja."
+          "tipp": "Cada caja tiene su propio diario. El cierre diario se hace en Cierre de caja. Si en Ajustes › TSE está activado «Bloquear caja sin TSE», con la TSE caída no se puede vender ni anular."
+        },
+        "fibu": {
+          "titel": "Contabilidad",
+          "intro": "El grupo de menú «Contabilidad» reúne lo que necesita la contabilidad: liquidez, partidas abiertas y provisiones.",
+          "schritte": [
+            "Pulse «Contabilidad» en la navegación. El resumen muestra un mosaico por área con una breve descripción; «Abrir» lleva a ella.",
+            "Los subapartados también están directamente en el menú bajo «Contabilidad»: «Liquidez», «Partidas abiertas» y «Provisiones».",
+            "Solo ve los subapartados para los que tiene permiso y módulo: «Partidas abiertas» con «Ver diario y transacciones», «Liquidez» y «Provisiones» con «Ver liquidez». Si no se cumple ninguno, Contabilidad desaparece del menú."
+          ],
+          "tipp": "Desde la v13.13, la liquidez ya no es una pestaña del panel y la lista OP ya no es una entrada de menú propia. Cierre de caja, exportación DSFinV-K y transacciones siguen en su sitio."
+        },
+        "liquiditaet": {
+          "titel": "Liquidez",
+          "intro": "Cuánto dinero hay hoy, cuánto está disponible, qué entra y qué sale – con previsión a 30, 60 o 90 días.",
+          "schritte": [
+            "En «Contabilidad» abra «Liquidez». Arriba elija «30 días», «60 días» o «90 días».",
+            "Los indicadores muestran la liquidez de hoy (banco, cuenta de reserva y efectivo de la caja), «Disponible hoy» (tras provisiones), entradas, salidas, el saldo al final del periodo y el «Mínimo disponible». Si el importe disponible baja de la reserva, aparece un aviso rojo con la fecha.",
+            "«Evolución semanal» muestra entradas y salidas como barras, el saldo como línea, «Disponible» como línea azul y la reserva discontinua. En el móvil, deslice hacia los lados.",
+            "«Vencimientos» ordena todos los importes en vencido, hasta 7 días, 8–30, 31–60 y 61–90 días – por fuente: facturas de clientes, pedidos de clientes, ventas en tienda previstas, facturas de proveedores, compromisos de compra, pagos periódicos y provisiones (pagos previstos). Debajo: «Saldo al final de la columna», «Comprometido en provisiones» y «Disponible».",
+            "La tarjeta «Provisiones y reservas» indica el total, el importe comprometido hoy y el disponible. «Ver todas las provisiones» abre Contabilidad › Provisiones (capítulo propio).",
+            "«Pagos previstos»: lista con búsqueda y los filtros entradas, salidas, vencido y provisiones. «Abrir» lleva a partidas abiertas, al pedido o al pedido a proveedor. «Plan en CSV» descarga la planificación.",
+            "«Supuestos» (permiso «Editar planificación de liquidez»): saldo bancario, cuenta de reserva, reserva, ventas en tienda por semana, incluir o no los cobros vencidos de clientes y pagos periódicos con importe y día del mes («Añadir pago»). Las entradas no válidas se marcan en rojo. «Valores de ejemplo» restablece supuestos y provisiones."
+          ],
+          "tipp": "Disponible = saldo menos el dinero comprometido en provisiones. Las partidas vencidas se prevén para hoy. Los compromisos de compra son mercancía pedida sin factura de proveedor, que vence tras la fecha de entrega y el plazo de pago; el lado de proveedores solo existe con el módulo almacén y existencias. En el prototipo, saldo bancario, cuenta de reserva y pagos periódicos son valores de ejemplo sin conexión bancaria y solo se guardan en el navegador."
         },
         "opliste": {
           "titel": "Partidas abiertas (lista OP)",
-          "intro": "Todas las facturas abiertas con vencimiento, días de retraso y nivel de reclamación en un solo lugar.",
+          "intro": "Todas las facturas abiertas – de clientes y de proveedores – con vencimiento, días de retraso y nivel de reclamación, en bruto y en neto.",
           "schritte": [
-            "Abra «Lista OP» en la navegación. Arriba: total abierto, del que vencido, y número de partidas.",
-            "Busque por cliente o número de factura o filtre por vencimiento y nivel de reclamación. Cada línea muestra fecha, vencimiento y días de retraso.",
-            "Cuando llegue el dinero, registre el pago. La partida sale de la lista y la factura queda pagada.",
+            "En «Contabilidad» abra «Partidas abiertas». Pestaña «Facturas de clientes»: arriba, total abierto (bruto, neto debajo), del que vencido, y número de partidas.",
+            "Busque por cliente o número de factura o filtre: Aún no vencido, Vencido, Reclamación pendiente, Bloqueo de reclamación. Cada línea muestra fecha, vencimiento, días de retraso y el importe abierto bruto con el neto debajo; la línea de totales sobre la lista sigue el filtro y la búsqueda.",
+            "Cuando llegue el dinero, pulse «Pago recibido». La partida sale de la lista y la factura queda pagada.",
             "Reclamar partidas vencidas: los niveles van uno tras otro (recordatorio, 1.ª y 2.ª reclamación, última reclamación). Se imprime como carta A4; los plazos vienen de las plantillas de documentos.",
+            "Nivel de reclamación a mano: en cada línea elija «Automática», «Sin reclamación», «1.ª reclamación», «2.ª reclamación» o «Última reclamación»; el nivel vale hasta la próxima reclamación impresa. «Bloqueo de reclamación» saca la factura de las reclamaciones. Cada cambio queda registrado con fecha, hora y usuario (permiso «Cambiar estado de transacciones»).",
             "Reclamación por correo: pulse «Enviar por correo» en la fila. El correo del cliente ya está puesto, asunto y texto se pueden cambiar y la reclamación va adjunta en PDF («Ver» la muestra). Si falta la dirección, aparece un aviso y la introduce. «Enviar» anota la reclamación en la lista (simulado en el prototipo, no se envía ningún correo).",
-            "«Lista OP en CSV» exporta la lista para contabilidad."
+            "«Partidas abiertas en CSV» exporta la lista para contabilidad, con las columnas neto, IVA y bruto.",
+            "Pestaña «Facturas de proveedores»: facturas abiertas de proveedores con indicadores (total abierto, del que vencido, vence en 7 días), filtros y búsqueda. «Ver factura», «Ir al pedido» y «Pago recibido»; «Facturas de proveedores en CSV» las exporta. La pestaña la ven los usuarios con el permiso «Ver facturas de proveedores en la lista OP»."
           ],
-          "tipp": "Las ventas con pago por factura entran en la lista OP. Los comprobantes de pedido con pago final pendiente se cobran en «Pedidos»."
+          "tipp": "En la lista OP entran las ventas con forma de pago factura y las facturas de proveedores registradas. El neto se calcula por tipo de IVA a partir de las líneas. Las hojas de pedido con resto pendiente se cobran en «Pedidos». La pestaña «Facturas de clientes» pertenece al módulo «Cobros y reclamaciones», la pestaña «Facturas de proveedores» al módulo «Facturas de proveedores». Si ambos están desactivados, no hay partidas abiertas."
+        },
+        "rueckstellungen": {
+          "titel": "Provisiones y reservas",
+          "intro": "Dinero para un pago futuro conocido – p. ej. impuestos, vacaciones y horas extra, garantía, cierre anual o un pedido grande a proveedor. Cuenta en el saldo, pero no está disponible.",
+          "schritte": [
+            "En «Contabilidad» abra «Provisiones». Arriba: total abierto, comprometido hoy (con «disponible hoy»), vence en 90 días, dotación al mes y cuenta de reserva. «A liquidez» cambia a la planificación, «Lista como CSV» descarga la lista.",
+            "«Por tipo» muestra para cada tipo (impuestos, vacaciones y horas extra, garantía, cierre anual y asesoría, compra de mercancía, otros) el total y la parte comprometida hoy.",
+            "«Todas las provisiones»: filtrar por todas, abiertas, vence en 90 días, sin vencimiento, de pedidos y liberadas, o buscar por denominación, tipo o número de pedido. Cada línea muestra tipo, origen («manual» o «de pedido»), estado, vencimiento, importe y parte comprometida hoy. En reservas de pedidos, «Abrir pedido» lleva al pedido a proveedor.",
+            "Crear (permiso «Editar planificación de liquidez»): en «Editar provisiones» pulse «Crear reserva manualmente». La nueva reserva queda comprometida por completo al instante, vence a final del mes siguiente y tiene el pago previsto. Indique denominación, tipo, «Importe (€)» y «Vence el» (DD.MM.AAAA); «×» elimina una provisión.",
+            "Dotación: «Comprometer todo ya» compromete todo el importe desde hoy, «Ahorrar cada mes» lo va dotando de forma uniforme desde «Ya ahorrado (€)» hasta el vencimiento. Al vencimiento: «Prever pago» registra el importe como salida en la liquidez el día del vencimiento y después ya no está comprometido; «Solo comprometer» lo mantiene comprometido sin pago. Bajo cada provisión figura lo comprometido hoy y un aviso si la fecha no es válida o el importe es negativo.",
+            "Reserva para un pedido grande: abra «Pedidos», pestaña «Pedidos a proveedores», despliegue el pedido. El cuadro «Reserva para este pedido» indica lo que queda por pagar (compromiso de compra más facturas de proveedores abiertas) y cuándo. «Crear reserva» crea una reserva del tipo compra de mercancía, «Ver en provisiones» abre la lista filtrada por el pedido. El vencimiento sigue la fecha de entrega y las facturas de proveedores; una vez pagado o anulado el pedido, la reserva se libera.",
+            "Cuenta de reserva: la propuesta indica cuánto traspasar de la cuenta bancaria a la cuenta de reserva (con orden permanente mensual al ahorrar) o cuánto devolver si hay más. Se propone como máximo lo que hay en la cuenta bancaria; si falta algo, se indica «aún faltan …». «Registrar traspaso» o «Registrar devolución» y luego «Registrar» lleva el importe a los supuestos."
+          ],
+          "tipp": "Ver con «Ver liquidez», modificar con «Editar planificación de liquidez»; forma parte del módulo liquidez. Vista de liquidez, no un asiento según el HGB – acuerde los importes con su asesor fiscal. Reserva de pedido: bruto para proveedores alemanes, sin IVA alemán para proveedores de la UE, sin IVA de importación fuera de la UE. En el prototipo las cuatro provisiones registradas son valores de ejemplo, el traspaso está simulado (sin transferencia real) y todo se guarda solo en el navegador."
         },
         "berichte": {
           "titel": "Informes y ventas",
@@ -1662,18 +2091,56 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Ajustes y permisos",
           "intro": "Gestionar dispositivos, usuarios, datos de la tienda e interfaces. El manual lo ven todos; las demás áreas requieren permiso.",
           "schritte": [
-            "Configure impresoras, lectores de códigos de barras, TSE y seguridad de caja, conexión ERP y tiendas online y API. Las conexiones están simuladas en el prototipo.",
+            "Configure impresoras, lectores de códigos de barras, TSE y seguridad de caja, conexión ERP y tiendas online y API. En Impresoras, la impresora de etiquetas QR es la Zebra ZD411t (51 × 25 mm); en Escáner de códigos, «Últimos escaneos» muestra los escaneos EAN de la sesión. Las conexiones están simuladas en el prototipo.",
             "Usuarios y roles: crear usuarios, asignar cajas, definir PIN y derechos en la matriz. Roles: Admin, Dirección de sucursal, Jefe de equipo, Venta, Auxiliar, Compras y Taller (técnico).",
-            "Empresa y caja: datos de la empresa, logotipo, color de acento, horarios, series de numeración y textos de todos los documentos. Plantillas de documentos: revisar tickets, facturas y etiquetas.",
-            "Ubicaciones y sedes: ubicaciones en hasta cuatro niveles, taller (tarifa por hora, límite de aprobación, trabajos), sedes y festivos, «Noticias de canoa en el panel» (dirección n8n, probar conexión) y «Tiempo en el calendario» (localidad, activado/desactivado).",
-            "Envíos: conectar DHL, UPS y DPD con las credenciales, elegir sandbox o producción y probar la conexión. Los mismos datos están en Envíos, en «Transportistas».",
+            "Empresa y caja: datos de la empresa, logotipo, color de acento, series de numeración y textos de todos los documentos. Horario por día de la semana (p. ej. «9–18 Uhr», con pausa «9–13, 14–18 Uhr» o «geschlossen») y «Días especiales», una línea por día, p. ej. «24.12. 9–12 Uhr» (sin año: cada año) o «31.12.2026 geschlossen». La hoja de pedido y el comprobante de recogida indican el horario y los días especiales de los próximos 30 días. Plantillas de documentos: revisar tickets, facturas, reclamación y etiquetas.",
+            "Ubicaciones y sedes: ubicaciones en hasta cuatro niveles, sedes y festivos, «Noticias de canoa en el panel» (dirección n8n, probar conexión) y «Tiempo en el calendario» (localidad, activado/desactivado).",
+            "Envíos: conectar DHL, UPS y DPD y probar la conexión, precios por método de envío («Nos cuesta», «Paga el cliente») y los interruptores «Puesto de embalaje» y «Entrega en Packstation DHL» (capítulo Conectar transportistas).",
             "Formas de pago: active o desactive tarjeta, efectivo, PayPal, factura, vale y pago por adelantado, ordénelas y pruebe la conexión. Factura electrónica: perfil ZUGFeRD, sintaxis XRechnung y transmisión.",
             "Admin (solo root): idioma del sistema e idioma por usuario, registro del sistema, base de datos y copia de seguridad.",
-            "Módulos (solo root): activar o desactivar áreas como almacén y existencias, personal y vacaciones, registro de jornada, taller, licitaciones, cierre de caja, conexión ERP, noticias de piragüismo, barcos y palas y regatas, o todas con «Todo activado» y «Todo desactivado». Los módulos desactivados desaparecen del menú, el panel, el calendario y la tabla de permisos; los datos se conservan. Caja, clientes, artículos, comprobantes, envíos, factura electrónica, presupuestos y calendario están siempre activos. Sin almacén y existencias, ventas y taller no mueven existencias; sin personal y vacaciones no hay vacaciones. La venta al por mayor está en preparación y requiere almacén y existencias.",
+            "Módulos (solo root): activar o desactivar áreas con «Activado» o «Desactivado», o todas con «Todo activado» y «Todo desactivado»: caja, almacén y existencias, personal y vacaciones, registro de jornada, noticias de piragüismo, licitaciones, taller, puesto de embalaje, cierre de caja, factura electrónica, cobros y reclamaciones, facturas de proveedores, liquidez, newsletter (Brevo), conexión ERP así como barcos y palas y regatas. Los módulos desactivados desaparecen del menú, el panel, el calendario y la tabla de permisos; los datos se conservan. Siempre activos (núcleo): clientes, artículos, comprobantes con facturas de venta, panel, envíos, pedidos de clientes y presupuestos y calendario.",
+            "Qué pasa al desactivar: caja desactivada – sin entrada Caja, sin cesta en el pie, inicio en el panel; el cierre de caja también queda desactivado. Factura electrónica desactivada – facturas solo en PDF, sin campos formato de factura e ID de enrutamiento en el cliente. Cobros y reclamaciones desactivado – sin pestaña «Facturas de clientes» en partidas abiertas. Liquidez desactivada – ni liquidez ni provisiones en Contabilidad. Facturas de proveedores y venta al por mayor (en preparación) requieren almacén y existencias; sin almacén y existencias, ventas y taller no mueven existencias; sin personal y vacaciones no hay vacaciones.",
             "Cambie el orden del menú abajo en la barra lateral con «Ordenar menú»; «Restaurar predeterminado» lo restablece. El panel siempre queda arriba.",
-            "Taller: la tarifa por hora y los servicios están en su pestaña «Taller». Turnos, dispositivos y cajas, sucursales y activo fijo tienen pestañas propias (capítulos propios)."
+            "Taller: la tarifa por hora y los servicios están en su pestaña «Taller». TSE y seguridad de caja, Newsletter (Brevo), Fuentes, turnos, dispositivos y cajas, sucursales y activo fijo tienen pestañas propias (capítulos propios).",
+            "Permisos nuevos en Usuarios y roles: «Registrar facturas de proveedores» (administración, dirección de sucursal, compras), «Ver facturas de proveedores en la lista OP» y «Pagar facturas de proveedores», «Ver liquidez» y «Editar planificación de liquidez» (administración y dirección de sucursal)."
           ],
           "tipp": "El rol taller (técnico) tiene un menú fijo (panel, taller, calendario, control horario) y no puede cobrar."
+        },
+        "tse": {
+          "titel": "TSE y seguridad de caja",
+          "intro": "El dispositivo técnico de seguridad (TSE) firma cada operación. Aquí ve su estado y crea la exportación DSFinV-K para la inspección fiscal.",
+          "schritte": [
+            "Abra Ajustes → «TSE y seguridad de caja». Arriba: tipo de TSE (p. ej. TSE en la nube fiskaly), número de serie, certificado, ID de caja, contador de firmas y estado. «Iniciar autotest» comprueba la TSE.",
+            "«Funciones obligatorias» recoge la obligación de entregar ticket, el código QR en el ticket, las firmas sin conexión, la exportación DSFinV-K diaria y «Bloquear caja sin TSE».",
+            "«DSFinV-K exportieren (ZIP)» descarga la exportación (20 tablas e index.xml). «Exportprotokoll» muestra las cifras de la exportación creada. Para un periodo, use «DSFinV-K (Zeitraum)» en Admin → Base de datos y copia.",
+            "Para probar: «TSE-Ausfall simulieren» (simular caída de la TSE) crea tickets sin firma con aviso de caída. Si además está activado «Bloquear caja sin TSE», no se puede vender ni anular.",
+            "«Guardar configuración TSE» aplica los cambios."
+          ],
+          "tipp": "En el prototipo, la TSE es una simulación de fiskaly SIGN DE. Las firmas y valores no son válidos criptográficamente y no se comunica nada a Hacienda."
+        },
+        "newsletter": {
+          "titel": "Newsletter con Brevo",
+          "intro": "La caja registra quién dio su consentimiento al newsletter y cuándo. El envío, el enlace de baja y el doble opt-in se hacen en Brevo.",
+          "schritte": [
+            "Abra Ajustes → «Newsletter (Brevo)». Introduzca la clave API (empieza por «xkeysib-») y pulse «Probar conexión». Para demostraciones existe «Clave de ejemplo».",
+            "Elija la «Lista en Brevo» e introduzca el nombre del remitente, el correo del remitente (confirmado en Brevo) y el ID de la plantilla de doble opt-in.",
+            "Sincronización: con «Automático: activado» cada consentimiento cambiado va enseguida a Brevo; si no, con «Sincronizar ahora». Los clientes con consentimiento entran en la lista, las bajas hechas en la caja se dan de baja allí y las bajas mediante el enlace del newsletter vuelven a la ficha del cliente.",
+            "Las tarjetas muestran los clientes con consentimiento, los cambios pendientes y la última sincronización, con un registro debajo. «Asignación de campos» muestra qué datos del cliente van a Brevo: ni ventas ni comprobantes.",
+            "El consentimiento en sí se registra en el cliente (capítulo Clientes). Root puede desactivar el módulo «Newsletter (Brevo)» en Módulos; los consentimientos se quedan entonces en la ficha del cliente."
+          ],
+          "tipp": "En el prototipo no se envía nada a Brevo y la clave API no se guarda. En la primera sincronización, Brevo comunica una baja para la demostración. En producción la clave solo está en el servidor."
+        },
+        "schriften": {
+          "titel": "Fuentes",
+          "intro": "Subir fuentes propias y decidir dónde aparecen en la caja.",
+          "schritte": [
+            "Abra Ajustes → «Fuentes». «Subir fuente» admite WOFF2, WOFF, TTF u OTF de hasta 3 MB por archivo. Los estilos de una familia (p. ej. Regular y Bold) se agrupan; nombre, grosor y derecho de incrustación vienen del archivo.",
+            "En «Qué fuente dónde» elija una fuente por área: Interfaz, Títulos, Números de artículo, Precios y totales, Indicadores de estado, Campos de entrada y Tiques. Cada línea muestra una vista previa.",
+            "Números de artículo, precios y totales, indicadores de estado y campos de entrada solo se aplican en el área Caja (con carrito y pago); allí la fuente por defecto es Libertad Mono. Las demás áreas usan Inter y Poppins.",
+            "«Por defecto» restablece un área, «Todo por defecto» todas.",
+            "Tiques: tique de caja, tique Z y PDF del tique. En el PDF solo se incrusta una fuente TTF; con WOFF, WOFF2 y OTF el PDF usa Inter. Las facturas y otros documentos A4 conservan su fuente."
+          ],
+          "tipp": "Suba solo fuentes cuya licencia permita la incrustación (licencia webfont); si el archivo la prohíbe, aparece un aviso. En el prototipo, las fuentes y la asignación solo se guardan en este navegador."
         },
         "geraete": {
           "titel": "Dispositivos y vinculación de caja",
@@ -1748,7 +2215,9 @@ window.ZYKOL_ANLEITUNG = {
         "Versanddienstleister konfigurieren": "Configurar transportadoras",
         "Geräte & Kassenbindung verwalten": "Gerir dispositivos & caixas",
         "Filialen verwalten": "Gerir filiais",
-        "Anlagevermögen verwalten": "Gerir ativo fixo"
+        "Anlagevermögen verwalten": "Gerir ativo fixo",
+        "Eingangsrechnungen erfassen": "Registar faturas de fornecedores",
+        "Liquidität einsehen": "Ver liquidez"
       },
       "kapitel": {
         "anmelden": {
@@ -1767,7 +2236,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Painel",
           "intro": "O painel mostra o que há para fazer hoje e reúne vendas, relatórios e transações em separadores.",
           "schritte": [
-            "No topo, alterne entre os separadores «Visão geral», «Vendas», «Relatórios» e «Transações». Só vê os separadores para os quais tem permissão.",
+            "Em cima, alterne entre os separadores «Visão geral», «Vendas», «Relatórios» e «Transações». Só vê os separadores para os quais tem permissão. A liquidez está em «Contabilidade».",
             "Por baixo da saudação passa a faixa «Notícias de canoagem» com a atualidade da canoagem. Para quando o rato passa por cima. Toque num título para abrir o artigo; «Todas as notícias» mostra todas com resumo.",
             "Se o prazo de um concurso terminar em menos de 7 dias, surge um aviso amarelo. Toque nele para abrir o concurso.",
             "Toque nos mosaicos para filtrar: Em atraso, Marcações de hoje, Tarefas abertas hoje, Marcações até domingo.",
@@ -1781,7 +2250,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Vender na caixa",
           "intro": "Procurar artigos, escolher a variante e colocá-los no carrinho.",
           "schritte": [
-            "Escolha uma categoria no topo (p. ex. Barcos, Pagaias) ou pesquise por nome ou fabricante. Um código de barras lido encontra o artigo de imediato.",
+            "Escolha uma categoria em cima (p. ex. barcos, pagaias) ou pesquise por nome, fabricante ou EAN. Um código de barras lido (EAN) encontra o artigo de imediato.",
             "Toque no artigo e escolha a variante, p. ex. comprimento, pá, tamanho, cor ou número de série.",
             "No carrinho altere quantidades ou remova linhas. Em tablet e telemóvel, o botão do carrinho no rodapé abre o carrinho a partir de qualquer página.",
             "Associar cliente: introduza nome ou número ou toque em «Abrir lista de clientes». Um desconto guardado é aplicado automaticamente. Sem dados de cliente escolha «Cliente ocasional (sem dados)».",
@@ -1789,7 +2258,8 @@ window.ZYKOL_ANLEITUNG = {
             "«Caixa» no rodapé leva-o de volta à caixa a partir de qualquer página e fecha as janelas abertas.",
             "Os grupos de artigos aparecem como chips por cima da lista; um toque filtra. «+ Valor livre» acrescenta um valor escrito à mão, p. ex. um vale. O artigo «Entrega» pede o preço da entrega do barco.",
             "«Devolução» muda o carrinho para devolução: os preços ficam negativos, ao concluir o stock volta ao armazém e o valor é pago. «Descartar» esvazia o carrinho após confirmação.",
-            "Se um artigo tiver complementos guardados (p. ex. saia para o barco), aparecem como sugestão por baixo da linha."
+            "Se um artigo tiver complementos guardados (p. ex. saia para o barco), aparecem como sugestão por baixo da linha.",
+            "Portes de envio: toque em «+ Valor livre» e escolha «Envios». Os métodos de envio aparecem com o preço para o cliente definido em Definições › Envios; o valor ainda pode ser alterado. Em cada posição livre escolha a taxa de IVA (19, 7 ou 0 %); a venda de um vale não é tributável."
           ],
           "tipp": "No telemóvel, os campos e botões são grandes o suficiente para o Safari já não ampliar ao tocar. Cada caixa tem o seu carrinho; mudar de caixa não o apaga. As vendas retiram primeiro o stock da área de venda."
         },
@@ -1805,7 +2275,9 @@ window.ZYKOL_ANLEITUNG = {
             "Meio de pagamento fatura: não há talão e a fatura é obrigatória. Para empresas, clubes e setor público é criada como fatura eletrónica (capítulo Fatura eletrónica).",
             "Toque em «Concluir». Um aviso confirma a venda; «Abrir» mostra-a nas Transações.",
             "Pagamento parcial: no diálogo escolha «Valor parcial», introduza o valor e toque «Registar valor parcial». O cliente paga o resto com outro meio, p. ex. 500 € em numerário e o resto com cartão.",
-            "Com cartão e PayPal abre-se um diálogo como no terminal ou com código QR; continua após confirmar. Com cartão o cliente pode ainda levantar numerário (cashback até 200 €), contado como saída no fecho."
+            "Com cartão e PayPal abre-se um diálogo como no terminal ou com código QR; continua após confirmar. Com cartão o cliente pode ainda levantar numerário (cashback até 200 €), contado como saída no fecho.",
+            "Compra a fatura: o formato da fatura (Automática, ZUGFeRD, XRechnung ou PDF/A) vem do cliente e pode ser alterado. Se necessário, introduza o Leitweg-ID ou a referência do comprador (obrigatória na XRechnung), o número de encomenda, de contrato, de concurso/lote e a data da prestação. Os dados aparecem na fatura e na fatura eletrónica.",
+            "Talão e fatura mostram os dados TSE em texto claro e um código QR TSE segundo a DSFinV-K, além do IVA por linha (19, 7 ou 0 %). Nas compras a fatura, o quadro TSE vai na fatura, porque não há talão."
           ],
           "tipp": "O talão de caixa tem um código QR para consulta online; as faturas já não o têm. As faturas em aberto com forma de pagamento fatura têm em vez disso um GiroCode «Pagar online»: lido com a app do banco, IBAN, montante e número da fatura já vêm preenchidos. O GiroCode só aparece quando há um IBAN válido em Empresa e caixa. TSE, terminal de cartão, PayPal, impressoras e e-mail são simulados no protótipo."
         },
@@ -1814,14 +2286,15 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "No fim do dia, conciliar os pagamentos não em numerário, contar o dinheiro e imprimir o relatório Z.",
           "schritte": [
             "Abra «Fecho de caixa» na navegação. No topo aparecem as vendas do dia por meio de pagamento e o número de talões.",
-            "Separador «1 · Pagamentos»: mostra todos os pagamentos do dia em numerário, cartão e PayPal (em pagamentos divididos, a parte respetiva). Para cartão e PayPal, introduza o total do relatório diário do terminal ou do PayPal. A diferença para a caixa aparece de imediato.",
+            "Separador «1 · Pagamentos»: mostra um a um os pagamentos do dia em numerário, cartão e PayPal (em pagamentos divididos só a parte desse meio, marcada «Pagamento parcial»). Para cartão e PayPal introduza o total do relatório diário do terminal ou do PayPal; a diferença para a caixa aparece de imediato. O numerário é contado no passo seguinte.",
             "Separador «2 · Contar numerário»: registe a quantidade de cada nota e moeda com − e + ou escrevendo; nas moedas também rolos inteiros. Em baixo: previsto, real e diferença. «Guardar rascunho» guarda a contagem, «Repor» apaga-a.",
             "Separador «3 · Fecho»: se houver diferença, indique o motivo (obrigatório). Indique o fundo de caixa para amanhã; o depósito bancário é calculado a partir dele. Registe os levantamentos e pagamentos do dia com valor e motivo em «+ Levantamento».",
             "Toque em «Fechar o dia e imprimir relatório Z». O dia fica então bloqueado.",
             "Separador «Histórico»: veja fechos anteriores e reimprima o relatório Z como «talão Z» ou «relatório A4».",
-            "Em cima, em «Saldo inicial», verifique o numerário na abertura e corrija se necessário. O saldo previsto e a diferença usam este valor. Talões anulados não contam para as vendas."
+            "Em cima, em «Saldo inicial», verifique o numerário na abertura e corrija se necessário. O saldo previsto e a diferença usam este valor. Talões anulados não contam para as vendas.",
+            "O relatório Z (talão e A4) mostra as vendas por taxa de IVA, anulações, devoluções, vales, cada levantamento em separado, o intervalo de números de talão e os dados TSE. No fecho é enviado à TSE (fiskaly); estado e ID de fecho constam do relatório."
           ],
-          "tipp": "Vendas e auxiliares só fazem a contagem de caixa. O fecho diário é feito pela administração, gerente de loja ou chefe de equipa."
+          "tipp": "Vendas e auxiliares só fazem a contagem de caixa. O fecho diário é feito pela administração, gerente de loja ou chefe de equipa. A transmissão à fiskaly é simulada no protótipo."
         },
         "bestellbeleg": {
           "titel": "Nota de encomenda",
@@ -1848,9 +2321,23 @@ window.ZYKOL_ANLEITUNG = {
             "Separador «Encomendas a fornecedores» (permissão «Gerir fornecedores»): encomende com «Nova encomenda» ou adote a «proposta de encomenda» para artigos abaixo do stock mínimo. «Encomenda em PDF» cria a carta de encomenda.",
             "Quando a mercadoria chegar, registe-a em Artigos e stock com «Registar entrada» para essa encomenda, também como entrega parcial.",
             "No detalhe de uma encomenda de cliente, «Processo» mostra os passos até à entrega. Daí: «Pedir material» (às compras), criar ordem de envio ou entrega, «Rascunho de fatura», «Alterar» e «Anular». O estado de pagamento (em aberto, sinal recebido, pago) aparece em cada encomenda e pode ser filtrado.",
-            "Encomendas a fornecedores: em «Encomendado», registe a confirmação do fornecedor; a data de entrega pode ser alterada a qualquer momento e o histórico fica visível. Artigos com variantes são encomendados e rececionados por variante."
+            "Encomendas a fornecedores: em «Encomendado», registe a confirmação do fornecedor; a data de entrega pode ser alterada a qualquer momento e o histórico fica visível. Artigos com variantes são encomendados e rececionados por variante.",
+            "Cada encomenda a fornecedor aberta tem o bloco «Faturas de fornecedores» com as faturas registadas e o botão «Registar fatura de fornecedor» (capítulo Faturas de fornecedores). Os fornecedores criados por si aparecem em «Nova encomenda» e na proposta de encomenda com o seu desconto de compra e prazo de pagamento."
           ],
           "tipp": "No protótipo, «Pago com cartão» só altera o estado; não é criado talão de caixa."
+        },
+        "eingangsrechnungen": {
+          "titel": "Faturas de fornecedores",
+          "intro": "Registar faturas de fornecedores para uma encomenda a fornecedor – como fatura eletrónica, PDF ou foto – e conferi-las com a encomenda.",
+          "schritte": [
+            "Abra «Encomendas», separador «Encomendas a fornecedores», abra a encomenda e toque em «Registar fatura de fornecedor» no bloco «Faturas de fornecedores».",
+            "Escolha a via: «Fatura eletrónica» (XRechnung como XML ou ZUGFeRD/Factur-X como PDF com XML incorporado), «Fatura PDF» ou «Digitalização / foto» (foto diretamente no telemóvel ou iPad). «Usar exemplo» carrega uma fatura de demonstração.",
+            "Fatura eletrónica: número, datas, fornecedor, NIF-IVA, referência da encomenda, linhas e totais vêm do XML e ficam bloqueados. A verificação indica dados obrigatórios em falta e erros de soma. Se um PDF não contiver XML, é registado como fatura PDF.",
+            "PDF e digitalização: verifique e corrija número, data, vencimento, linhas (descrição, referência, quantidade, preço de compra líquido, IVA) e o valor da fatura; adicione ou remova linhas. Só se regista quando as linhas somam o valor da fatura.",
+            "Conferência com a encomenda: é indicado se se fatura mais do que o pendente, um preço diferente ou um artigo não encomendado. Pode registar na mesma; a fatura recebe a marca «Diferença». Um número de fatura repetido do mesmo fornecedor é recusado.",
+            "As faturas registadas aparecem na lista OP em «Faturas de fornecedores». As faturas PDF e digitalizadas podem ser corrigidas até ao pagamento; cada correção fica no histórico com o valor antigo e o novo."
+          ],
+          "tipp": "Os fornecedores estrangeiros não cobram IVA alemão (aquisição intracomunitária ou importação). No protótipo o reconhecimento de texto de PDF e digitalização é simulado (os valores vêm da encomenda); a leitura do XML é real. As faturas registadas desaparecem ao recarregar."
         },
         "angebote": {
           "titel": "Orçamentos",
@@ -1863,7 +2350,8 @@ window.ZYKOL_ANLEITUNG = {
             "A partir do carrinho: «Guardar como orçamento» guarda o conteúdo como orçamento (rascunho). Sem cliente, é guardado para um cliente ocasional.",
             "Mais tarde, abra «Orçamentos da caixa» na caixa e toque em «Carregar no carrinho» no orçamento pretendido.",
             "Os dados do cliente no orçamento podem ser alterados sem mexer na ficha; «Guardar na ficha do cliente» grava-os. Escolha as condições de pagamento entre sugestões ou escreva-as.",
-            "Escolha variantes (cor, tamanho, comprimento) na própria linha, sem passar pelo carrinho. Um «Desconto especial» em percentagem aplica-se ainda ao total e aparece no orçamento."
+            "Escolha variantes (cor, tamanho, comprimento) na própria linha, sem passar pelo carrinho. Um «Desconto especial» em percentagem aplica-se ainda ao total e aparece no orçamento.",
+            "«Gerar PDF» na pré-visualização do orçamento abre-o como PDF A4 com «Guardar PDF» e «Num novo separador». O PDF é sempre claro, também no modo escuro."
           ],
           "tipp": "A validade resulta das definições da loja. Os orçamentos a expirar aparecem no calendário e no painel."
         },
@@ -1872,13 +2360,14 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Manter os dados de clientes atualizados para que caixa, talões e faturas estejam corretos.",
           "schritte": [
             "Em «Clientes», crie ou procure um cliente e filtre por tipo: particular, clube, empresa, federação, escola ou setor público.",
-            "Guarde desconto, condições de pagamento e morada de faturação. Para o setor público, introduza também o Leitweg-ID para a XRechnung.",
+            "Guarde desconto, condições de pagamento, morada de faturação e formato de fatura (Automática, ZUGFeRD, XRechnung ou PDF/A). Para o setor público, introduza também o Leitweg-ID para a XRechnung.",
             "A ficha do cliente mostra compras, volume de vendas, talões e barcos comprados.",
             "Para alterar os dados de um cliente, toque em «Editar» na lista ou no topo da ficha do cliente, altere os campos e toque em «Guardar cliente».",
             "«Produtos do cliente» inclui também os produtos de terceiros que o cliente trouxe à oficina, com etiqueta e histórico de oficina.",
             "Guarde uma morada de entrega diferente no cliente; o comprovativo e o envio sugerem-na.",
             "«Arquivar» clientes que já não compram: desaparecem da pesquisa e da caixa, os talões ficam. Um cliente sem talões também pode ser apagado definitivamente.",
-            "Newsletter: ativar «Newsletter» no cliente e escolher como foi dado o consentimento. Ao guardar ficam registados data, hora e utilizador, também no cancelamento. O filtro «Newsletter» mostra todos os clientes com consentimento; «Lista de newsletter (CSV)» descarrega os endereços de e-mail."
+            "Newsletter: ativar «Newsletter» no cliente e escolher como foi dado o consentimento. Ao guardar ficam registados data, hora e utilizador, também no cancelamento. O filtro «Newsletter» mostra todos os clientes com consentimento; «Lista de newsletter (CSV)» descarrega os endereços de e-mail.",
+            "Se o Brevo estiver ligado (capítulo Newsletter com Brevo), a ficha do cliente mostra a linha «Brevo» com o estado da sincronização. Os cancelamentos através do link da newsletter aparecem no histórico da newsletter com o utilizador «Brevo»."
           ],
           "tipp": "No telemóvel, as tabelas aparecem como cartões para que nada fique cortado."
         },
@@ -1894,7 +2383,7 @@ window.ZYKOL_ANLEITUNG = {
             "Se o custo ultrapassar o aprovado (por defeito, a partir de 15 %), o cliente tem de aprovar de novo: «Cliente aprova o desvio».",
             "Entrega: «Imprimir auto de entrega» e «Passar à caixa para faturar». As vendas recebem a tarefa «Faturar oficina» no painel e cobram na caixa. Depois escolha talão ou fatura; com o meio de pagamento fatura, a fatura é obrigatória, e «Fatura do talão» cria depois uma fatura sem novo lançamento."
           ],
-          "tipp": "Para produtos de terceiros, «Imprimir etiqueta QR» imprime uma etiqueta só com código QR e nome da loja. A leitura abre a ficha do produto. Preço por hora, limite de aprovação e catálogo de trabalhos estão em Definições → Localizações e locais."
+          "tipp": "Para produtos de terceiros, «Imprimir etiqueta QR» imprime uma etiqueta só com código QR e nome da loja. A leitura abre a ficha do produto. Preço por hora, limite de aprovação e catálogo de trabalhos estão em Definições → Oficina."
         },
         "versand": {
           "titel": "Envios",
@@ -1902,14 +2391,16 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Abra «Envios» na navegação. Os mosaicos Por embalar, Pronto a enviar, Entregue hoje e Devoluções abertas levam diretamente ao separador certo.",
             "Separador «Ordens»: ordens de envio da caixa, da loja online e das encomendas. «Criar ordem de envio» adiciona uma nova. Também se pode criar uma ordem de envio diretamente a partir de um orçamento aceite (capítulo Orçamentos).",
-            "Posto de embalagem (interruptor em Definições › Envios): ligado – no menu «Posto de embalagem» retire a mercadoria («Tudo retirado»), leia os artigos, escolha a embalagem, «Encomenda pronta» e ali mesmo «Criar e imprimir etiqueta»; «Imprimir etiqueta» abre-a de novo. Desligado – sem passo de embalagem: na ordem de envio escolha a embalagem e toque em «Embalado – criar e imprimir etiqueta»; a lista de recolha fica então em «Ordens».",
+            "Posto de embalagem (interruptor em Definições › Envios): ligado – no menu «Posto de embalagem» retire a mercadoria («Tudo retirado»), leia os artigos (também por EAN), escolha a embalagem, «Encomenda pronta» e ali mesmo «Criar e imprimir etiqueta»; depois o número de seguimento e «Imprimir etiqueta» ficam no posto. Desligado – sem passo de embalagem: na ordem de envio escolha a embalagem e toque em «Embalado – criar e imprimir etiqueta»; a lista de recolha fica então em «Ordens».",
             "Separador «Etiquetas e rastreio»: «Criar etiqueta», verificá-la com «Pré-visualizar etiqueta» e «Imprimir etiqueta». No fim «Fecho do dia e entrega»; «Obter estado do envio» mostra onde estão os envios.",
             "Separador «Devoluções»: «Criar devolução» ou «Criar devolução com etiqueta». À chegada, «Registar entrada» e classifique a mercadoria como «Em perfeito estado» (volta ao stock) ou «Danificada».",
             "Separador «Transportadoras»: introduza os acessos DHL, UPS e DPD e «Testar ligação».",
             "Preparação: «Fico eu com isto» atribui-lhe uma ordem; o filtro «Atribuídos a mim» mostra só as suas. «Imprimir lista de picking / PDF» imprime todas as linhas em aberto por local. Uma ordem criada a partir de uma encomenda tem ligação de volta.",
-            "Os barcos são entregues por nós: «Entregar nós mesmos» escolhe a entrega própria (embalagem de barco); depois da entrega, «Marcar como entregue». Não há transportadora."
+            "Os barcos são entregues por nós: «Entregar nós mesmos» escolhe a entrega própria (embalagem de barco); depois da entrega, «Marcar como entregue». Não há transportadora.",
+            "Destino: além da morada pode escolher «Estação de correios DHL» e, se «Entrega em Packstation DHL» estiver ligado em Definições › Envios, «DHL Packstation» com número da Packstation e Postnummer DHL. Se a DHL rejeitar a Postnummer, a ordem tem de ter a Postnummer real do destinatário.",
+            "Cada método de envio mostra na ordem o nosso preço e por baixo, a verde, o preço para o cliente (Definições › Envios)."
           ],
-          "tipp": "As etiquetas são réplicas dos modelos das transportadoras com a marca MUSTER (amostra). UPS e DPD são simulados no protótipo. A DHL pode ser testada com a sandbox real da DHL em Definições → Envios."
+          "tipp": "As etiquetas UPS, DPD e de devolução são réplicas dos modelos das transportadoras com a marca MUSTER (amostra). As etiquetas DHL e a pré-visualização são sempre o PDF original do sandbox da DHL (não válido para envio)."
         },
         "versandanbieter": {
           "titel": "Ligar transportadoras",
@@ -1917,19 +2408,21 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Abrir «Definições» e escolher logo no início o separador ou o mosaico «Envios».",
             "Para cada transportadora, escolher «Ativo» ou «Inativo» para decidir se é oferecida em Envios. Numa instalação nova só a DHL está ativa; UPS e DPD estão desligadas.",
-            "DHL: em «Ligação» escolher «Simulado» (etiquetas de exemplo) ou «Sandbox DHL (real)». A sandbox comunica com a API DHL Developer através do servidor; as credenciais ficam só no servidor.",
+            "A DHL funciona sempre com o sandbox real do DHL Developer. A caixa comunica com a API da DHL através do servidor; as credenciais só ficam no servidor. Se o sandbox não responder, aparece uma mensagem em vez de uma etiqueta de substituição.",
             "Tocar em «Testar ligação». Verde significa acesso verificado. Uma mensagem vermelha indica o que falta ou o que a DHL responde.",
             "Escolher os serviços de cada transportadora e indicar a hora de recolha diária.",
-            "Em Envios, em «Etiquetas e seguimento», «Criar etiqueta»: com «Sandbox DHL (real)» a etiqueta vem da DHL em PDF, marcada como sandbox e não válida para envio.",
-            "DHL Kleinpaket (pacote pequeno): em Envios escolha a embalagem «Caixa de pacote pequeno» (35 × 25 × 8 cm) ou um envelope de envio. Permitido até 35,3 × 25 × 8 cm e 1 kg. O formato de etiqueta 100 × 70 mm só existe para Kleinpaket."
+            "Em Envios, em «Etiquetas e rastreio», toque em «Criar etiqueta»: a etiqueta chega da DHL em PDF, com a marca do sandbox, não válida para envio. A «Pré-visualização da etiqueta» também é o original da DHL (o envio de teste é anulado de imediato).",
+            "DHL Kleinpaket (pacote pequeno): em Envios escolha a embalagem «Caixa de pacote pequeno» (35 × 25 × 8 cm) ou um envelope de envio. Permitido até 35,3 × 25 × 8 cm e 1 kg. O formato de etiqueta 100 × 70 mm só existe para Kleinpaket.",
+            "Preços de envio: cada método ativo tem os campos «Custa-nos (€ líquido)» e «O cliente paga (€ bruto)», com o acréscimo ou a comparticipação por baixo. O preço para o cliente aparece na ordem de envio, como posição livre «Envios» na caixa e como portes na nota de encomenda.",
+            "Interruptor «Posto de embalagem»: ligado mostra o menu Posto de embalagem; desligado, embala-se diretamente na ordem de envio. Interruptor «Entrega em Packstation DHL» (desligado por defeito): permite Packstations DHL como destino."
           ],
           "tipp": "Em «Formato da etiqueta (original DHL)» escolha o formato DHL, por predefinição a etiqueta DHL A5 (910-300-700), ou p. ex. A4 ou térmica 103 × 199 mm; o PDF vem da DHL sem alterações. «Criar etiqueta de teste» cria na sandbox DHL um envio de teste com moradas de teste no formato escolhido, anula-o logo e abre o PDF com «Abrir etiqueta de teste (PDF)». O envio real (live) está bloqueado no protótipo. Os mesmos dados estão também em Envios, em «Transportadoras»."
         },
         "artikel": {
           "titel": "Artigos, stock e fornecedores",
-          "intro": "«Gestão de stock» reúne Artigos e stock, Fornecedores e Barcos vendidos. Ao tocar em «Gestão de stock» aparecem todas as áreas como mosaicos.",
+          "intro": "«Gestão de stock» reúne Artigos e stock, Fornecedores e Artigos vendidos. Ao tocar em «Gestão de stock» aparecem todas as áreas como mosaicos.",
           "schritte": [
-            "«Artigos e stock», separador Artigos: procure artigos e filtre por categoria, fabricante ou localização. Crie com «Novo artigo» (administração, gerente de loja, compras): fabricante, preços, taxa de IVA, variantes e localização predefinida.",
+            "«Artigos e stock», separador Artigos: procure artigos (também por EAN) e filtre por categoria, fabricante ou localização. Crie com «Novo artigo» (administração, gerente de loja, compras): fabricante, preços, taxa de IVA, EAN / GTIN, variantes e localização predefinida. Os fornecedores criados por si aparecem aqui com o seu desconto de compra.",
             "O stock só muda por venda, entrada de mercadoria ou registo com motivo. Propositadamente não há botões de mais e menos.",
             "«Registar»: registe quebra, defeito ou outro com motivo (obrigatório). Podem fazê-lo a administração, o gerente de loja e o chefe de equipa.",
             "«Registar entrada»: sempre para uma encomenda aberta a fornecedor, também como entrega parcial e distribuída por várias localizações. As compras também podem fazê-lo.",
@@ -1937,9 +2430,11 @@ window.ZYKOL_ANLEITUNG = {
             "«Fornecedores»: dados mestres, contactos, condições, prazo de entrega e encomendas abertas por fabricante. «Adicionar fornecedor» cria um novo.",
             "Variantes: no detalhe do artigo, em «Variantes», acrescente outra cor ou tamanho. Cada variante tem stock e local próprios. Em «Complementos» defina acessórios que a caixa sugere; «Encomendar ao fornecedor» cria uma encomenda.",
             "No stock, «Proposta de encomenda» abre os artigos abaixo do mínimo. «Transferência» cria uma ordem (Criada → Em trânsito → Armazenada), p. ex. entre filiais.",
-            "Fornecedores: vários contactos por fornecedor, as suas encomendas e uma lista de produtos pesquisável por grupo."
+            "Fornecedores: vários contactos por fornecedor, as suas encomendas e uma lista de produtos pesquisável por grupo.",
+            "EAN / GTIN: na ficha do artigo, por baixo da referência, introduza, altere ou apague o EAN («Aplicar» ou Enter, permissão «Manter artigos e stock»). São aceites 8, 12, 13 ou 14 dígitos com dígito de controlo correto, cada EAN só uma vez. Caixa, inventário, posto de embalagem, orçamentos, oficina e compras encontram os artigos pelo EAN.",
+            "Opções e variantes: em «Gerir categorias» mantém as opções de forma central (p. ex. cor, tamanho, comprimento da pagaia, rigidez da haste), cada uma com nome e valores. Com «Seleção» numa categoria atribui-lhe opções, tantas quantas quiser com «+ Outra opção». No artigo, as variantes são as combinações, p. ex. comprimento × rigidez, cada uma com stock e localização próprios."
           ],
-          "tipp": "A administração e o gerente de loja configuram as localizações em Definições → Localizações e locais. As localizações só podem ser desativadas, não apagadas, para manter o histórico."
+          "tipp": "A administração e o gerente de loja configuram as localizações em Definições → Localizações e locais. As localizações só podem ser desativadas, não apagadas, para manter o histórico. No protótipo, a atribuição de opções só é guardada no navegador."
         },
         "inventur": {
           "titel": "Inventário e importação",
@@ -1962,9 +2457,10 @@ window.ZYKOL_ANLEITUNG = {
             "O ID da pagaia é criado no fecho com fatura a partir da data e do número (p. ex. ZKP-261011-416-01) e aparece na fatura.",
             "Se uma venda, uma fatura ou um orçamento aceite incluir uma pagaia, surge «Imprimir etiquetas QR».",
             "Ao vender um barco, o diálogo de pagamento mostra o número de série com «Imprimir etiquetas QR». Se o barco no carrinho ainda não tiver número de série, é usado o próximo livre.",
-            "«Barcos vendidos» contém cada ficha de barco com número de série, garantia e histórico de serviço. A partir daí a etiqueta pode ser reimpressa a qualquer momento."
+            "«Artigos vendidos» contém cada ficha de barco com número de série, garantia e histórico de serviço. A partir daí a etiqueta pode ser reimpressa a qualquer momento.",
+            "A impressão é feita na impressora de etiquetas QR Zebra ZD411t (caixa e armazém) no formato único de 51 × 25 mm, resistente à água. A pré-visualização PDF mostra a etiqueta neste formato."
           ],
-          "tipp": "Cada impressão fica registada, também as reimpressões."
+          "tipp": "Cada impressão fica registada, também as reimpressões. No protótipo a impressão passa pelo diálogo de impressão ou pela pré-visualização PDF, não diretamente pela Zebra."
         },
         "ausschreibungen": {
           "titel": "Concursos",
@@ -1983,11 +2479,12 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "As faturas a empresas, clubes, escolas e setor público são criadas como fatura eletrónica segundo a EN 16931.",
           "schritte": [
             "Para empresas, clubes, federações e escolas é criada uma fatura ZUGFeRD: um PDF com um ficheiro XML incorporado.",
-            "Para clientes do tipo «Setor público» é criada uma XRechnung. Para isso o Leitweg-ID tem de estar na ficha do cliente.",
+            "Os clientes do tipo «Setor público» recebem uma XRechnung. Para isso, o Leitweg-ID tem de constar da ficha do cliente. O formato pode ser fixado por cliente (Automática, ZUGFeRD, XRechnung, PDF/A) e alterado na caixa nas compras a fatura.",
             "Na lista de faturas, um visto mostra se a fatura eletrónica é válida.",
-            "Em Definições → Fatura eletrónica, os administradores veem o perfil ZUGFeRD, a sintaxe XRechnung, os dados obrigatórios do vendedor (de Definições → Empresa e caixa) e a transmissão."
+            "Em Definições → Fatura eletrónica, os administradores veem o perfil ZUGFeRD, a sintaxe XRechnung, os dados obrigatórios do vendedor (de Definições → Empresa e caixa) e a transmissão.",
+            "Todos os PDF da caixa contêm texto real e são construídos como PDF/A-3b. As faturas ZUGFeRD levam o factur-x.xml e as XRechnung o xrechnung.xml dentro do PDF, também na impressão normal da fatura."
           ],
-          "tipp": "A validação (KoSIT) e o envio por Peppol são simulados no protótipo. O PDF ZUGFeRD ainda não cumpre PDF/A-3."
+          "tipp": "A validação (KoSIT) e o envio por Peppol são simulados no protótipo. Ainda falta verificar os ficheiros PDF/A-3 com um validador."
         },
         "kalender": {
           "titel": "Calendário",
@@ -1998,7 +2495,7 @@ window.ZYKOL_ANLEITUNG = {
             "Com «Editar» altere ou apague uma marcação e com «+ Marcação neste dia» crie uma nova. Os orçamentos a expirar alteram-se no orçamento.",
             "Domingos e feriados estão a cinzento e indicam «Loja fechada»; aí só há regatas. As regatas vêm com as datas reais do Kai Kalender e nunca são movidas.",
             "As férias aprovadas e os prazos de concursos aparecem automaticamente.",
-            "Separador «Escala»: mostra quem trabalha e quando. É só de consulta; o planeamento faz-se em Definições → Utilizadores e funções."
+            "Separador «Escala»: mostra quem trabalha e quando. É só de consulta; o planeamento faz-se em Definições → Turnos."
           ],
           "tipp": "Para ver o calendário da caixa móvel, mude de caixa no rodapé. Os administradores definem a localidade da meteorologia em Definições → Localizações e locais. Cada caixa pode ter o seu próprio local do tempo, por pesquisa de local (nome ou código postal) ou coordenadas; sem escolha aplica-se o local predefinido. O painel mostra o tempo como mosaico com o nome do local. Sem internet aparece só um aviso curto."
         },
@@ -2024,22 +2521,62 @@ window.ZYKOL_ANLEITUNG = {
             "Abra uma linha para ver linhas, dados TSE e o talão digital.",
             "Em «Documentos anexos» estão o talão e a fatura da transação. «Ver» mostra o documento, «Imprimir» reimprime-o.",
             "Inicie uma anulação ou devolução a partir do detalhe do talão (permissão «Anulação / devolução»).",
-            "«Anular» no detalhe do talão passa-o a «Anulado», repõe o stock e retira o valor do fecho. Admin e gerência de filial alteram o estado (p. ex. Pago, Em aberto)."
+            "«Anular» no detalhe do talão cria um documento de anulação próprio com número novo e valores negativos; o original não muda e aparece como «Anulado» no diário. Numa fatura, a caixa imprime uma fatura de anulação («Anulação da fatura R-…», sem prazo de pagamento nem GiroCode). O stock é reposto e o valor não conta como venda. O estado (p. ex. Pago, Em aberto) é alterado pela administração e pela gerência da filial."
           ],
-          "tipp": "Cada caixa tem o seu diário. O fecho diário faz-se no Fecho de caixa."
+          "tipp": "Cada caixa tem o seu diário. O fecho diário faz-se no Fecho de caixa. Se em Definições › TSE estiver ligado «Bloquear caixa sem TSE», com a TSE em falha não é possível vender nem anular."
+        },
+        "fibu": {
+          "titel": "Contabilidade",
+          "intro": "O grupo de menu «Contabilidade» reúne o que a contabilidade precisa: liquidez, partidas em aberto e provisões.",
+          "schritte": [
+            "Toque em «Contabilidade» na navegação. A visão geral mostra um mosaico por área com uma breve descrição; «Abrir» leva até ela.",
+            "As subentradas também estão diretamente no menu em «Contabilidade»: «Liquidez», «Partidas em aberto» e «Provisões».",
+            "Só vê as subentradas para as quais tem permissão e módulo: «Partidas em aberto» com «Ver diário e transações», «Liquidez» e «Provisões» com «Ver liquidez». Se nenhuma se aplicar, Contabilidade desaparece do menu."
+          ],
+          "tipp": "Desde a v13.13, a liquidez já não é um separador do painel e a lista OP já não é uma entrada de menu própria. Fecho de caixa, exportação DSFinV-K e transações ficam no mesmo sítio."
+        },
+        "liquiditaet": {
+          "titel": "Liquidez",
+          "intro": "Quanto dinheiro há hoje, quanto está disponível, o que entra e o que sai – com previsão a 30, 60 ou 90 dias.",
+          "schritte": [
+            "Em «Contabilidade» abra «Liquidez». Em cima escolha «30 dias», «60 dias» ou «90 dias».",
+            "Os indicadores mostram a liquidez de hoje (banco, conta de reserva e numerário da caixa), «Disponível hoje» (após provisões), entradas, saídas, o saldo no fim do período e o «Mínimo disponível». Se o valor disponível descer abaixo da reserva, aparece um aviso vermelho com a data.",
+            "«Evolução semanal» mostra entradas e saídas em barras, o saldo como linha, «Disponível» como linha azul e a reserva tracejada. No telemóvel, deslize para os lados.",
+            "«Vencimentos» agrupa todos os valores em vencido, até 7 dias, 8–30, 31–60 e 61–90 dias – por origem: faturas de clientes, encomendas de clientes, vendas na loja previstas, faturas de fornecedores, compromissos de compra, pagamentos recorrentes e provisões (pagamentos previstos). Por baixo: «Saldo no fim da coluna», «Retido em provisões» e «Disponível».",
+            "O cartão «Provisões e reservas» indica o total, o valor retido hoje e o disponível. «Ver todas as provisões» abre Contabilidade › Provisões (capítulo próprio).",
+            "«Pagamentos previstos»: lista com pesquisa e os filtros entradas, saídas, vencido e provisões. «Abrir» leva às partidas em aberto, à encomenda ou à encomenda a fornecedor. «Plano em CSV» descarrega o planeamento.",
+            "«Pressupostos» (permissão «Editar planeamento de liquidez»): saldo bancário, conta de reserva, reserva, vendas na loja por semana, incluir ou não os recebimentos vencidos de clientes e pagamentos recorrentes com valor e dia do mês («Adicionar pagamento»). Os valores inválidos ficam marcados a vermelho. «Valores de exemplo» repõe pressupostos e provisões."
+          ],
+          "tipp": "Disponível = saldo menos o dinheiro retido em provisões. Os itens vencidos são previstos para hoje. Os compromissos de compra são mercadoria encomendada sem fatura de fornecedor, que vence após a data de entrega e o prazo de pagamento; o lado dos fornecedores só existe com o módulo armazém e stock. No protótipo, saldo bancário, conta de reserva e pagamentos recorrentes são valores de exemplo sem ligação bancária e só ficam guardados no navegador."
         },
         "opliste": {
           "titel": "Itens em aberto (lista OP)",
-          "intro": "Todas as faturas em aberto com vencimento, dias de atraso e nível de cobrança num só lugar.",
+          "intro": "Todas as faturas em aberto – de clientes e de fornecedores – com vencimento, dias de atraso e nível de cobrança, em bruto e em líquido.",
           "schritte": [
-            "Abra «Lista OP» na navegação. Em cima: total em aberto, do qual vencido, e número de itens.",
-            "Pesquise por cliente ou número de fatura ou filtre por vencimento e nível de cobrança. Cada linha mostra data, vencimento e dias de atraso.",
-            "Quando o dinheiro chegar, registe o pagamento. O item sai da lista e a fatura fica paga.",
+            "Em «Contabilidade» abra «Partidas em aberto». Separador «Faturas de clientes»: em cima, total em aberto (bruto, líquido por baixo), do qual vencido, e número de itens.",
+            "Pesquise por cliente ou número de fatura ou filtre: Ainda não vencido, Vencido, Cobrança devida, Bloqueio de cobrança. Cada linha mostra data, vencimento, dias de atraso e o valor em aberto bruto com o líquido por baixo; a linha de totais por cima da lista segue o filtro e a pesquisa.",
+            "Quando o dinheiro chegar, toque em «Pagamento recebido». O item sai da lista e a fatura fica paga.",
             "Cobrar itens vencidos: os níveis seguem-se (lembrete, 1.ª e 2.ª cobrança, última cobrança). Imprime-se como carta A4; os prazos vêm dos modelos de documentos.",
+            "Nível de cobrança manual: em cada linha escolha «Automática», «Sem cobrança», «1.ª cobrança», «2.ª cobrança» ou «Última cobrança»; o nível vale até à próxima cobrança impressa. «Bloqueio de cobrança» retira a fatura das cobranças. Cada alteração fica registada com data, hora e utilizador (permissão «Alterar estado das transações»).",
             "Cobrança por e-mail: toque em «Enviar por e-mail» na linha. O e-mail do cliente já vem preenchido, assunto e texto podem ser alterados e a cobrança segue em anexo em PDF («Ver» mostra-a). Se faltar o endereço, aparece um aviso e introduz-o. «Enviar» regista a cobrança na lista (simulado no protótipo, não é enviado nenhum e-mail).",
-            "«Lista OP em CSV» exporta a lista para a contabilidade."
+            "«Partidas em aberto em CSV» exporta a lista para a contabilidade, com as colunas líquido, IVA e bruto.",
+            "Separador «Faturas de fornecedores»: faturas em aberto de fornecedores com indicadores (total em aberto, do qual vencido, vence em 7 dias), filtros e pesquisa. «Ver fatura», «Ir para a encomenda» e «Pagamento recebido»; «Faturas de fornecedores em CSV» exporta-as. O separador é visível para utilizadores com a permissão «Ver faturas de fornecedores na lista OP»."
           ],
-          "tipp": "As vendas pagas por fatura entram na lista OP. Os comprovativos de encomenda com pagamento final em aberto cobram-se em «Encomendas»."
+          "tipp": "Na lista OP entram as vendas com forma de pagamento fatura e as faturas de fornecedores registadas. O líquido é calculado por taxa de IVA a partir das linhas. As notas de encomenda com saldo em aberto cobram-se em «Encomendas». O separador «Faturas de clientes» pertence ao módulo «Recebimentos e cobranças», o separador «Faturas de fornecedores» ao módulo «Faturas de fornecedores». Se ambos estiverem desligados, não há partidas em aberto."
+        },
+        "rueckstellungen": {
+          "titel": "Provisões e reservas",
+          "intro": "Dinheiro para um pagamento futuro conhecido – p. ex. impostos, férias e horas extra, garantia, fecho anual ou uma grande encomenda a fornecedor. Conta para o saldo, mas não está disponível.",
+          "schritte": [
+            "Em «Contabilidade» abra «Provisões». Em cima: total em aberto, retido hoje (com «disponível hoje»), vence em 90 dias, constituição por mês e conta de reserva. «Para a liquidez» muda para o planeamento, «Lista em CSV» descarrega a lista.",
+            "«Por tipo» mostra para cada tipo (impostos, férias e horas extra, garantia, fecho anual e consultoria, compra de mercadoria, outro) o total e a parte retida hoje.",
+            "«Todas as provisões»: filtrar por todas, abertas, vence em 90 dias, sem vencimento, de encomendas e libertadas, ou pesquisar por designação, tipo ou número de encomenda. Cada linha mostra tipo, origem («manual» ou «de encomenda»), estado, vencimento, valor e parte retida hoje. Nas reservas de encomendas, «Abrir encomenda» leva à encomenda a fornecedor.",
+            "Criar (permissão «Editar planeamento de liquidez»): em «Editar provisões» toque em «Criar reserva manualmente». A nova reserva fica retida por inteiro de imediato, vence no fim do mês seguinte e tem o pagamento previsto. Indique designação, tipo, «Valor (€)» e «Prazo» (DD.MM.AAAA); «×» remove uma provisão.",
+            "Constituição: «Reter tudo já» retém todo o valor a partir de hoje, «Poupar mensalmente» constitui-o de forma uniforme desde «Já poupado (€)» até ao vencimento. No vencimento: «Prever pagamento» regista o valor como saída na liquidez no dia do vencimento e depois deixa de estar retido; «Apenas reter» mantém-no retido sem pagamento. Por baixo de cada provisão vê o que está retido hoje e um aviso se a data for inválida ou o valor negativo.",
+            "Reserva para uma grande encomenda: abra «Encomendas», separador «Encomendas a fornecedores», abra a encomenda. A caixa «Reserva para esta encomenda» indica o que falta pagar (compromisso de compra mais faturas de fornecedores em aberto) e quando. «Criar reserva» cria uma reserva do tipo compra de mercadoria, «Ver nas provisões» abre a lista filtrada pela encomenda. O vencimento segue a data de entrega e as faturas de fornecedores; quando a encomenda é paga ou anulada, a reserva é libertada.",
+            "Conta de reserva: a sugestão indica quanto transferir da conta bancária para a conta de reserva (com ordem permanente mensal ao poupar) ou quanto devolver se lá houver mais. Sugere-se no máximo o que está na conta bancária; se faltar algo, aparece «ainda faltam …». «Registar transferência» ou «Registar devolução» e depois «Registar» passa o valor para os pressupostos."
+          ],
+          "tipp": "Ver com «Ver liquidez», alterar com «Editar planeamento de liquidez»; faz parte do módulo liquidez. Vista de liquidez, não um lançamento segundo o HGB – combine os valores com o seu contabilista. Reserva de encomenda: bruto para fornecedores alemães, sem IVA alemão para fornecedores da UE, sem IVA de importação fora da UE. No protótipo as quatro provisões registadas são valores de exemplo, a transferência é simulada (sem transferência real) e tudo fica guardado só no navegador."
         },
         "berichte": {
           "titel": "Relatórios e vendas",
@@ -2056,18 +2593,56 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Definições e permissões",
           "intro": "Gerir dispositivos, utilizadores, dados da loja e interfaces. O manual é visível para todos; as outras áreas exigem permissão.",
           "schritte": [
-            "Configure impressoras, leitores de códigos de barras, TSE e segurança da caixa, ligação ERP e lojas online e API. As ligações são simuladas no protótipo.",
+            "Configure impressoras, leitores de códigos de barras, TSE e segurança da caixa, ligação ERP e lojas online e API. Em Impressoras, a impressora de etiquetas QR é a Zebra ZD411t (51 × 25 mm); em Leitor de códigos de barras, «Últimas leituras» mostra as leituras EAN da sessão. As ligações são simuladas no protótipo.",
             "Utilizadores & funções: criar utilizadores, atribuir caixas, definir PIN e direitos na matriz. Funções: Admin, Gerência de filial, Chefe de equipa, Venda, Auxiliar, Compras e Oficina (técnica).",
-            "Empresa e caixa: dados da empresa, logótipo, cor de destaque, horários, séries de numeração e textos de todos os documentos. Modelos de documentos: verificar talões, faturas e etiquetas.",
-            "Localizações e locais: localizações em até quatro níveis, oficina (preço por hora, limite de aprovação, trabalhos), locais e feriados, «Notícias de canoagem no painel» (endereço n8n, testar ligação) e «Meteorologia no calendário» (localidade, ligado/desligado).",
-            "Envios: ligar DHL, UPS e DPD com as credenciais, escolher sandbox ou produção e testar a ligação. Os mesmos dados estão em Envios, em «Transportadoras».",
+            "Empresa e caixa: dados da empresa, logótipo, cor de destaque, séries de numeração e textos de todos os documentos. Horário por dia da semana (p. ex. «9–18 Uhr», com pausa «9–13, 14–18 Uhr» ou «geschlossen») e «Dias especiais», uma linha por dia, p. ex. «24.12. 9–12 Uhr» (sem ano: todos os anos) ou «31.12.2026 geschlossen». A nota de encomenda e o talão de levantamento indicam o horário e os dias especiais dos próximos 30 dias. Modelos de documentos: verificar talões, faturas, carta de cobrança e etiquetas.",
+            "Localizações e locais: localizações em até quatro níveis, locais e feriados, «Notícias de canoagem no painel» (endereço n8n, testar ligação) e «Meteorologia no calendário» (localidade, ligado/desligado).",
+            "Envios: ligar DHL, UPS e DPD e testar a ligação, preços por método de envio («Custa-nos», «O cliente paga») e os interruptores «Posto de embalagem» e «Entrega em Packstation DHL» (capítulo Ligar transportadoras).",
             "Meios de pagamento: ative ou desative cartão, numerário, PayPal, fatura, vale e pré-pagamento, ordene-os e teste a ligação. Fatura eletrónica: perfil ZUGFeRD, sintaxe XRechnung e transmissão.",
             "Admin (só root): idioma do sistema e idioma por utilizador, registo do sistema, base de dados e cópia de segurança.",
-            "Módulos (só root): ligar ou desligar áreas como armazém e stock, pessoal e férias, registo de horas, oficina, concursos, fecho de caixa, ligação ERP, notícias de canoagem, barcos e pás e regatas, ou todas com «Tudo ligado» e «Tudo desligado». Os módulos desligados desaparecem do menu, painel, calendário e tabela de permissões; os dados mantêm-se. Caixa, clientes, artigos, documentos, envios, fatura eletrónica, orçamentos e calendário estão sempre ligados. Sem armazém e stock, vendas e oficina não movimentam stock; sem pessoal e férias não há férias. A venda por grosso está em preparação e requer armazém e stock.",
+            "Módulos (só root): ligar ou desligar áreas com «Ligado» ou «Desligado», ou todas com «Tudo ligado» e «Tudo desligado»: caixa, armazém e stock, pessoal e férias, registo de horas, notícias de canoagem, concursos, oficina, posto de embalagem, fecho de caixa, fatura eletrónica, recebimentos e cobranças, faturas de fornecedores, liquidez, newsletter (Brevo), ligação ERP, bem como barcos e pás e regatas. Os módulos desligados desaparecem do menu, painel, calendário e tabela de permissões; os dados mantêm-se. Sempre ligados (núcleo): clientes, artigos, documentos com faturas de venda, painel, envios, encomendas de clientes e orçamentos e calendário.",
+            "O que acontece ao desligar: caixa desligada – sem entrada Caixa, sem cesto no rodapé, início no painel; o fecho de caixa também fica desligado. Fatura eletrónica desligada – faturas só em PDF, sem campos formato de fatura e ID de encaminhamento no cliente. Recebimentos e cobranças desligado – sem separador «Faturas de clientes» nas partidas em aberto. Liquidez desligada – sem liquidez nem provisões em Contabilidade. Faturas de fornecedores e venda por grosso (em preparação) requerem armazém e stock; sem armazém e stock, vendas e oficina não movimentam stock; sem pessoal e férias não há férias.",
             "Altere a ordem do menu em baixo na barra lateral com «Ordenar menu»; «Repor predefinição» repõe-na. O painel fica sempre no topo.",
-            "Oficina: o preço/hora e os serviços estão no separador «Oficina». Turnos, dispositivos & caixas, filiais e ativo fixo têm separadores próprios (capítulos próprios)."
+            "Oficina: o preço/hora e os serviços estão no separador «Oficina». TSE e segurança da caixa, Newsletter (Brevo), Tipos de letra, turnos, dispositivos & caixas, filiais e ativo fixo têm separadores próprios (capítulos próprios).",
+            "Novas permissões em Utilizadores e funções: «Registar faturas de fornecedores» (administração, gerência da filial, compras), «Ver faturas de fornecedores na lista OP» e «Pagar faturas de fornecedores», «Ver liquidez» e «Editar planeamento de liquidez» (administração e gerência da filial)."
           ],
           "tipp": "A função oficina (técnico) tem um menu fixo (painel, oficina, calendário, registo de horas) e não pode cobrar."
+        },
+        "tse": {
+          "titel": "TSE e segurança da caixa",
+          "intro": "O dispositivo técnico de segurança (TSE) assina cada operação. Aqui vê o seu estado e cria a exportação DSFinV-K para a inspeção fiscal.",
+          "schritte": [
+            "Abra Definições → «TSE e segurança da caixa». Em cima: tipo de TSE (p. ex. TSE na nuvem fiskaly), número de série, certificado, ID da caixa, contador de assinaturas e estado. «Iniciar autoteste» verifica a TSE.",
+            "«Funções obrigatórias» reúne a obrigação de emitir talão, o código QR no talão, as assinaturas offline, a exportação DSFinV-K diária e «Bloquear caixa sem TSE».",
+            "«DSFinV-K exportieren (ZIP)» descarrega a exportação (20 tabelas e index.xml). «Exportprotokoll» mostra os números da exportação criada. Para um período, use «DSFinV-K (Zeitraum)» em Admin → Base de dados e cópia de segurança.",
+            "Para testar: «TSE-Ausfall simulieren» (simular falha da TSE) cria talões sem assinatura com aviso de falha. Se também estiver ligado «Bloquear caixa sem TSE», não é possível vender nem anular.",
+            "«Guardar configuração TSE» aplica as alterações."
+          ],
+          "tipp": "No protótipo, a TSE é uma simulação do fiskaly SIGN DE. As assinaturas e valores não são criptograficamente válidos e nada é comunicado às Finanças."
+        },
+        "newsletter": {
+          "titel": "Newsletter com Brevo",
+          "intro": "A caixa regista quem consentiu receber a newsletter e quando. O envio, o link de cancelamento e o duplo opt-in são feitos no Brevo.",
+          "schritte": [
+            "Abra Definições → «Newsletter (Brevo)». Introduza a chave API (começa por «xkeysib-») e toque em «Testar ligação». Para demonstrações existe «Chave de exemplo».",
+            "Escolha a «Lista no Brevo» e introduza o nome do remetente, o e-mail do remetente (confirmado no Brevo) e o ID do modelo de duplo opt-in.",
+            "Sincronização: com «Automático: ligado» cada consentimento alterado segue logo para o Brevo; caso contrário, com «Sincronizar agora». Os clientes com consentimento entram na lista, os cancelamentos feitos na caixa são cancelados lá e os cancelamentos pelo link da newsletter voltam à ficha do cliente.",
+            "Os mosaicos mostram os clientes com consentimento, as alterações pendentes e a última sincronização, com um registo por baixo. «Mapeamento de campos» mostra que dados do cliente vão para o Brevo – nem vendas nem documentos.",
+            "O consentimento em si regista-se no cliente (capítulo Clientes). O root pode desligar o módulo «Newsletter (Brevo)» em Módulos; os consentimentos ficam então na ficha do cliente."
+          ],
+          "tipp": "No protótipo nada é enviado ao Brevo e a chave API não é guardada. Na primeira sincronização, o Brevo comunica um cancelamento para a demonstração. Em produção a chave só fica no servidor."
+        },
+        "schriften": {
+          "titel": "Tipos de letra",
+          "intro": "Carregar tipos de letra próprios e decidir onde aparecem na caixa.",
+          "schritte": [
+            "Abra Definições → «Tipos de letra». «Carregar tipo de letra» aceita WOFF2, WOFF, TTF ou OTF até 3 MB por ficheiro. Os estilos de uma família (p. ex. Regular e Bold) são agrupados; nome, peso e direito de incorporação vêm do ficheiro.",
+            "Em «Que letra onde» escolha um tipo de letra por área: Interface, Títulos, Referências, Preços e totais, Indicadores de estado, Campos de entrada e Talões. Cada linha mostra uma pré-visualização.",
+            "Referências, preços e totais, indicadores de estado e campos de entrada só se aplicam na área Caixa (com carrinho e pagamento); aí o padrão é Libertad Mono. As outras áreas usam Inter e Poppins.",
+            "«Padrão» repõe uma área, «Tudo por defeito» todas.",
+            "Talões: talão de caixa, talão Z e PDF do talão. No PDF só é incorporado um tipo de letra TTF; com WOFF, WOFF2 e OTF o PDF usa Inter. Faturas e outros documentos A4 mantêm o seu tipo de letra."
+          ],
+          "tipp": "Carregue apenas tipos de letra cuja licença permita a incorporação (licença webfont); se o ficheiro o proibir, aparece um aviso. No protótipo, os tipos de letra e a atribuição só ficam guardados neste navegador."
         },
         "geraete": {
           "titel": "Dispositivos & ligação à caixa",

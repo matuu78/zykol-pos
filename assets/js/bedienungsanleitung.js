@@ -1,6 +1,6 @@
-// zykol.POS – Bedienungsanleitung (DE, EN, FR, ES, PT). Quelle für die Ansicht in Einstellungen und für das PDF. Stand v13.16.
+// zykol.POS – Bedienungsanleitung (DE, EN, FR, ES, PT). Quelle für die Ansicht in Einstellungen und für das PDF. Stand v13.17.
 window.ZYKOL_ANLEITUNG = {
-  "version": "v13.16",
+  "version": "v13.17",
   "meta": [
     {
       "id": "anmelden",
@@ -46,6 +46,11 @@ window.ZYKOL_ANLEITUNG = {
       "id": "angebote",
       "view": "angebote",
       "recht": "Angebote erstellen & versenden"
+    },
+    {
+      "id": "rechnungen",
+      "view": "rechnungen",
+      "recht": "Rechnungen schreiben"
     },
     {
       "id": "stammdaten",
@@ -209,7 +214,8 @@ window.ZYKOL_ANLEITUNG = {
         "Filialen verwalten": "Filialen verwalten",
         "Anlagevermögen verwalten": "Anlagevermögen verwalten",
         "Eingangsrechnungen erfassen": "Eingangsrechnungen erfassen",
-        "Liquidität einsehen": "Liquidität einsehen"
+        "Liquidität einsehen": "Liquidität einsehen",
+        "Rechnungen schreiben": "Rechnungen schreiben"
       },
       "kapitel": {
         "anmelden": {
@@ -338,6 +344,7 @@ window.ZYKOL_ANLEITUNG = {
             "Unter „Angebote“ ein neues Angebot anlegen, Kunden wählen und Positionen mit Rabatt hinzufügen. Die PDF-Vorschau prüfen und versenden.",
             "Positionen bequem zusammenstellen: „Im Warenkorb zusammenstellen“ öffnet die Kasse im Angebotsmodus. Artikel wie gewohnt auswählen und „Ins Angebot übernehmen“ antippen. Kassiert wird dabei nicht, ein angefangener Warenkorb bleibt erhalten.",
             "Den Status pflegen: Entwurf, Versendet, Angenommen, Abgelehnt, Abgelaufen. Angenommene Angebote mit „In Kasse übernehmen“ abrechnen.",
+            "Angenommenes Angebot abrechnen: mit „Rechnung schreiben“ als Rechnung (immer möglich, auch ohne Kasse; Kapitel Rechnungen) oder mit „In Kasse übernehmen“ an der Kasse (nur mit Modul Kasse).",
             "Angenommenes Angebot weiterführen: „Versandauftrag anlegen“ legt einen offenen Auftrag (V-Nummer) im Versand an, mit Kunde, Anschrift und Positionen. „Werkstattauftrag anlegen“ legt einen Werkstattauftrag (WA-Nummer) im Werkstatt-Eingang an, die Positionen werden als Voranschlag übernommen, die Angebotsnummer steht im Kundenwunsch, Arbeitszeiten tragen Sie in der Werkstatt nach. Das Angebot zeigt danach die Auftragsnummer, und die beiden Knöpfe verschwinden – so entsteht kein Auftrag doppelt.",
             "Aus dem Warenkorb: „Als Angebot speichern“ legt den Inhalt als Angebot (Entwurf) ab. Ohne Kunde wird das Angebot für einen Barkunden gespeichert.",
             "Später in der Kasse „Angebote aus der Kasse“ öffnen und beim gewünschten Angebot „In Warenkorb laden“ antippen.",
@@ -346,6 +353,20 @@ window.ZYKOL_ANLEITUNG = {
             "„PDF erzeugen“ in der Angebotsvorschau öffnet das Angebot als A4-PDF mit „PDF speichern“ und „In neuem Tab“. Das PDF ist immer hell, auch im Dunkelmodus."
           ],
           "tipp": "Die Gültigkeit ergibt sich aus den Shop-Einstellungen. Auslaufende Angebote stehen im Kalender und auf dem Dashboard."
+        },
+        "rechnungen": {
+          "titel": "Rechnungen",
+          "intro": "Alle Ausgangsrechnungen an einem Ort – und Rechnungen schreiben, auch ganz ohne Kasse: frei, aus einem Angebot oder aus einer Kundenbestellung. Rechnungen gehören zum Kern und sind immer an.",
+          "schritte": [
+            "Im Menü „Rechnungen“ öffnen. Die Liste zeigt jede Ausgangsrechnung mit Kunde, Rechnungsnummer, Datum, Herkunft (Kasse, Werkstatt, geschrieben oder aus Angebot/Bestellung), Fälligkeit und Zustand: Offen, Überfällig, Bezahlt, Storniert. Oben stehen die Summen Offen, Überfällig, Diesen Monat geschrieben und Ohne Kasse geschrieben.",
+            "„Neue Rechnung“: Kunden wählen (Anschrift muss vollständig sein), dann die Grundlage: „Ohne Vorlage“, „Aus Angebot“ (angenommene oder versendete Angebote) oder „Aus Bestellung“ (offene Kundenbestellungen). Übernommene Positionen lassen sich noch ändern.",
+            "Positionen: Artikel suchen (Name, Artikelnummer, EAN) – der Preis kommt mit Kundenrabatt – oder „+ Freie Position“ mit eigenem Text. Je Zeile Menge, Einzelpreis brutto und Steuersatz 19, 7 oder 0 %. Unten stehen Netto, Umsatzsteuer je Satz und der Rechnungsbetrag.",
+            "Zahlungsziel in Tagen eintragen oder leer lassen – dann gilt das Zahlungsziel des Kunden. „Rechnung erstellen“ vergibt die nächste Rechnungsnummer (R-…), öffnet die Rechnung als PDF-Vorschau zum Drucken und legt sie offen in die Liste, ins Journal und – mit dem Modul Zahlungseingang & Mahnwesen – in die Offenen Posten.",
+            "Aus einem Angebot: beim angenommenen Angebot „Rechnung schreiben“ antippen. Aus einer Kundenbestellung: in der Bestellung „Rechnung schreiben“. Eine Anzahlung erscheint als Abzugszeile, Versandkosten als eigene Zeile. Angebot und Bestellung zeigen danach die Rechnungsnummer, so entsteht keine Rechnung doppelt.",
+            "Mit dem Modul Einkauf & Lager bucht die Rechnung Artikel aus dem Artikelstamm vom Bestand ab, freie Positionen nicht.",
+            "„Zahlung erfasst“ setzt eine offene Rechnung auf bezahlt (Recht „Transaktionsstatus ändern“). „Ansehen“ zeigt die Rechnung, „Im Journal“ den Vorgang mit Storno und Anhängen."
+          ],
+          "tipp": "Hier geschriebene Rechnungen sind keine Kassenvorgänge: kein Bon, keine TSE-Signatur, nicht im Kassenabschluss. Wer bar oder mit Karte bezahlt, kassiert weiter an der Kasse (Modul Kasse)."
         },
         "stammdaten": {
           "titel": "Kunden",
@@ -592,11 +613,11 @@ window.ZYKOL_ANLEITUNG = {
             "Versand: DHL, UPS und DPD anbinden und die Verbindung testen, Versandpreise je Versandart („Uns kostet“, „Kunde zahlt“) sowie die Schalter „Packstation“ und „Lieferung an DHL-Packstation“ (Kapitel Versanddienstleister anbinden).",
             "Zahlungsarten: Karte, Bar, PayPal, Rechnung, Gutschein und Vorkasse ein- und ausschalten, sortieren und die Anbindung testen. E-Rechnung: ZUGFeRD-Profil, XRechnung-Syntax und Übermittlung.",
             "Admin (nur root): Systemsprache und Sprache je Benutzer, Systemprotokoll, Datenbank & Backup.",
-            "Module (nur root): Bereiche mit „An“ oder „Aus“ schalten, oder mit „Alle an“ und „Alle aus“ auf einmal: Kasse, Lager & Bestand, Personal & Urlaub, Arbeitszeiterfassung, Kanu-News, Ausschreibungen, Werkstatt, Packstation, Kassenabschluss, E-Rechnung, Zahlungseingang & Mahnwesen, Eingangsrechnungen, Liquidität, Newsletter (Brevo), ERP-Anbindung sowie Boote & Paddel und Regatten. Ausgeschaltete Module verschwinden aus Menü, Dashboard, Kalender und Rechte-Tabelle, die Daten bleiben erhalten. Immer an (Kern) sind Kunden, Artikel, Belege mit Ausgangsrechnungen, Dashboard, Versand, Kundenbestellungen & Angebote und Kalender.",
-            "Was beim Ausschalten passiert: Kasse aus – kein Menüpunkt Kasse, kein Warenkorb in der Fußleiste, Start auf dem Dashboard; der Kassenabschluss ist dann ebenfalls aus. E-Rechnung aus – Rechnungen nur als PDF, am Kunden keine Felder Rechnungsformat und Leitweg-ID. Zahlungseingang & Mahnwesen aus – kein Reiter „Kundenrechnungen“ in den Offenen Posten. Liquidität aus – keine Liquidität und keine Rückstellungen unter FIBU. Eingangsrechnungen und Großhandel (in Vorbereitung) brauchen Lager & Bestand; ohne Lager & Bestand buchen Verkauf und Werkstatt keinen Bestand, ohne Personal & Urlaub gibt es keinen Urlaub.",
+            "Module (nur root): Bereiche mit „An“ oder „Aus“ schalten, oder mit „Alle an“ und „Alle aus“ auf einmal: Kasse (mit Kassenabschluss, TSE und DSFinV-K), Einkauf & Lager, Personal & Urlaub, Arbeitszeiterfassung, Kanu-News, Ausschreibungen, Werkstatt, Versand, Packstation, E-Rechnung, Zahlungseingang & Mahnwesen, Eingangsrechnungen, Liquidität & Rückstellungen, Newsletter (Brevo), Fremd-ERP-Anbindung sowie Boote & Paddel und Regatten. Ausgeschaltete Module verschwinden aus Menü, Dashboard, Kalender und Rechte-Tabelle, die Daten bleiben erhalten. Immer an (Kern = ERP und Rechnungen) sind Kunden, Artikel, Angebote, Kundenbestellungen, Rechnungen, Journal, Dashboard und Kalender.",
+            "Was beim Ausschalten passiert: Kasse aus – kein Menüpunkt Kasse und Kassenabschluss, kein Warenkorb in der Fußleiste, kein Reiter „TSE & Kassensicherung“; Rechnungen schreibt man unter „Rechnungen“. Versand aus – kein Menüpunkt Versand, keine Versandaufträge aus Bestellungen und Angeboten; die Packstation braucht Versand. E-Rechnung aus – Rechnungen nur als PDF. Zahlungseingang & Mahnwesen aus – kein Reiter „Kundenrechnungen“ in den Offenen Posten; „Zahlung erfasst“ geht weiter unter Rechnungen. Liquidität & Rückstellungen aus – keine Liquidität und keine Rückstellungen unter FIBU. Eingangsrechnungen und Großhandel (in Vorbereitung) brauchen Einkauf & Lager; ohne Einkauf & Lager bucht nichts Bestand.",
             "Die Reihenfolge des Menüs ändern Sie unten in der Seitenleiste mit „Menü sortieren“; „Standard wiederherstellen“ setzt sie zurück. Das Dashboard bleibt immer oben.",
             "Werkstatt: Stundensatz und Werkstattleistungen stehen im eigenen Reiter „Werkstatt“. TSE & Kassensicherung, Newsletter (Brevo), Schriften, Schichtplanung, Geräte & Kassenbindung, Filialen und Anlagevermögen haben eigene Reiter (eigene Kapitel).",
-            "Neue Rechte unter Benutzer & Rollen: „Eingangsrechnungen erfassen“ (Admin, Filialleitung, Einkauf), „Eingangsrechnungen in der OP-Liste sehen“ und „Eingangsrechnungen bezahlen“, „Liquidität einsehen“ und „Liquiditätsplanung bearbeiten“ (jeweils Admin, Filialleitung)."
+            "Neue Rechte unter Benutzer & Rollen: „Rechnungen schreiben“ (Admin, Filialleitung, Teamleitung, Verkauf), „Eingangsrechnungen erfassen“ (Admin, Filialleitung, Einkauf), „Eingangsrechnungen in der OP-Liste sehen“ und „Eingangsrechnungen bezahlen“, „Liquidität einsehen“ und „Liquiditätsplanung bearbeiten“ (jeweils Admin, Filialleitung)."
           ],
           "tipp": "Die Rolle Werkstatt (Technik) hat ein festes Menü (Dashboard, Werkstatt, Kalender, Zeiterfassung) und darf nicht kassieren."
         },
@@ -711,7 +732,8 @@ window.ZYKOL_ANLEITUNG = {
         "Filialen verwalten": "Manage branches",
         "Anlagevermögen verwalten": "Manage fixed assets",
         "Eingangsrechnungen erfassen": "Record supplier invoices",
-        "Liquidität einsehen": "View liquidity"
+        "Liquidität einsehen": "View liquidity",
+        "Rechnungen schreiben": "Write invoices"
       },
       "kapitel": {
         "anmelden": {
@@ -840,6 +862,7 @@ window.ZYKOL_ANLEITUNG = {
             "Under “Quotes”, create a new quote, choose a customer and add items with discount. Check the PDF preview and send it.",
             "Build items easily: “Build in cart” opens the register in quote mode. Choose products as usual and tap “Apply to quote”. Nothing is charged, and a started cart is kept.",
             "Maintain the status: Draft, Sent, Accepted, Declined, Expired. Bill accepted quotes with “Move to register”.",
+            "Bill an accepted quote: with “Write invoice” as an invoice (always possible, even without a till; chapter Invoices) or with “Take over to till” at the till (only with the module Till).",
             "Continue an accepted quote: “Create shipping order” creates an open order (V number) in Shipping with customer, address and items. “Create repair order” creates a workshop order (WA number) in workshop intake; the items are taken over as the estimate, the quote number goes into the customer request, and you add labour time in the workshop. The quote then shows the order number and both buttons disappear, so no order is created twice.",
             "From the cart: “Save as quote” stores the contents as a quote (draft). Without a customer it is saved for a walk-in customer.",
             "Later, open “Quotes from the register” in the register and tap “Load into cart” on the quote you want.",
@@ -848,6 +871,20 @@ window.ZYKOL_ANLEITUNG = {
             "“Create PDF” in the quote preview opens the quote as an A4 PDF with “Save PDF” and “In new tab”. The PDF is always light, also in dark mode."
           ],
           "tipp": "Validity comes from the shop settings. Expiring quotes appear in the calendar and on the dashboard."
+        },
+        "rechnungen": {
+          "titel": "Invoices",
+          "intro": "All outgoing invoices in one place – and write invoices even without a till: blank, from a quote or from a customer order. Invoices are part of the core and always on.",
+          "schritte": [
+            "Open “Invoices” in the menu. The list shows every outgoing invoice with customer, invoice number, date, origin (till, workshop, written or from quote/order), due date and state: Open, Overdue, Paid, Cancelled. At the top: Open, Overdue, Written this month and Written without till.",
+            "“New invoice”: choose the customer (address must be complete), then the basis: “Blank”, “From quote” (accepted or sent quotes) or “From order” (open customer orders). Lines taken over can still be changed.",
+            "Lines: search for a product (name, item number, EAN) – the price includes the customer discount – or “+ Free line” with your own text. Per line quantity, gross unit price and VAT rate 19, 7 or 0 %. Net, VAT per rate and the invoice total are shown below.",
+            "Enter the payment term in days or leave it empty to use the customer’s term. “Create invoice” assigns the next invoice number (R-…), opens the invoice as a PDF preview for printing and adds it as open to the list, the journal and – with the module Incoming payments & dunning – the open items.",
+            "From a quote: tap “Write invoice” on the accepted quote. From a customer order: “Write invoice” in the order. A deposit appears as a deduction line, shipping costs as a separate line. Quote and order then show the invoice number, so no invoice is created twice.",
+            "With the module Purchasing & stock, the invoice deducts products from the item master from stock; free lines do not.",
+            "“Payment recorded” marks an open invoice as paid (permission “Change transaction status”). “View” shows the invoice, “In journal” the transaction with cancellation and attachments."
+          ],
+          "tipp": "Invoices written here are not till transactions: no receipt, no TSE signature, not in the cash closing. Cash or card payments are still taken at the till (module Till)."
         },
         "stammdaten": {
           "titel": "Customers",
@@ -1094,11 +1131,11 @@ window.ZYKOL_ANLEITUNG = {
             "Shipping: connect DHL, UPS and DPD and test the connection, shipping prices per method (“Our cost”, “Customer pays”) and the switches “Packing station” and “Delivery to DHL Packstation” (chapter Connect carriers).",
             "Payment methods: switch card, cash, PayPal, invoice, voucher and prepayment on or off, sort them and test the connection. E-invoice: ZUGFeRD profile, XRechnung syntax and transmission.",
             "Admin (root only): system language and language per user, system log, database & backup.",
-            "Modules (root only): switch areas “On” or “Off”, or all at once with “All on” and “All off”: till, warehouse & stock, staff & leave, time tracking, canoe news, tenders, workshop, packing station, end of day, e-invoicing, incoming payments & dunning, supplier invoices, liquidity, newsletter (Brevo), ERP connection as well as boats & paddles and regattas. Disabled modules disappear from the menu, dashboard, calendar and permissions table; data is kept. Always on (core): customers, items, receipts with outgoing invoices, dashboard, shipping, customer orders & quotes and calendar.",
-            "What switching off does: till off – no menu item Checkout, no cart in the footer, start on the dashboard; end of day is then off too. E-invoicing off – invoices only as PDF, no invoice format and routing ID fields on the customer. Incoming payments & dunning off – no tab “Customer invoices” in open items. Liquidity off – no liquidity and no provisions under Accounting. Supplier invoices and wholesale (in preparation) require warehouse & stock; without warehouse & stock, sales and workshop do not post stock; without staff & leave there is no leave.",
+            "Modules (root only): switch areas “On” or “Off”, or all at once with “All on” and “All off”: till (with cash closing, TSE and DSFinV-K), purchasing & stock, staff & leave, time tracking, canoe news, tenders, workshop, shipping, packing station, e-invoicing, incoming payments & dunning, supplier invoices, liquidity & provisions, newsletter (Brevo), third-party ERP link as well as boats & paddles and regattas. Disabled modules disappear from the menu, dashboard, calendar and permissions table; data is kept. Always on (core = ERP and invoices): customers, items, quotes, customer orders, invoices, journal, dashboard and calendar.",
+            "What switching off does: till off – no Till and Cash closing menu items, no cart in the footer, no “TSE” tab; invoices are written under “Invoices”. Shipping off – no Shipping menu item, no shipping orders from orders and quotes; the packing station needs shipping. E-invoicing off – invoices only as PDF. Incoming payments & dunning off – no “Customer invoices” tab in open items; “Payment recorded” still works under Invoices. Liquidity & provisions off – no liquidity and no provisions under Accounting. Supplier invoices and wholesale (in preparation) need purchasing & stock; without it nothing posts stock.",
             "Change the menu order at the bottom of the sidebar with “Sort menu”; “Restore default” resets it. The dashboard always stays at the top.",
             "Workshop: hourly rate and workshop services are in their own tab “Workshop”. TSE & register security, Newsletter (Brevo), Fonts, Shift planning, Devices & register binding, Branches and Fixed assets have their own tabs (own chapters).",
-            "New permissions under Users & roles: “Record supplier invoices” (admin, store manager, purchasing), “View supplier invoices in the OI list” and “Pay supplier invoices”, “View liquidity” and “Edit liquidity planning” (each admin, store manager)."
+            "New permissions under Users & roles: “Write invoices” (admin, store manager, team lead, sales), “Record supplier invoices” (admin, store manager, purchasing), “See supplier invoices in open items” and “Pay supplier invoices”, “View liquidity” and “Edit liquidity planning” (admin, store manager each)."
           ],
           "tipp": "The workshop (technician) role has a fixed menu (dashboard, workshop, calendar, time tracking) and cannot charge sales."
         },
@@ -1213,7 +1250,8 @@ window.ZYKOL_ANLEITUNG = {
         "Filialen verwalten": "Gérer les filiales",
         "Anlagevermögen verwalten": "Gérer les immobilisations",
         "Eingangsrechnungen erfassen": "Saisir les factures fournisseurs",
-        "Liquidität einsehen": "Consulter la trésorerie"
+        "Liquidität einsehen": "Consulter la trésorerie",
+        "Rechnungen schreiben": "Rédiger des factures"
       },
       "kapitel": {
         "anmelden": {
@@ -1342,6 +1380,7 @@ window.ZYKOL_ANLEITUNG = {
             "Sous « Devis », créez un nouveau devis, choisissez le client et ajoutez des lignes avec remise. Vérifiez l’aperçu PDF et envoyez-le.",
             "Composer facilement : « Composer dans le panier » ouvre la caisse en mode devis. Choisissez les articles comme d’habitude et touchez « Reprendre dans le devis ». Rien n’est encaissé et un panier commencé est conservé.",
             "Tenez le statut à jour : Brouillon, Envoyé, Accepté, Refusé, Expiré. Facturez les devis acceptés avec « Reprendre en caisse ».",
+            "Facturer un devis accepté : avec « Rédiger la facture » (toujours possible, même sans caisse ; chapitre Factures) ou avec « Reprendre en caisse » à la caisse (uniquement avec le module Caisse).",
             "Poursuivre un devis accepté : « Créer un ordre d’expédition » crée une commande ouverte (numéro V) dans Expédition avec client, adresse et positions. « Créer un ordre d’atelier » crée un ordre d’atelier (numéro WA) à la réception de l’atelier ; les positions sont reprises comme devis estimatif, le numéro du devis figure dans la demande du client, les temps de travail se saisissent dans l’atelier. Le devis affiche ensuite le numéro d’ordre et les deux boutons disparaissent : aucun ordre n’est créé deux fois.",
             "Depuis le panier : « Enregistrer comme devis » enregistre le contenu comme devis (brouillon). Sans client, il est enregistré pour un client de passage.",
             "Plus tard, ouvrez « Devis de la caisse » dans la caisse et touchez « Charger dans le panier » sur le devis voulu.",
@@ -1350,6 +1389,20 @@ window.ZYKOL_ANLEITUNG = {
             "« Créer le PDF » dans l’aperçu du devis ouvre le devis en PDF A4 avec « Enregistrer le PDF » et « Dans un nouvel onglet ». Le PDF est toujours clair, même en mode sombre."
           ],
           "tipp": "La validité découle des paramètres de la boutique. Les devis qui expirent figurent dans le calendrier et sur le tableau de bord."
+        },
+        "rechnungen": {
+          "titel": "Factures",
+          "intro": "Toutes les factures sortantes au même endroit – et rédiger des factures même sans caisse : sans modèle, depuis un devis ou une commande client. Les factures font partie du noyau et sont toujours actives.",
+          "schritte": [
+            "Ouvrir « Factures » dans le menu. La liste montre chaque facture avec client, numéro, date, origine (caisse, atelier, rédigée ou depuis devis/commande), échéance et état : Ouverte, En retard, Payée, Annulée. En haut : Ouvert, En retard, Rédigées ce mois et Rédigées sans caisse.",
+            "« Nouvelle facture » : choisir le client (adresse complète requise), puis la base : « Sans modèle », « Depuis un devis » (devis acceptés ou envoyés) ou « Depuis une commande » (commandes clients ouvertes). Les positions reprises restent modifiables.",
+            "Positions : chercher un article (nom, référence, EAN) – le prix tient compte de la remise client – ou « + Position libre » avec texte libre. Par ligne quantité, prix unitaire TTC et TVA 19, 7 ou 0 %. En bas : HT, TVA par taux et montant total.",
+            "Saisir le délai de paiement en jours ou le laisser vide (délai du client). « Créer la facture » attribue le numéro suivant (R-…), ouvre l’aperçu PDF pour l’impression et l’ajoute comme ouverte à la liste, au journal et – avec le module Encaissements & relances – aux postes ouverts.",
+            "Depuis un devis : toucher « Rédiger la facture » sur le devis accepté. Depuis une commande client : « Rédiger la facture » dans la commande. Un acompte apparaît en déduction, les frais d’envoi sur une ligne propre. Devis et commande affichent ensuite le numéro de facture, sans doublon possible.",
+            "Avec le module Achats & stock, la facture déduit du stock les articles du fichier articles ; les positions libres non.",
+            "« Paiement saisi » marque une facture ouverte comme payée (droit « Modifier le statut de transaction »). « Voir » affiche la facture, « Dans le journal » l’opération avec annulation et pièces jointes."
+          ],
+          "tipp": "Les factures rédigées ici ne sont pas des opérations de caisse : pas de ticket, pas de signature TSE, pas dans la clôture. Les paiements en espèces ou par carte se font toujours à la caisse (module Caisse)."
         },
         "stammdaten": {
           "titel": "Clients",
@@ -1596,11 +1649,11 @@ window.ZYKOL_ANLEITUNG = {
             "Expédition : connecter DHL, UPS et DPD et tester la connexion, tarifs par mode d’expédition (« Coût pour nous », « Le client paie ») ainsi que les interrupteurs « Poste d’emballage » et « Livraison en Packstation DHL » (chapitre Connecter les transporteurs).",
             "Moyens de paiement : activez ou désactivez carte, espèces, PayPal, facture, bon d’achat et paiement anticipé, triez-les et testez la connexion. Facture électronique : profil ZUGFeRD, syntaxe XRechnung et transmission.",
             "Admin (root uniquement) : langue du système et langue par utilisateur, journal système, base de données & sauvegarde.",
-            "Modules (root uniquement) : activer ou désactiver des zones avec « Activé » ou « Désactivé », ou toutes avec « Tout activer » et « Tout désactiver » : caisse, entrepôt & stock, personnel & congés, saisie du temps, actus canoë, appels d’offres, atelier, poste d’emballage, clôture de caisse, facture électronique, encaissements & relances, factures fournisseurs, trésorerie, newsletter (Brevo), connexion ERP ainsi que bateaux & pagaies et régates. Les modules désactivés disparaissent du menu, du tableau de bord, du calendrier et du tableau des droits ; les données sont conservées. Toujours actifs (noyau) : clients, articles, justificatifs avec factures de vente, tableau de bord, expédition, commandes clients & devis et calendrier.",
-            "Effet de la désactivation : caisse désactivée – pas d’entrée Caisse, pas de panier en pied de page, démarrage sur le tableau de bord ; la clôture de caisse est alors désactivée aussi. Facture électronique désactivée – factures uniquement en PDF, pas de champs format de facture et identifiant d’acheminement chez le client. Encaissements & relances désactivés – pas d’onglet « Factures clients » dans les postes ouverts. Trésorerie désactivée – ni trésorerie ni provisions sous Comptabilité. Factures fournisseurs et vente en gros (en préparation) nécessitent entrepôt & stock ; sans entrepôt & stock, ventes et atelier ne mouvementent pas le stock ; sans personnel & congés, pas de congés.",
+            "Modules (root uniquement) : activer ou désactiver des domaines, ou tous à la fois avec « Tout activer » et « Tout désactiver » : caisse (avec clôture, TSE et DSFinV-K), achats & stock, personnel & congés, pointage, actualités canoë, appels d’offres, atelier, expédition, poste d’emballage, facture électronique, encaissements & relances, factures fournisseurs, trésorerie & provisions, newsletter (Brevo), connexion ERP tiers ainsi que bateaux & pagaies et régates. Les modules désactivés disparaissent du menu, du tableau de bord, du calendrier et du tableau des droits ; les données sont conservées. Toujours actifs (noyau = ERP et factures) : clients, articles, devis, commandes clients, factures, journal, tableau de bord et calendrier.",
+            "Effet de la désactivation : caisse – pas de menus Caisse et Clôture, pas de panier, pas d’onglet « TSE » ; les factures se rédigent sous « Factures ». Expédition – pas de menu Expédition, pas d’ordres depuis commandes et devis ; le poste d’emballage a besoin de l’expédition. Facture électronique – factures uniquement en PDF. Encaissements & relances – pas d’onglet « Factures clients » dans les postes ouverts ; « Paiement saisi » reste possible sous Factures. Trésorerie & provisions – ni trésorerie ni provisions sous Comptabilité. Factures fournisseurs et vente en gros (en préparation) exigent Achats & stock ; sans ce module, rien ne mouvemente le stock.",
             "Modifiez l’ordre du menu en bas de la barre latérale avec « Trier le menu » ; « Rétablir par défaut » le réinitialise. Le tableau de bord reste toujours en haut.",
             "Atelier : taux horaire et prestations ont leur onglet « Atelier ». TSE & sécurité de caisse, Newsletter (Brevo), Polices, planning, appareils & liaison caisse, filiales et immobilisations ont leurs onglets (chapitres dédiés).",
-            "Nouveaux droits sous Utilisateurs et rôles : « Saisir les factures fournisseurs » (admin, direction de filiale, achats), « Voir les factures fournisseurs dans la liste OP » et « Payer les factures fournisseurs », « Consulter la trésorerie » et « Modifier la planification de trésorerie » (admin et direction de filiale)."
+            "Nouveaux droits sous Utilisateurs & rôles : « Rédiger des factures » (admin, responsable, chef d’équipe, vente), « Saisir les factures fournisseurs » (admin, responsable, achats), « Voir les factures fournisseurs dans les postes ouverts » et « Payer les factures fournisseurs », « Consulter la trésorerie » et « Modifier la planification de trésorerie » (admin et responsable)."
           ],
           "tipp": "Le rôle atelier (technique) a un menu fixe (tableau de bord, atelier, calendrier, suivi du temps) et ne peut pas encaisser."
         },
@@ -1715,7 +1768,8 @@ window.ZYKOL_ANLEITUNG = {
         "Filialen verwalten": "Gestionar sucursales",
         "Anlagevermögen verwalten": "Gestionar activo fijo",
         "Eingangsrechnungen erfassen": "Registrar facturas de proveedores",
-        "Liquidität einsehen": "Ver liquidez"
+        "Liquidität einsehen": "Ver liquidez",
+        "Rechnungen schreiben": "Escribir facturas"
       },
       "kapitel": {
         "anmelden": {
@@ -1844,6 +1898,7 @@ window.ZYKOL_ANLEITUNG = {
             "En «Presupuestos», cree uno nuevo, elija el cliente y añada líneas con descuento. Revise la vista previa en PDF y envíelo.",
             "Montar las líneas fácilmente: «Montar en el carrito» abre la caja en modo presupuesto. Elija los artículos como siempre y toque «Pasar al presupuesto». No se cobra nada y un carrito empezado se conserva.",
             "Mantenga el estado: Borrador, Enviado, Aceptado, Rechazado, Caducado. Cobre los aceptados con «Pasar a caja».",
+            "Facturar un presupuesto aceptado: con «Escribir factura» (siempre posible, también sin caja; capítulo Facturas) o con «Pasar a caja» en la caja (solo con el módulo Caja).",
             "Continuar un presupuesto aceptado: «Crear orden de envío» crea un pedido abierto (número V) en Envíos con cliente, dirección y posiciones. «Crear orden de taller» crea una orden de taller (número WA) en la recepción del taller; las posiciones pasan como presupuesto de reparación, el número del presupuesto queda en el deseo del cliente, y las horas de trabajo se añaden en el taller. Después el presupuesto muestra el número de orden y los dos botones desaparecen, así no se crea ninguna orden dos veces.",
             "Desde el carrito: «Guardar como presupuesto» guarda el contenido como presupuesto (borrador). Sin cliente se guarda para un cliente de paso.",
             "Más tarde, abra «Presupuestos de la caja» en la caja y toque «Cargar en el carrito» en el presupuesto deseado.",
@@ -1852,6 +1907,20 @@ window.ZYKOL_ANLEITUNG = {
             "«Generar PDF» en la vista previa del presupuesto lo abre como PDF A4 con «Guardar PDF» y «En nueva pestaña». El PDF siempre es claro, también en modo oscuro."
           ],
           "tipp": "La validez se toma de los ajustes de la tienda. Los presupuestos que caducan aparecen en el calendario y en el panel."
+        },
+        "rechnungen": {
+          "titel": "Facturas",
+          "intro": "Todas las facturas emitidas en un lugar – y escribir facturas incluso sin caja: sin plantilla, desde un presupuesto o desde un pedido de cliente. Las facturas forman parte del núcleo y siempre están activas.",
+          "schritte": [
+            "Abrir «Facturas» en el menú. La lista muestra cada factura con cliente, número, fecha, origen (caja, taller, escrita o desde presupuesto/pedido), vencimiento y estado: Abierta, Vencida, Pagada, Anulada. Arriba: Abierto, Vencido, Escritas este mes y Escritas sin caja.",
+            "«Nueva factura»: elegir el cliente (la dirección debe estar completa) y la base: «Sin plantilla», «Desde presupuesto» (aceptados o enviados) o «Desde pedido» (pedidos abiertos). Las posiciones tomadas se pueden cambiar.",
+            "Posiciones: buscar un artículo (nombre, referencia, EAN) – el precio incluye el descuento del cliente – o «+ Posición libre» con texto propio. Por línea cantidad, precio unitario bruto e IVA 19, 7 o 0 %. Abajo: neto, IVA por tipo y total.",
+            "Indicar el plazo de pago en días o dejarlo vacío (plazo del cliente). «Crear factura» asigna el siguiente número (R-…), abre la vista previa PDF para imprimir y la añade como abierta a la lista, al diario y – con el módulo Cobros y reclamaciones – a las partidas abiertas.",
+            "Desde un presupuesto: pulsar «Escribir factura» en el presupuesto aceptado. Desde un pedido: «Escribir factura» en el pedido. Un anticipo aparece como línea de descuento, los gastos de envío en línea propia. Presupuesto y pedido muestran luego el número de factura, sin duplicados.",
+            "Con el módulo Compras y almacén, la factura descuenta del stock los artículos del maestro; las posiciones libres no.",
+            "«Pago registrado» marca una factura abierta como pagada (permiso «Cambiar estado de transacción»). «Ver» muestra la factura, «En el diario» la operación con anulación y adjuntos."
+          ],
+          "tipp": "Las facturas escritas aquí no son operaciones de caja: sin tique, sin firma TSE, fuera del cierre. Los pagos en efectivo o con tarjeta siguen en la caja (módulo Caja)."
         },
         "stammdaten": {
           "titel": "Clientes",
@@ -2098,11 +2167,11 @@ window.ZYKOL_ANLEITUNG = {
             "Envíos: conectar DHL, UPS y DPD y probar la conexión, precios por método de envío («Nos cuesta», «Paga el cliente») y los interruptores «Puesto de embalaje» y «Entrega en Packstation DHL» (capítulo Conectar transportistas).",
             "Formas de pago: active o desactive tarjeta, efectivo, PayPal, factura, vale y pago por adelantado, ordénelas y pruebe la conexión. Factura electrónica: perfil ZUGFeRD, sintaxis XRechnung y transmisión.",
             "Admin (solo root): idioma del sistema e idioma por usuario, registro del sistema, base de datos y copia de seguridad.",
-            "Módulos (solo root): activar o desactivar áreas con «Activado» o «Desactivado», o todas con «Todo activado» y «Todo desactivado»: caja, almacén y existencias, personal y vacaciones, registro de jornada, noticias de piragüismo, licitaciones, taller, puesto de embalaje, cierre de caja, factura electrónica, cobros y reclamaciones, facturas de proveedores, liquidez, newsletter (Brevo), conexión ERP así como barcos y palas y regatas. Los módulos desactivados desaparecen del menú, el panel, el calendario y la tabla de permisos; los datos se conservan. Siempre activos (núcleo): clientes, artículos, comprobantes con facturas de venta, panel, envíos, pedidos de clientes y presupuestos y calendario.",
-            "Qué pasa al desactivar: caja desactivada – sin entrada Caja, sin cesta en el pie, inicio en el panel; el cierre de caja también queda desactivado. Factura electrónica desactivada – facturas solo en PDF, sin campos formato de factura e ID de enrutamiento en el cliente. Cobros y reclamaciones desactivado – sin pestaña «Facturas de clientes» en partidas abiertas. Liquidez desactivada – ni liquidez ni provisiones en Contabilidad. Facturas de proveedores y venta al por mayor (en preparación) requieren almacén y existencias; sin almacén y existencias, ventas y taller no mueven existencias; sin personal y vacaciones no hay vacaciones.",
+            "Módulos (solo root): activar o desactivar áreas, o todas a la vez con «Todo activado» y «Todo desactivado»: caja (con cierre, TSE y DSFinV-K), compras y almacén, personal y vacaciones, registro horario, noticias de piragüismo, licitaciones, taller, envío, estación de embalaje, factura electrónica, cobros y reclamaciones, facturas de proveedores, liquidez y provisiones, newsletter (Brevo), conexión a ERP externo así como barcos y palas y regatas. Los módulos desactivados desaparecen del menú, del panel, del calendario y de la tabla de permisos; los datos se conservan. Siempre activos (núcleo = ERP y facturas): clientes, artículos, presupuestos, pedidos, facturas, diario, panel y calendario.",
+            "Qué pasa al desactivar: caja – sin menús Caja y Cierre, sin carrito, sin pestaña «TSE»; las facturas se escriben en «Facturas». Envío – sin menú Envío ni órdenes desde pedidos y presupuestos; la estación de embalaje necesita envío. Factura electrónica – facturas solo en PDF. Cobros y reclamaciones – sin pestaña «Facturas de clientes» en partidas abiertas; «Pago registrado» sigue en Facturas. Liquidez y provisiones – sin liquidez ni provisiones en Contabilidad. Facturas de proveedores y venta al por mayor (en preparación) necesitan Compras y almacén; sin él nada mueve existencias.",
             "Cambie el orden del menú abajo en la barra lateral con «Ordenar menú»; «Restaurar predeterminado» lo restablece. El panel siempre queda arriba.",
             "Taller: la tarifa por hora y los servicios están en su pestaña «Taller». TSE y seguridad de caja, Newsletter (Brevo), Fuentes, turnos, dispositivos y cajas, sucursales y activo fijo tienen pestañas propias (capítulos propios).",
-            "Permisos nuevos en Usuarios y roles: «Registrar facturas de proveedores» (administración, dirección de sucursal, compras), «Ver facturas de proveedores en la lista OP» y «Pagar facturas de proveedores», «Ver liquidez» y «Editar planificación de liquidez» (administración y dirección de sucursal)."
+            "Nuevos permisos en Usuarios y roles: «Escribir facturas» (admin, encargado, jefe de equipo, venta), «Registrar facturas de proveedores» (admin, encargado, compras), «Ver facturas de proveedores en partidas abiertas» y «Pagar facturas de proveedores», «Ver liquidez» y «Editar planificación de liquidez» (admin y encargado)."
           ],
           "tipp": "El rol taller (técnico) tiene un menú fijo (panel, taller, calendario, control horario) y no puede cobrar."
         },
@@ -2217,7 +2286,8 @@ window.ZYKOL_ANLEITUNG = {
         "Filialen verwalten": "Gerir filiais",
         "Anlagevermögen verwalten": "Gerir ativo fixo",
         "Eingangsrechnungen erfassen": "Registar faturas de fornecedores",
-        "Liquidität einsehen": "Ver liquidez"
+        "Liquidität einsehen": "Ver liquidez",
+        "Rechnungen schreiben": "Escrever faturas"
       },
       "kapitel": {
         "anmelden": {
@@ -2346,6 +2416,7 @@ window.ZYKOL_ANLEITUNG = {
             "Em «Orçamentos», crie um novo, escolha o cliente e adicione linhas com desconto. Verifique a pré-visualização em PDF e envie.",
             "Montar as linhas facilmente: «Montar no carrinho» abre a caixa em modo orçamento. Escolha os artigos como sempre e toque em «Passar para o orçamento». Nada é cobrado e um carrinho iniciado é mantido.",
             "Mantenha o estado: Rascunho, Enviado, Aceite, Recusado, Expirado. Fature os aceites com «Passar para a caixa».",
+            "Faturar um orçamento aceite: com «Escrever fatura» (sempre possível, também sem caixa; capítulo Faturas) ou com «Passar para a caixa» na caixa (só com o módulo Caixa).",
             "Continuar um orçamento aceite: «Criar ordem de envio» cria uma encomenda aberta (número V) em Envios com cliente, morada e posições. «Criar ordem de oficina» cria uma ordem de oficina (número WA) na receção da oficina; as posições passam como orçamento de reparação, o número do orçamento fica no pedido do cliente, e as horas de trabalho acrescentam-se na oficina. Depois o orçamento mostra o número da ordem e os dois botões desaparecem, assim nenhuma ordem é criada duas vezes.",
             "A partir do carrinho: «Guardar como orçamento» guarda o conteúdo como orçamento (rascunho). Sem cliente, é guardado para um cliente ocasional.",
             "Mais tarde, abra «Orçamentos da caixa» na caixa e toque em «Carregar no carrinho» no orçamento pretendido.",
@@ -2354,6 +2425,20 @@ window.ZYKOL_ANLEITUNG = {
             "«Gerar PDF» na pré-visualização do orçamento abre-o como PDF A4 com «Guardar PDF» e «Num novo separador». O PDF é sempre claro, também no modo escuro."
           ],
           "tipp": "A validade resulta das definições da loja. Os orçamentos a expirar aparecem no calendário e no painel."
+        },
+        "rechnungen": {
+          "titel": "Faturas",
+          "intro": "Todas as faturas emitidas num só lugar – e escrever faturas mesmo sem caixa: sem modelo, a partir de um orçamento ou de uma encomenda. As faturas fazem parte do núcleo e estão sempre ativas.",
+          "schritte": [
+            "Abrir «Faturas» no menu. A lista mostra cada fatura com cliente, número, data, origem (caixa, oficina, escrita ou de orçamento/encomenda), vencimento e estado: Em aberto, Vencida, Paga, Anulada. Em cima: Em aberto, Vencido, Escritas este mês e Escritas sem caixa.",
+            "«Nova fatura»: escolher o cliente (morada completa obrigatória) e a base: «Sem modelo», «De orçamento» (aceites ou enviados) ou «De encomenda» (encomendas em aberto). As posições usadas ainda podem ser alteradas.",
+            "Posições: procurar um artigo (nome, referência, EAN) – o preço inclui o desconto do cliente – ou «+ Posição livre» com texto próprio. Por linha quantidade, preço unitário bruto e IVA 19, 7 ou 0 %. Em baixo: líquido, IVA por taxa e total.",
+            "Indicar o prazo de pagamento em dias ou deixar vazio (prazo do cliente). «Criar fatura» atribui o número seguinte (R-…), abre a pré-visualização PDF para imprimir e acrescenta-a em aberto à lista, ao diário e – com o módulo Recebimentos e cobranças – às partidas em aberto.",
+            "De um orçamento: tocar em «Escrever fatura» no orçamento aceite. De uma encomenda: «Escrever fatura» na encomenda. Um sinal aparece como linha de dedução, portes numa linha própria. Orçamento e encomenda mostram depois o número da fatura, sem duplicados.",
+            "Com o módulo Compras e armazém, a fatura abate ao stock os artigos do ficheiro; as posições livres não.",
+            "«Pagamento registado» marca uma fatura em aberto como paga (permissão «Alterar estado da transação»). «Ver» mostra a fatura, «No diário» a operação com anulação e anexos."
+          ],
+          "tipp": "As faturas escritas aqui não são operações de caixa: sem talão, sem assinatura TSE, fora do fecho. Pagamentos em dinheiro ou cartão continuam na caixa (módulo Caixa)."
         },
         "stammdaten": {
           "titel": "Clientes",
@@ -2600,11 +2685,11 @@ window.ZYKOL_ANLEITUNG = {
             "Envios: ligar DHL, UPS e DPD e testar a ligação, preços por método de envio («Custa-nos», «O cliente paga») e os interruptores «Posto de embalagem» e «Entrega em Packstation DHL» (capítulo Ligar transportadoras).",
             "Meios de pagamento: ative ou desative cartão, numerário, PayPal, fatura, vale e pré-pagamento, ordene-os e teste a ligação. Fatura eletrónica: perfil ZUGFeRD, sintaxe XRechnung e transmissão.",
             "Admin (só root): idioma do sistema e idioma por utilizador, registo do sistema, base de dados e cópia de segurança.",
-            "Módulos (só root): ligar ou desligar áreas com «Ligado» ou «Desligado», ou todas com «Tudo ligado» e «Tudo desligado»: caixa, armazém e stock, pessoal e férias, registo de horas, notícias de canoagem, concursos, oficina, posto de embalagem, fecho de caixa, fatura eletrónica, recebimentos e cobranças, faturas de fornecedores, liquidez, newsletter (Brevo), ligação ERP, bem como barcos e pás e regatas. Os módulos desligados desaparecem do menu, painel, calendário e tabela de permissões; os dados mantêm-se. Sempre ligados (núcleo): clientes, artigos, documentos com faturas de venda, painel, envios, encomendas de clientes e orçamentos e calendário.",
-            "O que acontece ao desligar: caixa desligada – sem entrada Caixa, sem cesto no rodapé, início no painel; o fecho de caixa também fica desligado. Fatura eletrónica desligada – faturas só em PDF, sem campos formato de fatura e ID de encaminhamento no cliente. Recebimentos e cobranças desligado – sem separador «Faturas de clientes» nas partidas em aberto. Liquidez desligada – sem liquidez nem provisões em Contabilidade. Faturas de fornecedores e venda por grosso (em preparação) requerem armazém e stock; sem armazém e stock, vendas e oficina não movimentam stock; sem pessoal e férias não há férias.",
+            "Módulos (só root): ligar ou desligar áreas, ou todas de uma vez com «Tudo ligado» e «Tudo desligado»: caixa (com fecho, TSE e DSFinV-K), compras e armazém, pessoal e férias, registo de horas, notícias de canoagem, concursos, oficina, envio, posto de embalagem, fatura eletrónica, recebimentos e cobranças, faturas de fornecedores, liquidez e provisões, newsletter (Brevo), ligação a ERP externo bem como barcos e pagaias e regatas. Os módulos desligados desaparecem do menu, do painel, do calendário e da tabela de permissões; os dados mantêm-se. Sempre ativos (núcleo = ERP e faturas): clientes, artigos, orçamentos, encomendas, faturas, diário, painel e calendário.",
+            "O que acontece ao desligar: caixa – sem menus Caixa e Fecho, sem carrinho, sem separador «TSE»; as faturas escrevem-se em «Faturas». Envio – sem menu Envio nem ordens a partir de encomendas e orçamentos; o posto de embalagem precisa de envio. Fatura eletrónica – faturas só em PDF. Recebimentos e cobranças – sem separador «Faturas de clientes» nas partidas em aberto; «Pagamento registado» continua em Faturas. Liquidez e provisões – sem liquidez nem provisões em Contabilidade. Faturas de fornecedores e venda por grosso (em preparação) precisam de Compras e armazém; sem ele nada movimenta stock.",
             "Altere a ordem do menu em baixo na barra lateral com «Ordenar menu»; «Repor predefinição» repõe-na. O painel fica sempre no topo.",
             "Oficina: o preço/hora e os serviços estão no separador «Oficina». TSE e segurança da caixa, Newsletter (Brevo), Tipos de letra, turnos, dispositivos & caixas, filiais e ativo fixo têm separadores próprios (capítulos próprios).",
-            "Novas permissões em Utilizadores e funções: «Registar faturas de fornecedores» (administração, gerência da filial, compras), «Ver faturas de fornecedores na lista OP» e «Pagar faturas de fornecedores», «Ver liquidez» e «Editar planeamento de liquidez» (administração e gerência da filial)."
+            "Novas permissões em Utilizadores e funções: «Escrever faturas» (admin, gerente, chefe de equipa, venda), «Registar faturas de fornecedores» (admin, gerente, compras), «Ver faturas de fornecedores nas partidas em aberto» e «Pagar faturas de fornecedores», «Ver liquidez» e «Editar planeamento de liquidez» (admin e gerente)."
           ],
           "tipp": "A função oficina (técnico) tem um menu fixo (painel, oficina, calendário, registo de horas) e não pode cobrar."
         },

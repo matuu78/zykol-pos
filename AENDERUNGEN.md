@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 21.12.2026 · Version v13.16 · neueste Version oben
+Stand: 21.12.2026 · Version v13.17 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,21 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.17 · 21.12.2026 · Rechnungen im Kern, Module neu zugeschnitten
+- **Neu im Kern: Menüpunkt „Rechnungen“.** Alle Ausgangsrechnungen (Kasse, Werkstatt, hier geschrieben) mit Zustand Offen, Überfällig, Bezahlt, Storniert, Suche, Filter und Kennzahlen. **„Neue Rechnung“** schreibt eine Rechnung ohne Kasse: ohne Vorlage, **aus einem Angebot** oder **aus einer Kundenbestellung** (Anzahlung als Abzugszeile, Versandkosten als eigene Zeile). Artikel mit Kundenrabatt oder freie Positionen, Steuersatz je Zeile, Zahlungsziel je Rechnung (sonst wie beim Kunden). Die Rechnung bekommt die nächste Nummer (R-…), öffnet sich als PDF und steht offen im Journal und in den Offenen Posten. Kein Bon, keine TSE, nicht im Kassenabschluss.
+- Angebot (angenommen): neuer Knopf **„Rechnung schreiben“**, danach „Rechnung R-… ist geschrieben“. Kundenbestellung: Aktion **„Rechnung schreiben“**, „Rechnung ansehen“ zeigt danach die echte Rechnung.
+- Mit Modul Einkauf & Lager bucht die Rechnung Artikel vom Bestand ab. „Zahlung erfasst“ geht direkt in der Liste.
+- Neues Recht **„Rechnungen schreiben“** (Admin, Filialleitung, Teamleitung, Verkauf), immer an.
+- **Modulzuschnitt** (Kern = ERP und Rechnungen: Kunden, Artikel, Angebote, Kundenbestellungen, Rechnungen, Journal, Dashboard, Kalender):
+  - **Kasse** umfasst jetzt Kassenabschluss, TSE, DSFinV-K und Geräte & Kassenbindung. Der eigene Schalter „Kassenabschluss“ entfällt. Ohne Kasse kein Reiter „TSE & Kassensicherung“ und keine TSE-Anzeige in der Fußleiste.
+  - **Versand** ist ein Modul (bisher Kern). Aus: kein Menüpunkt Versand, keine Versandaufträge aus Bestellungen und Angeboten, kein Reiter „Versand“. Packstation braucht Versand.
+  - Umbenannt: „Lager & Bestand“ → **Einkauf & Lager**, „Liquidität“ → **Liquidität & Rückstellungen**, „ERP-Anbindung“ → **Fremd-ERP-Anbindung** (auch der Einstellungsreiter).
+  - Rechte neu zugeordnet: „TSE & Exporte“, „Geräte & Kassenbindung verwalten“, „Rechnungskauf freigeben“, Kassenabschluss-Rechte → Kasse; die drei Versand-Rechte → Versand; „Voranschlag freigeben & Abweichung genehmigen“ → Werkstatt.
+  - Angebot: „Versandauftrag anlegen“ nur mit Modul Versand, „Werkstattauftrag anlegen“ nur mit Modul Werkstatt.
+- OP-Liste und Liquidität nutzen das Zahlungsziel der Rechnung, wenn eines eingetragen ist.
+- Bedienungsanleitung: neues Kapitel „Rechnungen“ (34 Kapitel), Module, Rechte und Angebote angepasst; Übersetzungen EN/FR/ES/PT ergänzt.
+- ⚠️ Simuliert: Rechnungen liegen wie alle Vorgänge nur im Browser. Seriennummern (Boote) und Paddel-IDs vergibt weiterhin nur die Kasse.
 
 ### v13.16 · 21.12.2026 · Bedienungsanleitung mit FIBU, Rückstellungen und Modulen
 - Enthält die Anleitung aus v13.07 (PR #43) und bringt sie auf den Stand v13.15. Jetzt 33 Kapitel in Deutsch, Englisch, Französisch, Spanisch und Portugiesisch.

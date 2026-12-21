@@ -4539,3 +4539,14 @@ Verlauf|Histórico
     [/^Alle (\d+) anzeigen$/, {en: 'Show all $1', fr: 'Afficher les $1', es: 'Mostrar las $1', pt: 'Mostrar as $1'}]
   ].reverse().forEach(function (m) { I.muster.unshift(m); });
 })();
+
+// neutral v1.56 / Kanu v13.18: Korrekturen Rechnungen (Storno ohne Kasse, Hinweise)
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.muster) return;
+  [
+    [/^Rechnung (\S+) stornieren\?$/, {en: 'Cancel invoice $1?', fr: 'Annuler la facture $1 ?', es: '¿Anular la factura $1?', pt: 'Anular a fatura $1?'}],
+    [/^Es wird eine Stornorechnung über (.+) mit eigener Nummer erstellt, ohne Kasse und TSE\. .+$/, {en: 'A cancellation invoice for $1 with its own number is created, without till and TSE. The invoice stays unchanged and is marked as cancelled. Deducted products return to stock. The quote or order can then be invoiced again.', fr: 'Une facture d’annulation de $1 avec son propre numéro est créée, sans caisse ni TSE. La facture reste inchangée et est marquée comme annulée. Les articles déduits reviennent en stock. Le devis ou la commande peut ensuite être facturé à nouveau.', es: 'Se crea una factura de anulación por $1 con número propio, sin caja ni TSE. La factura no cambia y queda marcada como anulada. Los artículos descontados vuelven a existencias. El presupuesto o pedido se puede facturar de nuevo.', pt: 'É criada uma fatura de anulação de $1 com número próprio, sem caixa nem TSE. A fatura mantém-se e fica marcada como anulada. Os artigos abatidos voltam ao stock. O orçamento ou a encomenda pode ser faturado de novo.'}],
+    [/^Zu (?:Angebot|Bestellung) (\S+) gibt es schon die Rechnung (\S+)\.$/, {en: 'Invoice $2 already exists for $1.', fr: 'La facture $2 existe déjà pour $1.', es: 'Ya existe la factura $2 para $1.', pt: 'Já existe a fatura $2 para $1.'}],
+    [/^Bestellung (\S+) ist schon bezahlt oder storniert\.$/, {en: 'Order $1 is already paid or cancelled.', fr: 'La commande $1 est déjà payée ou annulée.', es: 'El pedido $1 ya está pagado o anulado.', pt: 'A encomenda $1 já está paga ou anulada.'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });
+})();

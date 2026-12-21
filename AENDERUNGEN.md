@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 21.12.2026 · Version v13.17 · neueste Version oben
+Stand: 22.12.2026 · Version v13.18 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,13 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.18 · 22.12.2026 · Korrekturen bei Rechnungen
+- **Rechnungs-PDF:** zeigt das eingetragene Zahlungsziel (vorher immer 30 Tage), auch in der E-Rechnung. Rechnungen ohne Kasse tragen keinen TSE-Block mehr. Mengen mit Komma (1,5) stehen richtig im PDF.
+- **Keine doppelte Rechnung:** Bestellungen, die schon bezahlt sind, lassen sich nicht mehr berechnen. Ein berechnetes Angebot bietet weder „Rechnung schreiben“ noch „In Kasse übernehmen“ an, auch wenn es noch geöffnet war; „Änderungen speichern“ behält den Rechnungsvermerk.
+- **Kunde fest:** Bei Rechnungen aus Angebot oder Bestellung lässt sich der Kunde nicht mehr wechseln. Eine andere Grundlage setzt das Formular zurück.
+- **Tausenderpunkt:** „1.500“ zählt als 1.500,00 €, ungültige Eingaben wie „12,5x“ werden gemeldet.
+- **Storno** einer Rechnung ohne Kasse: Stornorechnung ohne Kasse und TSE, nicht im Kassenabschluss; Angebot oder Bestellung lassen sich danach neu berechnen.
 
 ### v13.17 · 21.12.2026 · Rechnungen im Kern, Module neu zugeschnitten
 - **Neu im Kern: Menüpunkt „Rechnungen“.** Alle Ausgangsrechnungen (Kasse, Werkstatt, hier geschrieben) mit Zustand Offen, Überfällig, Bezahlt, Storniert, Suche, Filter und Kennzahlen. **„Neue Rechnung“** schreibt eine Rechnung ohne Kasse: ohne Vorlage, **aus einem Angebot** oder **aus einer Kundenbestellung** (Anzahlung als Abzugszeile, Versandkosten als eigene Zeile). Artikel mit Kundenrabatt oder freie Positionen, Steuersatz je Zeile, Zahlungsziel je Rechnung (sonst wie beim Kunden). Die Rechnung bekommt die nächste Nummer (R-…), öffnet sich als PDF und steht offen im Journal und in den Offenen Posten. Kein Bon, keine TSE, nicht im Kassenabschluss.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="assets/js/dc-runtime.js"></script>
 <style>/* Bon in Libertad Mono (seit Kanu v13.02 / neutral v1.41) */@font-face{font-family:'Libertad Mono';font-style:normal;font-weight:400;src:url(assets/fonts/libertad-mono-400.woff2) format('woff2')}@font-face{font-family:'Libertad Mono';font-style:normal;font-weight:700;src:url(assets/fonts/libertad-mono-700.woff2) format('woff2')}</style>
-<script src="assets/js/zk-schriften.js?v=13.17" data-nur="bon"></script>
+<script src="assets/js/zk-schriften.js?v=13.18" data-nur="bon"></script>
 </head>
 <body>
 
@@ -301,7 +301,7 @@
     .doc-seite-screen{display:none;}
   }
 </style>
-<script src="assets/js/doc-page.js?v=13.17"></script>
+<script src="assets/js/doc-page.js?v=13.18"></script>
 <script src="assets/js/qrcode.js"></script>
 <script src="assets/js/zk-tse.js"></script>
 <script src="assets/js/zk-dsfinvk.js"></script>
@@ -619,9 +619,11 @@ const Z_STORNO = (_ZQ.get('storno') || '').slice(0, 40), Z_BEZUG = (_ZQ.get('bez
 // DSFinV-K-Exportprotokoll (seit v12.74): Kennzahlen des tatsächlich erzeugten Exports aus Parameter exp=
 const Z_EXP = (() => { try { const j = JSON.parse(decodeURIComponent(escape(atob(String(_ZQ.get('exp') || '').replace(/-/g, '+').replace(/_/g, '/'))))); return j && j.belege != null ? j : null; } catch (e) { return null; } })();
 const _ISO_DE = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s.split('-').reverse().join('.') : (s || '');
-const Z_ZIEL = (() => { const t = Z_DATUM.split('.').map(Number); return _F(new Date(t[2], t[1] - 1, t[0] + 30)); })();
+// Zahlungsziel der Rechnung in Tagen aus Parameter ziel= (v13.18 / neutral v1.56), ohne Angabe 30
+const Z_TAGE = /^\d{1,3}$/.test(_ZQ.get('ziel') || '') ? Math.min(365, +_ZQ.get('ziel')) : 30;
+const Z_ZIEL = (() => { const t = Z_DATUM.split('.').map(Number); return _F(new Date(t[2], t[1] - 1, t[0] + Z_TAGE)); })();
 const Z_GEG = parseFloat(_ZQ.get('gegeben')), Z_RUECK = parseFloat(_ZQ.get('rueckgeld'));
-const Z_POS = (_ZQ.get('pos') || '').split('|').filter(Boolean).map(x => { const t = x.split('~'); return {name: t[0], menge: parseInt(t[1]) || 1, preis: parseFloat(t[2]) || 0, artnr: (t[3] || '').slice(0, 24), ust: t[4] !== undefined && t[4] !== '' && !isNaN(+t[4]) ? +t[4] : null}; });
+const Z_POS = (_ZQ.get('pos') || '').split('|').filter(Boolean).map(x => { const t = x.split('~'); return {name: t[0], menge: parseFloat(t[1]) || 1, preis: parseFloat(t[2]) || 0, artnr: (t[3] || '').slice(0, 24), ust: t[4] !== undefined && t[4] !== '' && !isNaN(+t[4]) ? +t[4] : null}; });
 const Z_SUMME = Z_POS.length ? Math.round(Z_POS.reduce((a, x) => a + x.menge * x.preis, 0) * 100) / 100 : 3178;
 const Z_NR = _ZQ.get('nr') || 'B-2026-0418';
 const Z_RG = _ZQ.get('rg') || 'R-2026-0415';
@@ -633,7 +635,8 @@ const Z_MEHRSATZ = Z_GRUPPEN.length > 1;
 const Z_STEUERZEILEN = (txtNetto) => Z_GRUPPEN.flatMap(g => g.satz === 0 ? [{k: (Z_MEHRSATZ ? UST.buchstabe[0] + ' ' : '') + 'Ohne USt (nicht steuerbar)', v: EUR(g.brutto)}]
   : [{k: (Z_MEHRSATZ ? (UST.buchstabe[g.satz] || '') + ' ' : '') + txtNetto + ' ' + g.satz + ' %', v: EUR(g.netto)}, {k: (Z_MEHRSATZ ? (UST.buchstabe[g.satz] || '') + ' ' : '') + g.satz + ' % MwSt.', v: EUR(g.ust)}]);
 const Z_ZAHLUNGEN = (() => { const a = _ZQ.get('zahlart') || 'karte'; return a === 'rechnung' ? [] : [{art: a === 'bar' ? 'Bar' : 'Unbar', betrag: Z_SUMME}]; })();
-const Z_TSE = window.ZK_TSE ? (ZK_TSE.entpacke(_ZQ.get('tse') || '') || ZK_TSE.ausBeleg({beleg: Z_NR, datum: Z_DATUM, zeit: Z_ZEIT, kasse: Z_KASSE || 'Verkaufsraum', pos: Z_PROH, zahlungen: Z_ZAHLUNGEN})) : null;
+// ohnetse=1: Rechnung ohne Kasse – kein Kassenvorgang, daher keine TSE-Angaben (nicht nachbilden)
+const Z_TSE = window.ZK_TSE && _ZQ.get('ohnetse') !== '1' ? (ZK_TSE.entpacke(_ZQ.get('tse') || '') || ZK_TSE.ausBeleg({beleg: Z_NR, datum: Z_DATUM, zeit: Z_ZEIT, kasse: Z_KASSE || 'Verkaufsraum', pos: Z_PROH, zahlungen: Z_ZAHLUNGEN})) : null;
 // E-Rechnungsdaten aus dem Ausgabe-Schritt der Kasse (seit v12.66): Format, Käuferreferenz/Leitweg-ID, USt-IdNr. des Käufers (seit v12.67), Bestell-, Vertrags-, Vergabenummer, Leistungsdatum
 const Z_ERF = /^(ZUGFeRD|XRechnung|PDF\/A)$/.test(_ZQ.get('erf') || '') ? _ZQ.get('erf') : '';
 const Z_ER = Object.fromEntries(['ref', 'ustid', 'bestell', 'vertrag', 'vergabe', 'leistung'].map(n => [n, (_ZQ.get(n) || '').slice(0, 60)]));
@@ -686,7 +689,7 @@ const DOKUMENTE = {
       {label: 'Position', align: 'left'}, {label: 'Menge', align: 'right'},
       {label: 'Einzel', align: 'right'}, {label: 'Summe', align: 'right'}
     ],
-    zeilen: Z_POS.length ? Z_POS.map(x => R([x.name, String(x.menge), EUR(x.preis), EUR(x.preis * x.menge)])) : [
+    zeilen: Z_POS.length ? Z_POS.map(x => R([x.name, String(x.menge).replace('.', ','), EUR(x.preis), EUR(x.preis * x.menge)])) : [
       R(['Lettmann Vampir 520 · Navy / Weiß · M-Sitz', '1', EUR(2899), EUR(2899)]),
       R(['Braca-Sport Braca IV 745 · Carbon Schwarz · 213 cm', '1', EUR(279), EUR(279)])
     ],
@@ -707,7 +710,7 @@ const DOKUMENTE = {
     kicker: Z_STORNO ? 'Stornorechnung' : 'Rechnung',
     titel: (Z_STORNO ? 'Stornorechnung ' : 'Rechnung ') + Z_RG,
     nummer: (Z_STORNO ? 'Stornorechnung ' : 'Rechnung ') + Z_RG,
-    untertitel: Z_STORNO ? 'Storno zu Rechnung ' + Z_STORNO.replace(/^[A-Z]+-/, 'R-') : Z_RG_INFO ? Z_RG_INFO[0] : 'Rechnungskauf · Zahlungsziel 30 Tage netto',
+    untertitel: Z_STORNO ? 'Storno zu Rechnung ' + Z_STORNO.replace(/^[A-Z]+-/, 'R-') : Z_RG_INFO ? Z_RG_INFO[0] : Z_TAGE ? 'Rechnungskauf · Zahlungsziel ' + Z_TAGE + (Z_TAGE === 1 ? ' Tag' : ' Tage') + ' netto' : 'Rechnungskauf · sofort fällig',
     summeLabel: 'Rechnungsbetrag',
     linkeBoxTitel: 'Rechnungsempfänger',
     linkeBox: ['Kanu-Club Weser Syke e.V.', 'Bernd Ahlers (Vorstand)', 'Am Bootshaus 3', '28857 Syke', 'Kundennummer K-1042'],
@@ -729,7 +732,7 @@ const DOKUMENTE = {
       {label: 'Artikel', align: 'left'}, {label: 'Art.-Nr.', align: 'left'},
       {label: 'Menge', align: 'right'}, {label: 'Einzel', align: 'right'}, {label: 'Summe', align: 'right'}
     ],
-    zeilen: Z_POS.length ? Z_POS.map(x => R([x.name, x.artnr || '—', String(x.menge), EUR(x.preis), EUR(x.preis * x.menge) + (Z_MEHRSATZ ? ' ' + (UST.buchstabe[UST.von([x.name, 1, 0, '', x.ust])] || '') : '')])) : [
+    zeilen: Z_POS.length ? Z_POS.map(x => R([x.name, x.artnr || '—', String(x.menge).replace('.', ','), EUR(x.preis), EUR(x.preis * x.menge) + (Z_MEHRSATZ ? ' ' + (UST.buchstabe[UST.von([x.name, 1, 0, '', x.ust])] || '') : '')])) : [
       R(['Lettmann Nomade 16 · Canadier · Grün', 'LM-NOM-16', '1', EUR(2190), EUR(2190)]),
       R(['Braca-Sport Marathon C1 · 150 cm · Paddel-ID ZKP-260827-415-01, ZKP-260827-415-02', 'BR-MAR-C1', '2', EUR(249), EUR(498)]),
       R(['Zhik PFD 50N · Rot · M', 'ZH-PFD-50', '4', EUR(129), EUR(516)]),

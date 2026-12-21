@@ -1,6 +1,6 @@
-// zykol.POS – Bedienungsanleitung (DE, EN, FR, ES, PT). Quelle für die Ansicht in Einstellungen und für das PDF. Stand v13.17.
+// zykol.POS – Bedienungsanleitung (DE, EN, FR, ES, PT). Quelle für die Ansicht in Einstellungen und für das PDF. Stand v13.18.
 window.ZYKOL_ANLEITUNG = {
-  "version": "v13.17",
+  "version": "v13.18",
   "meta": [
     {
       "id": "anmelden",

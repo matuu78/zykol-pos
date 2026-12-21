@@ -4380,3 +4380,68 @@ Verlauf|Histórico
     [/^Rückstellungen \((\d+)\)$/, {en: 'Provisions ($1)', fr: 'Provisions ($1)', es: 'Provisiones ($1)', pt: 'Provisões ($1)'}]
   ].forEach(function (m) { I.muster.push(m); });
 })();
+// Kanu v13.13 / neutral v1.51: Bereich FIBU, Seite Rückstellungen & Rücklagen
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  var D = I.dict;
+  [
+    ['FIBU', 'Accounting', 'Comptabilité', 'Contabilidad', 'Contabilidade'],
+    ['Finanzbuchhaltung: offene Posten, Liquidität, Rückstellungen und Rücklagen an einem Ort.', 'Accounting: open items, liquidity, provisions and reserves in one place.', 'Comptabilité : postes ouverts, trésorerie, provisions et réserves au même endroit.', 'Contabilidad: partidas abiertas, liquidez, provisiones y reservas en un solo lugar.', 'Contabilidade: partidas em aberto, liquidez, provisões e reservas num só lugar.'],
+    ['Alle Rückstellungen ansehen', 'View all provisions', 'Voir toutes les provisions', 'Ver todas las provisiones', 'Ver todas as provisões'],
+    ['Alle Rückstellungen', 'All provisions', 'Toutes les provisions', 'Todas las provisiones', 'Todas as provisões'],
+    ['Rückstellungen bearbeiten', 'Edit provisions', 'Modifier les provisions', 'Editar provisiones', 'Editar provisões'],
+    ['Unter Rückstellungen ansehen', 'View under provisions', 'Voir dans les provisions', 'Ver en provisiones', 'Ver nas provisões'],
+    ['Zur Liquidität', 'To liquidity', 'Vers la trésorerie', 'A liquidez', 'Para a liquidez'],
+    ['Liste als CSV', 'List as CSV', 'Liste en CSV', 'Lista como CSV', 'Lista em CSV'],
+    ['Nach Art', 'By type', 'Par type', 'Por tipo', 'Por tipo'],
+    ['Bezeichnung, Art oder Bestellnummer', 'Description, type or order number', 'Désignation, type ou numéro de commande', 'Denominación, tipo o número de pedido', 'Designação, tipo ou número de encomenda'],
+    ['Rückstellungen und Rücklagen sind Geld für eine bekannte spätere Zahlung. Es zählt zum Kontostand, ist aber nicht frei verfügbar. Liquiditätssicht, keine Buchung nach HGB.',
+     'Provisions and reserves are money for a known future payment. It counts towards the balance but is not freely available. Liquidity view, not a booking under German GAAP (HGB).',
+     'Les provisions et réserves sont de l’argent destiné à un paiement futur connu. Il compte dans le solde mais n’est pas disponible. Vue trésorerie, pas une écriture selon le HGB.',
+     'Las provisiones y reservas son dinero para un pago futuro conocido. Cuenta en el saldo, pero no está disponible. Vista de liquidez, no un asiento según el HGB.',
+     'Provisões e reservas são dinheiro para um pagamento futuro conhecido. Conta para o saldo, mas não está disponível. Visão de liquidez, não um lançamento segundo o HGB.'],
+    ['Summe offen', 'Total open', 'Total ouvert', 'Total abierto', 'Total em aberto'],
+    ['Gebunden heute', 'Tied up today', 'Immobilisé aujourd’hui', 'Comprometido hoy', 'Retido hoje'],
+    ['Fällig in 90 Tagen', 'Due within 90 days', 'Échéance sous 90 jours', 'Vence en 90 días', 'Vence em 90 dias'],
+    ['Aufbau je Monat', 'Build-up per month', 'Constitution par mois', 'Dotación al mes', 'Constituição por mês'],
+    ['Rücklagenkonto', 'Reserve account', 'Compte de réserve', 'Cuenta de reserva', 'Conta de reserva'],
+    ['deckt das gebundene Geld', 'covers the money tied up', 'couvre l’argent immobilisé', 'cubre el dinero comprometido', 'cobre o dinheiro retido'],
+    ['Keine Einträge für diesen Filter.', 'No entries for this filter.', 'Aucune entrée pour ce filtre.', 'No hay entradas para este filtro.', 'Sem entradas para este filtro.'],
+    ['sofort voll gebunden', 'tied up in full now', 'immobilisé en totalité', 'comprometido en su totalidad', 'retido na totalidade'],
+    ['Aufgelöst', 'Released', 'Reprise', 'Liberada', 'Libertada'],
+    ['Fällig', 'Due', 'Échue', 'Vencida', 'Vencida'],
+    ['Offen', 'Open', 'Ouvert', 'Abierto', 'Em aberto'],
+    ['Alle', 'All', 'Tous', 'Todos', 'Todos'],
+    ['Ohne Fälligkeit', 'No due date', 'Sans échéance', 'Sin vencimiento', 'Sem vencimento'],
+    ['Aus Bestellungen', 'From orders', 'De commandes', 'De pedidos', 'De encomendas'],
+    ['Übersicht', 'Overview', 'Aperçu', 'Resumen', 'Visão geral'],
+    ['Öffnen', 'Open', 'Ouvrir', 'Abrir', 'Abrir']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    // v13.15 / v1.53: Einzahl „1 Eintrag“ (vorher „1 entries“)
+    [/^1 Eintrag$/, {en: '1 entry', fr: '1 entrée', es: '1 entrada', pt: '1 entrada'}],
+    [/^1 Eintrag monatlich$/, {en: '1 monthly', fr: '1 mensuelle', es: '1 mensual', pt: '1 mensal'}],
+    [/^1 Eintrag offen · Summe (.+) · gebunden heute (.+) · frei verfügbar heute (.+)$/, {en: '1 open · total $1 · tied up today $2 · freely available today $3', fr: '1 ouverte · total $1 · immobilisé aujourd’hui $2 · disponible aujourd’hui $3', es: '1 abierta · total $1 · comprometido hoy $2 · disponible hoy $3', pt: '1 em aberto · total $1 · retido hoje $2 · disponível hoje $3'}],
+    [/^Zahlung liegt nach dem Prognosezeitraum der Liquidität \(bis (\S+)\) und erscheint dort erst später$/, {en: 'payment falls after the liquidity forecast period (until $1) and only appears there later', fr: 'le paiement tombe après la période de prévision de trésorerie (jusqu’au $1) et n’y apparaîtra que plus tard', es: 'el pago cae después del periodo de previsión de liquidez (hasta $1) y aparecerá allí más tarde', pt: 'o pagamento fica depois do período de previsão de liquidez (até $1) e só aparece lá mais tarde'}],
+    [/^Stand (\d\d\.\d\d\.\d{4}) · (\d+) (?:Eintrag|Einträge) · im Prototyp nur im Browser gespeichert$/, {en: 'As of $1 · $2 entries · stored in the browser only in the prototype', fr: 'Au $1 · $2 entrées · enregistré uniquement dans le navigateur (prototype)', es: 'A $1 · $2 entradas · en el prototipo solo en el navegador', pt: 'Em $1 · $2 entradas · no protótipo apenas no navegador'}],
+    [/^(\d+) (?:Eintrag|Einträge)$/, {en: '$1 entries', fr: '$1 entrées', es: '$1 entradas', pt: '$1 entradas'}],
+    [/^(\d+) (?:Eintrag|Einträge) monatlich$/, {en: '$1 monthly', fr: '$1 mensuelles', es: '$1 mensuales', pt: '$1 mensais'}],
+    [/^(\d+) (?:Eintrag|Einträge) offen · Summe (.+) · gebunden heute (.+) · frei verfügbar heute (.+)$/, {en: '$1 open · total $2 · tied up today $3 · freely available today $4', fr: '$1 ouvertes · total $2 · immobilisé aujourd’hui $3 · disponible aujourd’hui $4', es: '$1 abiertas · total $2 · comprometido hoy $3 · disponible hoy $4', pt: '$1 em aberto · total $2 · retido hoje $3 · disponível hoje $4'}],
+    [/^Summe (.+) · gebunden heute (.+)$/, {en: 'Total $1 · tied up today $2', fr: 'Total $1 · immobilisé aujourd’hui $2', es: 'Total $1 · comprometido hoy $2', pt: 'Total $1 · retido hoje $2'}],
+    [/^Stand (\d\d\.\d\d\.\d{4})$/, {en: 'As of $1', fr: 'Au $1', es: 'A $1', pt: 'Em $1'}],
+    [/^Summe ([−\d.,]+ €)$/, {en: 'Total $1', fr: 'Total $1', es: 'Total $1', pt: 'Total $1'}],
+    [/^im Prototyp nur im Browser gespeichert$/, {en: 'stored in the browser only in the prototype', fr: 'enregistré uniquement dans le navigateur (prototype)', es: 'en el prototipo solo en el navegador', pt: 'no protótipo apenas no navegador'}],
+    [/^fehlen (.+)$/, {en: '$1 missing', fr: 'il manque $1', es: 'faltan $1', pt: 'faltam $1'}],
+    [/^monatlich (.+) ansparen$/, {en: 'set aside $1 monthly', fr: 'mettre de côté $1 par mois', es: 'ahorrar $1 al mes', pt: 'poupar $1 por mês'}],
+    [/^(Alle|Offen|Fällig in 90 Tagen|Ohne Fälligkeit|Aus Bestellungen|Aufgelöst) \((\d+)\)$/, {en: '§1 ($2)', fr: '§1 ($2)', es: '§1 ($2)', pt: '§1 ($2)'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });  // vor allgemeine Muster wie „(\d+) Wort“
+})();
+// Kanu v13.14 / neutral v1.52: Umbuchungsvorschlag höchstens bis zum Kontostand Bank
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  [
+    [/^Gebunden sind (.+) mehr als auf dem Rücklagenkonto, auf dem Bankkonto liegen aber nur (.+) – keine Umbuchung möglich\. Bitte zuerst den Kontostand Bank unter Annahmen prüfen\.$/, {en: '$1 more is tied up than is in the reserve account, but the bank account only holds $2 – no transfer possible. Please check the bank balance under assumptions first.', fr: '$1 de plus est immobilisé que sur le compte de réserve, mais le compte bancaire ne contient que $2 – aucun virement possible. Vérifiez d’abord le solde bancaire dans les hypothèses.', es: 'Hay $1 más comprometido que en la cuenta de reserva, pero en la cuenta bancaria solo hay $2: no es posible traspasar. Revise primero el saldo bancario en los supuestos.', pt: 'Estão retidos $1 a mais do que na conta de reserva, mas a conta bancária só tem $2 – transferência impossível. Verifique primeiro o saldo bancário nos pressupostos.'}],
+    [/^Vorschlag: (.+) auf das Rücklagenkonto umbuchen, damit das gebundene Geld nicht für den laufenden Betrieb ausgegeben wird\. Mehr liegt nicht auf dem Bankkonto – es fehlen noch (.+?)\.$/, {en: 'Suggestion: transfer $1 to the reserve account so the tied-up money is not spent on day-to-day business. The bank account holds no more – $2 is still missing.', fr: 'Proposition : virer $1 sur le compte de réserve afin que l’argent immobilisé ne soit pas dépensé pour l’activité courante. Le compte bancaire n’en contient pas plus – il manque encore $2.', es: 'Propuesta: traspasar $1 a la cuenta de reserva para que el dinero comprometido no se gaste en la actividad diaria. No hay más en la cuenta bancaria: faltan todavía $2.', pt: 'Sugestão: transferir $1 para a conta de reserva, para que o dinheiro retido não seja gasto na atividade corrente. A conta bancária não tem mais – faltam ainda $2.'}],
+    [/^Vorschlag: (.+) auf das Rücklagenkonto umbuchen, damit das gebundene Geld nicht für den laufenden Betrieb ausgegeben wird\. Mehr liegt nicht auf dem Bankkonto – es fehlen noch (.+?)\. Danach monatlich (.+) per Dauerauftrag\.$/, {en: 'Suggestion: transfer $1 to the reserve account so the tied-up money is not spent on day-to-day business. The bank account holds no more – $2 is still missing. Then monthly standing order: $3.', fr: 'Proposition : virer $1 sur le compte de réserve afin que l’argent immobilisé ne soit pas dépensé pour l’activité courante. Le compte bancaire n’en contient pas plus – il manque encore $2. Ensuite virement permanent mensuel : $3.', es: 'Propuesta: traspasar $1 a la cuenta de reserva para que el dinero comprometido no se gaste en la actividad diaria. No hay más en la cuenta bancaria: faltan todavía $2. Después, orden permanente mensual: $3.', pt: 'Sugestão: transferir $1 para a conta de reserva, para que o dinheiro retido não seja gasto na atividade corrente. A conta bancária não tem mais – faltam ainda $2. Depois, ordem permanente mensal: $3.'}]
+  ].forEach(function (m) { I.muster.unshift(m); });
+})();

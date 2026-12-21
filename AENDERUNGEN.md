@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 20.12.2026 · Version v13.08 · neueste Version oben
+Stand: 20.12.2026 · Version v13.12 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,37 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.12 · 20.12.2026 · Manuell angelegte Rücklagen sofort sichtbar
+- **Fehler behoben:** „Rücklage manuell anlegen“ legte die Rücklage mit „Monatlich ansparen“ ab 0 € und Fälligkeit in 12 Monaten an. Dadurch war heute nichts gebunden („Frei verfügbar heute“ blieb gleich) und die Zahlung lag außerhalb von 30/60/90 Tagen (nicht in Fälligkeiten und „Erwartete Zahlungen“). Es sah aus, als würde die Rücklage nicht übernommen.
+- Neu angelegt jetzt: **sofort voll gebunden**, fällig am Ende des nächsten Monats, Zahlung eingeplant. Die neue Zeile wird angesprungen, das Feld Bezeichnung ist markiert.
+- Hinweis an der Rücklage, wenn die Zahlung nach dem gewählten Zeitraum liegt oder beim Ansparen heute noch nichts gebunden ist.
+- „Erwartete Zahlungen“ hat einen Filter **„Rückstellungen“**.
+- Test: Rücklage anlegen, 5.000 € eintippen → „Frei verfügbar heute“ −5.000 €, Zeile in Fälligkeiten und im Filter, nach Neuladen gespeichert (in v13.11 schlugen die ersten drei Prüfungen fehl).
+
+### v13.11 · 20.12.2026 · Korrekturen Rückstellungen und Rücklagen
+- **Negativer Betrag** bei einer Rückstellung: jetzt Hinweis „Kein gültiger Betrag – negative Beträge werden nicht eingerechnet.“ und roter Rand (vorher still als 0 gerechnet). Negativer Wert bei „Schon angespart“ zeigt ebenfalls den Hinweis.
+- **„Monatlich ansparen“ mit erreichter Fälligkeit** und „Zahlung einplanen“: Der Hinweis sagt jetzt richtig, dass nichts mehr gebunden ist und die Zahlung für heute eingeplant ist (vorher hieß es fälschlich „sofort voll gebunden“).
+- **Rückfrage „Umbuchung vermerken?“ / „Rückbuchung vermerken?“:** Knopf heißt „Vermerken“ statt „Speichern“.
+- **Rücklage aus Bestellung:** Betrag auf den Cent genau (vorher auf ganze Euro gerundet). Hinweis „brutto“ nur bei deutschen Lieferanten; bei EU-Lieferanten „ohne deutsche USt, Lieferant in …“, bei Lieferanten außerhalb der EU (z. B. Brača, Serbien) „ohne Einfuhrumsatzsteuer – fällt beim Zoll an, hier nicht eingerechnet“.
+- Vom Programm erzeugte Werte (neue Rücklage, Umbuchung) werden als Zahl gespeichert. Eingabefelder speichern weiter den getippten Text, gerechnet wird wie bisher daraus.
+- Geprüft im Browser als root und ohne Planungsrecht: Rücklage wird aufgelöst, wenn beide Eingangsrechnungen der Bestellung bezahlt sind. Übersetzungen EN/FR/ES/PT ergänzt.
+
+### v13.10 · 20.12.2026 · Rücklagen für große Bestellungen und Rücklagenkonto
+- **Warenwirtschaft › Bestellungen:** In der aufgeklappten Lieferantenbestellung zeigt ein neuer Kasten „Rücklage für diese Bestellung“, was noch zu zahlen ist (brutto, Bestellobligo plus offene Eingangsrechnungen) und wann voraussichtlich. Knopf **„Rücklage bilden“** legt eine Rückstellung der Art „Wareneinkauf“ an, danach „In Liquidität ansehen“.
+- Die Rücklage fließt in die **Liquiditätsplanung** ein: gebunden in Kennzahlen, Wochenverlauf („Frei verfügbar“) und Fälligkeiten. Fälligkeit = letzte erwartete Zahlung der Bestellung (folgt Liefertermin und Eingangsrechnungen automatisch). Sie wird **aufgelöst**, sobald die Bestellung bezahlt oder storniert ist. Die Zahlung selbst steht weiter als Bestellobligo bzw. Eingangsrechnung im Plan (nicht doppelt). Betrag und Aufbau (sofort/monatlich) bleiben in der Liquidität änderbar, dort mit „Bestellung öffnen“.
+- **Rücklagen manuell anlegen:** Die Karte heißt jetzt „Rückstellungen & Rücklagen“, Knopf „Rücklage manuell anlegen“. Rücklagen aus Bestellungen und manuelle stehen in einer Liste, jede mit Herkunft („manuell“ / „aus Bestellung“).
+- **Rücklagenkonto:** neues Feld unter Annahmen (Start 0 €), zählt zu den liquiden Mitteln. In der Karte Rückstellungen steht ein **Vorschlag**, den gebundenen Betrag auf das Rücklagenkonto umzubuchen (plus monatlicher Dauerauftrag beim Ansparen), bzw. zurückzubuchen, wenn dort mehr liegt. „Umbuchung vermerken“ verschiebt nach Rückfrage nur die Annahmen Bank → Rücklagenkonto – simuliert, es wird nichts überwiesen.
+- Übersetzungen EN/FR/ES/PT ergänzt. Geprüft als root auf 390 und 1440 px.
+
+### v13.09 · 20.12.2026 · Rückstellungen in der Liquidität
+- **Dashboard › Liquidität › Rückstellungen** (neue Karte): Geld für eine bekannte spätere Zahlung, z. B. Steuern, Urlaub & Überstunden, Gewährleistung, Jahresabschluss & Beratung. Je Rückstellung: Bezeichnung, Art, Betrag, Fällig am (TT.MM.JJJJ), Aufbau **„Sofort voll binden“** oder **„Monatlich ansparen“** (mit „Schon angespart“; der Monatsbetrag wird bis zur Fälligkeit errechnet) und **„Zahlung einplanen“** oder **„Nur binden“** (ohne Abfluss, z. B. Gewährleistung).
+- **Frei verfügbar** = Stand minus gebundene Rückstellungen. Neue Kennzahlen „Frei verfügbar heute“ und „Tiefster Wert frei verfügbar“; „Stand am …“ nennt zusätzlich den frei verfügbaren Betrag. Im Wochenverlauf eine blaue Linie „Frei verfügbar“.
+- **Fälligkeiten:** neue Abfluss-Zeile „Rückstellungen“ (eingeplante Zahlungen), darunter „Stand am Spaltenende“, „Gebunden in Rückstellungen“ und „Frei verfügbar“. Eingeplante Zahlungen stehen auch unter „Erwartete Zahlungen“ und im CSV.
+- **Reserve-Warnung** prüft jetzt den frei verfügbaren Betrag (ohne Rückstellungen wie bisher den Kontostand).
+- Bearbeiten nur mit Recht „Liquiditätsplanung bearbeiten“ (Admin, Filialleitung), sonst Leseansicht. Gehört zum Modul Liquidität. Gespeichert wie die Annahmen nur im Browser (zykolPOS.liquiditaet), „Beispielwerte“ setzt auch die Rückstellungen zurück.
+- Die vier eingetragenen Rückstellungen sind **Beispielwerte** (erfunden, simuliert) und als solche gekennzeichnet.
+- Übersetzungen EN/FR/ES/PT ergänzt. Geprüft als root auf 390 und 1440 px.
 
 ### v13.08 · 20.12.2026 · Kasse, E-Rechnung, Zahlungseingang, Eingangsrechnungen und Liquidität als Module
 - **Neue Module** (Einstellungen › Module, nur root): **Kasse**, **E-Rechnung**, **Zahlungseingang & Mahnwesen**, **Eingangsrechnungen** und **Liquidität** lassen sich jetzt ein- und ausschalten. Standard: alles an, gespeicherte Modul-Einstellungen bleiben gültig.

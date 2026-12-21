@@ -4214,3 +4214,169 @@ Verlauf|Histórico
      'Os módulos desligados desaparecem do menu, painel, calendário e tabela de permissões. Os dados mantêm-se. Sempre ligado (núcleo): clientes, artigos, documentos e faturas emitidas, painel, envios, encomendas de clientes e orçamentos, calendário com o tempo.']
   ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
 })();
+// Kanu v13.09 / neutral v1.47: Rückstellungen im Liquiditäts-Dashboard
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  var D = I.dict;
+  [
+    ['Rückstellungen', 'Provisions', 'Provisions', 'Provisiones', 'Provisões'],
+    ['Frei verfügbar', 'Freely available', 'Disponible', 'Disponible', 'Disponível'],
+    ['Frei verfügbar heute', 'Freely available today', 'Disponible aujourd’hui', 'Disponible hoy', 'Disponível hoje'],
+    ['Tiefster Wert frei verfügbar', 'Lowest freely available', 'Disponible au plus bas', 'Mínimo disponible', 'Mínimo disponível'],
+    ['Stand am Spaltenende', 'Balance at column end', 'Solde en fin de colonne', 'Saldo al final de la columna', 'Saldo no fim da coluna'],
+    ['Gebunden in Rückstellungen', 'Tied up in provisions', 'Immobilisé en provisions', 'Comprometido en provisiones', 'Retido em provisões'],
+    ['Frei verfügbar = Stand minus Geld, das in Rückstellungen gebunden ist. Eine Rückstellung mit eingeplanter Zahlung wird am Fälligkeitstag aufgelöst und als Abfluss gebucht.',
+     'Freely available = balance minus money tied up in provisions. A provision with a planned payment is released on its due date and booked as an outflow.',
+     'Disponible = solde moins l’argent immobilisé en provisions. Une provision avec paiement prévu est reprise à l’échéance et comptée comme sortie.',
+     'Disponible = saldo menos el dinero comprometido en provisiones. Una provisión con pago previsto se libera en su vencimiento y se contabiliza como salida.',
+     'Disponível = saldo menos o dinheiro retido em provisões. Uma provisão com pagamento previsto é libertada na data de vencimento e lançada como saída.'],
+    ['Geld für eine bekannte spätere Zahlung, z. B. Steuern, Urlaub und Überstunden, Gewährleistung oder Jahresabschluss. Es zählt zum Kontostand, ist aber nicht frei verfügbar.',
+     'Money for a known future payment, e.g. taxes, holidays and overtime, warranty or annual accounts. It counts towards the balance but is not freely available.',
+     'Argent réservé à un paiement futur connu, p. ex. impôts, congés et heures supplémentaires, garantie ou clôture annuelle. Il compte dans le solde mais n’est pas disponible.',
+     'Dinero para un pago futuro conocido, p. ej. impuestos, vacaciones y horas extra, garantía o cierre anual. Cuenta en el saldo, pero no está disponible.',
+     'Dinheiro para um pagamento futuro conhecido, p. ex. impostos, férias e horas extra, garantia ou fecho anual. Conta para o saldo, mas não está disponível.'],
+    ['Beispielwerte – bitte durch eigene Werte ersetzen. Im Prototyp nur im Browser gespeichert.', 'Sample values – please replace with your own. In the prototype stored in the browser only.', 'Valeurs d’exemple – à remplacer par vos propres valeurs. Dans le prototype, enregistrées uniquement dans le navigateur.', 'Valores de ejemplo: sustitúyalos por los suyos. En el prototipo solo se guardan en el navegador.', 'Valores de exemplo – substitua pelos seus. No protótipo, guardados apenas no navegador.'],
+    ['Im Prototyp nur im Browser gespeichert.', 'In the prototype stored in the browser only.', 'Dans le prototype, enregistré uniquement dans le navigateur.', 'En el prototipo solo se guarda en el navegador.', 'No protótipo, guardado apenas no navegador.'],
+    ['Noch keine Rückstellungen eingetragen.', 'No provisions entered yet.', 'Aucune provision saisie.', 'Todavía no hay provisiones.', 'Ainda sem provisões.'],
+    ['Bezeichnung', 'Description', 'Désignation', 'Denominación', 'Designação'],
+    ['Art', 'Type', 'Type', 'Tipo', 'Tipo'],
+    ['Betrag (€)', 'Amount (€)', 'Montant (€)', 'Importe (€)', 'Valor (€)'],
+    ['Fällig am', 'Due on', 'Échéance', 'Vence el', 'Vence em'],
+    ['TT.MM.JJJJ', 'DD.MM.YYYY', 'JJ.MM.AAAA', 'DD.MM.AAAA', 'DD.MM.AAAA'],
+    ['Aufbau', 'Build-up', 'Constitution', 'Dotación', 'Constituição'],
+    ['Schon angespart (€)', 'Already set aside (€)', 'Déjà mis de côté (€)', 'Ya ahorrado (€)', 'Já poupado (€)'],
+    ['Bei Fälligkeit', 'When due', 'À l’échéance', 'Al vencimiento', 'No vencimento'],
+    ['Sofort voll binden', 'Tie up in full now', 'Immobiliser en totalité', 'Comprometer todo ya', 'Reter tudo já'],
+    ['Monatlich ansparen', 'Set aside monthly', 'Constituer chaque mois', 'Ahorrar cada mes', 'Poupar mensalmente'],
+    ['Zahlung einplanen', 'Plan payment', 'Prévoir le paiement', 'Prever pago', 'Prever pagamento'],
+    ['Nur binden', 'Tie up only', 'Immobiliser seulement', 'Solo comprometer', 'Apenas reter'],
+    ['Rückstellung hinzufügen', 'Add provision', 'Ajouter une provision', 'Añadir provisión', 'Adicionar provisão'],
+    ['Rückstellung', 'Provision', 'Provision', 'Provisión', 'Provisão'],
+    ['Neue Rückstellung', 'New provision', 'Nouvelle provision', 'Nueva provisión', 'Nova provisão'],
+    ['Steuern', 'Taxes', 'Impôts', 'Impuestos', 'Impostos'],
+    ['Urlaub & Überstunden', 'Holidays & overtime', 'Congés & heures supplémentaires', 'Vacaciones y horas extra', 'Férias e horas extra'],
+    ['Gewährleistung', 'Warranty', 'Garantie', 'Garantía', 'Garantia'],
+    ['Jahresabschluss & Beratung', 'Annual accounts & advice', 'Clôture annuelle & conseil', 'Cierre anual y asesoría', 'Fecho anual e consultoria'],
+    ['Sonstiges', 'Other', 'Autre', 'Otros', 'Outros'],
+    ['Gewerbesteuer-Nachzahlung', 'Trade tax back payment', 'Rappel de taxe professionnelle', 'Pago atrasado del impuesto de actividades', 'Pagamento adicional de imposto municipal'],
+    ['Jahresabschluss & Steuererklärung', 'Annual accounts & tax return', 'Clôture annuelle & déclaration fiscale', 'Cierre anual y declaración de impuestos', 'Fecho anual e declaração fiscal'],
+    ['Resturlaub & Überstunden', 'Remaining holidays & overtime', 'Congés restants & heures supplémentaires', 'Vacaciones pendientes y horas extra', 'Férias por gozar e horas extra'],
+    ['Gewährleistung verkaufte Boote', 'Warranty on boats sold', 'Garantie bateaux vendus', 'Garantía de barcos vendidos', 'Garantia de barcos vendidos'],
+    ['keine Zahlung eingeplant', 'no payment planned', 'aucun paiement prévu', 'sin pago previsto', 'sem pagamento previsto'],
+    ['ohne Fälligkeit', 'no due date', 'sans échéance', 'sin vencimiento', 'sem vencimento'],
+    ['Kein gültiger Betrag – diese Rückstellung wird nicht eingerechnet.', 'Not a valid amount – this provision is not included.', 'Montant non valide – cette provision n’est pas prise en compte.', 'Importe no válido: esta provisión no se incluye.', 'Valor inválido – esta provisão não é incluída.'],
+    ['Fälligkeit bitte als TT.MM.JJJJ – ohne gültiges Datum wird keine Zahlung eingeplant.', 'Please enter the due date as DD.MM.YYYY – without a valid date no payment is planned.', 'Échéance au format JJ.MM.AAAA – sans date valide, aucun paiement n’est prévu.', 'Vencimiento como DD.MM.AAAA: sin fecha válida no se prevé ningún pago.', 'Vencimento como DD.MM.AAAA – sem data válida não é previsto pagamento.'],
+    ['Ohne Fälligkeit wird keine Zahlung eingeplant – der Betrag bleibt gebunden.', 'Without a due date no payment is planned – the amount stays tied up.', 'Sans échéance, aucun paiement n’est prévu – le montant reste immobilisé.', 'Sin vencimiento no se prevé pago: el importe sigue comprometido.', 'Sem vencimento não é previsto pagamento – o valor fica retido.'],
+    ['Monatlich ansparen braucht eine Fälligkeit nach heute – der Betrag wird sofort voll gebunden.', 'Setting aside monthly needs a due date after today – the full amount is tied up now.', 'La constitution mensuelle nécessite une échéance future – le montant est immobilisé en totalité.', 'Ahorrar cada mes requiere un vencimiento posterior a hoy: el importe se compromete entero ya.', 'Poupar mensalmente requer um vencimento depois de hoje – o valor é retido na totalidade já.'],
+    ['Schon angespart: kein gültiger Betrag – gerechnet wird mit 0 €.', 'Already set aside: not a valid amount – calculated as 0 €.', 'Déjà mis de côté : montant non valide – calculé avec 0 €.', 'Ya ahorrado: importe no válido, se calcula con 0 €.', 'Já poupado: valor inválido – calculado com 0 €.'],
+    ['Kontostand, Reserve, Ladenumsatz, regelmäßige Zahlungen und Rückstellungen gehen auf die Beispielwerte zurück.', 'Bank balance, reserve, store sales, recurring payments and provisions go back to the sample values.', 'Solde, réserve, ventes en magasin, paiements récurrents et provisions reviennent aux valeurs d’exemple.', 'Saldo, reserva, ventas en tienda, pagos periódicos y provisiones vuelven a los valores de ejemplo.', 'Saldo, reserva, vendas na loja, pagamentos recorrentes e provisões voltam aos valores de exemplo.'],
+    ['Kontostand, Reserve, Ladenumsatz, regelmäßige Zahlungen und Rückstellungen gehen auf die Grundeinstellung zurück.', 'Bank balance, reserve, store sales, recurring payments and provisions go back to the default settings.', 'Solde, réserve, ventes en magasin, paiements récurrents et provisions reviennent aux réglages de base.', 'Saldo, reserva, ventas en tienda, pagos periódicos y provisiones vuelven a la configuración inicial.', 'Saldo, reserva, vendas na loja, pagamentos recorrentes e provisões voltam à configuração inicial.'],
+    ['Liquiditäts-Dashboard: liquide Mittel, erwartete Zu- und Abflüsse, Rückstellungen und Prognose für 30, 60 und 90 Tage.', 'Liquidity dashboard: cash, expected inflows and outflows, provisions and forecast for 30, 60 and 90 days.', 'Tableau de trésorerie : disponibilités, entrées et sorties attendues, provisions et prévision à 30, 60 et 90 jours.', 'Panel de liquidez: fondos disponibles, cobros y pagos previstos, provisiones y previsión a 30, 60 y 90 días.', 'Painel de liquidez: disponibilidades, entradas e saídas previstas, provisões e previsão a 30, 60 e 90 dias.']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^nach Rückstellungen von (.+)$/, {en: 'after provisions of $1', fr: 'après provisions de $1', es: 'tras provisiones de $1', pt: 'após provisões de $1'}],
+    [/^frei verfügbar heute (.+)$/, {en: 'freely available today $1', fr: 'disponible aujourd’hui $1', es: 'disponible hoy $1', pt: 'disponível hoje $1'}],
+    [/^frei verfügbar (.+)$/, {en: 'freely available $1', fr: 'disponible $1', es: 'disponible $1', pt: 'disponível $1'}],
+    [/^fällig (\d\d\.\d\d\.\d{4})$/, {en: 'due $1', fr: 'échéance $1', es: 'vence $1', pt: 'vence $1'}],
+    [/^gebunden heute (.+)$/, {en: 'tied up today $1', fr: 'immobilisé aujourd’hui $1', es: 'comprometido hoy $1', pt: 'retido hoje $1'}],
+    [/^Gebunden heute (.+)$/, {en: 'Tied up today $1', fr: 'Immobilisé aujourd’hui $1', es: 'Comprometido hoy $1', pt: 'Retido hoje $1'}],
+    [/^Aufbau (.+) je Monat bis (\S+)$/, {en: 'build-up $1 per month until $2', fr: 'constitution $1 par mois jusqu’au $2', es: 'dotación $1 al mes hasta $2', pt: 'constituição $1 por mês até $2'}],
+    [/^Aufbau (.+) je Monat$/, {en: 'build-up $1 per month', fr: 'constitution $1 par mois', es: 'dotación $1 al mes', pt: 'constituição $1 por mês'}],
+    [/^Zahlung am (\S+) eingeplant$/, {en: 'payment planned on $1', fr: 'paiement prévu le $1', es: 'pago previsto el $1', pt: 'pagamento previsto em $1'}],
+    [/^Frei verfügbar \(nach Rückstellungen\) liegt schon heute unter der Reserve von (.+)\.$/, {en: 'Freely available (after provisions) is already below the reserve of $1 today.', fr: 'Le disponible (après provisions) est déjà sous la réserve de $1 aujourd’hui.', es: 'Lo disponible (tras provisiones) ya está hoy por debajo de la reserva de $1.', pt: 'O disponível (após provisões) já está hoje abaixo da reserva de $1.'}],
+    [/^Am (\S+) fällt der frei verfügbare Betrag \(nach Rückstellungen\) voraussichtlich unter die Reserve von (.+)\. Tiefster Wert (.+) am (\S+)\.$/, {en: 'On $1 the freely available amount (after provisions) is expected to fall below the reserve of $2. Lowest value $3 on $4.', fr: 'Le $1, le disponible (après provisions) devrait passer sous la réserve de $2. Valeur la plus basse $3 le $4.', es: 'El $1 lo disponible (tras provisiones) bajará previsiblemente de la reserva de $2. Valor mínimo $3 el $4.', pt: 'Em $1 o disponível (após provisões) deverá descer abaixo da reserva de $2. Valor mínimo $3 em $4.'}],
+    [/^Frei verfügbar \(nach Rückstellungen\) bleibt im gewählten Zeitraum über der Reserve von (.+)\.$/, {en: 'Freely available (after provisions) stays above the reserve of $1 in the selected period.', fr: 'Le disponible (après provisions) reste au-dessus de la réserve de $1 sur la période choisie.', es: 'Lo disponible (tras provisiones) se mantiene por encima de la reserva de $1 en el periodo elegido.', pt: 'O disponível (após provisões) mantém-se acima da reserva de $1 no período escolhido.'}],
+    [/^Frei verfügbar heute: (.+)$/, {en: 'Freely available today: $1', fr: 'Disponible aujourd’hui : $1', es: 'Disponible hoy: $1', pt: 'Disponível hoje: $1'}],
+    [/^Frei verfügbar Ende Woche ab (\d\d\.\d\d\.): (.+)$/, {en: 'Freely available end of week from $1: $2', fr: 'Disponible fin de la semaine du $1 : $2', es: 'Disponible al final de la semana desde $1: $2', pt: 'Disponível no fim da semana a partir de $1: $2'}]
+  ].forEach(function (m) { I.muster.push(m); });
+})();
+// Kanu v13.10 / neutral v1.48: Rücklage für eine Lieferantenbestellung
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  var D = I.dict;
+  [
+    ['Wareneinkauf', 'Purchasing', 'Achats de marchandises', 'Compra de mercancía', 'Compra de mercadoria'],
+    ['Rücklage für diese Bestellung', 'Reserve for this order', 'Réserve pour cette commande', 'Reserva para este pedido', 'Reserva para esta encomenda'],
+    ['Rücklage bilden', 'Set up reserve', 'Constituer une réserve', 'Crear reserva', 'Criar reserva'],
+    ['In Liquidität ansehen', 'View in liquidity', 'Voir dans la trésorerie', 'Ver en liquidez', 'Ver na liquidez'],
+    ['Bestellung öffnen', 'Open order', 'Ouvrir la commande', 'Abrir pedido', 'Abrir encomenda'],
+    ['wird bei Zahlung der Bestellung aufgelöst', 'released when the order is paid', 'reprise au paiement de la commande', 'se libera al pagar el pedido', 'libertada no pagamento da encomenda'],
+    ['Bestellung storniert', 'order cancelled', 'commande annulée', 'pedido anulado', 'encomenda anulada'],
+    ['Bestellung bezahlt', 'order paid', 'commande payée', 'pedido pagado', 'encomenda paga'],
+    ['Bestellung nicht gefunden', 'order not found', 'commande introuvable', 'pedido no encontrado', 'encomenda não encontrada']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Noch zu zahlen (.+) brutto, voraussichtlich am (\S+)\. Eine Rücklage bindet den Betrag bis dahin in der Liquidität\.$/, {en: 'Still to pay $1 gross, expected on $2. A reserve ties up the amount in liquidity until then.', fr: 'Reste à payer $1 TTC, prévu le $2. Une réserve immobilise le montant dans la trésorerie jusque-là.', es: 'Pendiente de pago $1 bruto, previsto el $2. Una reserva compromete el importe en la liquidez hasta entonces.', pt: 'Ainda a pagar $1 bruto, previsto em $2. Uma reserva retém o valor na liquidez até lá.'}],
+    [/^(.+) als Rücklage gebunden$/, {en: '$1 tied up as reserve', fr: '$1 immobilisé en réserve', es: '$1 comprometido como reserva', pt: '$1 retido como reserva'}],
+    [/^wird aufgelöst, sobald die Bestellung bezahlt ist \(voraussichtlich (\S+)\)\.$/, {en: 'released once the order is paid (expected $1).', fr: 'reprise dès que la commande est payée (prévu le $1).', es: 'se libera cuando se pague el pedido (previsto el $1).', pt: 'libertada quando a encomenda for paga (previsto em $1).'}],
+    [/^Rücklage aufgelöst – (.+)\.$/, {en: 'Reserve released – §1.', fr: 'Réserve reprise – §1.', es: 'Reserva liberada: §1.', pt: 'Reserva libertada – §1.'}],
+    [/^aufgelöst – (.+)$/, {en: 'released – §1', fr: 'reprise – §1', es: 'liberada: §1', pt: 'libertada – §1'}],
+    [/^Rücklage (\S+)$/, {en: 'Reserve $1', fr: 'Réserve $1', es: 'Reserva $1', pt: 'Reserva $1'}],
+    [/^Bestellung (\S+-\d{4}-\d+)$/, {en: 'Order $1', fr: 'Commande $1', es: 'Pedido $1', pt: 'Encomenda $1'}]
+  ].forEach(function (m) { I.muster.push(m); });
+})();
+// Kanu v13.10 / neutral v1.48: Rücklagenkonto mit Umbuchungsvorschlag
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  var D = I.dict;
+  [
+    ['Rücklagenkonto (€)', 'Reserve account (€)', 'Compte de réserve (€)', 'Cuenta de reserva (€)', 'Conta de reserva (€)'],
+    ['Umbuchung vermerken', 'Record transfer', 'Noter le virement', 'Registrar traspaso', 'Registar transferência'],
+    ['Rückbuchung vermerken', 'Record transfer back', 'Noter le retour', 'Registrar devolución', 'Registar devolução'],
+    ['Umbuchung vermerken?', 'Record transfer?', 'Noter le virement ?', '¿Registrar traspaso?', 'Registar transferência?'],
+    ['Rückbuchung vermerken?', 'Record transfer back?', 'Noter le retour ?', '¿Registrar devolución?', 'Registar devolução?'],
+    ['im Prototyp simuliert, keine echte Überweisung', 'simulated in the prototype, no real transfer', 'simulé dans le prototype, aucun virement réel', 'simulado en el prototipo, sin transferencia real', 'simulado no protótipo, sem transferência real']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Vorschlag: (.+?) auf das Rücklagenkonto umbuchen, damit das gebundene Geld nicht für den laufenden Betrieb ausgegeben wird\. Danach monatlich (.+) per Dauerauftrag\.$/, {en: 'Suggestion: transfer $1 to the reserve account so the tied-up money is not spent on day-to-day business. Then $2 monthly by standing order.', fr: 'Suggestion : virer $1 sur le compte de réserve pour que l’argent immobilisé ne soit pas dépensé dans l’exploitation courante. Ensuite $2 par mois par virement permanent.', es: 'Sugerencia: traspasar $1 a la cuenta de reserva para que el dinero comprometido no se gaste en la actividad diaria. Después $2 al mes por orden permanente.', pt: 'Sugestão: transferir $1 para a conta de reserva para que o dinheiro retido não seja gasto na atividade corrente. Depois $2 por mês por ordem permanente.'}],
+    [/^Vorschlag: (.+?) auf das Rücklagenkonto umbuchen, damit das gebundene Geld nicht für den laufenden Betrieb ausgegeben wird\.$/, {en: 'Suggestion: transfer $1 to the reserve account so the tied-up money is not spent on day-to-day business.', fr: 'Suggestion : virer $1 sur le compte de réserve pour que l’argent immobilisé ne soit pas dépensé dans l’exploitation courante.', es: 'Sugerencia: traspasar $1 a la cuenta de reserva para que el dinero comprometido no se gaste en la actividad diaria.', pt: 'Sugestão: transferir $1 para a conta de reserva para que o dinheiro retido não seja gasto na atividade corrente.'}],
+    [/^Auf dem Rücklagenkonto liegen (.+) mehr als gebunden – Vorschlag: zurück auf das Geschäftskonto umbuchen\.$/, {en: 'The reserve account holds $1 more than is tied up – suggestion: transfer it back to the business account.', fr: 'Le compte de réserve contient $1 de plus que le montant immobilisé – suggestion : le reverser sur le compte professionnel.', es: 'La cuenta de reserva tiene $1 más de lo comprometido: sugerencia, devolverlo a la cuenta de la empresa.', pt: 'A conta de reserva tem $1 a mais do que o retido – sugestão: devolver à conta da empresa.'}],
+    [/^Rücklagenkonto deckt die gebundenen (.+?)\. Monatlich (.+) nachbuchen\.$/, {en: 'The reserve account covers the $1 tied up. Add $2 monthly.', fr: 'Le compte de réserve couvre les $1 immobilisés. Ajouter $2 par mois.', es: 'La cuenta de reserva cubre los $1 comprometidos. Añadir $2 al mes.', pt: 'A conta de reserva cobre os $1 retidos. Acrescentar $2 por mês.'}],
+    [/^Rücklagenkonto deckt die gebundenen (.+)\.$/, {en: 'The reserve account covers the $1 tied up.', fr: 'Le compte de réserve couvre les $1 immobilisés.', es: 'La cuenta de reserva cubre los $1 comprometidos.', pt: 'A conta de reserva cobre os $1 retidos.'}],
+    [/^Rücklagenkonto heute (.+)$/, {en: 'Reserve account today $1', fr: 'Compte de réserve aujourd’hui $1', es: 'Cuenta de reserva hoy $1', pt: 'Conta de reserva hoje $1'}],
+    [/^Rücklagenkonto ([−\d.,]+ €)$/, {en: 'reserve account $1', fr: 'compte de réserve $1', es: 'cuenta de reserva $1', pt: 'conta de reserva $1'}],
+    [/^Bank ([−\d.,]+ €)$/, {en: 'Bank $1', fr: 'Banque $1', es: 'Banco $1', pt: 'Banco $1'}],
+    [/^Kasse ([−\d.,]+ €)$/, {en: 'till $1', fr: 'caisse $1', es: 'caja $1', pt: 'caixa $1'}],
+    [/^(.+) gehen vom Bankkonto auf das Rücklagenkonto\. Im Prototyp werden nur die Annahmen angepasst, es wird nichts überwiesen\.$/, {en: '$1 move from the bank account to the reserve account. In the prototype only the assumptions are adjusted, nothing is transferred.', fr: '$1 passent du compte bancaire au compte de réserve. Dans le prototype, seules les hypothèses sont modifiées, rien n’est viré.', es: '$1 pasan de la cuenta bancaria a la cuenta de reserva. En el prototipo solo se ajustan los supuestos, no se transfiere nada.', pt: '$1 passam da conta bancária para a conta de reserva. No protótipo só os pressupostos são ajustados, nada é transferido.'}],
+    [/^(.+) gehen vom Rücklagenkonto zurück auf das Bankkonto\. Im Prototyp werden nur die Annahmen angepasst, es wird nichts überwiesen\.$/, {en: '$1 move from the reserve account back to the bank account. In the prototype only the assumptions are adjusted, nothing is transferred.', fr: '$1 reviennent du compte de réserve au compte bancaire. Dans le prototype, seules les hypothèses sont modifiées, rien n’est viré.', es: '$1 vuelven de la cuenta de reserva a la cuenta bancaria. En el prototipo solo se ajustan los supuestos, no se transfiere nada.', pt: '$1 voltam da conta de reserva para a conta bancária. No protótipo só os pressupostos são ajustados, nada é transferido.'}]
+  ].forEach(function (m) { I.muster.push(m); });
+})();
+// Kanu v13.10 / neutral v1.48: Rücklagen manuell anlegen, Herkunft
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  var D = I.dict;
+  [
+    ['Rückstellungen & Rücklagen', 'Provisions & reserves', 'Provisions & réserves', 'Provisiones y reservas', 'Provisões e reservas'],
+    ['Rücklage manuell anlegen', 'Add reserve manually', 'Créer une réserve manuellement', 'Crear reserva manualmente', 'Criar reserva manualmente'],
+    ['Noch keine Rückstellungen oder Rücklagen eingetragen.', 'No provisions or reserves entered yet.', 'Aucune provision ni réserve saisie.', 'Todavía no hay provisiones ni reservas.', 'Ainda sem provisões nem reservas.'],
+    ['aus Bestellung', 'from order', 'de commande', 'de pedido', 'de encomenda'],
+    ['manuell', 'manual', 'manuel', 'manual', 'manual'],
+    ['Neue Rücklage', 'New reserve', 'Nouvelle réserve', 'Nueva reserva', 'Nova reserva']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+})();
+// Kanu v13.11 / neutral v1.49: Korrekturen Rückstellungen (negativer Betrag, Fälligkeit erreicht, Knopf „Vermerken“, Steuerhinweis Rücklage)
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  var D = I.dict;
+  [
+    ['Vermerken', 'Record', 'Noter', 'Registrar', 'Registar'],
+    ['Kein gültiger Betrag – negative Beträge werden nicht eingerechnet.', 'Not a valid amount – negative amounts are not included.', 'Montant non valide – les montants négatifs ne sont pas pris en compte.', 'Importe no válido: los importes negativos no se incluyen.', 'Valor inválido – valores negativos não são incluídos.'],
+    ['Fälligkeit ist erreicht – monatlich ansparen entfällt. Die Zahlung ist für heute eingeplant, gebunden ist nichts mehr.', 'Due date reached – no more monthly saving. The payment is planned for today, nothing is tied up any more.', 'Échéance atteinte – plus de constitution mensuelle. Le paiement est prévu pour aujourd’hui, plus rien n’est immobilisé.', 'Vencimiento alcanzado: ya no se ahorra cada mes. El pago está previsto para hoy, ya no hay nada comprometido.', 'Vencimento atingido – deixa de haver poupança mensal. O pagamento está previsto para hoje, já nada está retido.']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Noch zu zahlen (.+) \(ohne deutsche USt, Lieferant in (.+)\), voraussichtlich am (\S+)\. Eine Rücklage bindet den Betrag bis dahin in der Liquidität\.$/, {en: 'Still to pay $1 (no German VAT, supplier in §2), expected on $3. A reserve ties up the amount in liquidity until then.', fr: 'Reste à payer $1 (sans TVA allemande, fournisseur en §2), prévu le $3. Une réserve immobilise le montant dans la trésorerie jusque-là.', es: 'Pendiente de pago $1 (sin IVA alemán, proveedor en §2), previsto el $3. Una reserva compromete el importe en la liquidez hasta entonces.', pt: 'Ainda a pagar $1 (sem IVA alemão, fornecedor em §2), previsto em $3. Uma reserva retém o valor na liquidez até lá.'}],
+    [/^Noch zu zahlen (.+) \(ohne Einfuhrumsatzsteuer – fällt beim Zoll an, hier nicht eingerechnet\), voraussichtlich am (\S+)\. Eine Rücklage bindet den Betrag bis dahin in der Liquidität\.$/, {en: 'Still to pay $1 (without import VAT – due at customs, not included here), expected on $2. A reserve ties up the amount in liquidity until then.', fr: 'Reste à payer $1 (sans TVA à l’importation – due en douane, non comprise ici), prévu le $2. Une réserve immobilise le montant dans la trésorerie jusque-là.', es: 'Pendiente de pago $1 (sin IVA de importación – se paga en aduana, no incluido aquí), previsto el $2. Una reserva compromete el importe en la liquidez hasta entonces.', pt: 'Ainda a pagar $1 (sem IVA de importação – pago na alfândega, não incluído aqui), previsto em $2. Uma reserva retém o valor na liquidez até lá.'}]
+  ].forEach(function (m) { I.muster.push(m); });
+})();
+// Kanu v13.12 / neutral v1.50: manuelle Rücklagen sofort sichtbar
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  var D = I.dict;
+  [
+    ['heute noch nichts gebunden – erst der Aufbau zählt', 'nothing tied up yet today – only the build-up counts', 'rien d’immobilisé aujourd’hui – seule la constitution compte', 'hoy aún no hay nada comprometido: solo cuenta la dotación', 'hoje ainda nada retido – só conta a constituição']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Zahlung liegt nach dem gewählten Zeitraum \(bis (\S+)\) – längeren Zeitraum wählen$/, {en: 'payment falls after the selected period (until $1) – choose a longer period', fr: 'le paiement tombe après la période choisie (jusqu’au $1) – choisir une période plus longue', es: 'el pago cae después del periodo elegido (hasta $1): elija un periodo más largo', pt: 'o pagamento fica depois do período escolhido (até $1) – escolher um período mais longo'}],
+    [/^Rückstellungen \((\d+)\)$/, {en: 'Provisions ($1)', fr: 'Provisions ($1)', es: 'Provisiones ($1)', pt: 'Provisões ($1)'}]
+  ].forEach(function (m) { I.muster.push(m); });
+})();

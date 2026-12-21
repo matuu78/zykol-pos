@@ -1,6 +1,6 @@
-// zykol.POS – Bedienungsanleitung (DE, EN, FR, ES, PT). Quelle für die Ansicht in Einstellungen und für das PDF. Stand v13.07.
+// zykol.POS – Bedienungsanleitung (DE, EN, FR, ES, PT). Quelle für die Ansicht in Einstellungen und für das PDF. Stand v13.16.
 window.ZYKOL_ANLEITUNG = {
-  "version": "v13.07",
+  "version": "v13.16",
   "meta": [
     {
       "id": "anmelden",
@@ -108,13 +108,23 @@ window.ZYKOL_ANLEITUNG = {
       "recht": "Journal & Transaktionen einsehen"
     },
     {
-      "id": "opliste",
-      "view": "opListe",
+      "id": "fibu",
+      "view": "fibu",
       "recht": "Journal & Transaktionen einsehen"
     },
     {
       "id": "liquiditaet",
       "view": "liquiditaet",
+      "recht": "Liquidität einsehen"
+    },
+    {
+      "id": "opliste",
+      "view": "opListe",
+      "recht": "Journal & Transaktionen einsehen"
+    },
+    {
+      "id": "rueckstellungen",
+      "view": "rueckstellungen",
       "recht": "Liquidität einsehen"
     },
     {
@@ -218,7 +228,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Dashboard",
           "intro": "Das Dashboard zeigt, was heute zu tun ist, und bündelt Umsatz, Berichte und Transaktionen in Reitern.",
           "schritte": [
-            "Oben zwischen den Reitern „Übersicht“, „Umsatz“, „Liquidität“, „Berichte“ und „Transaktionen“ wechseln. Sie sehen nur die Reiter, für die Sie das Recht haben.",
+            "Oben zwischen den Reitern „Übersicht“, „Umsatz“, „Berichte“ und „Transaktionen“ wechseln. Sie sehen nur die Reiter, für die Sie das Recht haben. Die Liquidität steht unter „FIBU“.",
             "Unter der Begrüßung läuft der Newsticker „Kanu-News“ mit aktuellen Meldungen aus dem Kanusport. Fährt die Maus darüber, hält er an. Eine Schlagzeile antippen öffnet den Artikel, „Alle News“ zeigt alle Meldungen mit Kurzfassung.",
             "Läuft in weniger als 7 Tagen eine Ausschreibungsfrist ab, erscheint ein gelber Hinweis. Antippen öffnet die Ausschreibung.",
             "Kacheln antippen, um zu filtern: Überfällig, Termine heute, Offene Aufgaben heute, Termine bis Sonntag.",
@@ -507,11 +517,35 @@ window.ZYKOL_ANLEITUNG = {
           ],
           "tipp": "Jede Kasse hat ein eigenes Journal. Den Tagesabschluss machen Sie im Kassenabschluss. Ist unter Einstellungen › TSE „Kasse ohne TSE sperren“ an, sind bei TSE-Ausfall weder Verkauf noch Storno möglich."
         },
+        "fibu": {
+          "titel": "FIBU (Finanzbuchhaltung)",
+          "intro": "Die Menügruppe „FIBU“ bündelt, was die Buchhaltung braucht: Liquidität, Offene Posten und Rückstellungen.",
+          "schritte": [
+            "In der Navigation „FIBU“ antippen. Die Übersicht zeigt eine Kachel je Bereich mit kurzer Beschreibung; „Öffnen“ springt hinein.",
+            "Die Unterpunkte stehen auch direkt im Menü unter „FIBU“: „Liquidität“, „Offene Posten“ und „Rückstellungen“.",
+            "Sie sehen nur die Unterpunkte, für die Sie Recht und Modul haben: „Offene Posten“ mit „Journal & Transaktionen einsehen“, „Liquidität“ und „Rückstellungen“ mit „Liquidität einsehen“. Fehlt alles, verschwindet FIBU aus dem Menü."
+          ],
+          "tipp": "Seit v13.13 ist die Liquidität kein Reiter im Dashboard mehr und die OP-Liste kein eigener Menüpunkt. Kassenabschluss, DSFinV-K-Export und Transaktionen bleiben an ihrem bisherigen Platz."
+        },
+        "liquiditaet": {
+          "titel": "Liquidität",
+          "intro": "Wie viel Geld ist heute da, wie viel davon ist frei verfügbar, was kommt herein, was geht hinaus – mit Prognose für 30, 60 oder 90 Tage.",
+          "schritte": [
+            "Unter „FIBU“ „Liquidität“ öffnen. Oben „30 Tage“, „60 Tage“ oder „90 Tage“ wählen.",
+            "Die Kennzahlen zeigen liquide Mittel heute (Bank, Rücklagenkonto und Bargeld der Kasse), „Frei verfügbar heute“ (nach Rückstellungen), Zuflüsse, Abflüsse, den Stand am Ende des Zeitraums und den „Tiefsten Wert frei verfügbar“. Fällt der frei verfügbare Betrag unter die Reserve, erscheint eine rote Warnung mit Datum.",
+            "„Verlauf je Woche“ zeigt Zu- und Abflüsse als Balken, den Kontostand als Linie, „Frei verfügbar“ als blaue Linie und die Reserve gestrichelt. Auf dem Handy seitlich wischen.",
+            "„Fälligkeiten“ ordnet alle Beträge nach überfällig, bis 7 Tage, 8–30, 31–60 und 61–90 Tage – je Quelle: Kundenrechnungen, Kundenbestellungen, erwarteter Ladenumsatz, Eingangsrechnungen, Bestellobligo, regelmäßige Zahlungen und Rückstellungen (eingeplante Zahlungen). Darunter stehen „Stand am Spaltenende“, „Gebunden in Rückstellungen“ und „Frei verfügbar“.",
+            "Die Karte „Rückstellungen & Rücklagen“ nennt Summe, heute gebundenen und frei verfügbaren Betrag. „Alle Rückstellungen ansehen“ öffnet FIBU › Rückstellungen (eigenes Kapitel).",
+            "„Erwartete Zahlungen“: Liste mit Suche und den Filtern Zuflüsse, Abflüsse, Überfällig und Rückstellungen. „Öffnen“ springt in Offene Posten, Bestellung oder Lieferantenbestellung. „Planung als CSV“ lädt die Planung herunter.",
+            "„Annahmen“ (Recht „Liquiditätsplanung bearbeiten“): Kontostand Bank, Rücklagenkonto, Reserve, Ladenumsatz je Woche, überfällige Kundenzahlungen ein- oder ausrechnen und regelmäßige Zahlungen mit Betrag und Tag im Monat („Zahlung hinzufügen“). Ungültige Eingaben werden rot markiert. „Beispielwerte“ setzt Annahmen und Rückstellungen zurück."
+          ],
+          "tipp": "Frei verfügbar = Stand minus Geld, das in Rückstellungen gebunden ist. Überfällige Posten sind für heute eingeplant. Bestellobligo ist bestellte Ware ohne Eingangsrechnung, fällig nach Liefertermin und Zahlungsziel; die Lieferantenseite gibt es nur mit dem Modul Lager & Bestand. Im Prototyp sind Kontostand, Rücklagenkonto und regelmäßige Zahlungen Beispielwerte ohne Bankanbindung und nur im Browser gespeichert."
+        },
         "opliste": {
           "titel": "Offene Posten (OP-Liste)",
           "intro": "Alle offenen Rechnungen – von Kunden und von Lieferanten – mit Fälligkeit, Tagen überfällig und Mahnstufe, brutto und netto.",
           "schritte": [
-            "In der Navigation „OP-Liste“ öffnen. Reiter „Kundenrechnungen“: Oben stehen Summe offen (brutto, darunter netto), davon überfällig und die Zahl der Posten.",
+            "Unter „FIBU“ „Offene Posten“ öffnen. Reiter „Kundenrechnungen“: Oben stehen Summe offen (brutto, darunter netto), davon überfällig und die Zahl der Posten.",
             "Nach Kunde oder Rechnungsnummer suchen oder filtern: Noch nicht fällig, Überfällig, Mahnung fällig, Mahnsperre. Jede Zeile zeigt Rechnungsdatum, Fälligkeit, Tage überfällig und den offenen Betrag brutto mit Netto darunter; die Summenzeile über der Liste richtet sich nach Filter und Suche.",
             "Ist das Geld eingegangen, „Zahlung erfasst“ antippen. Der Posten verschwindet aus der Liste und die Rechnung gilt als bezahlt.",
             "Überfällige Posten mahnen: Die Mahnstufen folgen nacheinander (Zahlungserinnerung, 1. und 2. Mahnung, letzte Mahnung). Die Mahnung wird als A4-Schreiben gedruckt; die Fristen stammen aus den Dokumentvorlagen.",
@@ -520,20 +554,21 @@ window.ZYKOL_ANLEITUNG = {
             "„OP-Liste als CSV“ exportiert die Liste für die Buchhaltung, mit den Spalten Netto, USt und Brutto.",
             "Reiter „Eingangsrechnungen“: offene Rechnungen von Lieferanten mit Kennzahlen (Summe offen, davon überfällig, fällig in 7 Tagen), Filtern und Suche. „Rechnung ansehen“, „Zur Bestellung“ und „Zahlung erfasst“; „Eingangsrechnungen als CSV“ exportiert sie. Den Reiter sehen Benutzer mit dem Recht „Eingangsrechnungen in der OP-Liste sehen“."
           ],
-          "tipp": "In die OP-Liste kommen Verkäufe mit Zahlart Rechnung und erfasste Eingangsrechnungen. Netto wird je Steuersatz aus den Positionen gerechnet. Bestellbelege mit offener Restzahlung kassieren Sie unter „Bestellungen“."
+          "tipp": "In die OP-Liste kommen Verkäufe mit Zahlart Rechnung und erfasste Eingangsrechnungen. Netto wird je Steuersatz aus den Positionen gerechnet. Bestellbelege mit offener Restzahlung kassieren Sie unter „Bestellungen“. Der Reiter „Kundenrechnungen“ gehört zum Modul „Zahlungseingang & Mahnwesen“, der Reiter „Eingangsrechnungen“ zum Modul „Eingangsrechnungen“. Sind beide aus, gibt es keine Offenen Posten."
         },
-        "liquiditaet": {
-          "titel": "Liquidität",
-          "intro": "Wie viel Geld ist heute da, was kommt herein, was geht hinaus – mit Prognose für 30, 60 oder 90 Tage.",
+        "rueckstellungen": {
+          "titel": "Rückstellungen und Rücklagen",
+          "intro": "Geld für eine bekannte spätere Zahlung – z. B. Steuern, Urlaub & Überstunden, Gewährleistung, Jahresabschluss oder eine große Lieferantenbestellung. Es zählt zum Kontostand, ist aber nicht frei verfügbar.",
           "schritte": [
-            "Im Dashboard den Reiter „Liquidität“ wählen (ohne Dashboard-Recht steht er als eigener Menüpunkt). Oben „30 Tage“, „60 Tage“ oder „90 Tage“ wählen.",
-            "Die Kennzahlen zeigen liquide Mittel heute (Bank und Bargeld der Kasse), Zuflüsse, Abflüsse, den Stand am Ende des Zeitraums und den tiefsten Stand. Fällt der Stand unter die Reserve, erscheint eine rote Warnung mit Datum.",
-            "„Verlauf je Woche“ zeigt Zu- und Abflüsse als Balken, den Kontostand als Linie und die Reserve gestrichelt. Auf dem Handy seitlich wischen.",
-            "„Fälligkeiten“ ordnet alle Beträge nach überfällig, bis 7 Tage, 8–30, 31–60 und 61–90 Tage – je Quelle: Kundenrechnungen, Kundenbestellungen, erwarteter Ladenumsatz, Eingangsrechnungen, Bestellobligo und regelmäßige Zahlungen.",
-            "„Erwartete Zahlungen“: Liste mit Suche und den Filtern Zuflüsse, Abflüsse und Überfällig. „Öffnen“ springt in OP-Liste, Bestellung oder Lieferantenbestellung. „Planung als CSV“ lädt die Planung herunter.",
-            "„Annahmen“ (Recht „Liquiditätsplanung bearbeiten“): Kontostand Bank, Reserve, Ladenumsatz je Woche, überfällige Kundenzahlungen ein- oder ausrechnen und regelmäßige Zahlungen mit Betrag und Tag im Monat („Zahlung hinzufügen“). Ungültige Eingaben werden rot markiert. „Beispielwerte“ setzt die Annahmen zurück."
+            "Unter „FIBU“ „Rückstellungen“ öffnen. Oben stehen Summe offen, Gebunden heute (mit „frei verfügbar heute“), Fällig in 90 Tagen, Aufbau je Monat und Rücklagenkonto. „Zur Liquidität“ wechselt in die Planung, „Liste als CSV“ lädt die Liste herunter.",
+            "„Nach Art“ zeigt je Art (Steuern, Urlaub & Überstunden, Gewährleistung, Jahresabschluss & Beratung, Wareneinkauf, Sonstiges) die Summe und den heute gebundenen Teil.",
+            "„Alle Rückstellungen“: nach Alle, Offen, Fällig in 90 Tagen, Ohne Fälligkeit, Aus Bestellungen und Aufgelöst filtern oder nach Bezeichnung, Art oder Bestellnummer suchen. Jede Zeile zeigt Art, Herkunft („manuell“ oder „aus Bestellung“), Status, Fälligkeit, Betrag und den heute gebundenen Teil. Bei Rücklagen aus Bestellungen führt „Bestellung öffnen“ zur Lieferantenbestellung.",
+            "Anlegen (Recht „Liquiditätsplanung bearbeiten“): Unter „Rückstellungen bearbeiten“ „Rücklage manuell anlegen“ antippen. Die neue Rücklage ist sofort voll gebunden, fällig am Ende des nächsten Monats, die Zahlung ist eingeplant. Bezeichnung, Art, „Betrag (€)“ und „Fällig am“ (TT.MM.JJJJ) eintragen; „×“ entfernt eine Rückstellung.",
+            "Aufbau: „Sofort voll binden“ bindet den ganzen Betrag ab heute, „Monatlich ansparen“ baut ihn von „Schon angespart (€)“ bis zur Fälligkeit gleichmäßig auf. Bei Fälligkeit: „Zahlung einplanen“ bucht den Betrag am Fälligkeitstag als Abfluss in der Liquidität, danach ist er nicht mehr gebunden; „Nur binden“ hält ihn ohne Zahlung gebunden. Unter jeder Rückstellung steht, was heute gebunden ist, und ein Hinweis bei ungültigem Datum oder negativem Betrag.",
+            "Rücklage für eine große Bestellung: „Bestellungen“ öffnen, Reiter „Lieferantenbestellungen“, Bestellung aufklappen. Der Kasten „Rücklage für diese Bestellung“ nennt, was noch zu zahlen ist (Bestellobligo plus offene Eingangsrechnungen) und wann. „Rücklage bilden“ legt eine Rücklage der Art Wareneinkauf an, „Unter Rückstellungen ansehen“ öffnet die Liste gefiltert auf die Bestellung. Die Fälligkeit folgt Liefertermin und Eingangsrechnungen; ist die Bestellung bezahlt oder storniert, wird die Rücklage aufgelöst.",
+            "Rücklagenkonto: Der Vorschlag nennt, wie viel vom Bankkonto auf das Rücklagenkonto umzubuchen ist (beim Ansparen mit monatlichem Dauerauftrag) oder wie viel zurück, wenn dort mehr liegt. Vorgeschlagen wird höchstens, was auf dem Bankkonto liegt; fehlt etwas, steht „es fehlen noch …“ dabei. „Umbuchung vermerken“ bzw. „Rückbuchung vermerken“ und dann „Vermerken“ übernimmt den Betrag in die Annahmen."
           ],
-          "tipp": "Überfällige Posten sind für heute eingeplant. Bestellobligo ist bestellte Ware ohne Eingangsrechnung, fällig nach Liefertermin und Zahlungsziel; die Lieferantenseite gibt es nur mit dem Modul Lager & Bestand. Im Prototyp sind Kontostand und regelmäßige Zahlungen Beispielwerte ohne Bankanbindung und nur im Browser gespeichert."
+          "tipp": "Sehen mit „Liquidität einsehen“, ändern mit „Liquiditätsplanung bearbeiten“; gehört zum Modul Liquidität. Liquiditätssicht, keine Buchung nach HGB – Beträge mit dem Steuerberater abstimmen. Rücklage aus Bestellung: brutto bei deutschen Lieferanten, ohne deutsche USt bei EU-Lieferanten, ohne Einfuhrumsatzsteuer bei Lieferanten außerhalb der EU. Im Prototyp sind die vier eingetragenen Rückstellungen Beispielwerte, die Umbuchung ist simuliert (keine echte Überweisung) und alles wird nur im Browser gespeichert."
         },
         "berichte": {
           "titel": "Berichte und Umsatz",
@@ -557,7 +592,8 @@ window.ZYKOL_ANLEITUNG = {
             "Versand: DHL, UPS und DPD anbinden und die Verbindung testen, Versandpreise je Versandart („Uns kostet“, „Kunde zahlt“) sowie die Schalter „Packstation“ und „Lieferung an DHL-Packstation“ (Kapitel Versanddienstleister anbinden).",
             "Zahlungsarten: Karte, Bar, PayPal, Rechnung, Gutschein und Vorkasse ein- und ausschalten, sortieren und die Anbindung testen. E-Rechnung: ZUGFeRD-Profil, XRechnung-Syntax und Übermittlung.",
             "Admin (nur root): Systemsprache und Sprache je Benutzer, Systemprotokoll, Datenbank & Backup.",
-            "Module (nur root): Bereiche wie Lager & Bestand, Personal & Urlaub, Arbeitszeiterfassung, Kanu-News, Ausschreibungen, Werkstatt, Packstation, Kassenabschluss, Newsletter (Brevo), ERP-Anbindung sowie Boote & Paddel und Regatten mit „An“ oder „Aus“ schalten, oder mit „Alle an“ und „Alle aus“ auf einmal. Ausgeschaltete Module verschwinden aus Menü, Dashboard, Kalender und Rechte-Tabelle, die Daten bleiben erhalten. Kasse, Kunden, Artikel, Belege, Dashboard, Versand, E-Rechnung, Kundenbestellungen & Angebote und Kalender sind immer an. Ohne Lager & Bestand buchen Verkauf und Werkstatt keinen Bestand, ohne Personal & Urlaub gibt es keinen Urlaub. Großhandel ist in Vorbereitung und braucht Lager & Bestand.",
+            "Module (nur root): Bereiche mit „An“ oder „Aus“ schalten, oder mit „Alle an“ und „Alle aus“ auf einmal: Kasse, Lager & Bestand, Personal & Urlaub, Arbeitszeiterfassung, Kanu-News, Ausschreibungen, Werkstatt, Packstation, Kassenabschluss, E-Rechnung, Zahlungseingang & Mahnwesen, Eingangsrechnungen, Liquidität, Newsletter (Brevo), ERP-Anbindung sowie Boote & Paddel und Regatten. Ausgeschaltete Module verschwinden aus Menü, Dashboard, Kalender und Rechte-Tabelle, die Daten bleiben erhalten. Immer an (Kern) sind Kunden, Artikel, Belege mit Ausgangsrechnungen, Dashboard, Versand, Kundenbestellungen & Angebote und Kalender.",
+            "Was beim Ausschalten passiert: Kasse aus – kein Menüpunkt Kasse, kein Warenkorb in der Fußleiste, Start auf dem Dashboard; der Kassenabschluss ist dann ebenfalls aus. E-Rechnung aus – Rechnungen nur als PDF, am Kunden keine Felder Rechnungsformat und Leitweg-ID. Zahlungseingang & Mahnwesen aus – kein Reiter „Kundenrechnungen“ in den Offenen Posten. Liquidität aus – keine Liquidität und keine Rückstellungen unter FIBU. Eingangsrechnungen und Großhandel (in Vorbereitung) brauchen Lager & Bestand; ohne Lager & Bestand buchen Verkauf und Werkstatt keinen Bestand, ohne Personal & Urlaub gibt es keinen Urlaub.",
             "Die Reihenfolge des Menüs ändern Sie unten in der Seitenleiste mit „Menü sortieren“; „Standard wiederherstellen“ setzt sie zurück. Das Dashboard bleibt immer oben.",
             "Werkstatt: Stundensatz und Werkstattleistungen stehen im eigenen Reiter „Werkstatt“. TSE & Kassensicherung, Newsletter (Brevo), Schriften, Schichtplanung, Geräte & Kassenbindung, Filialen und Anlagevermögen haben eigene Reiter (eigene Kapitel).",
             "Neue Rechte unter Benutzer & Rollen: „Eingangsrechnungen erfassen“ (Admin, Filialleitung, Einkauf), „Eingangsrechnungen in der OP-Liste sehen“ und „Eingangsrechnungen bezahlen“, „Liquidität einsehen“ und „Liquiditätsplanung bearbeiten“ (jeweils Admin, Filialleitung)."
@@ -694,7 +730,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Dashboard",
           "intro": "The dashboard shows what needs doing today and groups sales, reports and transactions in tabs.",
           "schritte": [
-            "Switch between the tabs “Overview”, “Sales”, “Liquidity”, “Reports” and “Transactions” at the top. You only see the tabs you have the permission for.",
+            "Switch between the tabs “Overview”, “Sales”, “Reports” and “Transactions” at the top. You only see the tabs you have the permission for. Liquidity is under “Accounting”.",
             "Below the greeting, the “Canoe news” ticker shows current news from canoe sport. It pauses when the mouse is over it. Tap a headline to open the article; “All news” shows every item with a summary.",
             "If a tender deadline is less than 7 days away, a yellow notice appears. Tap it to open the tender.",
             "Tap the tiles to filter: Overdue, Appointments today, Open tasks today, Appointments until Sunday.",
@@ -983,11 +1019,35 @@ window.ZYKOL_ANLEITUNG = {
           ],
           "tipp": "Each register has its own journal. The daily closing is done in Register closing. If “Lock register without TSE” is on under Settings › TSE, neither sales nor cancellations are possible during a TSE failure."
         },
+        "fibu": {
+          "titel": "Accounting",
+          "intro": "The menu group “Accounting” bundles what bookkeeping needs: liquidity, open items and provisions.",
+          "schritte": [
+            "Tap “Accounting” in the navigation. The overview shows one tile per area with a short description; “Open” takes you there.",
+            "The sub-items are also directly in the menu under “Accounting”: “Liquidity”, “Open items” and “Provisions”.",
+            "You only see the sub-items for which you have the permission and module: “Open items” with “View journal & transactions”, “Liquidity” and “Provisions” with “View liquidity”. If none applies, Accounting disappears from the menu."
+          ],
+          "tipp": "Since v13.13 liquidity is no longer a dashboard tab and the OI list is no longer a separate menu item. End of day, DSFinV-K export and transactions stay where they were."
+        },
+        "liquiditaet": {
+          "titel": "Liquidity",
+          "intro": "How much money is there today, how much of it is freely available, what comes in, what goes out – with a forecast for 30, 60 or 90 days.",
+          "schritte": [
+            "Under “Accounting” open “Liquidity”. At the top choose “30 days”, “60 days” or “90 days”.",
+            "The key figures show liquid funds today (bank, reserve account and cash in the register), “Freely available today” (after provisions), inflows, outflows, the balance at the end of the period and the “Lowest freely available”. If the freely available amount falls below the reserve, a red warning with date appears.",
+            "“Weekly trend” shows inflows and outflows as bars, the account balance as a line, “Freely available” as a blue line and the reserve dashed. On the phone, swipe sideways.",
+            "“Due dates” groups all amounts into overdue, up to 7 days, 8–30, 31–60 and 61–90 days – per source: customer invoices, customer orders, expected store sales, supplier invoices, purchase commitments, recurring payments and provisions (planned payments). Below are “Balance at column end”, “Tied up in provisions” and “Freely available”.",
+            "The card “Provisions & reserves” shows the total, the amount tied up today and the freely available amount. “View all provisions” opens Accounting › Provisions (separate chapter).",
+            "“Expected payments”: list with search and the filters inflows, outflows, overdue and provisions. “Open” jumps to open items, the order or the supplier order. “Plan as CSV” downloads the plan.",
+            "“Assumptions” (permission “Edit liquidity planning”): bank balance, reserve account, reserve, store sales per week, include or exclude overdue customer payments and recurring payments with amount and day of month (“Add payment”). Invalid entries are marked red. “Sample values” resets assumptions and provisions."
+          ],
+          "tipp": "Freely available = balance minus money tied up in provisions. Overdue items are planned for today. Purchase commitments are goods ordered without a supplier invoice, due after delivery date and payment terms; the supplier side only exists with the module warehouse & stock. In the prototype bank balance, reserve account and recurring payments are sample values without a bank connection and only stored in the browser."
+        },
         "opliste": {
           "titel": "Open items (OI list)",
           "intro": "All open invoices – from customers and from suppliers – with due date, days overdue and dunning level, gross and net.",
           "schritte": [
-            "Open “OI list” in the navigation. Tab “Customer invoices”: at the top total open (gross, net below), of which overdue, and the number of items.",
+            "Under “Accounting” open “Open items”. Tab “Customer invoices”: at the top total open (gross, net below), of which overdue, and the number of items.",
             "Search by customer or invoice number or filter: Not yet due, Overdue, Reminder due, Dunning block. Each line shows invoice date, due date, days overdue and the open amount gross with net below; the totals line above the list follows filter and search.",
             "When the money has arrived, tap “Payment received”. The item leaves the list and the invoice counts as paid.",
             "Dun overdue items: the levels follow one after another (payment reminder, 1st and 2nd reminder, final reminder). The reminder is printed as an A4 letter; the deadlines come from the document templates.",
@@ -996,20 +1056,21 @@ window.ZYKOL_ANLEITUNG = {
             "“Open items as CSV” exports the list for accounting, with the columns net, VAT and gross.",
             "Tab “Supplier invoices”: open invoices from suppliers with key figures (total open, of which overdue, due in 7 days), filters and search. “View invoice”, “Go to order” and “Payment received”; “Supplier invoices as CSV” exports them. Users with the permission “View supplier invoices in the OI list” see this tab."
           ],
-          "tipp": "The OI list contains sales with payment method invoice and recorded supplier invoices. Net is calculated per VAT rate from the lines. Order slips with an open balance are settled under “Orders”."
+          "tipp": "The OI list contains sales with payment method invoice and recorded supplier invoices. Net is calculated per VAT rate from the lines. Order slips with an open balance are settled under “Orders”. The tab “Customer invoices” belongs to the module “Incoming payments & dunning”, the tab “Supplier invoices” to the module “Supplier invoices”. If both are off, there are no open items."
         },
-        "liquiditaet": {
-          "titel": "Liquidity",
-          "intro": "How much money is there today, what comes in, what goes out – with a forecast for 30, 60 or 90 days.",
+        "rueckstellungen": {
+          "titel": "Provisions and reserves",
+          "intro": "Money for a known later payment – e.g. taxes, holidays & overtime, warranty, annual accounts or a large supplier order. It counts towards the account balance but is not freely available.",
           "schritte": [
-            "In the dashboard choose the tab “Liquidity” (without dashboard permission it is a separate menu item). At the top choose “30 days”, “60 days” or “90 days”.",
-            "The key figures show liquid funds today (bank and cash in the register), inflows, outflows, the balance at the end of the period and the lowest balance. If the balance falls below the reserve, a red warning with date appears.",
-            "“Weekly trend” shows inflows and outflows as bars, the account balance as a line and the reserve dashed. On the phone, swipe sideways.",
-            "“Due dates” groups all amounts into overdue, up to 7 days, 8–30, 31–60 and 61–90 days – per source: customer invoices, customer orders, expected store sales, supplier invoices, purchase commitments and recurring payments.",
-            "“Expected payments”: list with search and the filters inflows, outflows and overdue. “Open” jumps to the OI list, the order or the supplier order. “Plan as CSV” downloads the plan.",
-            "“Assumptions” (permission “Edit liquidity planning”): bank balance, reserve, store sales per week, include or exclude overdue customer payments and recurring payments with amount and day of month (“Add payment”). Invalid entries are marked red. “Sample values” resets the assumptions."
+            "Under “Accounting” open “Provisions”. At the top: total open, tied up today (with “freely available today”), due within 90 days, build-up per month and reserve account. “To liquidity” switches to the plan, “List as CSV” downloads the list.",
+            "“By type” shows the total and the part tied up today per type (taxes, holidays & overtime, warranty, annual accounts & advice, purchasing, other).",
+            "“All provisions”: filter by all, open, due within 90 days, no due date, from orders and released, or search by description, type or order number. Each line shows type, origin (“manual” or “from order”), status, due date, amount and the part tied up today. For reserves from orders, “Open order” goes to the supplier order.",
+            "Adding (permission “Edit liquidity planning”): under “Edit provisions” tap “Add reserve manually”. The new reserve is tied up in full immediately, due at the end of next month, with the payment planned. Enter description, type, “Amount (€)” and “Due on” (DD.MM.YYYY); “×” removes a provision.",
+            "Build-up: “Tie up in full now” ties up the whole amount from today, “Set aside monthly” builds it up evenly from “Already set aside (€)” to the due date. When due: “Plan payment” books the amount as an outflow in liquidity on the due date, after which it is no longer tied up; “Tie up only” keeps it tied up without a payment. Below each provision you see what is tied up today, and a hint for an invalid date or a negative amount.",
+            "Reserve for a large order: open “Orders”, tab “Supplier orders”, expand the order. The box “Reserve for this order” shows what is still to be paid (purchase commitment plus open supplier invoices) and when. “Set up reserve” creates a reserve of type purchasing, “View under provisions” opens the list filtered to the order. The due date follows the delivery date and supplier invoices; once the order is paid or cancelled, the reserve is released.",
+            "Reserve account: the suggestion says how much to transfer from the bank account to the reserve account (with a monthly standing order when setting aside) or how much back if more is there. At most what is in the bank account is suggested; if something is missing, “still missing …” is shown. “Record transfer” or “Record transfer back” and then “Record” takes the amount into the assumptions."
           ],
-          "tipp": "Overdue items are planned for today. Purchase commitments are goods ordered without a supplier invoice, due after delivery date and payment terms; the supplier side only exists with the module warehouse & stock. In the prototype bank balance and recurring payments are sample values without a bank connection and only stored in the browser."
+          "tipp": "View with “View liquidity”, change with “Edit liquidity planning”; part of the module liquidity. Liquidity view, not an HGB booking – agree the amounts with your tax adviser. Reserve from an order: gross for German suppliers, without German VAT for EU suppliers, without import VAT for suppliers outside the EU. In the prototype the four provisions entered are sample values, the transfer is simulated (no real bank transfer) and everything is only stored in the browser."
         },
         "berichte": {
           "titel": "Reports and sales",
@@ -1033,7 +1094,8 @@ window.ZYKOL_ANLEITUNG = {
             "Shipping: connect DHL, UPS and DPD and test the connection, shipping prices per method (“Our cost”, “Customer pays”) and the switches “Packing station” and “Delivery to DHL Packstation” (chapter Connect carriers).",
             "Payment methods: switch card, cash, PayPal, invoice, voucher and prepayment on or off, sort them and test the connection. E-invoice: ZUGFeRD profile, XRechnung syntax and transmission.",
             "Admin (root only): system language and language per user, system log, database & backup.",
-            "Modules (root only): switch areas such as warehouse & stock, staff & leave, time tracking, canoe news, tenders, workshop, packing station, end of day, newsletter (Brevo), ERP connection, boats & paddles and regattas “On” or “Off”, or all at once with “All on” and “All off”. Disabled modules disappear from the menu, dashboard, calendar and permissions table; data is kept. Till, customers, items, receipts, dashboard, shipping, e-invoicing, customer orders & quotes and calendar are always on. Without warehouse & stock, sales and workshop do not post stock; without staff & leave there is no leave. Wholesale is in preparation and requires warehouse & stock.",
+            "Modules (root only): switch areas “On” or “Off”, or all at once with “All on” and “All off”: till, warehouse & stock, staff & leave, time tracking, canoe news, tenders, workshop, packing station, end of day, e-invoicing, incoming payments & dunning, supplier invoices, liquidity, newsletter (Brevo), ERP connection as well as boats & paddles and regattas. Disabled modules disappear from the menu, dashboard, calendar and permissions table; data is kept. Always on (core): customers, items, receipts with outgoing invoices, dashboard, shipping, customer orders & quotes and calendar.",
+            "What switching off does: till off – no menu item Checkout, no cart in the footer, start on the dashboard; end of day is then off too. E-invoicing off – invoices only as PDF, no invoice format and routing ID fields on the customer. Incoming payments & dunning off – no tab “Customer invoices” in open items. Liquidity off – no liquidity and no provisions under Accounting. Supplier invoices and wholesale (in preparation) require warehouse & stock; without warehouse & stock, sales and workshop do not post stock; without staff & leave there is no leave.",
             "Change the menu order at the bottom of the sidebar with “Sort menu”; “Restore default” resets it. The dashboard always stays at the top.",
             "Workshop: hourly rate and workshop services are in their own tab “Workshop”. TSE & register security, Newsletter (Brevo), Fonts, Shift planning, Devices & register binding, Branches and Fixed assets have their own tabs (own chapters).",
             "New permissions under Users & roles: “Record supplier invoices” (admin, store manager, purchasing), “View supplier invoices in the OI list” and “Pay supplier invoices”, “View liquidity” and “Edit liquidity planning” (each admin, store manager)."
@@ -1170,7 +1232,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Tableau de bord",
           "intro": "Le tableau de bord montre ce qu’il faut faire aujourd’hui et regroupe ventes, rapports et transactions dans des onglets.",
           "schritte": [
-            "En haut, passez d’un onglet à l’autre : « Vue d’ensemble », « Ventes », « Trésorerie », « Rapports » et « Transactions ». Vous ne voyez que les onglets pour lesquels vous avez le droit.",
+            "En haut, passez d’un onglet à l’autre : « Vue d’ensemble », « Ventes », « Rapports » et « Transactions ». Vous ne voyez que les onglets pour lesquels vous avez le droit. La trésorerie se trouve sous « Comptabilité ».",
             "Sous le message d’accueil défile le fil « Actus canoë » avec l’actualité du canoë-kayak. Il s’arrête quand la souris le survole. Touchez un titre pour ouvrir l’article ; « Toutes les actus » affiche toutes les infos avec un résumé.",
             "Si la date limite d’un appel d’offres tombe dans moins de 7 jours, un avis jaune apparaît. Touchez-le pour ouvrir l’appel d’offres.",
             "Touchez les tuiles pour filtrer : En retard, Rendez-vous aujourd’hui, Tâches ouvertes aujourd’hui, Rendez-vous jusqu’à dimanche.",
@@ -1459,11 +1521,35 @@ window.ZYKOL_ANLEITUNG = {
           ],
           "tipp": "Chaque caisse a son propre journal. La clôture journalière se fait dans la Clôture de caisse. Si « Bloquer la caisse sans TSE » est activé sous Paramètres › TSE, ni vente ni annulation ne sont possibles en cas de panne de la TSE."
         },
+        "fibu": {
+          "titel": "Comptabilité",
+          "intro": "Le groupe de menu « Comptabilité » réunit ce dont la comptabilité a besoin : trésorerie, postes ouverts et provisions.",
+          "schritte": [
+            "Touchez « Comptabilité » dans la navigation. La vue d’ensemble montre une tuile par zone avec une courte description ; « Ouvrir » y mène.",
+            "Les sous-entrées figurent aussi directement dans le menu sous « Comptabilité » : « Trésorerie », « Postes ouverts » et « Provisions ».",
+            "Vous ne voyez que les sous-entrées pour lesquelles vous avez le droit et le module : « Postes ouverts » avec « Consulter journal et transactions », « Trésorerie » et « Provisions » avec « Consulter la trésorerie ». Si rien ne s’applique, Comptabilité disparaît du menu."
+          ],
+          "tipp": "Depuis la v13.13, la trésorerie n’est plus un onglet du tableau de bord et la liste OP n’est plus une entrée de menu à part. Clôture de caisse, export DSFinV-K et transactions restent à leur place."
+        },
+        "liquiditaet": {
+          "titel": "Trésorerie",
+          "intro": "Combien d’argent y a-t-il aujourd’hui, combien est disponible, que rentre-t-il, que sort-il – avec une prévision sur 30, 60 ou 90 jours.",
+          "schritte": [
+            "Sous « Comptabilité », ouvrez « Trésorerie ». En haut, choisissez « 30 jours », « 60 jours » ou « 90 jours ».",
+            "Les indicateurs montrent les liquidités du jour (banque, compte de réserve et espèces de la caisse), « Disponible aujourd’hui » (après provisions), les entrées, les sorties, le solde en fin de période et le « Disponible au plus bas ». Si le montant disponible passe sous la réserve, une alerte rouge avec la date apparaît.",
+            "« Évolution par semaine » montre entrées et sorties en barres, le solde en ligne, « Disponible » en ligne bleue et la réserve en pointillés. Sur téléphone, balayez latéralement.",
+            "« Échéances » classe tous les montants en retard, jusqu’à 7 jours, 8–30, 31–60 et 61–90 jours – par source : factures clients, commandes clients, ventes en magasin prévues, factures fournisseurs, engagements de commande, paiements récurrents et provisions (paiements prévus). En dessous : « Solde en fin de colonne », « Immobilisé en provisions » et « Disponible ».",
+            "La carte « Provisions & réserves » indique le total, le montant immobilisé aujourd’hui et le montant disponible. « Voir toutes les provisions » ouvre Comptabilité › Provisions (chapitre à part).",
+            "« Paiements prévus » : liste avec recherche et filtres entrées, sorties, en retard et provisions. « Ouvrir » mène aux postes ouverts, à la commande ou à la commande fournisseur. « Plan en CSV » télécharge la planification.",
+            "« Hypothèses » (droit « Modifier la planification de trésorerie ») : solde bancaire, compte de réserve, réserve, ventes en magasin par semaine, inclure ou non les paiements clients en retard, et paiements récurrents avec montant et jour du mois (« Ajouter un paiement »). Les saisies invalides sont marquées en rouge. « Valeurs d’exemple » réinitialise hypothèses et provisions."
+          ],
+          "tipp": "Disponible = solde moins l’argent immobilisé en provisions. Les postes en retard sont prévus pour aujourd’hui. Les engagements de commande sont des marchandises commandées sans facture fournisseur, échues après la date de livraison et le délai de paiement ; le côté fournisseurs n’existe qu’avec le module entrepôt & stock. Dans le prototype, solde bancaire, compte de réserve et paiements récurrents sont des valeurs d’exemple sans connexion bancaire, enregistrées seulement dans le navigateur."
+        },
         "opliste": {
           "titel": "Postes ouverts (liste OP)",
           "intro": "Toutes les factures ouvertes – clients et fournisseurs – avec échéance, jours de retard et niveau de relance, TTC et HT.",
           "schritte": [
-            "Ouvrez « Liste OP » dans la navigation. Onglet « Factures clients » : en haut, total ouvert (TTC, HT en dessous), dont en retard, et nombre de postes.",
+            "Sous « Comptabilité », ouvrez « Postes ouverts ». Onglet « Factures clients » : en haut, total ouvert (TTC, HT en dessous), dont en retard, et nombre de postes.",
             "Cherchez par client ou numéro de facture ou filtrez : Pas encore échu, En retard, Relance due, Blocage de relance. Chaque ligne montre date de facture, échéance, jours de retard et le montant ouvert TTC avec le HT en dessous ; la ligne de total au-dessus de la liste suit filtre et recherche.",
             "Quand l’argent est arrivé, touchez « Paiement reçu ». Le poste quitte la liste et la facture est payée.",
             "Relancer les postes en retard : les niveaux se suivent (rappel, 1re et 2e relance, dernière relance). La relance s’imprime en lettre A4 ; les délais viennent des modèles de documents.",
@@ -1472,20 +1558,21 @@ window.ZYKOL_ANLEITUNG = {
             "« Postes ouverts en CSV » exporte la liste pour la comptabilité, avec les colonnes HT, TVA et TTC.",
             "Onglet « Factures fournisseurs » : factures ouvertes des fournisseurs avec indicateurs (total ouvert, dont en retard, échéance sous 7 jours), filtres et recherche. « Voir la facture », « Vers la commande » et « Paiement reçu » ; « Factures fournisseurs en CSV » les exporte. Les utilisateurs ayant le droit « Voir les factures fournisseurs dans la liste OP » voient cet onglet."
           ],
-          "tipp": "La liste OP contient les ventes payées sur facture et les factures fournisseurs saisies. Le HT est calculé par taux de TVA à partir des lignes. Les bons de commande avec solde ouvert s’encaissent sous « Commandes »."
+          "tipp": "La liste OP contient les ventes payées sur facture et les factures fournisseurs saisies. Le HT est calculé par taux de TVA à partir des lignes. Les bons de commande avec solde ouvert s’encaissent sous « Commandes ». L’onglet « Factures clients » fait partie du module « Encaissements & relances », l’onglet « Factures fournisseurs » du module « Factures fournisseurs ». Si les deux sont désactivés, il n’y a pas de postes ouverts."
         },
-        "liquiditaet": {
-          "titel": "Trésorerie",
-          "intro": "Combien d’argent y a-t-il aujourd’hui, que rentre-t-il, que sort-il – avec une prévision sur 30, 60 ou 90 jours.",
+        "rueckstellungen": {
+          "titel": "Provisions et réserves",
+          "intro": "De l’argent pour un paiement futur connu – p. ex. impôts, congés & heures supplémentaires, garantie, clôture annuelle ou une grosse commande fournisseur. Il compte dans le solde, mais n’est pas disponible.",
           "schritte": [
-            "Dans le tableau de bord, choisissez l’onglet « Trésorerie » (sans droit sur le tableau de bord, c’est une entrée de menu à part). En haut, choisissez « 30 jours », « 60 jours » ou « 90 jours ».",
-            "Les indicateurs montrent les liquidités du jour (banque et espèces de la caisse), les entrées, les sorties, le solde en fin de période et le solde le plus bas. Si le solde passe sous la réserve, une alerte rouge avec la date apparaît.",
-            "« Évolution par semaine » montre entrées et sorties en barres, le solde en ligne et la réserve en pointillés. Sur téléphone, balayez latéralement.",
-            "« Échéances » classe tous les montants en retard, jusqu’à 7 jours, 8–30, 31–60 et 61–90 jours – par source : factures clients, commandes clients, ventes en magasin prévues, factures fournisseurs, engagements de commande et paiements récurrents.",
-            "« Paiements prévus » : liste avec recherche et filtres entrées, sorties et en retard. « Ouvrir » mène à la liste OP, à la commande ou à la commande fournisseur. « Plan en CSV » télécharge la planification.",
-            "« Hypothèses » (droit « Modifier la planification de trésorerie ») : solde bancaire, réserve, ventes en magasin par semaine, inclure ou non les paiements clients en retard, et paiements récurrents avec montant et jour du mois (« Ajouter un paiement »). Les saisies invalides sont marquées en rouge. « Valeurs d’exemple » réinitialise les hypothèses."
+            "Sous « Comptabilité », ouvrez « Provisions ». En haut : total ouvert, immobilisé aujourd’hui (avec « disponible aujourd’hui »), échéance sous 90 jours, constitution par mois et compte de réserve. « Vers la trésorerie » passe à la planification, « Liste en CSV » télécharge la liste.",
+            "« Par type » indique pour chaque type (impôts, congés & heures supplémentaires, garantie, clôture annuelle & conseil, achats de marchandises, autre) le total et la part immobilisée aujourd’hui.",
+            "« Toutes les provisions » : filtrer par toutes, ouvertes, échéance sous 90 jours, sans échéance, de commandes et reprises, ou chercher par désignation, type ou numéro de commande. Chaque ligne montre type, origine (« manuel » ou « de commande »), statut, échéance, montant et part immobilisée aujourd’hui. Pour les réserves de commandes, « Ouvrir la commande » mène à la commande fournisseur.",
+            "Créer (droit « Modifier la planification de trésorerie ») : sous « Modifier les provisions », touchez « Créer une réserve manuellement ». La nouvelle réserve est immobilisée en totalité tout de suite, échue à la fin du mois suivant, avec paiement prévu. Saisissez désignation, type, « Montant (€) » et « Échéance » (JJ.MM.AAAA) ; « × » supprime une provision.",
+            "Constitution : « Immobiliser en totalité » immobilise tout le montant dès aujourd’hui, « Constituer chaque mois » le constitue régulièrement de « Déjà mis de côté (€) » jusqu’à l’échéance. À l’échéance : « Prévoir le paiement » comptabilise le montant en sortie de trésorerie le jour de l’échéance, ensuite il n’est plus immobilisé ; « Immobiliser seulement » le garde immobilisé sans paiement. Sous chaque provision figure ce qui est immobilisé aujourd’hui, et un avis en cas de date invalide ou de montant négatif.",
+            "Réserve pour une grosse commande : ouvrez « Commandes », onglet « Commandes fournisseurs », dépliez la commande. Le cadre « Réserve pour cette commande » indique ce qui reste à payer (engagement de commande plus factures fournisseurs ouvertes) et quand. « Constituer une réserve » crée une réserve de type achats de marchandises, « Voir dans les provisions » ouvre la liste filtrée sur la commande. L’échéance suit la date de livraison et les factures fournisseurs ; une fois la commande payée ou annulée, la réserve est reprise.",
+            "Compte de réserve : la proposition indique combien virer du compte bancaire vers le compte de réserve (avec un ordre permanent mensuel en cas de constitution) ou combien rapatrier s’il y a plus. On ne propose au plus que ce qui est sur le compte bancaire ; s’il manque quelque chose, « il manque encore … » s’affiche. « Noter le virement » ou « Noter le retour » puis « Noter » reporte le montant dans les hypothèses."
           ],
-          "tipp": "Les postes en retard sont prévus pour aujourd’hui. Les engagements de commande sont des marchandises commandées sans facture fournisseur, échues après la date de livraison et le délai de paiement ; le côté fournisseurs n’existe qu’avec le module entrepôt & stock. Dans le prototype, solde bancaire et paiements récurrents sont des valeurs d’exemple sans connexion bancaire, enregistrées seulement dans le navigateur."
+          "tipp": "Consulter avec « Consulter la trésorerie », modifier avec « Modifier la planification de trésorerie » ; fait partie du module trésorerie. Vue de trésorerie, pas une écriture selon le HGB – faites valider les montants par votre expert-comptable. Réserve de commande : TTC pour les fournisseurs allemands, sans TVA allemande pour les fournisseurs UE, sans TVA à l’importation hors UE. Dans le prototype, les quatre provisions saisies sont des valeurs d’exemple, le virement est simulé (aucun virement réel) et tout est enregistré seulement dans le navigateur."
         },
         "berichte": {
           "titel": "Rapports et ventes",
@@ -1509,7 +1596,8 @@ window.ZYKOL_ANLEITUNG = {
             "Expédition : connecter DHL, UPS et DPD et tester la connexion, tarifs par mode d’expédition (« Coût pour nous », « Le client paie ») ainsi que les interrupteurs « Poste d’emballage » et « Livraison en Packstation DHL » (chapitre Connecter les transporteurs).",
             "Moyens de paiement : activez ou désactivez carte, espèces, PayPal, facture, bon d’achat et paiement anticipé, triez-les et testez la connexion. Facture électronique : profil ZUGFeRD, syntaxe XRechnung et transmission.",
             "Admin (root uniquement) : langue du système et langue par utilisateur, journal système, base de données & sauvegarde.",
-            "Modules (root uniquement) : activer ou désactiver des zones comme entrepôt & stock, personnel & congés, saisie du temps, actus canoë, appels d’offres, atelier, poste d’emballage, clôture de caisse, newsletter (Brevo), connexion ERP, bateaux & pagaies et régates, ou toutes avec « Tout activer » et « Tout désactiver ». Les modules désactivés disparaissent du menu, du tableau de bord, du calendrier et du tableau des droits ; les données sont conservées. Caisse, clients, articles, justificatifs, tableau de bord, expédition, facture électronique, commandes clients & devis et calendrier restent toujours actifs. Sans entrepôt & stock, ventes et atelier ne mouvementent pas le stock ; sans personnel & congés, pas de congés. La vente en gros est en préparation et nécessite entrepôt & stock.",
+            "Modules (root uniquement) : activer ou désactiver des zones avec « Activé » ou « Désactivé », ou toutes avec « Tout activer » et « Tout désactiver » : caisse, entrepôt & stock, personnel & congés, saisie du temps, actus canoë, appels d’offres, atelier, poste d’emballage, clôture de caisse, facture électronique, encaissements & relances, factures fournisseurs, trésorerie, newsletter (Brevo), connexion ERP ainsi que bateaux & pagaies et régates. Les modules désactivés disparaissent du menu, du tableau de bord, du calendrier et du tableau des droits ; les données sont conservées. Toujours actifs (noyau) : clients, articles, justificatifs avec factures de vente, tableau de bord, expédition, commandes clients & devis et calendrier.",
+            "Effet de la désactivation : caisse désactivée – pas d’entrée Caisse, pas de panier en pied de page, démarrage sur le tableau de bord ; la clôture de caisse est alors désactivée aussi. Facture électronique désactivée – factures uniquement en PDF, pas de champs format de facture et identifiant d’acheminement chez le client. Encaissements & relances désactivés – pas d’onglet « Factures clients » dans les postes ouverts. Trésorerie désactivée – ni trésorerie ni provisions sous Comptabilité. Factures fournisseurs et vente en gros (en préparation) nécessitent entrepôt & stock ; sans entrepôt & stock, ventes et atelier ne mouvementent pas le stock ; sans personnel & congés, pas de congés.",
             "Modifiez l’ordre du menu en bas de la barre latérale avec « Trier le menu » ; « Rétablir par défaut » le réinitialise. Le tableau de bord reste toujours en haut.",
             "Atelier : taux horaire et prestations ont leur onglet « Atelier ». TSE & sécurité de caisse, Newsletter (Brevo), Polices, planning, appareils & liaison caisse, filiales et immobilisations ont leurs onglets (chapitres dédiés).",
             "Nouveaux droits sous Utilisateurs et rôles : « Saisir les factures fournisseurs » (admin, direction de filiale, achats), « Voir les factures fournisseurs dans la liste OP » et « Payer les factures fournisseurs », « Consulter la trésorerie » et « Modifier la planification de trésorerie » (admin et direction de filiale)."
@@ -1646,7 +1734,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Panel",
           "intro": "El panel muestra lo que hay que hacer hoy y agrupa ventas, informes y transacciones en pestañas.",
           "schritte": [
-            "Arriba, cambie entre las pestañas «Resumen», «Ventas», «Liquidez», «Informes» y «Transacciones». Solo ve las pestañas para las que tiene permiso.",
+            "Arriba, cambie entre las pestañas «Resumen», «Ventas», «Informes» y «Transacciones». Solo ve las pestañas para las que tiene permiso. La liquidez está en «Contabilidad».",
             "Bajo el saludo pasa el teletipo «Noticias de canoa» con la actualidad del piragüismo. Se detiene al pasar el ratón por encima. Toque un titular para abrir el artículo; «Todas las noticias» muestra todas con resumen.",
             "Si el plazo de una licitación vence en menos de 7 días, aparece un aviso amarillo. Tóquelo para abrir la licitación.",
             "Toque los mosaicos para filtrar: Vencidas, Citas de hoy, Tareas abiertas hoy, Citas hasta el domingo.",
@@ -1935,11 +2023,35 @@ window.ZYKOL_ANLEITUNG = {
           ],
           "tipp": "Cada caja tiene su propio diario. El cierre diario se hace en Cierre de caja. Si en Ajustes › TSE está activado «Bloquear caja sin TSE», con la TSE caída no se puede vender ni anular."
         },
+        "fibu": {
+          "titel": "Contabilidad",
+          "intro": "El grupo de menú «Contabilidad» reúne lo que necesita la contabilidad: liquidez, partidas abiertas y provisiones.",
+          "schritte": [
+            "Pulse «Contabilidad» en la navegación. El resumen muestra un mosaico por área con una breve descripción; «Abrir» lleva a ella.",
+            "Los subapartados también están directamente en el menú bajo «Contabilidad»: «Liquidez», «Partidas abiertas» y «Provisiones».",
+            "Solo ve los subapartados para los que tiene permiso y módulo: «Partidas abiertas» con «Ver diario y transacciones», «Liquidez» y «Provisiones» con «Ver liquidez». Si no se cumple ninguno, Contabilidad desaparece del menú."
+          ],
+          "tipp": "Desde la v13.13, la liquidez ya no es una pestaña del panel y la lista OP ya no es una entrada de menú propia. Cierre de caja, exportación DSFinV-K y transacciones siguen en su sitio."
+        },
+        "liquiditaet": {
+          "titel": "Liquidez",
+          "intro": "Cuánto dinero hay hoy, cuánto está disponible, qué entra y qué sale – con previsión a 30, 60 o 90 días.",
+          "schritte": [
+            "En «Contabilidad» abra «Liquidez». Arriba elija «30 días», «60 días» o «90 días».",
+            "Los indicadores muestran la liquidez de hoy (banco, cuenta de reserva y efectivo de la caja), «Disponible hoy» (tras provisiones), entradas, salidas, el saldo al final del periodo y el «Mínimo disponible». Si el importe disponible baja de la reserva, aparece un aviso rojo con la fecha.",
+            "«Evolución semanal» muestra entradas y salidas como barras, el saldo como línea, «Disponible» como línea azul y la reserva discontinua. En el móvil, deslice hacia los lados.",
+            "«Vencimientos» ordena todos los importes en vencido, hasta 7 días, 8–30, 31–60 y 61–90 días – por fuente: facturas de clientes, pedidos de clientes, ventas en tienda previstas, facturas de proveedores, compromisos de compra, pagos periódicos y provisiones (pagos previstos). Debajo: «Saldo al final de la columna», «Comprometido en provisiones» y «Disponible».",
+            "La tarjeta «Provisiones y reservas» indica el total, el importe comprometido hoy y el disponible. «Ver todas las provisiones» abre Contabilidad › Provisiones (capítulo propio).",
+            "«Pagos previstos»: lista con búsqueda y los filtros entradas, salidas, vencido y provisiones. «Abrir» lleva a partidas abiertas, al pedido o al pedido a proveedor. «Plan en CSV» descarga la planificación.",
+            "«Supuestos» (permiso «Editar planificación de liquidez»): saldo bancario, cuenta de reserva, reserva, ventas en tienda por semana, incluir o no los cobros vencidos de clientes y pagos periódicos con importe y día del mes («Añadir pago»). Las entradas no válidas se marcan en rojo. «Valores de ejemplo» restablece supuestos y provisiones."
+          ],
+          "tipp": "Disponible = saldo menos el dinero comprometido en provisiones. Las partidas vencidas se prevén para hoy. Los compromisos de compra son mercancía pedida sin factura de proveedor, que vence tras la fecha de entrega y el plazo de pago; el lado de proveedores solo existe con el módulo almacén y existencias. En el prototipo, saldo bancario, cuenta de reserva y pagos periódicos son valores de ejemplo sin conexión bancaria y solo se guardan en el navegador."
+        },
         "opliste": {
           "titel": "Partidas abiertas (lista OP)",
           "intro": "Todas las facturas abiertas – de clientes y de proveedores – con vencimiento, días de retraso y nivel de reclamación, en bruto y en neto.",
           "schritte": [
-            "Abra «Lista OP» en la navegación. Pestaña «Facturas de clientes»: arriba, total abierto (bruto, neto debajo), del que vencido, y número de partidas.",
+            "En «Contabilidad» abra «Partidas abiertas». Pestaña «Facturas de clientes»: arriba, total abierto (bruto, neto debajo), del que vencido, y número de partidas.",
             "Busque por cliente o número de factura o filtre: Aún no vencido, Vencido, Reclamación pendiente, Bloqueo de reclamación. Cada línea muestra fecha, vencimiento, días de retraso y el importe abierto bruto con el neto debajo; la línea de totales sobre la lista sigue el filtro y la búsqueda.",
             "Cuando llegue el dinero, pulse «Pago recibido». La partida sale de la lista y la factura queda pagada.",
             "Reclamar partidas vencidas: los niveles van uno tras otro (recordatorio, 1.ª y 2.ª reclamación, última reclamación). Se imprime como carta A4; los plazos vienen de las plantillas de documentos.",
@@ -1948,20 +2060,21 @@ window.ZYKOL_ANLEITUNG = {
             "«Partidas abiertas en CSV» exporta la lista para contabilidad, con las columnas neto, IVA y bruto.",
             "Pestaña «Facturas de proveedores»: facturas abiertas de proveedores con indicadores (total abierto, del que vencido, vence en 7 días), filtros y búsqueda. «Ver factura», «Ir al pedido» y «Pago recibido»; «Facturas de proveedores en CSV» las exporta. La pestaña la ven los usuarios con el permiso «Ver facturas de proveedores en la lista OP»."
           ],
-          "tipp": "En la lista OP entran las ventas con forma de pago factura y las facturas de proveedores registradas. El neto se calcula por tipo de IVA a partir de las líneas. Las hojas de pedido con resto pendiente se cobran en «Pedidos»."
+          "tipp": "En la lista OP entran las ventas con forma de pago factura y las facturas de proveedores registradas. El neto se calcula por tipo de IVA a partir de las líneas. Las hojas de pedido con resto pendiente se cobran en «Pedidos». La pestaña «Facturas de clientes» pertenece al módulo «Cobros y reclamaciones», la pestaña «Facturas de proveedores» al módulo «Facturas de proveedores». Si ambos están desactivados, no hay partidas abiertas."
         },
-        "liquiditaet": {
-          "titel": "Liquidez",
-          "intro": "Cuánto dinero hay hoy, qué entra y qué sale – con previsión a 30, 60 o 90 días.",
+        "rueckstellungen": {
+          "titel": "Provisiones y reservas",
+          "intro": "Dinero para un pago futuro conocido – p. ej. impuestos, vacaciones y horas extra, garantía, cierre anual o un pedido grande a proveedor. Cuenta en el saldo, pero no está disponible.",
           "schritte": [
-            "En el panel elija la pestaña «Liquidez» (sin permiso para el panel aparece como entrada de menú propia). Arriba elija «30 días», «60 días» o «90 días».",
-            "Los indicadores muestran la liquidez de hoy (banco y efectivo de la caja), entradas, salidas, el saldo al final del periodo y el saldo más bajo. Si el saldo baja de la reserva, aparece un aviso rojo con la fecha.",
-            "«Evolución semanal» muestra entradas y salidas como barras, el saldo como línea y la reserva discontinua. En el móvil, deslice hacia los lados.",
-            "«Vencimientos» ordena todos los importes en vencido, hasta 7 días, 8–30, 31–60 y 61–90 días – por fuente: facturas de clientes, pedidos de clientes, ventas en tienda previstas, facturas de proveedores, compromisos de compra y pagos periódicos.",
-            "«Pagos previstos»: lista con búsqueda y los filtros entradas, salidas y vencido. «Abrir» lleva a la lista OP, al pedido o al pedido a proveedor. «Plan en CSV» descarga la planificación.",
-            "«Supuestos» (permiso «Editar planificación de liquidez»): saldo bancario, reserva, ventas en tienda por semana, incluir o no los cobros vencidos de clientes y pagos periódicos con importe y día del mes («Añadir pago»). Las entradas no válidas se marcan en rojo. «Valores de ejemplo» restablece los supuestos."
+            "En «Contabilidad» abra «Provisiones». Arriba: total abierto, comprometido hoy (con «disponible hoy»), vence en 90 días, dotación al mes y cuenta de reserva. «A liquidez» cambia a la planificación, «Lista como CSV» descarga la lista.",
+            "«Por tipo» muestra para cada tipo (impuestos, vacaciones y horas extra, garantía, cierre anual y asesoría, compra de mercancía, otros) el total y la parte comprometida hoy.",
+            "«Todas las provisiones»: filtrar por todas, abiertas, vence en 90 días, sin vencimiento, de pedidos y liberadas, o buscar por denominación, tipo o número de pedido. Cada línea muestra tipo, origen («manual» o «de pedido»), estado, vencimiento, importe y parte comprometida hoy. En reservas de pedidos, «Abrir pedido» lleva al pedido a proveedor.",
+            "Crear (permiso «Editar planificación de liquidez»): en «Editar provisiones» pulse «Crear reserva manualmente». La nueva reserva queda comprometida por completo al instante, vence a final del mes siguiente y tiene el pago previsto. Indique denominación, tipo, «Importe (€)» y «Vence el» (DD.MM.AAAA); «×» elimina una provisión.",
+            "Dotación: «Comprometer todo ya» compromete todo el importe desde hoy, «Ahorrar cada mes» lo va dotando de forma uniforme desde «Ya ahorrado (€)» hasta el vencimiento. Al vencimiento: «Prever pago» registra el importe como salida en la liquidez el día del vencimiento y después ya no está comprometido; «Solo comprometer» lo mantiene comprometido sin pago. Bajo cada provisión figura lo comprometido hoy y un aviso si la fecha no es válida o el importe es negativo.",
+            "Reserva para un pedido grande: abra «Pedidos», pestaña «Pedidos a proveedores», despliegue el pedido. El cuadro «Reserva para este pedido» indica lo que queda por pagar (compromiso de compra más facturas de proveedores abiertas) y cuándo. «Crear reserva» crea una reserva del tipo compra de mercancía, «Ver en provisiones» abre la lista filtrada por el pedido. El vencimiento sigue la fecha de entrega y las facturas de proveedores; una vez pagado o anulado el pedido, la reserva se libera.",
+            "Cuenta de reserva: la propuesta indica cuánto traspasar de la cuenta bancaria a la cuenta de reserva (con orden permanente mensual al ahorrar) o cuánto devolver si hay más. Se propone como máximo lo que hay en la cuenta bancaria; si falta algo, se indica «aún faltan …». «Registrar traspaso» o «Registrar devolución» y luego «Registrar» lleva el importe a los supuestos."
           ],
-          "tipp": "Las partidas vencidas se prevén para hoy. Los compromisos de compra son mercancía pedida sin factura de proveedor, que vence tras la fecha de entrega y el plazo de pago; el lado de proveedores solo existe con el módulo almacén y existencias. En el prototipo, saldo bancario y pagos periódicos son valores de ejemplo sin conexión bancaria y solo se guardan en el navegador."
+          "tipp": "Ver con «Ver liquidez», modificar con «Editar planificación de liquidez»; forma parte del módulo liquidez. Vista de liquidez, no un asiento según el HGB – acuerde los importes con su asesor fiscal. Reserva de pedido: bruto para proveedores alemanes, sin IVA alemán para proveedores de la UE, sin IVA de importación fuera de la UE. En el prototipo las cuatro provisiones registradas son valores de ejemplo, el traspaso está simulado (sin transferencia real) y todo se guarda solo en el navegador."
         },
         "berichte": {
           "titel": "Informes y ventas",
@@ -1985,7 +2098,8 @@ window.ZYKOL_ANLEITUNG = {
             "Envíos: conectar DHL, UPS y DPD y probar la conexión, precios por método de envío («Nos cuesta», «Paga el cliente») y los interruptores «Puesto de embalaje» y «Entrega en Packstation DHL» (capítulo Conectar transportistas).",
             "Formas de pago: active o desactive tarjeta, efectivo, PayPal, factura, vale y pago por adelantado, ordénelas y pruebe la conexión. Factura electrónica: perfil ZUGFeRD, sintaxis XRechnung y transmisión.",
             "Admin (solo root): idioma del sistema e idioma por usuario, registro del sistema, base de datos y copia de seguridad.",
-            "Módulos (solo root): activar o desactivar áreas como almacén y existencias, personal y vacaciones, registro de jornada, noticias de piragüismo, licitaciones, taller, puesto de embalaje, cierre de caja, newsletter (Brevo), conexión ERP, barcos y palas y regatas, o todas con «Todo activado» y «Todo desactivado». Los módulos desactivados desaparecen del menú, el panel, el calendario y la tabla de permisos; los datos se conservan. Caja, clientes, artículos, comprobantes, panel, envíos, factura electrónica, pedidos de clientes y presupuestos y calendario están siempre activos. Sin almacén y existencias, ventas y taller no mueven existencias; sin personal y vacaciones no hay vacaciones. La venta al por mayor está en preparación y requiere almacén y existencias.",
+            "Módulos (solo root): activar o desactivar áreas con «Activado» o «Desactivado», o todas con «Todo activado» y «Todo desactivado»: caja, almacén y existencias, personal y vacaciones, registro de jornada, noticias de piragüismo, licitaciones, taller, puesto de embalaje, cierre de caja, factura electrónica, cobros y reclamaciones, facturas de proveedores, liquidez, newsletter (Brevo), conexión ERP así como barcos y palas y regatas. Los módulos desactivados desaparecen del menú, el panel, el calendario y la tabla de permisos; los datos se conservan. Siempre activos (núcleo): clientes, artículos, comprobantes con facturas de venta, panel, envíos, pedidos de clientes y presupuestos y calendario.",
+            "Qué pasa al desactivar: caja desactivada – sin entrada Caja, sin cesta en el pie, inicio en el panel; el cierre de caja también queda desactivado. Factura electrónica desactivada – facturas solo en PDF, sin campos formato de factura e ID de enrutamiento en el cliente. Cobros y reclamaciones desactivado – sin pestaña «Facturas de clientes» en partidas abiertas. Liquidez desactivada – ni liquidez ni provisiones en Contabilidad. Facturas de proveedores y venta al por mayor (en preparación) requieren almacén y existencias; sin almacén y existencias, ventas y taller no mueven existencias; sin personal y vacaciones no hay vacaciones.",
             "Cambie el orden del menú abajo en la barra lateral con «Ordenar menú»; «Restaurar predeterminado» lo restablece. El panel siempre queda arriba.",
             "Taller: la tarifa por hora y los servicios están en su pestaña «Taller». TSE y seguridad de caja, Newsletter (Brevo), Fuentes, turnos, dispositivos y cajas, sucursales y activo fijo tienen pestañas propias (capítulos propios).",
             "Permisos nuevos en Usuarios y roles: «Registrar facturas de proveedores» (administración, dirección de sucursal, compras), «Ver facturas de proveedores en la lista OP» y «Pagar facturas de proveedores», «Ver liquidez» y «Editar planificación de liquidez» (administración y dirección de sucursal)."
@@ -2122,7 +2236,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Painel",
           "intro": "O painel mostra o que há para fazer hoje e reúne vendas, relatórios e transações em separadores.",
           "schritte": [
-            "Em cima, alterne entre os separadores «Visão geral», «Vendas», «Liquidez», «Relatórios» e «Transações». Só vê os separadores para os quais tem permissão.",
+            "Em cima, alterne entre os separadores «Visão geral», «Vendas», «Relatórios» e «Transações». Só vê os separadores para os quais tem permissão. A liquidez está em «Contabilidade».",
             "Por baixo da saudação passa a faixa «Notícias de canoagem» com a atualidade da canoagem. Para quando o rato passa por cima. Toque num título para abrir o artigo; «Todas as notícias» mostra todas com resumo.",
             "Se o prazo de um concurso terminar em menos de 7 dias, surge um aviso amarelo. Toque nele para abrir o concurso.",
             "Toque nos mosaicos para filtrar: Em atraso, Marcações de hoje, Tarefas abertas hoje, Marcações até domingo.",
@@ -2411,11 +2525,35 @@ window.ZYKOL_ANLEITUNG = {
           ],
           "tipp": "Cada caixa tem o seu diário. O fecho diário faz-se no Fecho de caixa. Se em Definições › TSE estiver ligado «Bloquear caixa sem TSE», com a TSE em falha não é possível vender nem anular."
         },
+        "fibu": {
+          "titel": "Contabilidade",
+          "intro": "O grupo de menu «Contabilidade» reúne o que a contabilidade precisa: liquidez, partidas em aberto e provisões.",
+          "schritte": [
+            "Toque em «Contabilidade» na navegação. A visão geral mostra um mosaico por área com uma breve descrição; «Abrir» leva até ela.",
+            "As subentradas também estão diretamente no menu em «Contabilidade»: «Liquidez», «Partidas em aberto» e «Provisões».",
+            "Só vê as subentradas para as quais tem permissão e módulo: «Partidas em aberto» com «Ver diário e transações», «Liquidez» e «Provisões» com «Ver liquidez». Se nenhuma se aplicar, Contabilidade desaparece do menu."
+          ],
+          "tipp": "Desde a v13.13, a liquidez já não é um separador do painel e a lista OP já não é uma entrada de menu própria. Fecho de caixa, exportação DSFinV-K e transações ficam no mesmo sítio."
+        },
+        "liquiditaet": {
+          "titel": "Liquidez",
+          "intro": "Quanto dinheiro há hoje, quanto está disponível, o que entra e o que sai – com previsão a 30, 60 ou 90 dias.",
+          "schritte": [
+            "Em «Contabilidade» abra «Liquidez». Em cima escolha «30 dias», «60 dias» ou «90 dias».",
+            "Os indicadores mostram a liquidez de hoje (banco, conta de reserva e numerário da caixa), «Disponível hoje» (após provisões), entradas, saídas, o saldo no fim do período e o «Mínimo disponível». Se o valor disponível descer abaixo da reserva, aparece um aviso vermelho com a data.",
+            "«Evolução semanal» mostra entradas e saídas em barras, o saldo como linha, «Disponível» como linha azul e a reserva tracejada. No telemóvel, deslize para os lados.",
+            "«Vencimentos» agrupa todos os valores em vencido, até 7 dias, 8–30, 31–60 e 61–90 dias – por origem: faturas de clientes, encomendas de clientes, vendas na loja previstas, faturas de fornecedores, compromissos de compra, pagamentos recorrentes e provisões (pagamentos previstos). Por baixo: «Saldo no fim da coluna», «Retido em provisões» e «Disponível».",
+            "O cartão «Provisões e reservas» indica o total, o valor retido hoje e o disponível. «Ver todas as provisões» abre Contabilidade › Provisões (capítulo próprio).",
+            "«Pagamentos previstos»: lista com pesquisa e os filtros entradas, saídas, vencido e provisões. «Abrir» leva às partidas em aberto, à encomenda ou à encomenda a fornecedor. «Plano em CSV» descarrega o planeamento.",
+            "«Pressupostos» (permissão «Editar planeamento de liquidez»): saldo bancário, conta de reserva, reserva, vendas na loja por semana, incluir ou não os recebimentos vencidos de clientes e pagamentos recorrentes com valor e dia do mês («Adicionar pagamento»). Os valores inválidos ficam marcados a vermelho. «Valores de exemplo» repõe pressupostos e provisões."
+          ],
+          "tipp": "Disponível = saldo menos o dinheiro retido em provisões. Os itens vencidos são previstos para hoje. Os compromissos de compra são mercadoria encomendada sem fatura de fornecedor, que vence após a data de entrega e o prazo de pagamento; o lado dos fornecedores só existe com o módulo armazém e stock. No protótipo, saldo bancário, conta de reserva e pagamentos recorrentes são valores de exemplo sem ligação bancária e só ficam guardados no navegador."
+        },
         "opliste": {
           "titel": "Itens em aberto (lista OP)",
           "intro": "Todas as faturas em aberto – de clientes e de fornecedores – com vencimento, dias de atraso e nível de cobrança, em bruto e em líquido.",
           "schritte": [
-            "Abra «Lista OP» na navegação. Separador «Faturas de clientes»: em cima, total em aberto (bruto, líquido por baixo), do qual vencido, e número de itens.",
+            "Em «Contabilidade» abra «Partidas em aberto». Separador «Faturas de clientes»: em cima, total em aberto (bruto, líquido por baixo), do qual vencido, e número de itens.",
             "Pesquise por cliente ou número de fatura ou filtre: Ainda não vencido, Vencido, Cobrança devida, Bloqueio de cobrança. Cada linha mostra data, vencimento, dias de atraso e o valor em aberto bruto com o líquido por baixo; a linha de totais por cima da lista segue o filtro e a pesquisa.",
             "Quando o dinheiro chegar, toque em «Pagamento recebido». O item sai da lista e a fatura fica paga.",
             "Cobrar itens vencidos: os níveis seguem-se (lembrete, 1.ª e 2.ª cobrança, última cobrança). Imprime-se como carta A4; os prazos vêm dos modelos de documentos.",
@@ -2424,20 +2562,21 @@ window.ZYKOL_ANLEITUNG = {
             "«Partidas em aberto em CSV» exporta a lista para a contabilidade, com as colunas líquido, IVA e bruto.",
             "Separador «Faturas de fornecedores»: faturas em aberto de fornecedores com indicadores (total em aberto, do qual vencido, vence em 7 dias), filtros e pesquisa. «Ver fatura», «Ir para a encomenda» e «Pagamento recebido»; «Faturas de fornecedores em CSV» exporta-as. O separador é visível para utilizadores com a permissão «Ver faturas de fornecedores na lista OP»."
           ],
-          "tipp": "Na lista OP entram as vendas com forma de pagamento fatura e as faturas de fornecedores registadas. O líquido é calculado por taxa de IVA a partir das linhas. As notas de encomenda com saldo em aberto cobram-se em «Encomendas»."
+          "tipp": "Na lista OP entram as vendas com forma de pagamento fatura e as faturas de fornecedores registadas. O líquido é calculado por taxa de IVA a partir das linhas. As notas de encomenda com saldo em aberto cobram-se em «Encomendas». O separador «Faturas de clientes» pertence ao módulo «Recebimentos e cobranças», o separador «Faturas de fornecedores» ao módulo «Faturas de fornecedores». Se ambos estiverem desligados, não há partidas em aberto."
         },
-        "liquiditaet": {
-          "titel": "Liquidez",
-          "intro": "Quanto dinheiro há hoje, o que entra e o que sai – com previsão a 30, 60 ou 90 dias.",
+        "rueckstellungen": {
+          "titel": "Provisões e reservas",
+          "intro": "Dinheiro para um pagamento futuro conhecido – p. ex. impostos, férias e horas extra, garantia, fecho anual ou uma grande encomenda a fornecedor. Conta para o saldo, mas não está disponível.",
           "schritte": [
-            "No painel escolha o separador «Liquidez» (sem permissão para o painel aparece como entrada de menu própria). Em cima escolha «30 dias», «60 dias» ou «90 dias».",
-            "Os indicadores mostram a liquidez de hoje (banco e numerário da caixa), entradas, saídas, o saldo no fim do período e o saldo mais baixo. Se o saldo descer abaixo da reserva, aparece um aviso vermelho com a data.",
-            "«Evolução semanal» mostra entradas e saídas em barras, o saldo como linha e a reserva tracejada. No telemóvel, deslize para os lados.",
-            "«Vencimentos» agrupa todos os valores em vencido, até 7 dias, 8–30, 31–60 e 61–90 dias – por origem: faturas de clientes, encomendas de clientes, vendas na loja previstas, faturas de fornecedores, compromissos de compra e pagamentos recorrentes.",
-            "«Pagamentos previstos»: lista com pesquisa e os filtros entradas, saídas e vencido. «Abrir» leva à lista OP, à encomenda ou à encomenda a fornecedor. «Plano em CSV» descarrega o planeamento.",
-            "«Pressupostos» (permissão «Editar planeamento de liquidez»): saldo bancário, reserva, vendas na loja por semana, incluir ou não os recebimentos vencidos de clientes e pagamentos recorrentes com valor e dia do mês («Adicionar pagamento»). Os valores inválidos ficam marcados a vermelho. «Valores de exemplo» repõe os pressupostos."
+            "Em «Contabilidade» abra «Provisões». Em cima: total em aberto, retido hoje (com «disponível hoje»), vence em 90 dias, constituição por mês e conta de reserva. «Para a liquidez» muda para o planeamento, «Lista em CSV» descarrega a lista.",
+            "«Por tipo» mostra para cada tipo (impostos, férias e horas extra, garantia, fecho anual e consultoria, compra de mercadoria, outro) o total e a parte retida hoje.",
+            "«Todas as provisões»: filtrar por todas, abertas, vence em 90 dias, sem vencimento, de encomendas e libertadas, ou pesquisar por designação, tipo ou número de encomenda. Cada linha mostra tipo, origem («manual» ou «de encomenda»), estado, vencimento, valor e parte retida hoje. Nas reservas de encomendas, «Abrir encomenda» leva à encomenda a fornecedor.",
+            "Criar (permissão «Editar planeamento de liquidez»): em «Editar provisões» toque em «Criar reserva manualmente». A nova reserva fica retida por inteiro de imediato, vence no fim do mês seguinte e tem o pagamento previsto. Indique designação, tipo, «Valor (€)» e «Prazo» (DD.MM.AAAA); «×» remove uma provisão.",
+            "Constituição: «Reter tudo já» retém todo o valor a partir de hoje, «Poupar mensalmente» constitui-o de forma uniforme desde «Já poupado (€)» até ao vencimento. No vencimento: «Prever pagamento» regista o valor como saída na liquidez no dia do vencimento e depois deixa de estar retido; «Apenas reter» mantém-no retido sem pagamento. Por baixo de cada provisão vê o que está retido hoje e um aviso se a data for inválida ou o valor negativo.",
+            "Reserva para uma grande encomenda: abra «Encomendas», separador «Encomendas a fornecedores», abra a encomenda. A caixa «Reserva para esta encomenda» indica o que falta pagar (compromisso de compra mais faturas de fornecedores em aberto) e quando. «Criar reserva» cria uma reserva do tipo compra de mercadoria, «Ver nas provisões» abre a lista filtrada pela encomenda. O vencimento segue a data de entrega e as faturas de fornecedores; quando a encomenda é paga ou anulada, a reserva é libertada.",
+            "Conta de reserva: a sugestão indica quanto transferir da conta bancária para a conta de reserva (com ordem permanente mensal ao poupar) ou quanto devolver se lá houver mais. Sugere-se no máximo o que está na conta bancária; se faltar algo, aparece «ainda faltam …». «Registar transferência» ou «Registar devolução» e depois «Registar» passa o valor para os pressupostos."
           ],
-          "tipp": "Os itens vencidos são previstos para hoje. Os compromissos de compra são mercadoria encomendada sem fatura de fornecedor, que vence após a data de entrega e o prazo de pagamento; o lado dos fornecedores só existe com o módulo armazém e stock. No protótipo, saldo bancário e pagamentos recorrentes são valores de exemplo sem ligação bancária e só ficam guardados no navegador."
+          "tipp": "Ver com «Ver liquidez», alterar com «Editar planeamento de liquidez»; faz parte do módulo liquidez. Vista de liquidez, não um lançamento segundo o HGB – combine os valores com o seu contabilista. Reserva de encomenda: bruto para fornecedores alemães, sem IVA alemão para fornecedores da UE, sem IVA de importação fora da UE. No protótipo as quatro provisões registadas são valores de exemplo, a transferência é simulada (sem transferência real) e tudo fica guardado só no navegador."
         },
         "berichte": {
           "titel": "Relatórios e vendas",
@@ -2461,7 +2600,8 @@ window.ZYKOL_ANLEITUNG = {
             "Envios: ligar DHL, UPS e DPD e testar a ligação, preços por método de envio («Custa-nos», «O cliente paga») e os interruptores «Posto de embalagem» e «Entrega em Packstation DHL» (capítulo Ligar transportadoras).",
             "Meios de pagamento: ative ou desative cartão, numerário, PayPal, fatura, vale e pré-pagamento, ordene-os e teste a ligação. Fatura eletrónica: perfil ZUGFeRD, sintaxe XRechnung e transmissão.",
             "Admin (só root): idioma do sistema e idioma por utilizador, registo do sistema, base de dados e cópia de segurança.",
-            "Módulos (só root): ligar ou desligar áreas como armazém e stock, pessoal e férias, registo de horas, notícias de canoagem, concursos, oficina, posto de embalagem, fecho de caixa, newsletter (Brevo), ligação ERP, barcos e pás e regatas, ou todas com «Tudo ligado» e «Tudo desligado». Os módulos desligados desaparecem do menu, painel, calendário e tabela de permissões; os dados mantêm-se. Caixa, clientes, artigos, documentos, painel, envios, fatura eletrónica, encomendas de clientes e orçamentos e calendário estão sempre ligados. Sem armazém e stock, vendas e oficina não movimentam stock; sem pessoal e férias não há férias. A venda por grosso está em preparação e requer armazém e stock.",
+            "Módulos (só root): ligar ou desligar áreas com «Ligado» ou «Desligado», ou todas com «Tudo ligado» e «Tudo desligado»: caixa, armazém e stock, pessoal e férias, registo de horas, notícias de canoagem, concursos, oficina, posto de embalagem, fecho de caixa, fatura eletrónica, recebimentos e cobranças, faturas de fornecedores, liquidez, newsletter (Brevo), ligação ERP, bem como barcos e pás e regatas. Os módulos desligados desaparecem do menu, painel, calendário e tabela de permissões; os dados mantêm-se. Sempre ligados (núcleo): clientes, artigos, documentos com faturas de venda, painel, envios, encomendas de clientes e orçamentos e calendário.",
+            "O que acontece ao desligar: caixa desligada – sem entrada Caixa, sem cesto no rodapé, início no painel; o fecho de caixa também fica desligado. Fatura eletrónica desligada – faturas só em PDF, sem campos formato de fatura e ID de encaminhamento no cliente. Recebimentos e cobranças desligado – sem separador «Faturas de clientes» nas partidas em aberto. Liquidez desligada – sem liquidez nem provisões em Contabilidade. Faturas de fornecedores e venda por grosso (em preparação) requerem armazém e stock; sem armazém e stock, vendas e oficina não movimentam stock; sem pessoal e férias não há férias.",
             "Altere a ordem do menu em baixo na barra lateral com «Ordenar menu»; «Repor predefinição» repõe-na. O painel fica sempre no topo.",
             "Oficina: o preço/hora e os serviços estão no separador «Oficina». TSE e segurança da caixa, Newsletter (Brevo), Tipos de letra, turnos, dispositivos & caixas, filiais e ativo fixo têm separadores próprios (capítulos próprios).",
             "Novas permissões em Utilizadores e funções: «Registar faturas de fornecedores» (administração, gerência da filial, compras), «Ver faturas de fornecedores na lista OP» e «Pagar faturas de fornecedores», «Ver liquidez» e «Editar planeamento de liquidez» (administração e gerência da filial)."

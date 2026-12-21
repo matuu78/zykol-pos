@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 21.12.2026 · Version v13.15 · neueste Version oben
+Stand: 21.12.2026 · Version v13.16 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,15 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.16 · 21.12.2026 · Bedienungsanleitung mit FIBU, Rückstellungen und Modulen
+- Enthält die Anleitung aus v13.07 (PR #43) und bringt sie auf den Stand v13.15. Jetzt 33 Kapitel in Deutsch, Englisch, Französisch, Spanisch und Portugiesisch.
+- **Neues Kapitel „FIBU (Finanzbuchhaltung)“:** Übersicht mit Kacheln, Unterpunkte Liquidität, Offene Posten und Rückstellungen, wer was sieht.
+- **Neues Kapitel „Rückstellungen und Rücklagen“:** Kennzahlen, Nach Art, Liste mit Filtern, Rücklage manuell anlegen, Sofort voll binden / Monatlich ansparen, Zahlung einplanen / Nur binden, Rücklage aus einer Lieferantenbestellung, Vorschlag Rücklagenkonto mit „Umbuchung vermerken“.
+- **Liquidität:** jetzt unter FIBU; Frei verfügbar, blaue Linie, Rückstellungen in den Fälligkeiten, Kurzkarte, Filter „Rückstellungen“, Annahme Rücklagenkonto.
+- **Offene Posten:** Aufruf über FIBU, Hinweis auf die Module Zahlungseingang & Mahnwesen und Eingangsrechnungen. **Dashboard:** ohne Reiter Liquidität.
+- **Einstellungen › Module:** neue Module Kasse, E-Rechnung, Zahlungseingang & Mahnwesen, Eingangsrechnungen, Liquidität und was beim Ausschalten passiert; Kern = Ausgangsrechnungen, Kunden, Artikel, Dashboard, Versand, Bestellungen & Angebote, Kalender.
+- Nur die Anleitung geändert, keine Funktion.
 
 ### v13.15 · 21.12.2026 · Korrekturen FIBU
 - FIBU-Übersicht: der Untertitel nennt nur die Bereiche, die man sehen darf (z. B. Verkauf: „Finanzbuchhaltung: Offene Posten.“).

@@ -4418,6 +4418,11 @@ Verlauf|Histórico
     ['Öffnen', 'Open', 'Ouvrir', 'Abrir', 'Abrir']
   ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
   [
+    // v13.15 / v1.53: Einzahl „1 Eintrag“ (vorher „1 entries“)
+    [/^1 Eintrag$/, {en: '1 entry', fr: '1 entrée', es: '1 entrada', pt: '1 entrada'}],
+    [/^1 Eintrag monatlich$/, {en: '1 monthly', fr: '1 mensuelle', es: '1 mensual', pt: '1 mensal'}],
+    [/^1 Eintrag offen · Summe (.+) · gebunden heute (.+) · frei verfügbar heute (.+)$/, {en: '1 open · total $1 · tied up today $2 · freely available today $3', fr: '1 ouverte · total $1 · immobilisé aujourd’hui $2 · disponible aujourd’hui $3', es: '1 abierta · total $1 · comprometido hoy $2 · disponible hoy $3', pt: '1 em aberto · total $1 · retido hoje $2 · disponível hoje $3'}],
+    [/^Zahlung liegt nach dem Prognosezeitraum der Liquidität \(bis (\S+)\) und erscheint dort erst später$/, {en: 'payment falls after the liquidity forecast period (until $1) and only appears there later', fr: 'le paiement tombe après la période de prévision de trésorerie (jusqu’au $1) et n’y apparaîtra que plus tard', es: 'el pago cae después del periodo de previsión de liquidez (hasta $1) y aparecerá allí más tarde', pt: 'o pagamento fica depois do período de previsão de liquidez (até $1) e só aparece lá mais tarde'}],
     [/^Stand (\d\d\.\d\d\.\d{4}) · (\d+) (?:Eintrag|Einträge) · im Prototyp nur im Browser gespeichert$/, {en: 'As of $1 · $2 entries · stored in the browser only in the prototype', fr: 'Au $1 · $2 entrées · enregistré uniquement dans le navigateur (prototype)', es: 'A $1 · $2 entradas · en el prototipo solo en el navegador', pt: 'Em $1 · $2 entradas · no protótipo apenas no navegador'}],
     [/^(\d+) (?:Eintrag|Einträge)$/, {en: '$1 entries', fr: '$1 entrées', es: '$1 entradas', pt: '$1 entradas'}],
     [/^(\d+) (?:Eintrag|Einträge) monatlich$/, {en: '$1 monthly', fr: '$1 mensuelles', es: '$1 mensuales', pt: '$1 mensais'}],

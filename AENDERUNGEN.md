@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 21.12.2026 · Version v13.14 · neueste Version oben
+Stand: 21.12.2026 · Version v13.15 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,11 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.15 · 21.12.2026 · Korrekturen FIBU
+- FIBU-Übersicht: der Untertitel nennt nur die Bereiche, die man sehen darf (z. B. Verkauf: „Finanzbuchhaltung: Offene Posten.“).
+- Rückstellungen bearbeiten: der Hinweis zu einer Zahlung nach dem Prognosezeitraum verweist nicht mehr auf eine Zeitraum-Auswahl, die es auf dieser Seite nicht gibt („liegt nach dem Prognosezeitraum der Liquidität … und erscheint dort erst später“).
+- Englisch/Französisch/Spanisch/Portugiesisch: „1 Eintrag“ wird jetzt in der Einzahl übersetzt (vorher „1 entries“).
 
 ### v13.14 · 21.12.2026 · Umbuchungsvorschlag höchstens bis zum Kontostand Bank
 - **FIBU › Rückstellungen, Vorschlag Rücklagenkonto:** Es wird höchstens so viel zur Umbuchung vorgeschlagen, wie laut Annahme auf dem Bankkonto liegt. Reicht es nicht, steht dabei „Mehr liegt nicht auf dem Bankkonto – es fehlen noch … €“. Liegt auf dem Bankkonto nichts, gibt es keinen Knopf, sondern den Hinweis „keine Umbuchung möglich – bitte zuerst den Kontostand Bank unter Annahmen prüfen“. Vorher konnte das Bankkonto durch „Umbuchung vermerken“ ins Minus rutschen (fiel im neutralen POS mit Kontostand 0 € auf).

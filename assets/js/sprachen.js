@@ -4166,3 +4166,51 @@ Verlauf|Histórico
     [/^Rechnung vom (\S+) · fällig (\S+)$/, {en: 'Invoice of $1 · due $2', fr: 'Facture du $1 · échéance $2', es: 'Factura del $1 · vence $2', pt: 'Fatura de $1 · vence $2'}]
   ].forEach(function (m) { I.muster.push(m); });
 })();
+
+/* v13.08 / neutral v1.46 Module: Kasse, E-Rechnung, Zahlungseingang, Eingangsrechnungen, Liquidität */
+(function () {
+  var I = window.ZYKOL_I18N; if (!I) return;
+  var D = I.dict;
+  [
+    ['Kasse', 'Checkout', 'Caisse', 'Caja', 'Caixa'],
+    ['Verkauf am Tresen: Warenkorb, Bezahlen, Bon mit TSE; Angebote, Bestellungen und Restzahlungen an der Kasse kassieren. Aus: kein Menüpunkt Kasse, kein Warenkorb in der Fußleiste, Start auf dem Dashboard; der Kassenabschluss ist dann ebenfalls aus.',
+     'Counter sales: cart, payment, receipt with TSE; collect quotes, orders and remaining payments at the till. Off: no Checkout menu item, no cart in the footer, start on the dashboard; register closing is then off too.',
+     'Vente au comptoir : panier, paiement, ticket avec TSE ; encaisser devis, commandes et soldes à la caisse. Désactivé : pas de menu Caisse, pas de panier en bas de page, démarrage sur le tableau de bord ; la clôture de caisse est alors aussi désactivée.',
+     'Venta en mostrador: carrito, pago, ticket con TSE; cobrar presupuestos, pedidos y pagos pendientes en caja. Desactivado: sin menú Caja, sin carrito en el pie, inicio en el panel; el cierre de caja también se desactiva.',
+     'Venda ao balcão: carrinho, pagamento, talão com TSE; cobrar orçamentos, encomendas e pagamentos em falta na caixa. Desligado: sem menu Caixa, sem carrinho no rodapé, início no painel; o fecho de caixa também fica desligado.'],
+    ['E-Rechnung', 'E-invoice', 'Facture électronique', 'Factura electrónica', 'Fatura eletrónica'],
+    ['Rechnungen an Firmen und Behörden als ZUGFeRD oder XRechnung, Reiter „E-Rechnung“ in den Einstellungen, Rechnungsformat und Leitweg-ID am Kunden. Aus: Rechnungen nur als PDF.',
+     'Invoices to companies and authorities as ZUGFeRD or XRechnung, “E-invoice” tab in settings, invoice format and Leitweg ID on the customer. Off: invoices as PDF only.',
+     'Factures aux entreprises et administrations en ZUGFeRD ou XRechnung, onglet « Facture électronique » dans les réglages, format de facture et identifiant Leitweg sur le client. Désactivé : factures en PDF uniquement.',
+     'Facturas a empresas y administraciones como ZUGFeRD o XRechnung, pestaña «Factura electrónica» en ajustes, formato de factura e ID Leitweg en el cliente. Desactivado: facturas solo en PDF.',
+     'Faturas a empresas e entidades públicas em ZUGFeRD ou XRechnung, separador «Fatura eletrónica» nas definições, formato da fatura e ID Leitweg no cliente. Desligado: faturas só em PDF.'],
+    ['Zahlungseingang & Mahnwesen', 'Incoming payments & dunning', 'Encaissements & relances', 'Cobros y reclamaciones', 'Recebimentos e cobranças'],
+    ['OP-Liste der Kundenrechnungen: Fälligkeit, Zahlungseingang buchen, Mahnstufen, Mahnsperre und Mahnung per E-Mail.',
+     'Open items of customer invoices: due dates, record incoming payments, dunning levels, dunning block and reminders by email.',
+     'Liste des factures clients ouvertes : échéances, enregistrer les encaissements, niveaux de relance, blocage et relance par e-mail.',
+     'Lista de facturas de clientes pendientes: vencimientos, registrar cobros, niveles de reclamación, bloqueo y reclamación por correo.',
+     'Lista de faturas de clientes em aberto: vencimentos, registar recebimentos, níveis de cobrança, bloqueio e cobrança por e-mail.'],
+    ['Eingangsrechnungen', 'Supplier invoices', 'Factures fournisseurs', 'Facturas de proveedores', 'Faturas de fornecedores'],
+    ['Rechnungen von Lieferanten zu Bestellungen erfassen (E-Rechnung, PDF oder Scan), prüfen und bezahlen; eigener Reiter in der OP-Liste.',
+     'Record supplier invoices for orders (e-invoice, PDF or scan), check and pay them; own tab in the open items list.',
+     'Saisir les factures fournisseurs liées aux commandes (facture électronique, PDF ou scan), les vérifier et les payer ; onglet dédié dans la liste des postes ouverts.',
+     'Registrar facturas de proveedores de pedidos (factura electrónica, PDF o escaneo), revisarlas y pagarlas; pestaña propia en la lista de partidas abiertas.',
+     'Registar faturas de fornecedores das encomendas (fatura eletrónica, PDF ou digitalização), verificar e pagar; separador próprio na lista de pendentes.'],
+    ['Liquidität', 'Liquidity', 'Trésorerie', 'Liquidez', 'Liquidez'],
+    ['Liquiditäts-Dashboard: liquide Mittel, erwartete Zu- und Abflüsse und Prognose für 30, 60 und 90 Tage.',
+     'Liquidity dashboard: cash, expected inflows and outflows and forecast for 30, 60 and 90 days.',
+     'Tableau de trésorerie : disponibilités, entrées et sorties attendues et prévision à 30, 60 et 90 jours.',
+     'Panel de liquidez: fondos disponibles, cobros y pagos previstos y previsión a 30, 60 y 90 días.',
+     'Painel de liquidez: disponibilidades, entradas e saídas previstas e previsão a 30, 60 e 90 dias.'],
+    ['Braucht: Kasse', 'Requires: checkout', 'Nécessite : caisse', 'Requiere: caja', 'Requer: caixa'],
+    ['Braucht: Kasse (aus)', 'Requires: checkout (off)', 'Nécessite : caisse (désactivée)', 'Requiere: caja (desactivada)', 'Requer: caixa (desligada)'],
+    ['Braucht: Lager & Bestand (aus)', 'Requires: warehouse & stock (off)', 'Nécessite : entrepôt & stock (désactivé)', 'Requiere: almacén y existencias (desactivado)', 'Requer: armazém e stock (desligado)'],
+    ['Kassenabschluss wurde ebenfalls ausgeschaltet (braucht Kasse).', 'Register closing was switched off too (requires checkout).', 'La clôture de caisse a aussi été désactivée (nécessite la caisse).', 'El cierre de caja también se ha desactivado (requiere caja).', 'O fecho de caixa também foi desligado (requer caixa).'],
+    ['Eingangsrechnungen wurde ebenfalls ausgeschaltet (braucht Lager & Bestand).', 'Supplier invoices were switched off too (requires warehouse & stock).', 'Les factures fournisseurs ont aussi été désactivées (nécessite entrepôt & stock).', 'Las facturas de proveedores también se han desactivado (requiere almacén y existencias).', 'As faturas de fornecedores também foram desligadas (requer armazém e stock).'],
+    ['Ausgeschaltete Module verschwinden aus Menü, Dashboard, Kalender und Rechte-Tabelle. Daten bleiben erhalten. Immer an (Kern): Kunden, Artikel, Belege & Ausgangsrechnungen, Dashboard, Versand, Kundenbestellungen & Angebote, Kalender mit Wetter.',
+     'Disabled modules disappear from the menu, dashboard, calendar and permissions table. Data is kept. Always on (core): customers, items, receipts & outgoing invoices, dashboard, shipping, customer orders & quotes, calendar with weather.',
+     'Les modules désactivés disparaissent du menu, du tableau de bord, du calendrier et du tableau des droits. Les données sont conservées. Toujours actif (base) : clients, articles, justificatifs & factures sortantes, tableau de bord, expédition, commandes clients & devis, calendrier avec météo.',
+     'Los módulos desactivados desaparecen del menú, el panel, el calendario y la tabla de permisos. Los datos se conservan. Siempre activo (núcleo): clientes, artículos, comprobantes y facturas emitidas, panel, envíos, pedidos de clientes y presupuestos, calendario con el tiempo.',
+     'Os módulos desligados desaparecem do menu, painel, calendário e tabela de permissões. Os dados mantêm-se. Sempre ligado (núcleo): clientes, artigos, documentos e faturas emitidas, painel, envios, encomendas de clientes e orçamentos, calendário com o tempo.']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+})();

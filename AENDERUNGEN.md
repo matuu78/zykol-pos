@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 20.12.2026 · Version v13.12 · neueste Version oben
+Stand: 21.12.2026 · Version v13.13 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,15 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.13 · 21.12.2026 · Neuer Bereich FIBU
+- **Menü:** neue Gruppe **FIBU** (Finanzbuchhaltung) mit den Unterpunkten **Liquidität**, **Offene Posten** und **Rückstellungen**. Klick auf „FIBU“ zeigt eine Übersicht mit Kacheln.
+- **Offene Posten** steht nicht mehr einzeln im Menü, sondern unter FIBU. **Liquidität** ist kein Reiter im Dashboard mehr, sondern ebenfalls unter FIBU.
+- **Neu: FIBU › Rückstellungen** – alle Rückstellungen und Rücklagen auf einer Seite: Kennzahlen (Summe offen, gebunden heute, fällig in 90 Tagen, Aufbau je Monat, Rücklagenkonto), Summen **nach Art**, Liste mit Status (Offen, Fällig in 90 Tagen, Fällig, Aufgelöst), Filter, Suche und **CSV**. Anlegen und Bearbeiten (vorher in der Liquidität) ist jetzt hier, ebenso der Umbuchungsvorschlag fürs Rücklagenkonto.
+- Liquidität zeigt nur noch eine Kurzfassung der Rückstellungen mit Knopf „Alle Rückstellungen ansehen“; gerechnet wird wie bisher (frei verfügbar = Stand minus gebunden).
+- Lieferantenbestellung mit Rücklage: Knopf heißt jetzt „Unter Rückstellungen ansehen“ und öffnet die Liste gefiltert auf die Bestellung.
+- Rechte und Module unverändert: Rückstellungen sehen = „Liquidität einsehen“, ändern = „Liquiditätsplanung bearbeiten“, Modul Liquidität. Fehlen alle Unterpunkte (Rechte oder Module aus), verschwindet FIBU aus dem Menü.
+- Übersetzungen EN/FR/ES/PT ergänzt. Bedienungsanleitung noch nicht angepasst.
 
 ### v13.12 · 20.12.2026 · Manuell angelegte Rücklagen sofort sichtbar
 - **Fehler behoben:** „Rücklage manuell anlegen“ legte die Rücklage mit „Monatlich ansparen“ ab 0 € und Fälligkeit in 12 Monaten an. Dadurch war heute nichts gebunden („Frei verfügbar heute“ blieb gleich) und die Zahlung lag außerhalb von 30/60/90 Tagen (nicht in Fälligkeiten und „Erwartete Zahlungen“). Es sah aus, als würde die Rücklage nicht übernommen.

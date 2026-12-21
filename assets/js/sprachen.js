@@ -4380,3 +4380,54 @@ Verlauf|Histórico
     [/^Rückstellungen \((\d+)\)$/, {en: 'Provisions ($1)', fr: 'Provisions ($1)', es: 'Provisiones ($1)', pt: 'Provisões ($1)'}]
   ].forEach(function (m) { I.muster.push(m); });
 })();
+// Kanu v13.13 / neutral v1.51: Bereich FIBU, Seite Rückstellungen & Rücklagen
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  var D = I.dict;
+  [
+    ['FIBU', 'Accounting', 'Comptabilité', 'Contabilidad', 'Contabilidade'],
+    ['Finanzbuchhaltung: offene Posten, Liquidität, Rückstellungen und Rücklagen an einem Ort.', 'Accounting: open items, liquidity, provisions and reserves in one place.', 'Comptabilité : postes ouverts, trésorerie, provisions et réserves au même endroit.', 'Contabilidad: partidas abiertas, liquidez, provisiones y reservas en un solo lugar.', 'Contabilidade: partidas em aberto, liquidez, provisões e reservas num só lugar.'],
+    ['Alle Rückstellungen ansehen', 'View all provisions', 'Voir toutes les provisions', 'Ver todas las provisiones', 'Ver todas as provisões'],
+    ['Alle Rückstellungen', 'All provisions', 'Toutes les provisions', 'Todas las provisiones', 'Todas as provisões'],
+    ['Rückstellungen bearbeiten', 'Edit provisions', 'Modifier les provisions', 'Editar provisiones', 'Editar provisões'],
+    ['Unter Rückstellungen ansehen', 'View under provisions', 'Voir dans les provisions', 'Ver en provisiones', 'Ver nas provisões'],
+    ['Zur Liquidität', 'To liquidity', 'Vers la trésorerie', 'A liquidez', 'Para a liquidez'],
+    ['Liste als CSV', 'List as CSV', 'Liste en CSV', 'Lista como CSV', 'Lista em CSV'],
+    ['Nach Art', 'By type', 'Par type', 'Por tipo', 'Por tipo'],
+    ['Bezeichnung, Art oder Bestellnummer', 'Description, type or order number', 'Désignation, type ou numéro de commande', 'Denominación, tipo o número de pedido', 'Designação, tipo ou número de encomenda'],
+    ['Rückstellungen und Rücklagen sind Geld für eine bekannte spätere Zahlung. Es zählt zum Kontostand, ist aber nicht frei verfügbar. Liquiditätssicht, keine Buchung nach HGB.',
+     'Provisions and reserves are money for a known future payment. It counts towards the balance but is not freely available. Liquidity view, not a booking under German GAAP (HGB).',
+     'Les provisions et réserves sont de l’argent destiné à un paiement futur connu. Il compte dans le solde mais n’est pas disponible. Vue trésorerie, pas une écriture selon le HGB.',
+     'Las provisiones y reservas son dinero para un pago futuro conocido. Cuenta en el saldo, pero no está disponible. Vista de liquidez, no un asiento según el HGB.',
+     'Provisões e reservas são dinheiro para um pagamento futuro conhecido. Conta para o saldo, mas não está disponível. Visão de liquidez, não um lançamento segundo o HGB.'],
+    ['Summe offen', 'Total open', 'Total ouvert', 'Total abierto', 'Total em aberto'],
+    ['Gebunden heute', 'Tied up today', 'Immobilisé aujourd’hui', 'Comprometido hoy', 'Retido hoje'],
+    ['Fällig in 90 Tagen', 'Due within 90 days', 'Échéance sous 90 jours', 'Vence en 90 días', 'Vence em 90 dias'],
+    ['Aufbau je Monat', 'Build-up per month', 'Constitution par mois', 'Dotación al mes', 'Constituição por mês'],
+    ['Rücklagenkonto', 'Reserve account', 'Compte de réserve', 'Cuenta de reserva', 'Conta de reserva'],
+    ['deckt das gebundene Geld', 'covers the money tied up', 'couvre l’argent immobilisé', 'cubre el dinero comprometido', 'cobre o dinheiro retido'],
+    ['Keine Einträge für diesen Filter.', 'No entries for this filter.', 'Aucune entrée pour ce filtre.', 'No hay entradas para este filtro.', 'Sem entradas para este filtro.'],
+    ['sofort voll gebunden', 'tied up in full now', 'immobilisé en totalité', 'comprometido en su totalidad', 'retido na totalidade'],
+    ['Aufgelöst', 'Released', 'Reprise', 'Liberada', 'Libertada'],
+    ['Fällig', 'Due', 'Échue', 'Vencida', 'Vencida'],
+    ['Offen', 'Open', 'Ouvert', 'Abierto', 'Em aberto'],
+    ['Alle', 'All', 'Tous', 'Todos', 'Todos'],
+    ['Ohne Fälligkeit', 'No due date', 'Sans échéance', 'Sin vencimiento', 'Sem vencimento'],
+    ['Aus Bestellungen', 'From orders', 'De commandes', 'De pedidos', 'De encomendas'],
+    ['Übersicht', 'Overview', 'Aperçu', 'Resumen', 'Visão geral'],
+    ['Öffnen', 'Open', 'Ouvrir', 'Abrir', 'Abrir']
+  ].forEach(function (r) { if (!D[r[0]]) D[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Stand (\d\d\.\d\d\.\d{4}) · (\d+) (?:Eintrag|Einträge) · im Prototyp nur im Browser gespeichert$/, {en: 'As of $1 · $2 entries · stored in the browser only in the prototype', fr: 'Au $1 · $2 entrées · enregistré uniquement dans le navigateur (prototype)', es: 'A $1 · $2 entradas · en el prototipo solo en el navegador', pt: 'Em $1 · $2 entradas · no protótipo apenas no navegador'}],
+    [/^(\d+) (?:Eintrag|Einträge)$/, {en: '$1 entries', fr: '$1 entrées', es: '$1 entradas', pt: '$1 entradas'}],
+    [/^(\d+) (?:Eintrag|Einträge) monatlich$/, {en: '$1 monthly', fr: '$1 mensuelles', es: '$1 mensuales', pt: '$1 mensais'}],
+    [/^(\d+) (?:Eintrag|Einträge) offen · Summe (.+) · gebunden heute (.+) · frei verfügbar heute (.+)$/, {en: '$1 open · total $2 · tied up today $3 · freely available today $4', fr: '$1 ouvertes · total $2 · immobilisé aujourd’hui $3 · disponible aujourd’hui $4', es: '$1 abiertas · total $2 · comprometido hoy $3 · disponible hoy $4', pt: '$1 em aberto · total $2 · retido hoje $3 · disponível hoje $4'}],
+    [/^Summe (.+) · gebunden heute (.+)$/, {en: 'Total $1 · tied up today $2', fr: 'Total $1 · immobilisé aujourd’hui $2', es: 'Total $1 · comprometido hoy $2', pt: 'Total $1 · retido hoje $2'}],
+    [/^Stand (\d\d\.\d\d\.\d{4})$/, {en: 'As of $1', fr: 'Au $1', es: 'A $1', pt: 'Em $1'}],
+    [/^Summe ([−\d.,]+ €)$/, {en: 'Total $1', fr: 'Total $1', es: 'Total $1', pt: 'Total $1'}],
+    [/^im Prototyp nur im Browser gespeichert$/, {en: 'stored in the browser only in the prototype', fr: 'enregistré uniquement dans le navigateur (prototype)', es: 'en el prototipo solo en el navegador', pt: 'no protótipo apenas no navegador'}],
+    [/^fehlen (.+)$/, {en: '$1 missing', fr: 'il manque $1', es: 'faltan $1', pt: 'faltam $1'}],
+    [/^monatlich (.+) ansparen$/, {en: 'set aside $1 monthly', fr: 'mettre de côté $1 par mois', es: 'ahorrar $1 al mes', pt: 'poupar $1 por mês'}],
+    [/^(Alle|Offen|Fällig in 90 Tagen|Ohne Fälligkeit|Aus Bestellungen|Aufgelöst) \((\d+)\)$/, {en: '§1 ($2)', fr: '§1 ($2)', es: '§1 ($2)', pt: '§1 ($2)'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });  // vor allgemeine Muster wie „(\d+) Wort“
+})();

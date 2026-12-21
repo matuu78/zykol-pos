@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 22.12.2026 · Version v13.18 · neueste Version oben
+Stand: 22.12.2026 · Version v13.19 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,13 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.19 · 22.12.2026 · Zahlungsart und Zahlungsziel aus dem Kunden
+- **Zahlungsziel laut Kunde:** Jede Rechnung (Kasse, Werkstatt, Bestellung, „Rechnungen“) übernimmt Zahlungsart und Zahlungsziel aus dem Kundenstamm, auch im PDF, in der E-Rechnung und in den Offenen Posten. Feste 14 oder 30 Tage gibt es nicht mehr; nur ohne Angabe beim Kunden gilt das Zahlungsziel der Firmendaten. Sofort-, Direkt- und Barzahlung sowie Vorkasse heißen auf der Rechnung „sofort fällig“. Im Angebot vereinbarte Bedingungen gehen vor. Das Ziel wird am Beleg gespeichert, spätere Kundenänderungen ändern alte Rechnungen nicht.
+- **Kunde zahlt vor Ort:** Knopf **„Zahlungsart ändern“** im Zahlungsfenster, Warenkorb und Kunde bleiben. Bei Bar, Karte oder PayPal kommt nur der Bon, eine Rechnung nur auf Wunsch.
+- Bestellungen „auf Rechnung“ lassen sich bis zur Übergabe auf Bezahlung vor Ort umstellen. Vorgemerkt wird „Rechnung“ nur noch, wenn es beim Kunden so hinterlegt ist, nicht mehr nach Kundenart.
+- Werkstatt: Bei direkter Zahlung ist der Bon vorgewählt, nicht mehr die Rechnung.
+- Neuer Kunde an der Kasse: Feld „Zahlungsart / Zahlungsziel“.
 
 ### v13.18 · 22.12.2026 · Korrekturen bei Rechnungen
 - **Rechnungs-PDF:** zeigt das eingetragene Zahlungsziel (vorher immer 30 Tage), auch in der E-Rechnung. Rechnungen ohne Kasse tragen keinen TSE-Block mehr. Mengen mit Komma (1,5) stehen richtig im PDF.

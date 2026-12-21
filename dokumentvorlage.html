@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="assets/js/dc-runtime.js"></script>
 <style>/* Bon in Libertad Mono (seit Kanu v13.02 / neutral v1.41) */@font-face{font-family:'Libertad Mono';font-style:normal;font-weight:400;src:url(assets/fonts/libertad-mono-400.woff2) format('woff2')}@font-face{font-family:'Libertad Mono';font-style:normal;font-weight:700;src:url(assets/fonts/libertad-mono-700.woff2) format('woff2')}</style>
-<script src="assets/js/zk-schriften.js?v=13.18" data-nur="bon"></script>
+<script src="assets/js/zk-schriften.js?v=13.19" data-nur="bon"></script>
 </head>
 <body>
 
@@ -301,7 +301,7 @@
     .doc-seite-screen{display:none;}
   }
 </style>
-<script src="assets/js/doc-page.js?v=13.18"></script>
+<script src="assets/js/doc-page.js?v=13.19"></script>
 <script src="assets/js/qrcode.js"></script>
 <script src="assets/js/zk-tse.js"></script>
 <script src="assets/js/zk-dsfinvk.js"></script>
@@ -619,8 +619,9 @@ const Z_STORNO = (_ZQ.get('storno') || '').slice(0, 40), Z_BEZUG = (_ZQ.get('bez
 // DSFinV-K-Exportprotokoll (seit v12.74): Kennzahlen des tatsächlich erzeugten Exports aus Parameter exp=
 const Z_EXP = (() => { try { const j = JSON.parse(decodeURIComponent(escape(atob(String(_ZQ.get('exp') || '').replace(/-/g, '+').replace(/_/g, '/'))))); return j && j.belege != null ? j : null; } catch (e) { return null; } })();
 const _ISO_DE = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s.split('-').reverse().join('.') : (s || '');
-// Zahlungsziel der Rechnung in Tagen aus Parameter ziel= (v13.18 / neutral v1.56), ohne Angabe 30
-const Z_TAGE = /^\d{1,3}$/.test(_ZQ.get('ziel') || '') ? Math.min(365, +_ZQ.get('ziel')) : 30;
+// Zahlungsziel in Tagen aus Parameter ziel= und Zahlungsart laut Kunde aus zkond= (v13.19 / neutral v1.57), ohne Angabe das Zahlungsziel der Firmendaten
+const Z_TAGE = /^\d{1,3}$/.test(_ZQ.get('ziel') || '') ? Math.min(365, +_ZQ.get('ziel')) : (() => { let n = NaN; try { n = parseInt(((JSON.parse(localStorage.getItem('zykol.kasse.briefkopf.v2') || '{}')).daten || {}).zahlungsziel, 10); } catch (e) {} return n >= 0 ? n : 14; })();
+const Z_KOND = (_ZQ.get('zkond') || '').trim().slice(0, 90);
 const Z_ZIEL = (() => { const t = Z_DATUM.split('.').map(Number); return _F(new Date(t[2], t[1] - 1, t[0] + Z_TAGE)); })();
 const Z_GEG = parseFloat(_ZQ.get('gegeben')), Z_RUECK = parseFloat(_ZQ.get('rueckgeld'));
 const Z_POS = (_ZQ.get('pos') || '').split('|').filter(Boolean).map(x => { const t = x.split('~'); return {name: t[0], menge: parseFloat(t[1]) || 1, preis: parseFloat(t[2]) || 0, artnr: (t[3] || '').slice(0, 24), ust: t[4] !== undefined && t[4] !== '' && !isNaN(+t[4]) ? +t[4] : null}; });
@@ -710,7 +711,7 @@ const DOKUMENTE = {
     kicker: Z_STORNO ? 'Stornorechnung' : 'Rechnung',
     titel: (Z_STORNO ? 'Stornorechnung ' : 'Rechnung ') + Z_RG,
     nummer: (Z_STORNO ? 'Stornorechnung ' : 'Rechnung ') + Z_RG,
-    untertitel: Z_STORNO ? 'Storno zu Rechnung ' + Z_STORNO.replace(/^[A-Z]+-/, 'R-') : Z_RG_INFO ? Z_RG_INFO[0] : Z_TAGE ? 'Rechnungskauf · Zahlungsziel ' + Z_TAGE + (Z_TAGE === 1 ? ' Tag' : ' Tage') + ' netto' : 'Rechnungskauf · sofort fällig',
+    untertitel: Z_STORNO ? 'Storno zu Rechnung ' + Z_STORNO.replace(/^[A-Z]+-/, 'R-') : Z_RG_INFO ? Z_RG_INFO[0] : Z_KOND ? 'Zahlungsart: ' + Z_KOND + (Z_TAGE || /sofort/i.test(Z_KOND) ? '' : ' · sofort fällig') : Z_TAGE ? 'Rechnungskauf · Zahlungsziel ' + Z_TAGE + (Z_TAGE === 1 ? ' Tag' : ' Tage') + ' netto' : 'Rechnungskauf · sofort fällig',
     summeLabel: 'Rechnungsbetrag',
     linkeBoxTitel: 'Rechnungsempfänger',
     linkeBox: ['Kanu-Club Weser Syke e.V.', 'Bernd Ahlers (Vorstand)', 'Am Bootshaus 3', '28857 Syke', 'Kundennummer K-1042'],
@@ -723,7 +724,7 @@ const DOKUMENTE = {
       ...(Z_ER.bestell ? [{k: 'Ihre Bestellung', v: Z_ER.bestell}] : []),
       ...(Z_ER.vertrag ? [{k: 'Vertrag', v: Z_ER.vertrag}] : []),
       ...(Z_ER.vergabe ? [{k: 'Vergabe', v: Z_ER.vergabe}] : []),
-      ...(Z_RG_INFO || Z_STORNO ? [] : [{k: 'Zahlungsziel', v: Z_ZIEL}]),
+      ...(Z_RG_INFO || Z_STORNO ? [] : [{k: 'Zahlungsziel', v: Z_TAGE ? Z_ZIEL : 'sofort fällig'}]),
       ...(Z_POS.length ? [] : [{k: 'Rahmenrabatt', v: '12 %'}]),
       {k: 'Bearbeiter', v: _ZQ.get('kassierer') ? Z_KASSIERER : 'Anke'}
     ],
@@ -746,7 +747,7 @@ const DOKUMENTE = {
     ],
     summe: EUR(Z_POS.length ? Z_SUMME : 2819.52),
     hinweise: Z_STORNO ? ['Diese Stornorechnung hebt Rechnung ' + Z_STORNO.replace(/^[A-Z]+-/, 'R-') + ' vollständig auf. Ein bereits gezahlter Betrag wird erstattet.'] : [
-      Z_RG_INFO ? Z_RG_INFO[1] : 'Zahlbar ohne Abzug bis ' + Z_ZIEL + ' auf das unten genannte Konto.',
+      Z_RG_INFO ? Z_RG_INFO[1] : Z_TAGE ? (/skonto/i.test(Z_KOND) ? 'Zahlbar bis ' : 'Zahlbar ohne Abzug bis ') + Z_ZIEL + ' auf das unten genannte Konto.' : 'Sofort fällig, zahlbar ohne Abzug auf das unten genannte Konto.',
       'Bitte geben Sie bei der Zahlung die Rechnungsnummer an.',
       'Eigentumsvorbehalt bis zur vollständigen Bezahlung.',
       ...(Z_ERF === 'ZUGFeRD' ? ['E-Rechnung nach ZUGFeRD 2.3 (EN 16931): Die Rechnungsdaten stecken als factur-x.xml in diesem PDF/A-3.'] : Z_ERF === 'XRechnung' ? ['Sichtkopie. Maßgeblich ist die XRechnung (XML), die in diesem PDF/A-3 eingebettet ist und elektronisch übermittelt wird.'] : [])
@@ -1153,7 +1154,7 @@ class Component extends DCLogic {
       hatFussUst: !!g.ustid,
       fussUst: 'USt-IdNr.: ' + (g.ustid || ''),
       fussRechts: [g.gesellschaft || g.firma, g.gf && 'Geschäftsführer:', g.gf, g.register, g.fusszeile].filter(Boolean),
-      fusszeile: zeile([g.register, g.gf && 'Geschäftsführung ' + g.gf, g.steuernr && 'St.-Nr. ' + g.steuernr, g.zahlungsziel && 'Zahlbar innerhalb ' + g.zahlungsziel + ' Tagen', g.rueckgabe && 'Rückgabe innerhalb ' + g.rueckgabe + ' Tagen', g.fusszeile]),
+      fusszeile: zeile([g.register, g.gf && 'Geschäftsführung ' + g.gf, g.steuernr && 'St.-Nr. ' + g.steuernr, g.zahlungsziel && ['rechnung', 'mahnung'].indexOf(this.state.typ) < 0 && 'Zahlbar innerhalb ' + g.zahlungsziel + ' Tagen', g.rueckgabe && 'Rückgabe innerhalb ' + g.rueckgabe + ' Tagen', g.fusszeile]),
       akzent: /^#[0-9a-fA-F]{6}$/.test(g.akzent || '') && g.akzent.toUpperCase() !== '#101010' ? g.akzent : '#101010',
       typen: Object.keys(DOKUMENTE).map(id => ({
         label: DOKUMENTE[id].label,
@@ -1190,7 +1191,7 @@ class Component extends DCLogic {
       })),
       summen: d.summen,
       // Ohne gültige IBAN: Hinweise wie in der abgestimmten Beispielrechnung (fiktive Daten, keine Zahlung)
-      hinweise: IBAN_OK(g.iban) && !giroTest ? d.hinweise : this.state.typ === 'rechnung' && !Z_RG_INFO && !Z_STORNO ? ['Fiktive Artikel und Firmendaten. Keine Zahlung vornehmen.', 'Zahlungsziel: ' + Z_ZIEL + '.', 'Bitte geben Sie bei Zahlungen die Rechnungsnummer an.', 'Eigentumsvorbehalt bis zur vollständigen Bezahlung.'].concat(d.hinweise.filter(h => /^E-Rechnung nach|^Sichtkopie\. Maßgeblich/.test(h)))
+      hinweise: IBAN_OK(g.iban) && !giroTest ? d.hinweise : this.state.typ === 'rechnung' && !Z_RG_INFO && !Z_STORNO ? ['Fiktive Artikel und Firmendaten. Keine Zahlung vornehmen.', Z_TAGE ? 'Zahlungsziel: ' + Z_ZIEL + '.' : 'Sofort fällig.', 'Bitte geben Sie bei Zahlungen die Rechnungsnummer an.', 'Eigentumsvorbehalt bis zur vollständigen Bezahlung.'].concat(d.hinweise.filter(h => /^E-Rechnung nach|^Sichtkopie\. Maßgeblich/.test(h)))
         : d.hinweise.map(h => /unten genannte Konto/.test(h) ? 'Fiktive Artikel und Firmendaten. Keine Zahlung vornehmen.' : h),
       hatPaddel: !!this.state.paddel && (this.state.typ === 'beleg' || this.state.typ === 'rechnung'),
       hatWs: !!this.state.ws && (this.state.typ === 'beleg' || this.state.typ === 'rechnung'), wsZeilen: this.state.ws || [],

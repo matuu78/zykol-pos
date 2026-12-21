@@ -271,6 +271,8 @@ window.ZYKOL_ANLEITUNG = {
             "Im Dialog „Bezahlen“ antippen. Es erscheint die Belegausgabe.",
             "Bei Karte, Bar und PayPal wird der Bon immer gedruckt. Zusätzlich optional „Rechnung drucken“ oder „Rechnung per E-Mail senden“ wählen.",
             "Zahlart Rechnung: Es gibt keinen Bon, die Rechnung ist Pflicht. Für Firmen, Vereine und öffentliche Auftraggeber entsteht sie als E-Rechnung (Kapitel E-Rechnung).",
+            "Zahlt der Kunde doch anders, im Zahlungsfenster „Zahlungsart ändern“ antippen und neu wählen; Warenkorb und Kunde bleiben. Zahlt ein Rechnungskunde direkt vor Ort, gibt es nur den Bon und keine Rechnung, und es bleibt nichts offen. Solange Kartenterminal oder PayPal läuft, ist der Knopf ausgeblendet.",
+            "Bei Kauf auf Rechnung kommen Zahlungsart und Zahlungsziel aus dem Kunden. Unter dem Rechnungsempfänger steht z. B. „Rechnung 30 Tage · fällig am 21.01.2027“ oder „Sofortzahlung · sofort fällig“; so steht es auch auf der Rechnung. Neue Kunden bekommen beim Anlegen das Feld „Zahlungsart / Zahlungsziel“.",
             "„Abschließen“ antippen. Ein Hinweis bestätigt den Abschluss; „Öffnen“ zeigt den Vorgang in den Transaktionen.",
             "Teilzahlung: Im Dialog „Teilbetrag“ wählen, den Betrag eintragen und „Teilbetrag buchen“. Den Rest zahlt der Kunde mit einer weiteren Zahlart, z. B. 500 € bar und den Rest mit Karte.",
             "Bei Karte und PayPal öffnet sich ein Dialog wie am Terminal bzw. mit QR-Code; nach der Bestätigung geht es weiter. Bei Karte kann der Kunde zusätzlich Bargeld abheben (Bargeldauszahlung bis 200 €); der Betrag wird im Kassenabschluss als Entnahme gezählt.",
@@ -302,7 +304,7 @@ window.ZYKOL_ANLEITUNG = {
             "Unter „Positionen“ jede Position aufklappen und bei Bedarf die Personalisierung eintragen, z. B. Bootsname, Sitz auf Kundenmaß oder Paddellänge.",
             "Unter „Kunde, Übergabe & Bezahlung“ den Kunden suchen (Name, Nummer oder Telefon) und antippen. Ist der Kunde neu, die Daten eintragen und „Als neuen Kunden speichern“ antippen.",
             "Übergabe (Abholung, Lieferung oder Versand), Termin und eine Anzahlung eintragen.",
-            "Unter „Bezahlung“ wählen: Noch offen, Bezahlt · Karte, Bezahlt · Bar oder Rechnung mit Zahlungsziel in Tagen. Bei Vereinen und Firmen ist Rechnung vorgewählt.",
+            "Unter „Bezahlung“ wählen: Noch offen, Bezahlt · Karte, Bezahlt · Bar oder Rechnung mit Zahlungsziel in Tagen. Rechnung ist vorgewählt, wenn beim Kunden ein Zahlungsziel hinterlegt ist (z. B. „Rechnung 14 Tage“); die Tage kommen aus dem Kunden und lassen sich ändern.",
             "Die Vorschau prüfen und „Drucken / PDF“ antippen. Der Bestellbeleg wird dabei automatisch unter „Bestellungen“ abgelegt.",
             "Rechnungs- und Lieferadresse können abweichen: Unter „Lieferadresse“ eine andere Anschrift eintragen; im Kundenstamm hinterlegte Lieferadressen werden vorgeschlagen. „Lieferkosten (€)“ setzt Versand- oder Lieferkosten als eigene Position.",
             "Mit einer Anzahlung legt „Ablegen & Anzahlung … kassieren“ den Bestellbeleg ab und kassiert an der Kasse nur die Anzahlung. Den Rest kassieren Sie später unter „Bestellungen“ mit „Restzahlung“."
@@ -315,7 +317,8 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "In der Navigation „Bestellungen“ öffnen. Der Reiter „Kundenbestellungen“ zeigt alle gedruckten Bestellbelege; oben stehen Bestellt, Abholbereit, Übergeben und „Noch zu kassieren“.",
             "Nach Nummer, Kunde, Telefon oder Artikel suchen oder nach Status filtern. Eine Zeile antippen und den Status auf Bestellt, Abholbereit oder Übergeben setzen.",
-            "Übergeben geht nur, wenn die Bestellung bezahlt ist oder auf Rechnung läuft. Ist sie noch offen, „Bezahlt mit Karte“, „Bezahlt bar“ oder „Auf Rechnung (14 Tage)“ wählen. „Erneut drucken“ druckt den Beleg so, wie er abgelegt wurde.",
+            "Übergeben geht nur, wenn die Bestellung bezahlt ist oder auf Rechnung läuft. Ist sie noch offen, „Bezahlt mit Karte“, „Bezahlt bar“ oder „Auf Rechnung (… Tage)“ wählen; die Tage kommen aus dem Kunden. „Erneut drucken“ druckt den Beleg so, wie er abgelegt wurde.",
+            "Ist eine Bestellung auf Rechnung vorgemerkt und der Kunde zahlt bei der Abholung direkt: Zeile öffnen und „Restzahlung … an der Kasse kassieren“ antippen. An der Kasse Bar, Karte oder PayPal wählen; der Kunde bekommt nur den Bon, die Bestellung gilt als bezahlt. Das geht bis zur Übergabe und solange noch keine Rechnung geschrieben ist.",
             "Reiter „Lieferantenbestellungen“ (Recht „Lieferanten verwalten“): mit „Neue Bestellung“ Ware beim Lieferanten bestellen oder den „Bestellvorschlag“ für Artikel unter Mindestbestand übernehmen. „Bestellung als PDF“ erzeugt das Bestellschreiben.",
             "Kommt die Ware an, wird sie unter Artikel & Bestand mit „Wareneingang buchen“ zu dieser Bestellung gebucht – auch als Teillieferung.",
             "Im Detail einer Kundenbestellung zeigt „Vorgang“ die Schritte bis zur Übergabe. Von dort: „Bedarf anfordern“ (Ware beim Einkauf anfordern), Versand- oder Lieferauftrag anlegen, „Rechnungsentwurf“, „Ändern“ und „Stornieren“. Der Zahlstatus (offen, Anzahlung erhalten, bezahlt) steht an jeder Bestellung und lässt sich filtern.",
@@ -348,7 +351,7 @@ window.ZYKOL_ANLEITUNG = {
             "Angenommenes Angebot weiterführen: „Versandauftrag anlegen“ legt einen offenen Auftrag (V-Nummer) im Versand an, mit Kunde, Anschrift und Positionen. „Werkstattauftrag anlegen“ legt einen Werkstattauftrag (WA-Nummer) im Werkstatt-Eingang an, die Positionen werden als Voranschlag übernommen, die Angebotsnummer steht im Kundenwunsch, Arbeitszeiten tragen Sie in der Werkstatt nach. Das Angebot zeigt danach die Auftragsnummer, und die beiden Knöpfe verschwinden – so entsteht kein Auftrag doppelt.",
             "Aus dem Warenkorb: „Als Angebot speichern“ legt den Inhalt als Angebot (Entwurf) ab. Ohne Kunde wird das Angebot für einen Barkunden gespeichert.",
             "Später in der Kasse „Angebote aus der Kasse“ öffnen und beim gewünschten Angebot „In Warenkorb laden“ antippen.",
-            "Kundendaten im Angebot lassen sich ändern, ohne den Kundenstamm anzufassen; „In den Kundenstamm übernehmen“ speichert sie dauerhaft. Die Zahlungsbedingung wählen Sie aus Vorschlägen oder tragen sie frei ein.",
+            "Kundendaten im Angebot lassen sich ändern, ohne den Kundenstamm anzufassen; „In den Kundenstamm übernehmen“ speichert sie dauerhaft. Die Zahlungsbedingung wählen Sie aus Vorschlägen oder tragen sie frei ein. Die hier vereinbarte Zahlungsbedingung gilt auch für die Rechnung aus diesem Angebot und geht dem Kundenstamm vor.",
             "Varianten (Farbe, Größe, Länge) direkt an der Position wählen – ohne Umweg über den Warenkorb. Ein „Sonderrabatt“ in Prozent gilt zusätzlich auf die ganze Summe und erscheint auf dem Angebot.",
             "„PDF erzeugen“ in der Angebotsvorschau öffnet das Angebot als A4-PDF mit „PDF speichern“ und „In neuem Tab“. Das PDF ist immer hell, auch im Dunkelmodus."
           ],
@@ -359,12 +362,13 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Alle Ausgangsrechnungen an einem Ort – und Rechnungen schreiben, auch ganz ohne Kasse: frei, aus einem Angebot oder aus einer Kundenbestellung. Rechnungen gehören zum Kern und sind immer an.",
           "schritte": [
             "Im Menü „Rechnungen“ öffnen. Die Liste zeigt jede Ausgangsrechnung mit Kunde, Rechnungsnummer, Datum, Herkunft (Kasse, Werkstatt, geschrieben oder aus Angebot/Bestellung), Fälligkeit und Zustand: Offen, Überfällig, Bezahlt, Storniert. Oben stehen die Summen Offen, Überfällig, Diesen Monat geschrieben und Ohne Kasse geschrieben.",
-            "„Neue Rechnung“: Kunden wählen (Anschrift muss vollständig sein), dann die Grundlage: „Ohne Vorlage“, „Aus Angebot“ (angenommene oder versendete Angebote) oder „Aus Bestellung“ (offene Kundenbestellungen). Übernommene Positionen lassen sich noch ändern.",
-            "Positionen: Artikel suchen (Name, Artikelnummer, EAN) – der Preis kommt mit Kundenrabatt – oder „+ Freie Position“ mit eigenem Text. Je Zeile Menge, Einzelpreis brutto und Steuersatz 19, 7 oder 0 %. Unten stehen Netto, Umsatzsteuer je Satz und der Rechnungsbetrag.",
-            "Zahlungsziel in Tagen eintragen oder leer lassen – dann gilt das Zahlungsziel des Kunden. „Rechnung erstellen“ vergibt die nächste Rechnungsnummer (R-…), öffnet die Rechnung als PDF-Vorschau zum Drucken und legt sie offen in die Liste, ins Journal und – mit dem Modul Zahlungseingang & Mahnwesen – in die Offenen Posten.",
+            "„Neue Rechnung“: Kunden wählen (Anschrift muss vollständig sein), dann die Grundlage: „Ohne Vorlage“, „Aus Angebot“ (angenommene oder versendete Angebote) oder „Aus Bestellung“ (offene Kundenbestellungen). Übernommene Positionen lassen sich noch ändern. Bei „Aus Angebot“ und „Aus Bestellung“ steht der Kunde fest. Schon bezahlte oder berechnete Vorgänge erscheinen nicht in der Auswahl.",
+            "Positionen: Artikel suchen (Name, Artikelnummer, EAN) – der Preis kommt mit Kundenrabatt – oder „+ Freie Position“ mit eigenem Text. Je Zeile Menge, Einzelpreis brutto und Steuersatz 19, 7 oder 0 %. Unten stehen Netto, Umsatzsteuer je Satz und der Rechnungsbetrag. Zahlen wie gewohnt schreiben: „1.500“ sind eintausendfünfhundert, „1,5“ ist eineinhalb.",
+            "Zahlungsziel in Tagen eintragen oder leer lassen – dann gilt das Zahlungsziel des Kunden. „Rechnung erstellen“ vergibt die nächste Rechnungsnummer (R-…), öffnet die Rechnung als PDF-Vorschau zum Drucken und legt sie offen in die Liste, ins Journal und – mit dem Modul Zahlungseingang & Mahnwesen – in die Offenen Posten. Das Zahlungsziel wird mit der Rechnung gespeichert: Ändern Sie später den Kunden, bleiben geschriebene Rechnungen gleich.",
             "Aus einem Angebot: beim angenommenen Angebot „Rechnung schreiben“ antippen. Aus einer Kundenbestellung: in der Bestellung „Rechnung schreiben“. Eine Anzahlung erscheint als Abzugszeile, Versandkosten als eigene Zeile. Angebot und Bestellung zeigen danach die Rechnungsnummer, so entsteht keine Rechnung doppelt.",
             "Mit dem Modul Einkauf & Lager bucht die Rechnung Artikel aus dem Artikelstamm vom Bestand ab, freie Positionen nicht.",
-            "„Zahlung erfasst“ setzt eine offene Rechnung auf bezahlt (Recht „Transaktionsstatus ändern“). „Ansehen“ zeigt die Rechnung, „Im Journal“ den Vorgang mit Storno und Anhängen."
+            "„Zahlung erfasst“ setzt eine offene Rechnung auf bezahlt (Recht „Transaktionsstatus ändern“). „Ansehen“ zeigt die Rechnung, „Im Journal“ den Vorgang mit Storno und Anhängen.",
+            "Storno: Im Journal stornieren. Es entsteht eine Stornorechnung mit eigener Nummer, ohne Kasse und TSE; abgebuchte Artikel kommen in den Bestand zurück. Angebot oder Bestellung lassen sich danach neu berechnen."
           ],
           "tipp": "Hier geschriebene Rechnungen sind keine Kassenvorgänge: kein Bon, keine TSE-Signatur, nicht im Kassenabschluss. Wer bar oder mit Karte bezahlt, kassiert weiter an der Kasse (Modul Kasse)."
         },
@@ -374,6 +378,7 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Unter „Kunden“ einen Kunden anlegen oder suchen und nach Typ filtern: Privat, Verein, Firma, Verband, Schule oder Öffentliche Hand.",
             "Rabatt, Zahlungsbedingung, Rechnungsanschrift und Rechnungsformat (Automatisch, ZUGFeRD, XRechnung oder PDF/A) hinterlegen. Bei Öffentlicher Hand zusätzlich die Leitweg-ID für die XRechnung eintragen.",
+            "Zahlungsart: Das Feld bestimmt das Zahlungsziel auf jeder Rechnung. „Rechnung 30 Tage“ heißt fällig nach 30 Tagen, auch „2 % Skonto bei Zahlung in 10 Tagen, 30 Tage netto“ wird verstanden. Sofort-, Direkt- und Barzahlung sowie Vorkasse heißen sofort fällig. Bleibt das Feld leer, wird „Barzahlung“ gespeichert. Den Text bitte auf Deutsch eintragen.",
             "Die Kundenakte zeigt Käufe, Umsatz, Belege und gekaufte Boote.",
             "Kundendaten ändern: in der Liste oder oben in der Kundenakte „Bearbeiten“ antippen, die Felder ändern und „Kunde speichern“ antippen.",
             "Unter „Produkte des Kunden“ stehen auch Fremdprodukte, die der Kunde zur Werkstatt gebracht hat – mit Etikett und Werkstatthistorie.",
@@ -394,7 +399,7 @@ window.ZYKOL_ANLEITUNG = {
             "Voranschlag: Arbeitsschritte aus dem Katalog und Material aus der Artikelliste wählen, „Voranschlag drucken“. Danach „Kunde gibt frei“ oder „Kunde lehnt ab“.",
             "Reparatur: Arbeitszeit, Material und Textbausteine im Reparaturprotokoll eintragen. Verbrauchtes Material bucht den Bestand ab.",
             "Wird es mehr als freigegeben (Standard: ab 15 %), muss der Kunde erneut zustimmen: „Kunde genehmigt Abweichung“.",
-            "Übergabe: „Übergabeprotokoll drucken“ und „Zur Abrechnung an Kasse übergeben“. Der Verkauf bekommt die Aufgabe „Werkstatt abrechnen“ auf dem Dashboard und kassiert in der Kasse. Danach Bon oder Rechnung wählen; bei Zahlart Rechnung ist die Rechnung Pflicht, „Rechnung zum Bon“ erzeugt nachträglich eine Rechnung ohne neue Buchung."
+            "Übergabe: „Übergabeprotokoll drucken“ und „Zur Abrechnung an Kasse übergeben“. Der Verkauf bekommt die Aufgabe „Werkstatt abrechnen“ auf dem Dashboard und kassiert in der Kasse. Danach Bon oder Rechnung wählen; bei Zahlart Rechnung ist die Rechnung Pflicht, „Rechnung zum Bon“ erzeugt nachträglich eine Rechnung ohne neue Buchung. Zahlt der Kunde direkt, ist der Bon vorgewählt, auch bei Vereinen und Firmen; eine Rechnung gibt es nur auf Wunsch. Bei Zahlart Rechnung gilt das Zahlungsziel des Kunden."
           ],
           "tipp": "Für Fremdprodukte druckt „QR-Etikett drucken“ ein Etikett nur mit QR-Code und Shopname. Der Scan öffnet die Produktakte. Stundensatz, Freigabegrenze und Arbeitsschritt-Katalog stehen unter Einstellungen → Werkstatt."
         },
@@ -534,7 +539,7 @@ window.ZYKOL_ANLEITUNG = {
             "Eine Zeile öffnen, um Positionen, TSE-Daten und den digitalen Beleg zu sehen.",
             "Unter „Angehängte Dokumente“ stehen Bon und Rechnung des Vorgangs. „Ansehen“ zeigt das Dokument, „Drucken“ druckt es erneut.",
             "Storno oder Retoure aus dem Belegdetail starten (Recht „Storno / Retoure“).",
-            "„Stornieren“ im Belegdetail erzeugt einen eigenen Gegenbeleg mit neuer Nummer und Minusbeträgen; das Original bleibt unverändert und steht als „Storniert“ im Journal. Bei einer Rechnung druckt die Kasse eine Stornorechnung („Storno zu Rechnung R-…“, ohne Zahlungsziel und GiroCode). Der Bestand wird zurückgebucht, der Betrag zählt nicht zum Umsatz. Den Status (z. B. Bezahlt, Offen) ändern Admin und Filialleitung."
+            "„Stornieren“ im Belegdetail erzeugt einen eigenen Gegenbeleg mit neuer Nummer und Minusbeträgen; das Original bleibt unverändert und steht als „Storniert“ im Journal. Bei einer Rechnung druckt die Kasse eine Stornorechnung („Storno zu Rechnung R-…“, ohne Zahlungsziel und GiroCode). Der Bestand wird zurückgebucht, der Betrag zählt nicht zum Umsatz. Den Status (z. B. Bezahlt, Offen) ändern Admin und Filialleitung. Rechnungen, die ohne Kasse geschrieben wurden, werden auch ohne Kasse und TSE storniert."
           ],
           "tipp": "Jede Kasse hat ein eigenes Journal. Den Tagesabschluss machen Sie im Kassenabschluss. Ist unter Einstellungen › TSE „Kasse ohne TSE sperren“ an, sind bei TSE-Ausfall weder Verkauf noch Storno möglich."
         },
@@ -567,7 +572,7 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Alle offenen Rechnungen – von Kunden und von Lieferanten – mit Fälligkeit, Tagen überfällig und Mahnstufe, brutto und netto.",
           "schritte": [
             "Unter „FIBU“ „Offene Posten“ öffnen. Reiter „Kundenrechnungen“: Oben stehen Summe offen (brutto, darunter netto), davon überfällig und die Zahl der Posten.",
-            "Nach Kunde oder Rechnungsnummer suchen oder filtern: Noch nicht fällig, Überfällig, Mahnung fällig, Mahnsperre. Jede Zeile zeigt Rechnungsdatum, Fälligkeit, Tage überfällig und den offenen Betrag brutto mit Netto darunter; die Summenzeile über der Liste richtet sich nach Filter und Suche.",
+            "Nach Kunde oder Rechnungsnummer suchen oder filtern: Noch nicht fällig, Überfällig, Mahnung fällig, Mahnsperre. Jede Zeile zeigt Rechnungsdatum, Fälligkeit, Tage überfällig und den offenen Betrag brutto mit Netto darunter; die Summenzeile über der Liste richtet sich nach Filter und Suche. Die Fälligkeit richtet sich nach dem Zahlungsziel, das mit der Rechnung gespeichert wurde; bei älteren Rechnungen nach dem des Kunden.",
             "Ist das Geld eingegangen, „Zahlung erfasst“ antippen. Der Posten verschwindet aus der Liste und die Rechnung gilt als bezahlt.",
             "Überfällige Posten mahnen: Die Mahnstufen folgen nacheinander (Zahlungserinnerung, 1. und 2. Mahnung, letzte Mahnung). Die Mahnung wird als A4-Schreiben gedruckt; die Fristen stammen aus den Dokumentvorlagen.",
             "Mahnstufe von Hand: In jeder Zeile „Automatisch“, „Keine Mahnung“, „1. Mahnung“, „2. Mahnung“ oder „Letzte Mahnung“ wählen; die Stufe gilt bis zur nächsten gedruckten Mahnung. „Mahnsperre“ nimmt die Rechnung aus dem Mahnlauf. Jede Änderung wird mit Datum, Uhrzeit und Benutzer protokolliert (Recht „Transaktionsstatus ändern“).",
@@ -789,6 +794,8 @@ window.ZYKOL_ANLEITUNG = {
             "Tap “Pay” in the dialog. The document output appears.",
             "With card, cash and PayPal the receipt is always printed. Optionally choose “Print invoice” or “Send invoice by email” as well.",
             "Payment method invoice: there is no receipt and the invoice is mandatory. For companies, clubs and public-sector buyers it is created as an e-invoice (chapter E-invoice).",
+            "If the customer pays differently after all, tap “Change payment method” in the payment window and choose again; cart and customer stay. If an invoice customer pays directly on site, only a receipt is printed, no invoice, and nothing stays open. The button is hidden while the card terminal or PayPal is running.",
+            "For purchases on invoice, payment method and payment term come from the customer. Below the invoice recipient you see e.g. “Invoice 30 days · due on 21.01.2027” or “Immediate payment · due immediately”; the invoice shows the same. New customers get the field “Payment method / payment term” when created.",
             "Tap “Complete”. A notice confirms the sale; “Open” shows it in Transactions.",
             "Partial payment: in the dialog choose “Partial amount”, enter the amount and tap “Book partial amount”. The customer pays the rest with another method, e.g. €500 cash and the rest by card.",
             "For card and PayPal a dialog opens as on the terminal or with a QR code; continue after confirmation. With card payment the customer can also withdraw cash (cash-back up to €200); it counts as a withdrawal in the cash closing.",
@@ -820,7 +827,7 @@ window.ZYKOL_ANLEITUNG = {
             "Under “Items”, expand each item and enter the personalisation if needed, e.g. boat name, custom-fit seat or paddle length.",
             "Under “Customer, handover & payment”, search for the customer (name, number or phone) and tap it. For a new customer, enter the details and tap “Save as new customer”.",
             "Enter handover (pick-up, delivery or shipping), date and a deposit.",
-            "Under “Payment” choose: Still open, Paid · card, Paid · cash, or invoice with payment term in days. For clubs and companies, invoice is preselected.",
+            "Under “Payment” choose: Still open, Paid · card, Paid · cash, or invoice with payment term in days. Invoice is preselected if a payment term is stored for the customer (e.g. “Rechnung 14 Tage”); the days come from the customer and can be changed.",
             "Check the preview and tap “Print / PDF”. The order slip is filed automatically under “Orders”.",
             "Billing and delivery address can differ: enter another address under “Delivery address”; delivery addresses stored on the customer are suggested. “Delivery costs (€)” adds shipping or delivery as its own line.",
             "With a deposit, “File & collect deposit …” files the order receipt and charges only the deposit at the register. Collect the rest later under “Orders” with “Final payment”."
@@ -833,7 +840,8 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Open “Orders” in the navigation. The tab “Customer orders” lists all printed order slips; the top shows Ordered, Ready for pick-up, Handed over and “Still to collect”.",
             "Search by number, customer, phone or product, or filter by status. Tap a row and set the status to Ordered, Ready for pick-up or Handed over.",
-            "Handover is only possible when the order is paid or on invoice. If it is still open, choose “Paid by card”, “Paid in cash” or “On invoice (14 days)”. “Print again” prints the slip as filed.",
+            "Handover is only possible when the order is paid or on invoice. If it is still open, choose “Paid by card”, “Paid in cash” or “On invoice (… days)”; the days come from the customer. “Print again” prints the slip as filed.",
+            "If an order is set to invoice and the customer pays directly at pickup: open the line and tap the button for collecting the remaining payment at the till. Choose cash, card or PayPal there; the customer gets only a receipt and the order counts as paid. This works until handover and as long as no invoice has been written.",
             "Tab “Supplier orders” (permission “Manage suppliers”): order goods with “New order” or apply the “Order suggestion” for products below minimum stock. “Order as PDF” creates the order letter.",
             "When the goods arrive, book them under Products & stock with “Book goods receipt” against this order – partial deliveries too.",
             "In a customer order’s detail, “Process” shows the steps up to handover. From there: “Request stock” (ask purchasing for goods), create a shipping or delivery order, “Draft invoice”, “Edit” and “Cancel”. The payment status (open, deposit received, paid) is shown on every order and can be filtered.",
@@ -866,7 +874,7 @@ window.ZYKOL_ANLEITUNG = {
             "Continue an accepted quote: “Create shipping order” creates an open order (V number) in Shipping with customer, address and items. “Create repair order” creates a workshop order (WA number) in workshop intake; the items are taken over as the estimate, the quote number goes into the customer request, and you add labour time in the workshop. The quote then shows the order number and both buttons disappear, so no order is created twice.",
             "From the cart: “Save as quote” stores the contents as a quote (draft). Without a customer it is saved for a walk-in customer.",
             "Later, open “Quotes from the register” in the register and tap “Load into cart” on the quote you want.",
-            "Customer details in a quote can be changed without touching the customer record; “Save to customer record” stores them permanently. Choose the payment terms from suggestions or type your own.",
+            "Customer details in a quote can be changed without touching the customer record; “Save to customer record” stores them permanently. Choose the payment terms from suggestions or type your own. The payment terms agreed here also apply to the invoice from this quote and take priority over the customer record.",
             "Choose variants (colour, size, length) right on the line – no detour via the cart. A “Special discount” in percent applies on top to the whole total and appears on the quote.",
             "“Create PDF” in the quote preview opens the quote as an A4 PDF with “Save PDF” and “In new tab”. The PDF is always light, also in dark mode."
           ],
@@ -877,12 +885,13 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "All outgoing invoices in one place – and write invoices even without a till: blank, from a quote or from a customer order. Invoices are part of the core and always on.",
           "schritte": [
             "Open “Invoices” in the menu. The list shows every outgoing invoice with customer, invoice number, date, origin (till, workshop, written or from quote/order), due date and state: Open, Overdue, Paid, Cancelled. At the top: Open, Overdue, Written this month and Written without till.",
-            "“New invoice”: choose the customer (address must be complete), then the basis: “Blank”, “From quote” (accepted or sent quotes) or “From order” (open customer orders). Lines taken over can still be changed.",
-            "Lines: search for a product (name, item number, EAN) – the price includes the customer discount – or “+ Free line” with your own text. Per line quantity, gross unit price and VAT rate 19, 7 or 0 %. Net, VAT per rate and the invoice total are shown below.",
-            "Enter the payment term in days or leave it empty to use the customer’s term. “Create invoice” assigns the next invoice number (R-…), opens the invoice as a PDF preview for printing and adds it as open to the list, the journal and – with the module Incoming payments & dunning – the open items.",
+            "“New invoice”: choose the customer (address must be complete), then the basis: “Blank”, “From quote” (accepted or sent quotes) or “From order” (open customer orders). Lines taken over can still be changed. With “From quote” and “From order” the customer is fixed. Quotes and orders already paid or invoiced do not appear in the selection.",
+            "Lines: search for a product (name, item number, EAN) – the price includes the customer discount – or “+ Free line” with your own text. Per line quantity, gross unit price and VAT rate 19, 7 or 0 %. Net, VAT per rate and the invoice total are shown below. Numbers use the German format: “1.500” is one thousand five hundred, “1,5” is one and a half.",
+            "Enter the payment term in days or leave it empty to use the customer’s term. “Create invoice” assigns the next invoice number (R-…), opens the invoice as a PDF preview for printing and adds it as open to the list, the journal and – with the module Incoming payments & dunning – the open items. The payment term is stored with the invoice: if you change the customer later, existing invoices stay the same.",
             "From a quote: tap “Write invoice” on the accepted quote. From a customer order: “Write invoice” in the order. A deposit appears as a deduction line, shipping costs as a separate line. Quote and order then show the invoice number, so no invoice is created twice.",
             "With the module Purchasing & stock, the invoice deducts products from the item master from stock; free lines do not.",
-            "“Payment recorded” marks an open invoice as paid (permission “Change transaction status”). “View” shows the invoice, “In journal” the transaction with cancellation and attachments."
+            "“Payment recorded” marks an open invoice as paid (permission “Change transaction status”). “View” shows the invoice, “In journal” the transaction with cancellation and attachments.",
+            "Cancelling: cancel in the journal. A cancellation invoice with its own number is created, without till and TSE; deducted products return to stock. The quote or order can then be invoiced again."
           ],
           "tipp": "Invoices written here are not till transactions: no receipt, no TSE signature, not in the cash closing. Cash or card payments are still taken at the till (module Till)."
         },
@@ -892,6 +901,7 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Under “Customers”, create or search for a customer and filter by type: private, club, company, association, school or public sector.",
             "Store discount, payment terms, billing address and invoice format (Automatic, ZUGFeRD, XRechnung or PDF/A). For the public sector also enter the routing ID (Leitweg-ID) for the XRechnung.",
+            "Payment method: this field sets the payment term on every invoice. “Rechnung 30 Tage” means due after 30 days; “2 % Skonto bei Zahlung in 10 Tagen, 30 Tage netto” is understood too. “Sofortzahlung”, “Direktzahlung”, “Barzahlung” and “Vorkasse” mean due immediately. If the field is left empty, “Barzahlung” (cash) is saved. Please enter the text in German.",
             "The customer file shows purchases, revenue, receipts and boats bought.",
             "To change customer data, tap “Edit” in the list or at the top of the customer file, change the fields and tap “Save customer”.",
             "“Customer’s products” also lists third-party products the customer brought to the workshop – with label and workshop history.",
@@ -912,7 +922,7 @@ window.ZYKOL_ANLEITUNG = {
             "Estimate: choose work steps from the catalogue and material from the product list, then “Print estimate”. Afterwards “Customer approves” or “Customer declines”.",
             "Repair: enter working time, material and text snippets in the repair log. Material used is deducted from stock.",
             "If the cost exceeds the approved amount (default: from 15 %), the customer has to approve again: “Customer approves deviation”.",
-            "Handover: “Print handover report” and “Hand over to till for billing”. Sales gets the task “Bill workshop orders” on the dashboard and charges in the register. Then choose receipt or invoice; with payment method invoice the invoice is mandatory, and “Invoice for receipt” creates an invoice afterwards without a new booking."
+            "Handover: “Print handover report” and “Hand over to till for billing”. Sales gets the task “Bill workshop orders” on the dashboard and charges in the register. Then choose receipt or invoice; with payment method invoice the invoice is mandatory, and “Invoice for receipt” creates an invoice afterwards without a new booking. If the customer pays directly, the receipt is preselected, also for clubs and companies; an invoice is only created on request. With payment method invoice, the customer’s payment term applies."
           ],
           "tipp": "For third-party products, “Print QR label” prints a label with just a QR code and the shop name. Scanning it opens the product file. Hourly rate, approval limit and work-step catalogue are under Settings → Workshop."
         },
@@ -1052,7 +1062,7 @@ window.ZYKOL_ANLEITUNG = {
             "Open a row to see items, TSE data and the digital receipt.",
             "“Attached documents” lists the receipt and invoice of the transaction. “View” shows the document, “Print” prints it again.",
             "Start a cancellation or return from the receipt details (permission “Cancellation / return”).",
-            "“Cancel” in the receipt detail creates a separate reversal receipt with a new number and negative amounts; the original stays unchanged and appears as “Cancelled” in the journal. For an invoice the POS prints a cancellation invoice (“Cancellation of invoice R-…”, without payment terms and GiroCode). Stock is booked back, the amount does not count as revenue. Admin and store manager change the status (e.g. Paid, Open)."
+            "“Cancel” in the receipt detail creates a separate reversal receipt with a new number and negative amounts; the original stays unchanged and appears as “Cancelled” in the journal. For an invoice the POS prints a cancellation invoice (“Cancellation of invoice R-…”, without payment terms and GiroCode). Stock is booked back, the amount does not count as revenue. Admin and store manager change the status (e.g. Paid, Open). Invoices written without the till are also cancelled without till and TSE."
           ],
           "tipp": "Each register has its own journal. The daily closing is done in Register closing. If “Lock register without TSE” is on under Settings › TSE, neither sales nor cancellations are possible during a TSE failure."
         },
@@ -1085,7 +1095,7 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "All open invoices – from customers and from suppliers – with due date, days overdue and dunning level, gross and net.",
           "schritte": [
             "Under “Accounting” open “Open items”. Tab “Customer invoices”: at the top total open (gross, net below), of which overdue, and the number of items.",
-            "Search by customer or invoice number or filter: Not yet due, Overdue, Reminder due, Dunning block. Each line shows invoice date, due date, days overdue and the open amount gross with net below; the totals line above the list follows filter and search.",
+            "Search by customer or invoice number or filter: Not yet due, Overdue, Reminder due, Dunning block. Each line shows invoice date, due date, days overdue and the open amount gross with net below; the totals line above the list follows filter and search. The due date follows the payment term stored with the invoice; for older invoices, that of the customer.",
             "When the money has arrived, tap “Payment received”. The item leaves the list and the invoice counts as paid.",
             "Dun overdue items: the levels follow one after another (payment reminder, 1st and 2nd reminder, final reminder). The reminder is printed as an A4 letter; the deadlines come from the document templates.",
             "Dunning level by hand: in each line choose “Automatic”, “No reminder”, “1st reminder”, “2nd reminder” or “Final reminder”; the level applies until the next printed reminder. “Dunning block” takes the invoice out of dunning. Every change is logged with date, time and user (permission “Change transaction status”).",
@@ -1307,6 +1317,8 @@ window.ZYKOL_ANLEITUNG = {
             "Touchez « Payer » dans la fenêtre. La sortie des documents apparaît.",
             "Avec carte, espèces et PayPal, le ticket est toujours imprimé. En option, choisissez aussi « Imprimer la facture » ou « Envoyer la facture par e-mail ».",
             "Moyen de paiement facture : pas de ticket, la facture est obligatoire. Pour les entreprises, clubs et le secteur public, elle est créée en facture électronique (chapitre Facture électronique).",
+            "Si le client paie finalement autrement, touchez « Changer le mode de paiement » dans la fenêtre de paiement et choisissez à nouveau ; panier et client restent. Si un client sur facture paie directement sur place, seul le ticket est imprimé, sans facture, et rien ne reste ouvert. Le bouton est masqué tant que le terminal ou PayPal est en cours.",
+            "Pour un achat sur facture, le mode et le délai de paiement viennent de la fiche client. Sous le destinataire figure p. ex. « Facture 30 jours · échéance le 21.01.2027 » ou « Paiement immédiat · exigible immédiatement » ; la facture l’indique aussi. À la création, un nouveau client a le champ « Mode / délai de paiement ».",
             "Touchez « Terminer ». Un message confirme la vente ; « Ouvrir » l’affiche dans les transactions.",
             "Paiement partiel : dans la fenêtre, choisissez « Montant partiel », saisissez le montant et touchez « Enregistrer le montant partiel ». Le client paie le reste par un autre moyen, p. ex. 500 € en espèces et le reste par carte.",
             "Pour la carte et PayPal, une fenêtre s’ouvre comme au terminal ou avec un QR code ; on continue après confirmation. Par carte, le client peut aussi retirer des espèces (cashback jusqu’à 200 €), compté comme sortie dans la clôture.",
@@ -1338,7 +1350,7 @@ window.ZYKOL_ANLEITUNG = {
             "Sous « Lignes », dépliez chaque ligne et saisissez si besoin la personnalisation, p. ex. nom du bateau, siège sur mesure ou longueur de pagaie.",
             "Sous « Client, remise & paiement », recherchez le client (nom, numéro ou téléphone) et touchez-le. Pour un nouveau client, saisissez les données et touchez « Enregistrer comme nouveau client ».",
             "Indiquez la remise (retrait, livraison ou envoi), la date et un acompte.",
-            "Sous « Paiement », choisissez : Encore ouvert, Payé · carte, Payé · espèces ou facture avec délai en jours. Pour les clubs et entreprises, la facture est présélectionnée.",
+            "Sous « Paiement », choisissez : Encore ouvert, Payé · carte, Payé · espèces ou facture avec délai en jours. La facture est présélectionnée si un délai de paiement est enregistré pour le client (p. ex. « Rechnung 14 Tage ») ; les jours viennent de la fiche client et se modifient.",
             "Vérifiez l’aperçu et touchez « Imprimer / PDF ». Le bon est automatiquement classé sous « Commandes ».",
             "Adresse de facturation et de livraison peuvent différer : saisissez une autre adresse sous « Adresse de livraison » ; celles de la fiche client sont proposées. « Frais de livraison (€) » ajoute les frais comme ligne à part.",
             "Avec un acompte, « Classer & encaisser l’acompte … » classe le bon et n’encaisse que l’acompte en caisse. Le solde s’encaisse plus tard sous « Commandes » avec « Solde »."
@@ -1351,7 +1363,8 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Ouvrez « Commandes » dans la navigation. L’onglet « Commandes clients » liste tous les bons imprimés ; en haut : Commandé, Prêt à retirer, Remis et « Reste à encaisser ».",
             "Recherchez par numéro, client, téléphone ou article, ou filtrez par statut. Touchez une ligne et passez le statut à Commandé, Prêt à retirer ou Remis.",
-            "La remise n’est possible que si la commande est payée ou sur facture. Si elle est encore ouverte, choisissez « Payé par carte », « Payé en espèces » ou « Sur facture (14 jours) ». « Réimprimer » imprime le bon tel qu’il a été classé.",
+            "La remise n’est possible que si la commande est payée ou sur facture. Si elle est encore ouverte, choisissez « Payé par carte », « Payé en espèces » ou « Sur facture (… jours) » ; les jours viennent de la fiche client. « Réimprimer » imprime le bon tel qu’il a été classé.",
+            "Si une commande est prévue sur facture et que le client paie directement au retrait : ouvrez la ligne et touchez le bouton pour encaisser le solde à la caisse. Choisissez-y espèces, carte ou PayPal ; le client reçoit seulement le ticket et la commande est considérée comme payée. Possible jusqu’à la remise et tant qu’aucune facture n’est écrite.",
             "Onglet « Commandes fournisseurs » (droit « Gérer les fournisseurs ») : commandez avec « Nouvelle commande » ou reprenez la « proposition de commande » pour les articles sous le stock minimum. « Commande en PDF » crée le courrier de commande.",
             "À l’arrivée, enregistrez la marchandise sous Articles & stock avec « Enregistrer une réception » pour cette commande – aussi en livraison partielle.",
             "Dans le détail d’une commande client, « Suivi » montre les étapes jusqu’à la remise. De là : « Demander le besoin » (aux achats), créer un ordre d’expédition ou de livraison, « Brouillon de facture », « Modifier » et « Annuler ». Le statut de paiement (ouvert, acompte reçu, payé) figure sur chaque commande et se filtre.",
@@ -1384,7 +1397,7 @@ window.ZYKOL_ANLEITUNG = {
             "Poursuivre un devis accepté : « Créer un ordre d’expédition » crée une commande ouverte (numéro V) dans Expédition avec client, adresse et positions. « Créer un ordre d’atelier » crée un ordre d’atelier (numéro WA) à la réception de l’atelier ; les positions sont reprises comme devis estimatif, le numéro du devis figure dans la demande du client, les temps de travail se saisissent dans l’atelier. Le devis affiche ensuite le numéro d’ordre et les deux boutons disparaissent : aucun ordre n’est créé deux fois.",
             "Depuis le panier : « Enregistrer comme devis » enregistre le contenu comme devis (brouillon). Sans client, il est enregistré pour un client de passage.",
             "Plus tard, ouvrez « Devis de la caisse » dans la caisse et touchez « Charger dans le panier » sur le devis voulu.",
-            "Les données client du devis se modifient sans toucher la fiche ; « Reprendre dans la fiche client » les enregistre. Choisissez les conditions de paiement parmi des propositions ou saisissez-les.",
+            "Les données client du devis se modifient sans toucher la fiche ; « Reprendre dans la fiche client » les enregistre. Choisissez les conditions de paiement parmi des propositions ou saisissez-les. Les conditions de paiement convenues ici valent aussi pour la facture issue de ce devis et priment sur la fiche client.",
             "Choisissez les variantes (couleur, taille, longueur) directement sur la ligne, sans passer par le panier. Une « Remise spéciale » en pourcentage s’applique en plus sur tout le total et figure sur le devis.",
             "« Créer le PDF » dans l’aperçu du devis ouvre le devis en PDF A4 avec « Enregistrer le PDF » et « Dans un nouvel onglet ». Le PDF est toujours clair, même en mode sombre."
           ],
@@ -1395,12 +1408,13 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Toutes les factures sortantes au même endroit – et rédiger des factures même sans caisse : sans modèle, depuis un devis ou une commande client. Les factures font partie du noyau et sont toujours actives.",
           "schritte": [
             "Ouvrir « Factures » dans le menu. La liste montre chaque facture avec client, numéro, date, origine (caisse, atelier, rédigée ou depuis devis/commande), échéance et état : Ouverte, En retard, Payée, Annulée. En haut : Ouvert, En retard, Rédigées ce mois et Rédigées sans caisse.",
-            "« Nouvelle facture » : choisir le client (adresse complète requise), puis la base : « Sans modèle », « Depuis un devis » (devis acceptés ou envoyés) ou « Depuis une commande » (commandes clients ouvertes). Les positions reprises restent modifiables.",
-            "Positions : chercher un article (nom, référence, EAN) – le prix tient compte de la remise client – ou « + Position libre » avec texte libre. Par ligne quantité, prix unitaire TTC et TVA 19, 7 ou 0 %. En bas : HT, TVA par taux et montant total.",
-            "Saisir le délai de paiement en jours ou le laisser vide (délai du client). « Créer la facture » attribue le numéro suivant (R-…), ouvre l’aperçu PDF pour l’impression et l’ajoute comme ouverte à la liste, au journal et – avec le module Encaissements & relances – aux postes ouverts.",
+            "« Nouvelle facture » : choisir le client (adresse complète requise), puis la base : « Sans modèle », « Depuis un devis » (devis acceptés ou envoyés) ou « Depuis une commande » (commandes clients ouvertes). Les positions reprises restent modifiables. À partir d’un devis ou d’une commande, le client est fixé. Ce qui est déjà payé ou facturé n’apparaît pas dans la sélection.",
+            "Positions : chercher un article (nom, référence, EAN) – le prix tient compte de la remise client – ou « + Position libre » avec texte libre. Par ligne quantité, prix unitaire TTC et TVA 19, 7 ou 0 %. En bas : HT, TVA par taux et montant total. Les nombres suivent le format allemand : « 1.500 » vaut mille cinq cents, « 1,5 » vaut un et demi.",
+            "Saisir le délai de paiement en jours ou le laisser vide (délai du client). « Créer la facture » attribue le numéro suivant (R-…), ouvre l’aperçu PDF pour l’impression et l’ajoute comme ouverte à la liste, au journal et – avec le module Encaissements & relances – aux postes ouverts. Le délai est enregistré avec la facture : si vous modifiez ensuite le client, les factures existantes restent inchangées.",
             "Depuis un devis : toucher « Rédiger la facture » sur le devis accepté. Depuis une commande client : « Rédiger la facture » dans la commande. Un acompte apparaît en déduction, les frais d’envoi sur une ligne propre. Devis et commande affichent ensuite le numéro de facture, sans doublon possible.",
             "Avec le module Achats & stock, la facture déduit du stock les articles du fichier articles ; les positions libres non.",
-            "« Paiement saisi » marque une facture ouverte comme payée (droit « Modifier le statut de transaction »). « Voir » affiche la facture, « Dans le journal » l’opération avec annulation et pièces jointes."
+            "« Paiement saisi » marque une facture ouverte comme payée (droit « Modifier le statut de transaction »). « Voir » affiche la facture, « Dans le journal » l’opération avec annulation et pièces jointes.",
+            "Annulation : annulez dans le journal. Une facture d’annulation avec son propre numéro est créée, sans caisse ni TSE ; les articles déduits reviennent en stock. Le devis ou la commande peut ensuite être facturé à nouveau."
           ],
           "tipp": "Les factures rédigées ici ne sont pas des opérations de caisse : pas de ticket, pas de signature TSE, pas dans la clôture. Les paiements en espèces ou par carte se font toujours à la caisse (module Caisse)."
         },
@@ -1410,6 +1424,7 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Sous « Clients », créez ou recherchez un client et filtrez par type : particulier, club, entreprise, fédération, école ou secteur public.",
             "Enregistrez remise, conditions de paiement, adresse de facturation et format de facture (Automatique, ZUGFeRD, XRechnung ou PDF/A). Pour le secteur public, saisissez aussi la Leitweg-ID pour la XRechnung.",
+            "Mode de paiement : ce champ fixe le délai sur chaque facture. « Rechnung 30 Tage » signifie échéance à 30 jours ; « 2 % Skonto bei Zahlung in 10 Tagen, 30 Tage netto » est aussi compris. « Sofortzahlung », « Direktzahlung », « Barzahlung » et « Vorkasse » signifient exigible immédiatement. Si le champ reste vide, « Barzahlung » (espèces) est enregistré. Saisissez le texte en allemand.",
             "Le dossier client montre les achats, le chiffre d’affaires, les tickets et les bateaux achetés.",
             "Pour modifier un client, touchez « Modifier » dans la liste ou en haut du dossier client, modifiez les champs puis touchez « Enregistrer le client ».",
             "« Produits du client » liste aussi les produits tiers que le client a apportés à l’atelier – avec étiquette et historique d’atelier.",
@@ -1430,7 +1445,7 @@ window.ZYKOL_ANLEITUNG = {
             "Devis : choisissez les opérations dans le catalogue et le matériel dans la liste d’articles, puis « Imprimer le devis ». Ensuite « Le client accepte » ou « Le client refuse ».",
             "Réparation : saisissez le temps de travail, le matériel et des textes types dans le protocole de réparation. Le matériel utilisé est déduit du stock.",
             "Si le coût dépasse le montant accepté (par défaut dès 15 %), le client doit accepter à nouveau : « Le client accepte l’écart ».",
-            "Remise : « Imprimer le procès-verbal de remise » et « Transmettre à la caisse pour facturation ». La vente reçoit la tâche « Facturer l’atelier » sur le tableau de bord et encaisse en caisse. Choisissez ensuite ticket ou facture ; avec le paiement sur facture, la facture est obligatoire, et « Facture pour le ticket » crée une facture après coup sans nouvelle écriture."
+            "Remise : « Imprimer le procès-verbal de remise » et « Transmettre à la caisse pour facturation ». La vente reçoit la tâche « Facturer l’atelier » sur le tableau de bord et encaisse en caisse. Choisissez ensuite ticket ou facture ; avec le paiement sur facture, la facture est obligatoire, et « Facture pour le ticket » crée une facture après coup sans nouvelle écriture. Si le client paie directement, le ticket est présélectionné, aussi pour les clubs et entreprises ; une facture n’est créée que sur demande. En paiement sur facture, le délai du client s’applique."
           ],
           "tipp": "Pour les produits tiers, « Imprimer l’étiquette QR » imprime une étiquette avec seulement un QR code et le nom de la boutique. Le scan ouvre la fiche produit. Taux horaire, seuil d’accord et catalogue d’opérations se trouvent sous Paramètres → Atelier."
         },
@@ -1570,7 +1585,7 @@ window.ZYKOL_ANLEITUNG = {
             "Ouvrez une ligne pour voir les articles, les données TSE et le ticket numérique.",
             "« Documents joints » liste le ticket et la facture de la transaction. « Afficher » montre le document, « Imprimer » le réimprime.",
             "Lancez une annulation ou un retour depuis le détail du ticket (droit « Annulation / retour »).",
-            "« Annuler » dans le détail du ticket crée un justificatif d’annulation séparé avec un nouveau numéro et des montants négatifs ; l’original reste inchangé et apparaît « Annulé » dans le journal. Pour une facture, la caisse imprime une facture d’annulation (« Annulation de la facture R-… », sans délai de paiement ni GiroCode). Le stock est réintégré, le montant ne compte pas dans le chiffre d’affaires. Admin et direction de filiale modifient le statut (p. ex. Payé, Ouvert)."
+            "« Annuler » dans le détail du ticket crée un justificatif d’annulation séparé avec un nouveau numéro et des montants négatifs ; l’original reste inchangé et apparaît « Annulé » dans le journal. Pour une facture, la caisse imprime une facture d’annulation (« Annulation de la facture R-… », sans délai de paiement ni GiroCode). Le stock est réintégré, le montant ne compte pas dans le chiffre d’affaires. Admin et direction de filiale modifient le statut (p. ex. Payé, Ouvert). Les factures écrites sans caisse sont aussi annulées sans caisse ni TSE."
           ],
           "tipp": "Chaque caisse a son propre journal. La clôture journalière se fait dans la Clôture de caisse. Si « Bloquer la caisse sans TSE » est activé sous Paramètres › TSE, ni vente ni annulation ne sont possibles en cas de panne de la TSE."
         },
@@ -1603,7 +1618,7 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Toutes les factures ouvertes – clients et fournisseurs – avec échéance, jours de retard et niveau de relance, TTC et HT.",
           "schritte": [
             "Sous « Comptabilité », ouvrez « Postes ouverts ». Onglet « Factures clients » : en haut, total ouvert (TTC, HT en dessous), dont en retard, et nombre de postes.",
-            "Cherchez par client ou numéro de facture ou filtrez : Pas encore échu, En retard, Relance due, Blocage de relance. Chaque ligne montre date de facture, échéance, jours de retard et le montant ouvert TTC avec le HT en dessous ; la ligne de total au-dessus de la liste suit filtre et recherche.",
+            "Cherchez par client ou numéro de facture ou filtrez : Pas encore échu, En retard, Relance due, Blocage de relance. Chaque ligne montre date de facture, échéance, jours de retard et le montant ouvert TTC avec le HT en dessous ; la ligne de total au-dessus de la liste suit filtre et recherche. L’échéance suit le délai enregistré avec la facture ; pour les factures plus anciennes, celui du client.",
             "Quand l’argent est arrivé, touchez « Paiement reçu ». Le poste quitte la liste et la facture est payée.",
             "Relancer les postes en retard : les niveaux se suivent (rappel, 1re et 2e relance, dernière relance). La relance s’imprime en lettre A4 ; les délais viennent des modèles de documents.",
             "Niveau de relance manuel : dans chaque ligne, choisissez « Automatique », « Pas de relance », « 1re relance », « 2e relance » ou « Dernière relance » ; le niveau vaut jusqu’à la prochaine relance imprimée. « Blocage de relance » retire la facture des relances. Chaque modification est consignée avec date, heure et utilisateur (droit « Modifier le statut des transactions »).",
@@ -1825,6 +1840,8 @@ window.ZYKOL_ANLEITUNG = {
             "Toque «Pagar» en el diálogo. Aparece la emisión de documentos.",
             "Con tarjeta, efectivo y PayPal el ticket se imprime siempre. Opcionalmente elija también «Imprimir factura» o «Enviar factura por correo».",
             "Forma de pago factura: no hay ticket y la factura es obligatoria. Para empresas, clubes y sector público se crea como factura electrónica (capítulo Factura electrónica).",
+            "Si el cliente paga de otra forma, pulse «Cambiar forma de pago» en la ventana de pago y elija de nuevo; la cesta y el cliente se mantienen. Si un cliente con factura paga directamente en la tienda, solo se imprime el ticket, sin factura, y no queda nada pendiente. El botón se oculta mientras el terminal o PayPal está en curso.",
+            "En compras con factura, la forma y el plazo de pago vienen de la ficha del cliente. Debajo del destinatario aparece, p. ej., «Factura 30 días · vence el 21.01.2027» o «Pago inmediato · vencimiento inmediato»; lo mismo figura en la factura. Los clientes nuevos tienen al crearlos el campo «Forma / plazo de pago».",
             "Toque «Finalizar». Un aviso confirma la venta; «Abrir» la muestra en Transacciones.",
             "Pago parcial: en el diálogo elija «Importe parcial», escriba el importe y toque «Registrar importe parcial». El cliente paga el resto con otro medio, p. ej. 500 € en efectivo y el resto con tarjeta.",
             "Con tarjeta y PayPal se abre un diálogo como en el terminal o con código QR; tras confirmar se continúa. Con tarjeta el cliente puede además sacar efectivo (cashback hasta 200 €), que cuenta como retirada en el cierre.",
@@ -1856,7 +1873,7 @@ window.ZYKOL_ANLEITUNG = {
             "En «Líneas», despliegue cada línea e introduzca la personalización si hace falta, p. ej. nombre del barco, asiento a medida o longitud de la pala.",
             "En «Cliente, entrega y pago», busque al cliente (nombre, número o teléfono) y tóquelo. Si es nuevo, introduzca los datos y toque «Guardar como nuevo cliente».",
             "Indique la entrega (recogida, envío a domicilio o envío), la fecha y un anticipo.",
-            "En «Pago» elija: Pendiente, Pagado · tarjeta, Pagado · efectivo o factura con plazo en días. Para clubes y empresas la factura está preseleccionada.",
+            "En «Pago» elija: Pendiente, Pagado · tarjeta, Pagado · efectivo o factura con plazo en días. La factura está preseleccionada si el cliente tiene un plazo de pago guardado (p. ej. «Rechnung 14 Tage»); los días vienen del cliente y se pueden cambiar.",
             "Revise la vista previa y toque «Imprimir / PDF». La hoja se archiva automáticamente en «Pedidos».",
             "La dirección de factura y de entrega pueden ser distintas: escriba otra en «Dirección de entrega»; se proponen las guardadas en el cliente. «Gastos de entrega (€)» añade el envío como línea propia.",
             "Con anticipo, «Guardar y cobrar anticipo …» guarda el comprobante y en caja cobra solo el anticipo. El resto se cobra después en «Pedidos» con «Pago final»."
@@ -1869,7 +1886,8 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Abra «Pedidos» en la navegación. La pestaña «Pedidos de clientes» lista todas las hojas impresas; arriba: Pedido, Listo para recoger, Entregado y «Pendiente de cobro».",
             "Busque por número, cliente, teléfono o artículo, o filtre por estado. Toque una fila y ponga el estado en Pedido, Listo para recoger o Entregado.",
-            "Solo se puede entregar si el pedido está pagado o va con factura. Si sigue pendiente, elija «Pagado con tarjeta», «Pagado en efectivo» o «Con factura (14 días)». «Volver a imprimir» imprime la hoja tal como se archivó.",
+            "Solo se puede entregar si el pedido está pagado o va con factura. Si sigue pendiente, elija «Pagado con tarjeta», «Pagado en efectivo» o «Con factura (… días)»; los días vienen del cliente. «Volver a imprimir» imprime la hoja tal como se archivó.",
+            "Si un pedido está previsto con factura y el cliente paga directamente al recogerlo: abra la línea y pulse el botón para cobrar el resto en caja. Elija allí efectivo, tarjeta o PayPal; el cliente recibe solo el ticket y el pedido queda pagado. Es posible hasta la entrega y mientras no haya una factura escrita.",
             "Pestaña «Pedidos a proveedores» (permiso «Gestionar proveedores»): pida mercancía con «Nuevo pedido» o adopte la «propuesta de pedido» para artículos bajo el stock mínimo. «Pedido en PDF» crea la carta de pedido.",
             "Cuando llegue la mercancía, regístrela en Artículos y existencias con «Registrar entrada» para ese pedido, también como entrega parcial.",
             "En el detalle de un pedido de cliente, «Proceso» muestra los pasos hasta la entrega. Desde ahí: «Solicitar material» (a compras), crear orden de envío o entrega, «Borrador de factura», «Editar» y «Anular». El estado de pago (abierto, anticipo recibido, pagado) aparece en cada pedido y se puede filtrar.",
@@ -1902,7 +1920,7 @@ window.ZYKOL_ANLEITUNG = {
             "Continuar un presupuesto aceptado: «Crear orden de envío» crea un pedido abierto (número V) en Envíos con cliente, dirección y posiciones. «Crear orden de taller» crea una orden de taller (número WA) en la recepción del taller; las posiciones pasan como presupuesto de reparación, el número del presupuesto queda en el deseo del cliente, y las horas de trabajo se añaden en el taller. Después el presupuesto muestra el número de orden y los dos botones desaparecen, así no se crea ninguna orden dos veces.",
             "Desde el carrito: «Guardar como presupuesto» guarda el contenido como presupuesto (borrador). Sin cliente se guarda para un cliente de paso.",
             "Más tarde, abra «Presupuestos de la caja» en la caja y toque «Cargar en el carrito» en el presupuesto deseado.",
-            "Los datos del cliente en el presupuesto se pueden cambiar sin tocar la ficha; «Guardar en la ficha del cliente» los guarda. Elija las condiciones de pago entre propuestas o escríbalas.",
+            "Los datos del cliente en el presupuesto se pueden cambiar sin tocar la ficha; «Guardar en la ficha del cliente» los guarda. Elija las condiciones de pago entre propuestas o escríbalas. Las condiciones de pago acordadas aquí valen también para la factura de este presupuesto y tienen prioridad sobre la ficha del cliente.",
             "Elija variantes (color, talla, longitud) en la propia línea, sin pasar por el carrito. Un «Descuento especial» en porcentaje se aplica además sobre el total y aparece en el presupuesto.",
             "«Generar PDF» en la vista previa del presupuesto lo abre como PDF A4 con «Guardar PDF» y «En nueva pestaña». El PDF siempre es claro, también en modo oscuro."
           ],
@@ -1913,12 +1931,13 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Todas las facturas emitidas en un lugar – y escribir facturas incluso sin caja: sin plantilla, desde un presupuesto o desde un pedido de cliente. Las facturas forman parte del núcleo y siempre están activas.",
           "schritte": [
             "Abrir «Facturas» en el menú. La lista muestra cada factura con cliente, número, fecha, origen (caja, taller, escrita o desde presupuesto/pedido), vencimiento y estado: Abierta, Vencida, Pagada, Anulada. Arriba: Abierto, Vencido, Escritas este mes y Escritas sin caja.",
-            "«Nueva factura»: elegir el cliente (la dirección debe estar completa) y la base: «Sin plantilla», «Desde presupuesto» (aceptados o enviados) o «Desde pedido» (pedidos abiertos). Las posiciones tomadas se pueden cambiar.",
-            "Posiciones: buscar un artículo (nombre, referencia, EAN) – el precio incluye el descuento del cliente – o «+ Posición libre» con texto propio. Por línea cantidad, precio unitario bruto e IVA 19, 7 o 0 %. Abajo: neto, IVA por tipo y total.",
-            "Indicar el plazo de pago en días o dejarlo vacío (plazo del cliente). «Crear factura» asigna el siguiente número (R-…), abre la vista previa PDF para imprimir y la añade como abierta a la lista, al diario y – con el módulo Cobros y reclamaciones – a las partidas abiertas.",
+            "«Nueva factura»: elegir el cliente (la dirección debe estar completa) y la base: «Sin plantilla», «Desde presupuesto» (aceptados o enviados) o «Desde pedido» (pedidos abiertos). Las posiciones tomadas se pueden cambiar. Desde un presupuesto o un pedido, el cliente queda fijado. Lo que ya está pagado o facturado no aparece en la selección.",
+            "Posiciones: buscar un artículo (nombre, referencia, EAN) – el precio incluye el descuento del cliente – o «+ Posición libre» con texto propio. Por línea cantidad, precio unitario bruto e IVA 19, 7 o 0 %. Abajo: neto, IVA por tipo y total. Los números siguen el formato alemán: «1.500» son mil quinientos, «1,5» es uno y medio.",
+            "Indicar el plazo de pago en días o dejarlo vacío (plazo del cliente). «Crear factura» asigna el siguiente número (R-…), abre la vista previa PDF para imprimir y la añade como abierta a la lista, al diario y – con el módulo Cobros y reclamaciones – a las partidas abiertas. El plazo se guarda con la factura: si después cambia el cliente, las facturas ya escritas no varían.",
             "Desde un presupuesto: pulsar «Escribir factura» en el presupuesto aceptado. Desde un pedido: «Escribir factura» en el pedido. Un anticipo aparece como línea de descuento, los gastos de envío en línea propia. Presupuesto y pedido muestran luego el número de factura, sin duplicados.",
             "Con el módulo Compras y almacén, la factura descuenta del stock los artículos del maestro; las posiciones libres no.",
-            "«Pago registrado» marca una factura abierta como pagada (permiso «Cambiar estado de transacción»). «Ver» muestra la factura, «En el diario» la operación con anulación y adjuntos."
+            "«Pago registrado» marca una factura abierta como pagada (permiso «Cambiar estado de transacción»). «Ver» muestra la factura, «En el diario» la operación con anulación y adjuntos.",
+            "Anulación: anule en el diario. Se crea una factura de anulación con número propio, sin caja ni TSE; los artículos descontados vuelven a existencias. El presupuesto o pedido se puede facturar de nuevo."
           ],
           "tipp": "Las facturas escritas aquí no son operaciones de caja: sin tique, sin firma TSE, fuera del cierre. Los pagos en efectivo o con tarjeta siguen en la caja (módulo Caja)."
         },
@@ -1928,6 +1947,7 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "En «Clientes», cree o busque un cliente y filtre por tipo: particular, club, empresa, federación, escuela o sector público.",
             "Guarde descuento, condiciones de pago, dirección de facturación y formato de factura (Automática, ZUGFeRD, XRechnung o PDF/A). Para el sector público, introduzca también el Leitweg-ID para la XRechnung.",
+            "Forma de pago: este campo fija el plazo en cada factura. «Rechnung 30 Tage» significa vencimiento a 30 días; también se entiende «2 % Skonto bei Zahlung in 10 Tagen, 30 Tage netto». «Sofortzahlung», «Direktzahlung», «Barzahlung» y «Vorkasse» significan vencimiento inmediato. Si el campo queda vacío, se guarda «Barzahlung» (efectivo). Escriba el texto en alemán.",
             "La ficha del cliente muestra compras, facturación, tickets y barcos comprados.",
             "Para cambiar los datos de un cliente, pulse «Editar» en la lista o arriba en la ficha del cliente, cambie los campos y pulse «Guardar cliente».",
             "«Productos del cliente» incluye también los productos de terceros que el cliente trajo al taller, con etiqueta e historial de taller.",
@@ -1948,7 +1968,7 @@ window.ZYKOL_ANLEITUNG = {
             "Presupuesto: elija trabajos del catálogo y material de la lista de artículos y toque «Imprimir presupuesto». Después «El cliente aprueba» o «El cliente rechaza».",
             "Reparación: anote tiempo de trabajo, material y textos predefinidos en el protocolo de reparación. El material usado se descuenta de las existencias.",
             "Si el coste supera lo aprobado (por defecto, a partir del 15 %), el cliente debe aprobar de nuevo: «El cliente aprueba la desviación».",
-            "Entrega: «Imprimir acta de entrega» y «Pasar a caja para cobrar». Ventas recibe la tarea «Cobrar taller» en el panel y cobra en caja. Después elija ticket o factura; con forma de pago factura, la factura es obligatoria, y «Factura del ticket» crea después una factura sin nuevo asiento."
+            "Entrega: «Imprimir acta de entrega» y «Pasar a caja para cobrar». Ventas recibe la tarea «Cobrar taller» en el panel y cobra en caja. Después elija ticket o factura; con forma de pago factura, la factura es obligatoria, y «Factura del ticket» crea después una factura sin nuevo asiento. Si el cliente paga directamente, el ticket está preseleccionado, también para clubes y empresas; la factura solo se crea a petición. Con forma de pago factura vale el plazo del cliente."
           ],
           "tipp": "Para productos de terceros, «Imprimir etiqueta QR» imprime una etiqueta solo con código QR y nombre de la tienda. Al escanearla se abre la ficha del producto. Tarifa por hora, límite de aprobación y catálogo de trabajos están en Ajustes → Taller."
         },
@@ -2088,7 +2108,7 @@ window.ZYKOL_ANLEITUNG = {
             "Abra una fila para ver líneas, datos TSE y el ticket digital.",
             "En «Documentos adjuntos» están el ticket y la factura de la operación. «Ver» muestra el documento, «Imprimir» lo reimprime.",
             "Inicie una anulación o devolución desde el detalle del ticket (permiso «Anulación / devolución»).",
-            "«Anular» en el detalle del ticket crea un comprobante de anulación propio con número nuevo e importes negativos; el original no cambia y figura como «Anulado» en el diario. En una factura, la caja imprime una factura de anulación («Anulación de la factura R-…», sin plazo de pago ni GiroCode). Las existencias se devuelven y el importe no cuenta como venta. El estado (p. ej. Pagado, Abierto) lo cambian administración y dirección de sucursal."
+            "«Anular» en el detalle del ticket crea un comprobante de anulación propio con número nuevo e importes negativos; el original no cambia y figura como «Anulado» en el diario. En una factura, la caja imprime una factura de anulación («Anulación de la factura R-…», sin plazo de pago ni GiroCode). Las existencias se devuelven y el importe no cuenta como venta. El estado (p. ej. Pagado, Abierto) lo cambian administración y dirección de sucursal. Las facturas escritas sin caja se anulan también sin caja ni TSE."
           ],
           "tipp": "Cada caja tiene su propio diario. El cierre diario se hace en Cierre de caja. Si en Ajustes › TSE está activado «Bloquear caja sin TSE», con la TSE caída no se puede vender ni anular."
         },
@@ -2121,7 +2141,7 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Todas las facturas abiertas – de clientes y de proveedores – con vencimiento, días de retraso y nivel de reclamación, en bruto y en neto.",
           "schritte": [
             "En «Contabilidad» abra «Partidas abiertas». Pestaña «Facturas de clientes»: arriba, total abierto (bruto, neto debajo), del que vencido, y número de partidas.",
-            "Busque por cliente o número de factura o filtre: Aún no vencido, Vencido, Reclamación pendiente, Bloqueo de reclamación. Cada línea muestra fecha, vencimiento, días de retraso y el importe abierto bruto con el neto debajo; la línea de totales sobre la lista sigue el filtro y la búsqueda.",
+            "Busque por cliente o número de factura o filtre: Aún no vencido, Vencido, Reclamación pendiente, Bloqueo de reclamación. Cada línea muestra fecha, vencimiento, días de retraso y el importe abierto bruto con el neto debajo; la línea de totales sobre la lista sigue el filtro y la búsqueda. El vencimiento sigue el plazo guardado con la factura; en facturas más antiguas, el del cliente.",
             "Cuando llegue el dinero, pulse «Pago recibido». La partida sale de la lista y la factura queda pagada.",
             "Reclamar partidas vencidas: los niveles van uno tras otro (recordatorio, 1.ª y 2.ª reclamación, última reclamación). Se imprime como carta A4; los plazos vienen de las plantillas de documentos.",
             "Nivel de reclamación a mano: en cada línea elija «Automática», «Sin reclamación», «1.ª reclamación», «2.ª reclamación» o «Última reclamación»; el nivel vale hasta la próxima reclamación impresa. «Bloqueo de reclamación» saca la factura de las reclamaciones. Cada cambio queda registrado con fecha, hora y usuario (permiso «Cambiar estado de transacciones»).",
@@ -2343,6 +2363,8 @@ window.ZYKOL_ANLEITUNG = {
             "Toque em «Pagar» no diálogo. Surge a emissão de documentos.",
             "Com cartão, numerário e PayPal o talão é sempre impresso. Opcionalmente escolha também «Imprimir fatura» ou «Enviar fatura por e-mail».",
             "Meio de pagamento fatura: não há talão e a fatura é obrigatória. Para empresas, clubes e setor público é criada como fatura eletrónica (capítulo Fatura eletrónica).",
+            "Se o cliente pagar de outra forma, toque em «Alterar forma de pagamento» na janela de pagamento e escolha de novo; carrinho e cliente mantêm-se. Se um cliente com fatura pagar diretamente na loja, só é impresso o talão, sem fatura, e nada fica em aberto. O botão fica oculto enquanto o terminal ou o PayPal está em curso.",
+            "Em compras com fatura, a forma e o prazo de pagamento vêm da ficha do cliente. Por baixo do destinatário aparece, p. ex., «Fatura 30 dias · vence a 21.01.2027» ou «Pagamento imediato · vencimento imediato»; a fatura mostra o mesmo. Os clientes novos têm ao criar o campo «Forma / prazo de pagamento».",
             "Toque em «Concluir». Um aviso confirma a venda; «Abrir» mostra-a nas Transações.",
             "Pagamento parcial: no diálogo escolha «Valor parcial», introduza o valor e toque «Registar valor parcial». O cliente paga o resto com outro meio, p. ex. 500 € em numerário e o resto com cartão.",
             "Com cartão e PayPal abre-se um diálogo como no terminal ou com código QR; continua após confirmar. Com cartão o cliente pode ainda levantar numerário (cashback até 200 €), contado como saída no fecho.",
@@ -2374,7 +2396,7 @@ window.ZYKOL_ANLEITUNG = {
             "Em «Linhas», expanda cada linha e introduza a personalização se necessário, p. ex. nome do barco, assento à medida ou comprimento da pagaia.",
             "Em «Cliente, entrega e pagamento», procure o cliente (nome, número ou telefone) e toque nele. Se for novo, introduza os dados e toque em «Guardar como novo cliente».",
             "Indique a entrega (levantamento, entrega ao domicílio ou envio), a data e um sinal.",
-            "Em «Pagamento» escolha: Em aberto, Pago · cartão, Pago · numerário ou fatura com prazo em dias. Para clubes e empresas, a fatura está pré-selecionada.",
+            "Em «Pagamento» escolha: Em aberto, Pago · cartão, Pago · numerário ou fatura com prazo em dias. A fatura está pré-selecionada se o cliente tiver um prazo de pagamento guardado (p. ex. «Rechnung 14 Tage»); os dias vêm do cliente e podem ser alterados.",
             "Verifique a pré-visualização e toque em «Imprimir / PDF». A nota é arquivada automaticamente em «Encomendas».",
             "A morada de faturação e de entrega podem diferir: introduza outra em «Morada de entrega»; as guardadas no cliente são sugeridas. «Custos de entrega (€)» acrescenta o envio como linha própria.",
             "Com sinal, «Guardar e cobrar sinal …» guarda o comprovativo e na caixa cobra só o sinal. O resto cobra-se depois em «Encomendas» com «Pagamento final»."
@@ -2387,7 +2409,8 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Abra «Encomendas» na navegação. O separador «Encomendas de clientes» lista todas as notas impressas; no topo: Encomendado, Pronto a levantar, Entregue e «Por cobrar».",
             "Pesquise por número, cliente, telefone ou artigo, ou filtre por estado. Toque numa linha e defina o estado como Encomendado, Pronto a levantar ou Entregue.",
-            "Só é possível entregar se a encomenda estiver paga ou for com fatura. Se ainda estiver em aberto, escolha «Pago com cartão», «Pago em numerário» ou «Com fatura (14 dias)». «Imprimir novamente» imprime a nota tal como foi arquivada.",
+            "Só é possível entregar se a encomenda estiver paga ou for com fatura. Se ainda estiver em aberto, escolha «Pago com cartão», «Pago em numerário» ou «Com fatura (… dias)»; os dias vêm do cliente. «Imprimir novamente» imprime a nota tal como foi arquivada.",
+            "Se uma encomenda estiver prevista com fatura e o cliente pagar diretamente no levantamento: abra a linha e toque no botão para cobrar o restante na caixa. Escolha aí numerário, cartão ou PayPal; o cliente recebe só o talão e a encomenda fica paga. É possível até à entrega e enquanto não houver fatura escrita.",
             "Separador «Encomendas a fornecedores» (permissão «Gerir fornecedores»): encomende com «Nova encomenda» ou adote a «proposta de encomenda» para artigos abaixo do stock mínimo. «Encomenda em PDF» cria a carta de encomenda.",
             "Quando a mercadoria chegar, registe-a em Artigos e stock com «Registar entrada» para essa encomenda, também como entrega parcial.",
             "No detalhe de uma encomenda de cliente, «Processo» mostra os passos até à entrega. Daí: «Pedir material» (às compras), criar ordem de envio ou entrega, «Rascunho de fatura», «Alterar» e «Anular». O estado de pagamento (em aberto, sinal recebido, pago) aparece em cada encomenda e pode ser filtrado.",
@@ -2420,7 +2443,7 @@ window.ZYKOL_ANLEITUNG = {
             "Continuar um orçamento aceite: «Criar ordem de envio» cria uma encomenda aberta (número V) em Envios com cliente, morada e posições. «Criar ordem de oficina» cria uma ordem de oficina (número WA) na receção da oficina; as posições passam como orçamento de reparação, o número do orçamento fica no pedido do cliente, e as horas de trabalho acrescentam-se na oficina. Depois o orçamento mostra o número da ordem e os dois botões desaparecem, assim nenhuma ordem é criada duas vezes.",
             "A partir do carrinho: «Guardar como orçamento» guarda o conteúdo como orçamento (rascunho). Sem cliente, é guardado para um cliente ocasional.",
             "Mais tarde, abra «Orçamentos da caixa» na caixa e toque em «Carregar no carrinho» no orçamento pretendido.",
-            "Os dados do cliente no orçamento podem ser alterados sem mexer na ficha; «Guardar na ficha do cliente» grava-os. Escolha as condições de pagamento entre sugestões ou escreva-as.",
+            "Os dados do cliente no orçamento podem ser alterados sem mexer na ficha; «Guardar na ficha do cliente» grava-os. Escolha as condições de pagamento entre sugestões ou escreva-as. As condições de pagamento acordadas aqui valem também para a fatura deste orçamento e têm prioridade sobre a ficha do cliente.",
             "Escolha variantes (cor, tamanho, comprimento) na própria linha, sem passar pelo carrinho. Um «Desconto especial» em percentagem aplica-se ainda ao total e aparece no orçamento.",
             "«Gerar PDF» na pré-visualização do orçamento abre-o como PDF A4 com «Guardar PDF» e «Num novo separador». O PDF é sempre claro, também no modo escuro."
           ],
@@ -2431,12 +2454,13 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Todas as faturas emitidas num só lugar – e escrever faturas mesmo sem caixa: sem modelo, a partir de um orçamento ou de uma encomenda. As faturas fazem parte do núcleo e estão sempre ativas.",
           "schritte": [
             "Abrir «Faturas» no menu. A lista mostra cada fatura com cliente, número, data, origem (caixa, oficina, escrita ou de orçamento/encomenda), vencimento e estado: Em aberto, Vencida, Paga, Anulada. Em cima: Em aberto, Vencido, Escritas este mês e Escritas sem caixa.",
-            "«Nova fatura»: escolher o cliente (morada completa obrigatória) e a base: «Sem modelo», «De orçamento» (aceites ou enviados) ou «De encomenda» (encomendas em aberto). As posições usadas ainda podem ser alteradas.",
-            "Posições: procurar um artigo (nome, referência, EAN) – o preço inclui o desconto do cliente – ou «+ Posição livre» com texto próprio. Por linha quantidade, preço unitário bruto e IVA 19, 7 ou 0 %. Em baixo: líquido, IVA por taxa e total.",
-            "Indicar o prazo de pagamento em dias ou deixar vazio (prazo do cliente). «Criar fatura» atribui o número seguinte (R-…), abre a pré-visualização PDF para imprimir e acrescenta-a em aberto à lista, ao diário e – com o módulo Recebimentos e cobranças – às partidas em aberto.",
+            "«Nova fatura»: escolher o cliente (morada completa obrigatória) e a base: «Sem modelo», «De orçamento» (aceites ou enviados) ou «De encomenda» (encomendas em aberto). As posições usadas ainda podem ser alteradas. A partir de um orçamento ou de uma encomenda, o cliente fica fixo. O que já está pago ou faturado não aparece na seleção.",
+            "Posições: procurar um artigo (nome, referência, EAN) – o preço inclui o desconto do cliente – ou «+ Posição livre» com texto próprio. Por linha quantidade, preço unitário bruto e IVA 19, 7 ou 0 %. Em baixo: líquido, IVA por taxa e total. Os números seguem o formato alemão: «1.500» são mil e quinhentos, «1,5» é um e meio.",
+            "Indicar o prazo de pagamento em dias ou deixar vazio (prazo do cliente). «Criar fatura» atribui o número seguinte (R-…), abre a pré-visualização PDF para imprimir e acrescenta-a em aberto à lista, ao diário e – com o módulo Recebimentos e cobranças – às partidas em aberto. O prazo é guardado com a fatura: se depois alterar o cliente, as faturas já escritas não mudam.",
             "De um orçamento: tocar em «Escrever fatura» no orçamento aceite. De uma encomenda: «Escrever fatura» na encomenda. Um sinal aparece como linha de dedução, portes numa linha própria. Orçamento e encomenda mostram depois o número da fatura, sem duplicados.",
             "Com o módulo Compras e armazém, a fatura abate ao stock os artigos do ficheiro; as posições livres não.",
-            "«Pagamento registado» marca uma fatura em aberto como paga (permissão «Alterar estado da transação»). «Ver» mostra a fatura, «No diário» a operação com anulação e anexos."
+            "«Pagamento registado» marca uma fatura em aberto como paga (permissão «Alterar estado da transação»). «Ver» mostra a fatura, «No diário» a operação com anulação e anexos.",
+            "Anulação: anule no diário. É criada uma fatura de anulação com número próprio, sem caixa nem TSE; os artigos abatidos voltam ao stock. O orçamento ou a encomenda pode ser faturado de novo."
           ],
           "tipp": "As faturas escritas aqui não são operações de caixa: sem talão, sem assinatura TSE, fora do fecho. Pagamentos em dinheiro ou cartão continuam na caixa (módulo Caixa)."
         },
@@ -2446,6 +2470,7 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "Em «Clientes», crie ou procure um cliente e filtre por tipo: particular, clube, empresa, federação, escola ou setor público.",
             "Guarde desconto, condições de pagamento, morada de faturação e formato de fatura (Automática, ZUGFeRD, XRechnung ou PDF/A). Para o setor público, introduza também o Leitweg-ID para a XRechnung.",
+            "Forma de pagamento: este campo define o prazo em cada fatura. «Rechnung 30 Tage» significa vencimento a 30 dias; «2 % Skonto bei Zahlung in 10 Tagen, 30 Tage netto» também é entendido. «Sofortzahlung», «Direktzahlung», «Barzahlung» e «Vorkasse» significam vencimento imediato. Se o campo ficar vazio, é guardado «Barzahlung» (numerário). Escreva o texto em alemão.",
             "A ficha do cliente mostra compras, volume de vendas, talões e barcos comprados.",
             "Para alterar os dados de um cliente, toque em «Editar» na lista ou no topo da ficha do cliente, altere os campos e toque em «Guardar cliente».",
             "«Produtos do cliente» inclui também os produtos de terceiros que o cliente trouxe à oficina, com etiqueta e histórico de oficina.",
@@ -2466,7 +2491,7 @@ window.ZYKOL_ANLEITUNG = {
             "Orçamento: escolha trabalhos do catálogo e material da lista de artigos e toque em «Imprimir orçamento». Depois «Cliente aprova» ou «Cliente recusa».",
             "Reparação: registe tempo de trabalho, material e textos predefinidos no protocolo de reparação. O material usado é retirado do stock.",
             "Se o custo ultrapassar o aprovado (por defeito, a partir de 15 %), o cliente tem de aprovar de novo: «Cliente aprova o desvio».",
-            "Entrega: «Imprimir auto de entrega» e «Passar à caixa para faturar». As vendas recebem a tarefa «Faturar oficina» no painel e cobram na caixa. Depois escolha talão ou fatura; com o meio de pagamento fatura, a fatura é obrigatória, e «Fatura do talão» cria depois uma fatura sem novo lançamento."
+            "Entrega: «Imprimir auto de entrega» e «Passar à caixa para faturar». As vendas recebem a tarefa «Faturar oficina» no painel e cobram na caixa. Depois escolha talão ou fatura; com o meio de pagamento fatura, a fatura é obrigatória, e «Fatura do talão» cria depois uma fatura sem novo lançamento. Se o cliente pagar diretamente, o talão está pré-selecionado, também para clubes e empresas; a fatura só é criada a pedido. Com o meio de pagamento fatura, vale o prazo do cliente."
           ],
           "tipp": "Para produtos de terceiros, «Imprimir etiqueta QR» imprime uma etiqueta só com código QR e nome da loja. A leitura abre a ficha do produto. Preço por hora, limite de aprovação e catálogo de trabalhos estão em Definições → Oficina."
         },
@@ -2606,7 +2631,7 @@ window.ZYKOL_ANLEITUNG = {
             "Abra uma linha para ver linhas, dados TSE e o talão digital.",
             "Em «Documentos anexos» estão o talão e a fatura da transação. «Ver» mostra o documento, «Imprimir» reimprime-o.",
             "Inicie uma anulação ou devolução a partir do detalhe do talão (permissão «Anulação / devolução»).",
-            "«Anular» no detalhe do talão cria um documento de anulação próprio com número novo e valores negativos; o original não muda e aparece como «Anulado» no diário. Numa fatura, a caixa imprime uma fatura de anulação («Anulação da fatura R-…», sem prazo de pagamento nem GiroCode). O stock é reposto e o valor não conta como venda. O estado (p. ex. Pago, Em aberto) é alterado pela administração e pela gerência da filial."
+            "«Anular» no detalhe do talão cria um documento de anulação próprio com número novo e valores negativos; o original não muda e aparece como «Anulado» no diário. Numa fatura, a caixa imprime uma fatura de anulação («Anulação da fatura R-…», sem prazo de pagamento nem GiroCode). O stock é reposto e o valor não conta como venda. O estado (p. ex. Pago, Em aberto) é alterado pela administração e pela gerência da filial. As faturas escritas sem caixa também são anuladas sem caixa nem TSE."
           ],
           "tipp": "Cada caixa tem o seu diário. O fecho diário faz-se no Fecho de caixa. Se em Definições › TSE estiver ligado «Bloquear caixa sem TSE», com a TSE em falha não é possível vender nem anular."
         },
@@ -2639,7 +2664,7 @@ window.ZYKOL_ANLEITUNG = {
           "intro": "Todas as faturas em aberto – de clientes e de fornecedores – com vencimento, dias de atraso e nível de cobrança, em bruto e em líquido.",
           "schritte": [
             "Em «Contabilidade» abra «Partidas em aberto». Separador «Faturas de clientes»: em cima, total em aberto (bruto, líquido por baixo), do qual vencido, e número de itens.",
-            "Pesquise por cliente ou número de fatura ou filtre: Ainda não vencido, Vencido, Cobrança devida, Bloqueio de cobrança. Cada linha mostra data, vencimento, dias de atraso e o valor em aberto bruto com o líquido por baixo; a linha de totais por cima da lista segue o filtro e a pesquisa.",
+            "Pesquise por cliente ou número de fatura ou filtre: Ainda não vencido, Vencido, Cobrança devida, Bloqueio de cobrança. Cada linha mostra data, vencimento, dias de atraso e o valor em aberto bruto com o líquido por baixo; a linha de totais por cima da lista segue o filtro e a pesquisa. O vencimento segue o prazo guardado com a fatura; nas faturas mais antigas, o do cliente.",
             "Quando o dinheiro chegar, toque em «Pagamento recebido». O item sai da lista e a fatura fica paga.",
             "Cobrar itens vencidos: os níveis seguem-se (lembrete, 1.ª e 2.ª cobrança, última cobrança). Imprime-se como carta A4; os prazos vêm dos modelos de documentos.",
             "Nível de cobrança manual: em cada linha escolha «Automática», «Sem cobrança», «1.ª cobrança», «2.ª cobrança» ou «Última cobrança»; o nível vale até à próxima cobrança impressa. «Bloqueio de cobrança» retira a fatura das cobranças. Cada alteração fica registada com data, hora e utilizador (permissão «Alterar estado das transações»).",

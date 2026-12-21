@@ -19,6 +19,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - Bestellungen „auf Rechnung“ lassen sich bis zur Übergabe auf Bezahlung vor Ort umstellen. Vorgemerkt wird „Rechnung“ nur noch, wenn es beim Kunden so hinterlegt ist, nicht mehr nach Kundenart.
 - Werkstatt: Bei direkter Zahlung ist der Bon vorgewählt, nicht mehr die Rechnung.
 - Neuer Kunde an der Kasse: Feld „Zahlungsart / Zahlungsziel“.
+- **Bedienungsanleitung** in allen fünf Sprachen angepasst: Bezahlen, Bestellbeleg, Bestellungen, Angebote, Rechnungen, Kunden, Werkstatt, Transaktionen, Offene Posten.
 
 ### v13.18 · 22.12.2026 · Korrekturen bei Rechnungen
 - **Rechnungs-PDF:** zeigt das eingetragene Zahlungsziel (vorher immer 30 Tage), auch in der E-Rechnung. Rechnungen ohne Kasse tragen keinen TSE-Block mehr. Mengen mit Komma (1,5) stehen richtig im PDF.

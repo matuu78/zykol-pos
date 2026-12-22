@@ -226,15 +226,15 @@ window.ZYKOL_ANLEITUNG = {
             "Unter „1. Person wählen“ Ihren Namen antippen.",
             "Unter „2. PIN eingeben“ die PIN über das Ziffernfeld oder die Tastatur eingeben und „Anmelden“ antippen. Enter meldet ebenfalls an, ← löscht die letzte Ziffer, C leert das Feld.",
             "Kasse kurz verlassen: „Sperren“ in der Fußleiste antippen. Zum Entsperren die PIN eingeben – der Warenkorb bleibt erhalten.",
-            "Ganz abmelden: „Abmelden“ unten in der Seitenleiste."
+            "Ganz abmelden: unten in der Seitenleiste auf den eigenen Namen tippen (auf Tablet und Handy auf das Kürzel), dann „Abmelden“. Dort stehen auch „PIN ändern“ und der Schalter für hell und dunkel."
           ],
-          "tipp": "PIN vergessen? Über „PIN vergessen?“ auf der Anmeldeseite geht eine Anfrage an Filialleitung oder Admin. Die Sprache stellt root unter Einstellungen → Admin ein."
+          "tipp": "PIN vergessen? Über „PIN vergessen?“ auf der Anmeldeseite geht eine Anfrage an Filialleitung oder Admin. Die root-PIN wird auf jedem Gerät bei der ersten root-Anmeldung festgelegt (zweimal eingeben). Die Sprache stellt root unter Einstellungen → Admin ein."
         },
         "dashboard": {
           "titel": "Dashboard",
           "intro": "Das Dashboard zeigt, was heute zu tun ist, und bündelt Umsatz, Berichte und Transaktionen in Reitern.",
           "schritte": [
-            "Oben zwischen den Reitern „Übersicht“, „Umsatz“, „Berichte“ und „Transaktionen“ wechseln. Sie sehen nur die Reiter, für die Sie das Recht haben. Die Liquidität steht unter „FIBU“.",
+            "Oben zwischen den Reitern „Übersicht“, „Umsatz“, „Berichte“ und „Transaktionen“ wechseln. Sie sehen nur die Reiter, für die Sie das Recht haben. Die Liquidität steht unter „Finanzen“.",
             "Unter der Begrüßung läuft der Newsticker „Kanu-News“ mit aktuellen Meldungen aus dem Kanusport. Fährt die Maus darüber, hält er an. Eine Schlagzeile antippen öffnet den Artikel, „Alle News“ zeigt alle Meldungen mit Kurzfassung.",
             "Läuft in weniger als 7 Tagen eine Ausschreibungsfrist ab, erscheint ein gelber Hinweis. Antippen öffnet die Ausschreibung.",
             "Kacheln antippen, um zu filtern: Überfällig, Termine heute, Offene Aufgaben heute, Termine bis Sonntag.",
@@ -409,7 +409,7 @@ window.ZYKOL_ANLEITUNG = {
           "schritte": [
             "In der Navigation „Versand“ öffnen. Die Kacheln Zu packen, Versandbereit, Heute übergeben und Retouren offen führen direkt zum passenden Reiter.",
             "Reiter „Aufträge“: Versandaufträge aus Kasse, Webshop und Bestellungen. Mit „Versandauftrag anlegen“ einen neuen Auftrag erfassen. Aus einem angenommenen Angebot entsteht ein Versandauftrag direkt am Angebot (Kapitel Angebote).",
-            "Packstation (Schalter unter Einstellungen › Versand): An – im Menü „Packstation“ Ware entnehmen („Alles entnommen“), Artikel scannen (auch per EAN), Verpackung wählen, „Paket fertig“ und gleich dort „Etikett erstellen und drucken“; danach stehen Sendungsnummer und „Etikett drucken“ an der Packstation. Aus – kein eigener Packschritt: im Versandauftrag Verpackung wählen und „Gepackt – Etikett erstellen und drucken“ antippen; die Pickliste steht dann unter „Aufträge“.",
+            "Packstation (Schalter unter Einstellungen › Versand): An – unter Lager, Reiter „Packstation“, Ware entnehmen („Alles entnommen“), Artikel scannen (auch per EAN), Verpackung wählen, „Paket fertig“ und gleich dort „Etikett erstellen und drucken“; danach stehen Sendungsnummer und „Etikett drucken“ an der Packstation. Aus – kein eigener Packschritt: im Versandauftrag Verpackung wählen und „Gepackt – Etikett erstellen und drucken“ antippen; die Pickliste steht dann unter „Aufträge“.",
             "Reiter „Etiketten & Tracking“: „Etikett erstellen“, mit „Etikett-Vorschau“ prüfen und „Etikett drucken“. Am Ende „Tagesabschluss und übergeben“; „Sendungsstatus abrufen“ zeigt den Stand der Sendungen.",
             "Reiter „Retouren“: „Retoure anlegen“ oder „Retoure mit Etikett anlegen“. Beim Eintreffen „Eingang buchen“ und die Ware als „Einwandfrei“ (zurück ins Lager) oder „Beschädigt“ einstufen.",
             "Reiter „Dienstleister“: Zugänge zu DHL, UPS und DPD eintragen und „Verbindung testen“.",
@@ -432,13 +432,13 @@ window.ZYKOL_ANLEITUNG = {
             "Im Versand unter „Etiketten & Tracking“ „Etikett erstellen“: Das Etikett kommt als PDF von DHL, mit dem Aufdruck der Sandbox, nicht versandfähig. Auch die „Etikett-Vorschau“ ist das Original von DHL (die Probesendung wird gleich wieder storniert).",
             "DHL Kleinpaket: Im Versand die Verpackung „Kleinpaket-Karton“ (35 × 25 × 8 cm) oder „Versandtasche“ wählen. Erlaubt sind bis 35,3 × 25 × 8 cm und 1 kg. Das Etikettformat 100 × 70 mm gibt es nur für Kleinpaket.",
             "Versandpreise: Jede aktive Versandart hat die Felder „Uns kostet (€ netto)“ und „Kunde zahlt (€ brutto)“, darunter steht Aufschlag oder Zuschuss. Der Kundenpreis erscheint im Versandauftrag, als freie Position „Versand“ in der Kasse und als Versandkosten im Bestellbeleg.",
-            "Schalter „Packstation“: An zeigt den eigenen Menüpunkt Packstation, Aus lässt direkt im Versandauftrag packen. Schalter „Lieferung an DHL-Packstation“ (Standard aus) erlaubt DHL-Packstationen als Lieferziel."
+            "Schalter „Packstation“: An zeigt unter Lager den Reiter „Packstation“, Aus lässt direkt im Versandauftrag packen. Schalter „Lieferung an DHL-Packstation“ (Standard aus) erlaubt DHL-Packstationen als Lieferziel."
           ],
           "tipp": "Unter „Etikettformat (Original von DHL)“ wählen Sie das DHL-Format, voreingestellt ist der DHL-Aufkleber A5 (910-300-700), alternativ z. B. A4 oder Thermo 103 × 199 mm; das PDF kommt unverändert von DHL. Mit „Testetikett erstellen“ legt die Kasse in der DHL-Sandbox eine Probesendung mit Testadressen im gewählten Format an, storniert sie sofort wieder und öffnet das PDF über „Testetikett öffnen (PDF)“. Live-Versand ist im Prototyp gesperrt. Dieselben Angaben stehen auch im Versand unter „Dienstleister“."
         },
         "artikel": {
           "titel": "Artikel, Bestand und Lieferanten",
-          "intro": "Unter „Warenwirtschaft“ liegen Artikel & Bestand, Lieferanten und Verkaufte Artikel. Ein Tipp auf „Warenwirtschaft“ zeigt alle Bereiche als Kacheln.",
+          "intro": "Im Bereich „Lager“ liegen Artikel & Bestand, Lieferanten, Lieferantenbestellungen, Verkaufte Artikel, Versand und Packstation. Oben wechseln Sie zwischen den Reitern.",
           "schritte": [
             "„Artikel & Bestand“, Reiter Artikel: Artikel suchen (auch per EAN), nach Rubrik, Hersteller oder Lagerort filtern. Mit „Neuer Artikel“ anlegen (Admin, Filialleitung, Einkauf): Hersteller, Preise, Steuersatz, EAN / GTIN, Varianten und Standardplatz. Selbst angelegte Lieferanten stehen hier mit ihrem Einkaufsrabatt zur Wahl.",
             "Der Bestand ändert sich nur durch Verkauf, Wareneingang oder eine Buchung mit Grund. Plus- und Minus-Knöpfe gibt es bewusst nicht.",
@@ -456,7 +456,7 @@ window.ZYKOL_ANLEITUNG = {
         },
         "inventur": {
           "titel": "Inventur & Import",
-          "intro": "Unter Warenwirtschaft → „Inventur & Import“ zählen Sie den Bestand und spielen Bestände per CSV ein. Jede Änderung steht in der Bestandshistorie.",
+          "intro": "Unter Lager → Artikel & Bestand, Reiter „Inventur & Import“, zählen Sie den Bestand und spielen Bestände per CSV ein. Jede Änderung steht in der Bestandshistorie.",
           "schritte": [
             "„Inventur starten“ antippen, unter „Umfang wählen“ „Ganzer Shop“ oder einzelne Lagerorte wählen und „Stichtag setzen & starten“. Die Soll-Bestände werden zum Stichtag eingefroren.",
             "Zählen: mit „Zählliste drucken“ auf Papier, mit „Zählliste als CSV“ in Excel oder direkt am Gerät. Ins Scanfeld scannen oder Art.-Nr. + Enter eingeben, jeder Scan zählt +1. Die Ist-Menge lässt sich auch eintippen.",
@@ -470,7 +470,7 @@ window.ZYKOL_ANLEITUNG = {
         },
         "etiketten": {
           "titel": "Verkaufte Artikel, Paddel-IDs und QR-Etiketten",
-          "intro": "Boote werden über ihre Seriennummer erkannt, Paddel über eine eigene ID. Beides steht in der Bootsakte unter Warenwirtschaft → Verkaufte Artikel; dort lässt sich nach Boote, Paddel und weiteren Artikeln filtern.",
+          "intro": "Boote werden über ihre Seriennummer erkannt, Paddel über eine eigene ID. Beides steht in der Bootsakte unter Lager → Verkaufte Artikel; dort lässt sich nach Boote, Paddel und weiteren Artikeln filtern.",
           "schritte": [
             "Die Paddel-ID entsteht beim Abschluss mit Rechnung aus Datum und Nummer (z. B. ZKP-261011-416-01) und steht auf der Rechnung.",
             "Enthält ein Abschluss, eine Rechnung oder ein angenommenes Angebot ein Paddel, erscheint „QR-Etiketten drucken“.",
@@ -544,24 +544,24 @@ window.ZYKOL_ANLEITUNG = {
           "tipp": "Jede Kasse hat ein eigenes Journal. Den Tagesabschluss machen Sie im Kassenabschluss. Ist unter Einstellungen › TSE „Kasse ohne TSE sperren“ an, sind bei TSE-Ausfall weder Verkauf noch Storno möglich."
         },
         "fibu": {
-          "titel": "FIBU (Finanzbuchhaltung)",
-          "intro": "Die Menügruppe „FIBU“ bündelt, was die Buchhaltung braucht: Liquidität, Offene Posten und Rückstellungen.",
+          "titel": "Finanzen (FIBU)",
+          "intro": "Der Bereich „Finanzen“ bündelt, was die Buchhaltung braucht: Liquidität, Offene Posten und Rückstellungen.",
           "schritte": [
-            "In der Navigation „FIBU“ antippen. Die Übersicht zeigt eine Kachel je Bereich mit kurzer Beschreibung; „Öffnen“ springt hinein.",
-            "Die Unterpunkte stehen auch direkt im Menü unter „FIBU“: „Liquidität“, „Offene Posten“ und „Rückstellungen“.",
-            "Sie sehen nur die Unterpunkte, für die Sie Recht und Modul haben: „Offene Posten“ mit „Journal & Transaktionen einsehen“, „Liquidität“ und „Rückstellungen“ mit „Liquidität einsehen“. Fehlt alles, verschwindet FIBU aus dem Menü."
+            "In der Seitenleiste „Finanzen“ antippen.",
+            "Oben zwischen den Reitern „OP-Liste“, „Liquidität“ und „Rückstellungen“ wechseln.",
+            "Sie sehen nur die Unterpunkte, für die Sie Recht und Modul haben: „Offene Posten“ mit „Journal & Transaktionen einsehen“, „Liquidität“ und „Rückstellungen“ mit „Liquidität einsehen“. Fehlt alles, verschwindet „Finanzen“ aus dem Menü."
           ],
-          "tipp": "Seit v13.13 ist die Liquidität kein Reiter im Dashboard mehr und die OP-Liste kein eigener Menüpunkt. Kassenabschluss, DSFinV-K-Export und Transaktionen bleiben an ihrem bisherigen Platz."
+          "tipp": "Der Kassenabschluss steht unter „Kasse“, die Transaktionen stehen unter „Dashboard“, der DSFinV-K-Export unter Einstellungen."
         },
         "liquiditaet": {
           "titel": "Liquidität",
           "intro": "Wie viel Geld ist heute da, wie viel davon ist frei verfügbar, was kommt herein, was geht hinaus – mit Prognose für 30, 60 oder 90 Tage.",
           "schritte": [
-            "Unter „FIBU“ „Liquidität“ öffnen. Oben „30 Tage“, „60 Tage“ oder „90 Tage“ wählen.",
+            "Unter „Finanzen“ „Liquidität“ öffnen. Oben „30 Tage“, „60 Tage“ oder „90 Tage“ wählen.",
             "Die Kennzahlen zeigen liquide Mittel heute (Bank, Rücklagenkonto und Bargeld der Kasse), „Frei verfügbar heute“ (nach Rückstellungen), Zuflüsse, Abflüsse, den Stand am Ende des Zeitraums und den „Tiefsten Wert frei verfügbar“. Fällt der frei verfügbare Betrag unter die Reserve, erscheint eine rote Warnung mit Datum.",
             "„Verlauf je Woche“ zeigt Zu- und Abflüsse als Balken, den Kontostand als Linie, „Frei verfügbar“ als blaue Linie und die Reserve gestrichelt. Auf dem Handy seitlich wischen.",
             "„Fälligkeiten“ ordnet alle Beträge nach überfällig, bis 7 Tage, 8–30, 31–60 und 61–90 Tage – je Quelle: Kundenrechnungen, Kundenbestellungen, erwarteter Ladenumsatz, Eingangsrechnungen, Bestellobligo, regelmäßige Zahlungen und Rückstellungen (eingeplante Zahlungen). Darunter stehen „Stand am Spaltenende“, „Gebunden in Rückstellungen“ und „Frei verfügbar“.",
-            "Die Karte „Rückstellungen & Rücklagen“ nennt Summe, heute gebundenen und frei verfügbaren Betrag. „Alle Rückstellungen ansehen“ öffnet FIBU › Rückstellungen (eigenes Kapitel).",
+            "Die Karte „Rückstellungen & Rücklagen“ nennt Summe, heute gebundenen und frei verfügbaren Betrag. „Alle Rückstellungen ansehen“ öffnet Finanzen › Rückstellungen (eigenes Kapitel).",
             "„Erwartete Zahlungen“: Liste mit Suche und den Filtern Zuflüsse, Abflüsse, Überfällig und Rückstellungen. „Öffnen“ springt in Offene Posten, Bestellung oder Lieferantenbestellung. „Planung als CSV“ lädt die Planung herunter.",
             "„Annahmen“ (Recht „Liquiditätsplanung bearbeiten“): Kontostand Bank, Rücklagenkonto, Reserve, Ladenumsatz je Woche, überfällige Kundenzahlungen ein- oder ausrechnen und regelmäßige Zahlungen mit Betrag und Tag im Monat („Zahlung hinzufügen“). Ungültige Eingaben werden rot markiert. „Beispielwerte“ setzt Annahmen und Rückstellungen zurück."
           ],
@@ -571,7 +571,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Offene Posten (OP-Liste)",
           "intro": "Alle offenen Rechnungen – von Kunden und von Lieferanten – mit Fälligkeit, Tagen überfällig und Mahnstufe, brutto und netto.",
           "schritte": [
-            "Unter „FIBU“ „Offene Posten“ öffnen. Reiter „Kundenrechnungen“: Oben stehen Summe offen (brutto, darunter netto), davon überfällig und die Zahl der Posten.",
+            "Unter „Finanzen“ „OP-Liste“ öffnen. Reiter „Kundenrechnungen“: Oben stehen Summe offen (brutto, darunter netto), davon überfällig und die Zahl der Posten.",
             "Nach Kunde oder Rechnungsnummer suchen oder filtern: Noch nicht fällig, Überfällig, Mahnung fällig, Mahnsperre. Jede Zeile zeigt Rechnungsdatum, Fälligkeit, Tage überfällig und den offenen Betrag brutto mit Netto darunter; die Summenzeile über der Liste richtet sich nach Filter und Suche. Die Fälligkeit richtet sich nach dem Zahlungsziel, das mit der Rechnung gespeichert wurde; bei älteren Rechnungen nach dem des Kunden.",
             "Ist das Geld eingegangen, „Zahlung erfasst“ antippen. Der Posten verschwindet aus der Liste und die Rechnung gilt als bezahlt.",
             "Überfällige Posten mahnen: Die Mahnstufen folgen nacheinander (Zahlungserinnerung, 1. und 2. Mahnung, letzte Mahnung). Die Mahnung wird als A4-Schreiben gedruckt; die Fristen stammen aus den Dokumentvorlagen.",
@@ -586,7 +586,7 @@ window.ZYKOL_ANLEITUNG = {
           "titel": "Rückstellungen und Rücklagen",
           "intro": "Geld für eine bekannte spätere Zahlung – z. B. Steuern, Urlaub & Überstunden, Gewährleistung, Jahresabschluss oder eine große Lieferantenbestellung. Es zählt zum Kontostand, ist aber nicht frei verfügbar.",
           "schritte": [
-            "Unter „FIBU“ „Rückstellungen“ öffnen. Oben stehen Summe offen, Gebunden heute (mit „frei verfügbar heute“), Fällig in 90 Tagen, Aufbau je Monat und Rücklagenkonto. „Zur Liquidität“ wechselt in die Planung, „Liste als CSV“ lädt die Liste herunter.",
+            "Unter „Finanzen“ „Rückstellungen“ öffnen. Oben stehen Summe offen, Gebunden heute (mit „frei verfügbar heute“), Fällig in 90 Tagen, Aufbau je Monat und Rücklagenkonto. „Zur Liquidität“ wechselt in die Planung, „Liste als CSV“ lädt die Liste herunter.",
             "„Nach Art“ zeigt je Art (Steuern, Urlaub & Überstunden, Gewährleistung, Jahresabschluss & Beratung, Wareneinkauf, Sonstiges) die Summe und den heute gebundenen Teil.",
             "„Alle Rückstellungen“: nach Alle, Offen, Fällig in 90 Tagen, Ohne Fälligkeit, Aus Bestellungen und Aufgelöst filtern oder nach Bezeichnung, Art oder Bestellnummer suchen. Jede Zeile zeigt Art, Herkunft („manuell“ oder „aus Bestellung“), Status, Fälligkeit, Betrag und den heute gebundenen Teil. Bei Rücklagen aus Bestellungen führt „Bestellung öffnen“ zur Lieferantenbestellung.",
             "Anlegen (Recht „Liquiditätsplanung bearbeiten“): Unter „Rückstellungen bearbeiten“ „Rücklage manuell anlegen“ antippen. Die neue Rücklage ist sofort voll gebunden, fällig am Ende des nächsten Monats, die Zahlung ist eingeplant. Bezeichnung, Art, „Betrag (€)“ und „Fällig am“ (TT.MM.JJJJ) eintragen; „×“ entfernt eine Rückstellung.",
@@ -619,8 +619,8 @@ window.ZYKOL_ANLEITUNG = {
             "Zahlungsarten: Karte, Bar, PayPal, Rechnung, Gutschein und Vorkasse ein- und ausschalten, sortieren und die Anbindung testen. E-Rechnung: ZUGFeRD-Profil, XRechnung-Syntax und Übermittlung.",
             "Admin (nur root): Systemsprache und Sprache je Benutzer, Systemprotokoll, Datenbank & Backup.",
             "Module (nur root): Bereiche mit „An“ oder „Aus“ schalten, oder mit „Alle an“ und „Alle aus“ auf einmal: Kasse (mit Kassenabschluss, TSE und DSFinV-K), Einkauf & Lager, Personal & Urlaub, Arbeitszeiterfassung, Kanu-News, Ausschreibungen, Werkstatt, Versand, Packstation, E-Rechnung, Zahlungseingang & Mahnwesen, Eingangsrechnungen, Liquidität & Rückstellungen, Newsletter (Brevo), Fremd-ERP-Anbindung sowie Boote & Paddel und Regatten. Ausgeschaltete Module verschwinden aus Menü, Dashboard, Kalender und Rechte-Tabelle, die Daten bleiben erhalten. Immer an (Kern = ERP und Rechnungen) sind Kunden, Artikel, Angebote, Kundenbestellungen, Rechnungen, Journal, Dashboard und Kalender.",
-            "Was beim Ausschalten passiert: Kasse aus – kein Menüpunkt Kasse und Kassenabschluss, kein Warenkorb in der Fußleiste, kein Reiter „TSE & Kassensicherung“; Rechnungen schreibt man unter „Rechnungen“. Versand aus – kein Menüpunkt Versand, keine Versandaufträge aus Bestellungen und Angeboten; die Packstation braucht Versand. E-Rechnung aus – Rechnungen nur als PDF. Zahlungseingang & Mahnwesen aus – kein Reiter „Kundenrechnungen“ in den Offenen Posten; „Zahlung erfasst“ geht weiter unter Rechnungen. Liquidität & Rückstellungen aus – keine Liquidität und keine Rückstellungen unter FIBU. Eingangsrechnungen und Großhandel (in Vorbereitung) brauchen Einkauf & Lager; ohne Einkauf & Lager bucht nichts Bestand.",
-            "Die Reihenfolge des Menüs ändern Sie unten in der Seitenleiste mit „Menü sortieren“; „Standard wiederherstellen“ setzt sie zurück. Das Dashboard bleibt immer oben.",
+            "Was beim Ausschalten passiert: Kasse aus – kein Menüpunkt Kasse und Kassenabschluss, kein Warenkorb in der Fußleiste, kein Reiter „TSE & Kassensicherung“; Rechnungen schreibt man unter „Rechnungen“. Versand aus – kein Menüpunkt Versand, keine Versandaufträge aus Bestellungen und Angeboten; die Packstation braucht Versand. E-Rechnung aus – Rechnungen nur als PDF. Zahlungseingang & Mahnwesen aus – kein Reiter „Kundenrechnungen“ in den Offenen Posten; „Zahlung erfasst“ geht weiter unter Rechnungen. Liquidität & Rückstellungen aus – keine Liquidität und keine Rückstellungen unter Finanzen. Eingangsrechnungen und Großhandel (in Vorbereitung) brauchen Einkauf & Lager; ohne Einkauf & Lager bucht nichts Bestand.",
+            "Die Reihenfolge der Bereiche in der Seitenleiste ändern Sie oben in den Einstellungen mit „Menü sortieren“; „Standard wiederherstellen“ setzt sie zurück. Das Dashboard bleibt immer oben.",
             "Werkstatt: Stundensatz und Werkstattleistungen stehen im eigenen Reiter „Werkstatt“. TSE & Kassensicherung, Newsletter (Brevo), Schriften, Schichtplanung, Geräte & Kassenbindung, Filialen und Anlagevermögen haben eigene Reiter (eigene Kapitel).",
             "Neue Rechte unter Benutzer & Rollen: „Rechnungen schreiben“ (Admin, Filialleitung, Teamleitung, Verkauf), „Eingangsrechnungen erfassen“ (Admin, Filialleitung, Einkauf), „Eingangsrechnungen in der OP-Liste sehen“ und „Eingangsrechnungen bezahlen“, „Liquidität einsehen“ und „Liquiditätsplanung bearbeiten“ (jeweils Admin, Filialleitung)."
           ],

@@ -16,9 +16,10 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ### v13.20 · 22.12.2026 · Neues Menü und Rechnungskorrekturen zusammengeführt
 - **Neues Menü:** sieben Bereiche mit Reitern darüber: Dashboard, Kasse, Verkauf, Lager, Werkstatt, Planung, Finanzen. Einstellungen stehen unten in der Leiste. Jeder sieht nur, wofür Recht und Modul da sind. „Menü sortieren“ steht in den Einstellungen.
 - **root-PIN je Gerät:** Sie steht nicht mehr im Code. Bei der ersten root-Anmeldung wird sie zweimal eingegeben und nur als Hash im Browser gespeichert. Die bisherige feste root-PIN gilt nicht mehr.
-- Enthält alle Korrekturen aus v13.18 und v13.19 (siehe unten). Hinweis: Auf dem Mac gab es einen zweiten Stand „v13.18“ mit dem neuen Menü; er ist hier eingearbeitet.
+- Enthält alle Korrekturen aus v13.18 und v13.19 (siehe unten). Hinweis: Auf dem Mac gab es andere Stände „v13.18“ und „v13.19“ mit dem neuen Menü; beide sind hier eingearbeitet.
 - **Konto auf Tablet und Handy:** Ein Tipp auf das Kürzel öffnet jetzt ein Fenster mit Hell/Dunkel, „PIN ändern“ und „Abmelden“. Vorher wurde sofort abgemeldet, Hell/Dunkel war nicht erreichbar.
 - **PIN-Länge** bleibt nach dem Neuladen erhalten. Eine geänderte Länge sperrt root nicht mehr aus; auch der Sperrbildschirm nimmt längere root-PINs an.
+- **PDF-Vorschau** (aus dem Mac-Stand v13.19): Dokumentvorlage, Logos und Schriften liegen bei. Belege lassen sich auch als PDF erzeugen, wenn die Kasse direkt vom Rechner geöffnet wird. Die beiliegende Vorlage enthält Zahlungsziel und Rechnungen ohne TSE-Block.
 - Handy: Der offene Reiter ist in der Reiterleiste immer sichtbar. Liquidität: Betragsfelder passen bei 360 px Breite.
 - Dunkle Ansicht: Texte in gelben Hinweisfeldern sind lesbar.
 - Fehlende Übersetzungen ergänzt, Hinweis „Lager › Lieferanten“ und deutsche Bedienungsanleitung an das neue Menü angepasst. Die Anleitung in EN, FR, ES und PT beschreibt noch das alte Menü.

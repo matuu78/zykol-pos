@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 22.12.2026 · Version v13.22 · neueste Version oben
+Stand: 22.12.2026 · Version v13.24 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.24 · 22.12.2026 · Bedienungsanleitung in allen Sprachen auf dem neuen Menü
+- **EN, FR, ES und PT** beschreiben jetzt das neue Menü mit sieben Bereichen und Reitern, das Konto-Fenster am eigenen Namen, die root-PIN je Gerät und „Menü sortieren“ in den Einstellungen. Bisher stand dort noch das alte Menü.
+- **Alle fünf Sprachen, auch Deutsch:** Jedes Kapitel nennt den Weg über Bereich und Reiter, zum Beispiel „Unter ‚Verkauf‘ den Reiter ‚Bestellungen‘ öffnen“. Lieferantenbestellungen stehen richtig unter Lager.
+- Englisch: Der Kassenabschluss heißt in der Anleitung wie in der Kasse „Cash-up“.
+- Nur Anleitung, keine Funktion geändert. v13.23 (Vario-Teilung) ist ein eigener, noch offener Pull-Request und hier nicht enthalten.
 
 ### v13.22 · 22.12.2026 · Überweisungsvorschlag auf das Unterkonto
 - Neue Karte **„Überweisung auf das Unterkonto“** (Finanzen › Rückstellungen): IBAN des Unterkontos einmal eintragen (wird geprüft). Danach steht der fertige Vorschlag da: Empfänger, IBAN, Betrag, Verwendungszweck zum Kopieren und als QR-Code für die Banking-App.

@@ -4636,3 +4636,44 @@ Verlauf|Histórico
     [/^(.+) für „(.+)“ als zurückgelegt vermerken\. Im Prototyp wird nichts überwiesen\.$/, {en: 'Record $1 for “$2” as set aside. In the prototype nothing is transferred.', fr: 'Noter $1 comme mis de côté pour « $2 ». Dans le prototype, rien n’est viré.', es: 'Anotar $1 como ahorrado para «$2». En el prototipo no se transfiere nada.', pt: 'Registar $1 como poupado para «$2». No protótipo nada é transferido.'}]
   ].reverse().forEach(function (m) { I.muster.unshift(m); });
 })();
+
+// Kanu v13.22 / neutral v1.61: Überweisungsvorschlag auf das Unterkonto
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict || !I.muster) return;
+  [
+    ['Überweisung auf das Unterkonto', 'Transfer to the sub-account', 'Virement vers le sous-compte', 'Transferencia a la subcuenta', 'Transferência para a subconta'],
+    ['Noch kein Unterkonto eingetragen.', 'No sub-account entered yet.', 'Aucun sous-compte saisi.', 'Todavía no hay subcuenta.', 'Ainda sem subconta.'],
+    ['Unterkonto ändern', 'Change sub-account', 'Modifier le sous-compte', 'Cambiar subcuenta', 'Alterar subconta'],
+    ['Fertig', 'Done', 'Terminé', 'Listo', 'Concluído'],
+    ['Kontoinhaber', 'Account holder', 'Titulaire du compte', 'Titular de la cuenta', 'Titular da conta'],
+    ['Bank (optional)', 'Bank (optional)', 'Banque (facultatif)', 'Banco (opcional)', 'Banco (opcional)'],
+    ['IBAN des Unterkontos', 'IBAN of the sub-account', 'IBAN du sous-compte', 'IBAN de la subcuenta', 'IBAN da subconta'],
+    ['Das ist die IBAN des Geschäftskontos – bitte die IBAN des Unterkontos eintragen.', 'This is the IBAN of the business account – please enter the IBAN of the sub-account.', 'C’est l’IBAN du compte professionnel – saisissez celui du sous-compte.', 'Es el IBAN de la cuenta de la empresa: indique el de la subcuenta.', 'É o IBAN da conta da empresa – indique o da subconta.'],
+    ['IBAN ist noch nicht vollständig oder nicht gültig.', 'IBAN is incomplete or not valid.', 'IBAN incomplet ou non valide.', 'IBAN incompleto o no válido.', 'IBAN incompleto ou inválido.'],
+    ['IBAN ist gültig.', 'IBAN is valid.', 'IBAN valide.', 'IBAN válido.', 'IBAN válido.'],
+    ['IBAN des Unterkontos eintragen – dann entsteht der fertige Überweisungsvorschlag.', 'Enter the IBAN of the sub-account – the transfer suggestion is then ready to use.', 'Saisissez l’IBAN du sous-compte – la proposition de virement est alors prête.', 'Indique el IBAN de la subcuenta y la propuesta de transferencia estará lista.', 'Indique o IBAN da subconta – a sugestão de transferência fica pronta.'],
+    ['Zurzeit ist nichts zu überweisen.', 'Nothing to transfer at the moment.', 'Rien à virer pour le moment.', 'Ahora no hay nada que transferir.', 'De momento não há nada a transferir.'],
+    ['Empfänger', 'Payee', 'Bénéficiaire', 'Beneficiario', 'Beneficiário'],
+    ['Betrag', 'Amount', 'Montant', 'Importe', 'Valor'],
+    ['Verwendungszweck', 'Reference', 'Motif', 'Concepto', 'Descritivo'],
+    ['Kopieren', 'Copy', 'Copier', 'Copiar', 'Copiar'],
+    ['Kopiert', 'Copied', 'Copié', 'Copiado', 'Copiado'],
+    ['Die IBAN des Geschäftskontos fehlt – bitte unter Einstellungen › Firma & Kasse eintragen.', 'The IBAN of the business account is missing – please enter it under Settings › Company & till.', 'L’IBAN du compte professionnel manque – saisissez-le sous Paramètres › Société & caisse.', 'Falta el IBAN de la cuenta de la empresa: indíquelo en Ajustes › Empresa y caja.', 'Falta o IBAN da conta da empresa – indique-o em Definições › Empresa e caixa.'],
+    ['Kein QR-Code: Das ist eine Muster-IBAN. Bitte nicht dorthin überweisen.', 'No QR code: this is a sample IBAN. Please do not transfer money to it.', 'Pas de QR code : c’est un IBAN d’exemple. N’y virez pas d’argent.', 'Sin código QR: es un IBAN de muestra. No transfiera dinero allí.', 'Sem código QR: é um IBAN de exemplo. Não transfira dinheiro para lá.'],
+    ['In der Banking-App vom Unterkonto aus überweisen.', 'Make the transfer from the sub-account in your banking app.', 'Effectuez le virement depuis le sous-compte dans l’application bancaire.', 'Haga la transferencia desde la subcuenta en la app del banco.', 'Faça a transferência a partir da subconta na app do banco.'],
+    ['QR-Code mit der Banking-App scannen oder die Felder kopieren. Freigegeben wird nur in der Bank.', 'Scan the QR code with your banking app or copy the fields. Approval happens only at your bank.', 'Scannez le QR code avec l’application bancaire ou copiez les champs. La validation se fait uniquement à la banque.', 'Escanee el código QR con la app del banco o copie los campos. Se autoriza solo en el banco.', 'Leia o código QR com a app do banco ou copie os campos. A autorização é dada apenas no banco.'],
+    ['Überwiesen – vermerken', 'Transferred – record', 'Viré – noter', 'Transferido: anotar', 'Transferido – registar'],
+    ['Überweisung vermerken?', 'Record transfer?', 'Noter le virement ?', '¿Anotar transferencia?', 'Registar transferência?'],
+    ['Oder als Dauerauftrag bei der Bank', 'Or as a standing order at your bank', 'Ou en ordre permanent à la banque', 'O como orden permanente en el banco', 'Ou como ordem permanente no banco']
+  ].forEach(function (r) { if (!I.dict[r[0]]) I.dict[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Jetzt umbuchen (.+)$/, {en: 'Transfer now $1', fr: 'Virer maintenant $1', es: 'Traspasar ahora $1', pt: 'Transferir agora $1'}],
+    [/^Zurückbuchen (.+)$/, {en: 'Transfer back $1', fr: 'Rapatrier $1', es: 'Devolver $1', pt: 'Devolver $1'}],
+    [/^Rate (.+) ([\d.,]+\s€)$/, {en: 'Instalment $1 $2', fr: 'Mensualité $1 $2', es: 'Cuota $1 $2', pt: 'Prestação $1 $2'}],
+    [/^Auf dem Bankkonto liegen laut Annahmen nur (.+) – die Überweisung würde es überziehen\.$/, {en: 'According to the assumptions the bank account holds only $1 – the transfer would overdraw it.', fr: 'Selon les hypothèses, le compte bancaire ne contient que $1 – le virement le mettrait à découvert.', es: 'Según los supuestos, en la cuenta bancaria solo hay $1; la transferencia la dejaría en descubierto.', pt: 'Segundo os pressupostos, a conta bancária só tem $1 – a transferência deixá-la-ia a descoberto.'}],
+    [/^(.+) monatlich zum 1\.$/, {en: '$1 monthly on the 1st', fr: '$1 par mois, le 1er', es: '$1 al mes, el día 1', pt: '$1 por mês, no dia 1'}],
+    [/^erste Ausführung (\S+), letzte (\S+)$/, {en: 'first payment $1, last $2', fr: 'première exécution $1, dernière $2', es: 'primera ejecución $1, última $2', pt: 'primeira execução $1, última $2'}],
+    [/^Verwendungszweck: (.+)$/, {en: 'Reference: $1', fr: 'Motif : $1', es: 'Concepto: $1', pt: 'Descritivo: $1'}],
+    [/^(.+) für „(.+)“: Die Rate gilt als zurückgelegt und wandert in den Annahmen vom Bankkonto auf das Rücklagenkonto\. Hier wird nichts überwiesen\.$/, {en: '$1 for “$2”: the instalment counts as set aside and moves from the bank account to the reserve account in the assumptions. No money is transferred here.', fr: '$1 pour « $2 » : la mensualité est considérée comme mise de côté et passe du compte bancaire au compte de réserve dans les hypothèses. Aucun virement n’est effectué ici.', es: '$1 para «$2»: la cuota se considera ahorrada y pasa de la cuenta bancaria a la cuenta de reserva en los supuestos. Aquí no se transfiere nada.', pt: '$1 para «$2»: a prestação conta como poupada e passa da conta bancária para a conta de reserva nos pressupostos. Aqui nada é transferido.'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });
+})();

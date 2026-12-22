@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 22.12.2026 · Version v13.21 · neueste Version oben
+Stand: 22.12.2026 · Version v13.22 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.22 · 22.12.2026 · Überweisungsvorschlag auf das Unterkonto
+- Neue Karte **„Überweisung auf das Unterkonto“** (Finanzen › Rückstellungen): IBAN des Unterkontos einmal eintragen (wird geprüft). Danach steht der fertige Vorschlag da: Empfänger, IBAN, Betrag, Verwendungszweck zum Kopieren und als QR-Code für die Banking-App.
+- Zur Wahl: gebundenes Geld jetzt umbuchen, zurückbuchen oder die nächste Rate eines Sparziels. Dazu je Sparziel der passende **Dauerauftrag** mit erster und letzter Ausführung.
+- **„Überwiesen – vermerken“** bucht in den Annahmen vom Bankkonto auf das Rücklagenkonto; bei einer Rate zählt sie zugleich als zurückgelegt.
+- Kein QR-Code bei Muster-IBAN oder wenn auf dem Bankkonto zu wenig liegt. Die Kasse überweist nichts, freigegeben wird nur in der Bank.
 
 ### v13.21 · 22.12.2026 · Sparziel und Sonderzahlungen für Rücklagen
 - **Sparziel anlegen** (Finanzen › Rückstellungen): Zielbetrag und Zieldatum eintragen, die Kasse nennt die **Mindestrate**: Zielbetrag minus schon Angespartes, geteilt durch die verbleibenden Monate (Raten zum 1.). Beispiel: 10.000 € in 10 Monaten sind 1.000 € im Monat.

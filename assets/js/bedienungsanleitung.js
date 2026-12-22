@@ -1,6 +1,6 @@
 // zykol.POS – Bedienungsanleitung (DE, EN, FR, ES, PT). Quelle für die Ansicht in Einstellungen und für das PDF. Stand v13.19.
 window.ZYKOL_ANLEITUNG = {
-  "version": "v13.24",
+  "version": "v13.26",
   "meta": [
     {
       "id": "anmelden",
@@ -144,6 +144,11 @@ window.ZYKOL_ANLEITUNG = {
     },
     {
       "id": "tse",
+      "view": "einstellungen",
+      "recht": "Einstellungen & Benutzer"
+    },
+    {
+      "id": "postfaecher",
       "view": "einstellungen",
       "recht": "Einstellungen & Benutzer"
     },
@@ -638,6 +643,18 @@ window.ZYKOL_ANLEITUNG = {
             "„TSE-Konfiguration speichern“ übernimmt die Änderungen."
           ],
           "tipp": "Im Prototyp ist die TSE eine Simulation von fiskaly SIGN DE. Signaturen und Werte sind nicht kryptografisch gültig, eine Meldung ans Finanzamt erfolgt nicht."
+        },
+        "postfaecher": {
+          "titel": "E-Mail-Postfächer",
+          "intro": "Mailserver anbinden, damit Rechnungen, Angebote und Mahnungen unter Ihrer eigenen Adresse hinausgehen.",
+          "schritte": [
+            "Einstellungen → „E-Mail“ öffnen und „Postfach hinzufügen“ antippen.",
+            "Den Anbieter wählen, z. B. All-Inkl, IONOS, STRATO, Google oder Microsoft 365. Server und Port sind dann vorbelegt, bei All-Inkl steht der Servername im KAS.",
+            "Bezeichnung, Absendername, Absender-E-Mail, Benutzername und Passwort eintragen. „Verbindung testen“ antippen, danach „Speichern“.",
+            "Weitere Postfächer gehen genauso, z. B. eines für Rechnungen und eines für die Werkstatt. Das erste ist der Standard, „Als Standard“ ändert das.",
+            "Unter „Welches Postfach sendet was?“ für Rechnungen, Angebote, Mahnungen, Bestellungen und Werkstatt das Postfach wählen."
+          ],
+          "tipp": "Wer Server oder Benutzername ändert, trägt das Passwort neu ein. Im Prototyp geht keine E-Mail hinaus und das Passwort wird nicht gespeichert."
         },
         "newsletter": {
           "titel": "Newsletter über Brevo",
@@ -1163,6 +1180,18 @@ window.ZYKOL_ANLEITUNG = {
           ],
           "tipp": "In the prototype the TSE is a simulation of fiskaly SIGN DE. Signatures and values are not cryptographically valid, and nothing is reported to the tax office."
         },
+        "postfaecher": {
+          "titel": "Email mailboxes",
+          "intro": "Connect mail servers so that invoices, quotes and reminders are sent from your own address.",
+          "schritte": [
+            "Open Settings → “Email” and tap “Add mailbox”.",
+            "Choose the provider, e.g. All-Inkl, IONOS, STRATO, Google or Microsoft 365. Server and port are then filled in; for All-Inkl the server name is shown in the KAS.",
+            "Enter description, sender name, sender email, user name and password. Tap “Test connection”, then “Save”.",
+            "Add further mailboxes the same way, e.g. one for invoices and one for the workshop. The first is the default; “Make default” changes that.",
+            "Under “Which mailbox sends what?” choose the mailbox for invoices, quotes, reminders, orders and workshop."
+          ],
+          "tipp": "If you change the server or user name, enter the password again. The prototype sends no email and does not store the password."
+        },
         "newsletter": {
           "titel": "Newsletter via Brevo",
           "intro": "The POS records who consented to the newsletter and when. Sending, unsubscribe link and double opt-in run at Brevo.",
@@ -1686,6 +1715,18 @@ window.ZYKOL_ANLEITUNG = {
             "« Enregistrer la configuration TSE » applique les modifications."
           ],
           "tipp": "Dans le prototype, la TSE est une simulation de fiskaly SIGN DE. Signatures et valeurs ne sont pas valides cryptographiquement, et rien n’est déclaré au fisc."
+        },
+        "postfaecher": {
+          "titel": "Boîtes mail",
+          "intro": "Connecter les serveurs de messagerie pour envoyer factures, devis et relances depuis votre propre adresse.",
+          "schritte": [
+            "Ouvrez Paramètres → « E-mail » et touchez « Ajouter une boîte mail ».",
+            "Choisissez le fournisseur, p. ex. All-Inkl, IONOS, STRATO, Google ou Microsoft 365. Serveur et port sont alors préremplis ; pour All-Inkl, le nom du serveur figure dans le KAS.",
+            "Saisissez désignation, nom et e-mail de l’expéditeur, nom d’utilisateur et mot de passe. Touchez « Tester la connexion », puis « Enregistrer ».",
+            "Ajoutez d’autres boîtes de la même façon, p. ex. une pour les factures et une pour l’atelier. La première est celle par défaut ; « Par défaut » permet d’en changer.",
+            "Sous « Quelle boîte envoie quoi ? », choisissez la boîte pour factures, devis, relances, commandes et atelier."
+          ],
+          "tipp": "Si vous modifiez le serveur ou le nom d’utilisateur, saisissez à nouveau le mot de passe. Le prototype n’envoie aucun e-mail et n’enregistre pas le mot de passe."
         },
         "newsletter": {
           "titel": "Newsletter via Brevo",
@@ -2211,6 +2252,18 @@ window.ZYKOL_ANLEITUNG = {
           ],
           "tipp": "En el prototipo, la TSE es una simulación de fiskaly SIGN DE. Las firmas y valores no son válidos criptográficamente y no se comunica nada a Hacienda."
         },
+        "postfaecher": {
+          "titel": "Buzones de correo",
+          "intro": "Conectar servidores de correo para que facturas, ofertas y reclamaciones salgan desde su propia dirección.",
+          "schritte": [
+            "Abra Ajustes → «Correo» y pulse «Añadir buzón».",
+            "Elija el proveedor, p. ej. All-Inkl, IONOS, STRATO, Google o Microsoft 365. El servidor y el puerto se rellenan solos; en All-Inkl el nombre del servidor está en el KAS.",
+            "Indique denominación, nombre y correo del remitente, usuario y contraseña. Pulse «Probar conexión» y después «Guardar».",
+            "Añada más buzones igual, p. ej. uno para facturas y otro para el taller. El primero es el predeterminado; «Como predeterminado» lo cambia.",
+            "En «¿Qué buzón envía qué?» elija el buzón para facturas, ofertas, reclamaciones, pedidos y taller."
+          ],
+          "tipp": "Si cambia el servidor o el usuario, indique de nuevo la contraseña. El prototipo no envía correos ni guarda la contraseña."
+        },
         "newsletter": {
           "titel": "Newsletter con Brevo",
           "intro": "La caja registra quién dio su consentimiento al newsletter y cuándo. El envío, el enlace de baja y el doble opt-in se hacen en Brevo.",
@@ -2734,6 +2787,18 @@ window.ZYKOL_ANLEITUNG = {
             "«Guardar configuração TSE» aplica as alterações."
           ],
           "tipp": "No protótipo, a TSE é uma simulação do fiskaly SIGN DE. As assinaturas e valores não são criptograficamente válidos e nada é comunicado às Finanças."
+        },
+        "postfaecher": {
+          "titel": "Caixas de correio",
+          "intro": "Ligar servidores de e-mail para que faturas, orçamentos e avisos saiam do seu próprio endereço.",
+          "schritte": [
+            "Abra Definições → «E-mail» e toque em «Adicionar caixa de correio».",
+            "Escolha o fornecedor, p. ex. All-Inkl, IONOS, STRATO, Google ou Microsoft 365. Servidor e porta ficam preenchidos; na All-Inkl o nome do servidor está no KAS.",
+            "Indique designação, nome e e-mail do remetente, utilizador e palavra-passe. Toque em «Testar ligação» e depois em «Guardar».",
+            "Adicione outras caixas da mesma forma, p. ex. uma para faturas e outra para a oficina. A primeira é a predefinida; «Predefinir» altera isso.",
+            "Em «Que caixa envia o quê?» escolha a caixa para faturas, orçamentos, avisos, encomendas e oficina."
+          ],
+          "tipp": "Se alterar o servidor ou o utilizador, indique novamente a palavra-passe. O protótipo não envia e-mails nem guarda a palavra-passe."
         },
         "newsletter": {
           "titel": "Newsletter com Brevo",

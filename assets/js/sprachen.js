@@ -4677,3 +4677,15 @@ Verlauf|Histórico
     [/^(.+) für „(.+)“: Die Rate gilt als zurückgelegt und wandert in den Annahmen vom Bankkonto auf das Rücklagenkonto\. Hier wird nichts überwiesen\.$/, {en: '$1 for “$2”: the instalment counts as set aside and moves from the bank account to the reserve account in the assumptions. No money is transferred here.', fr: '$1 pour « $2 » : la mensualité est considérée comme mise de côté et passe du compte bancaire au compte de réserve dans les hypothèses. Aucun virement n’est effectué ici.', es: '$1 para «$2»: la cuota se considera ahorrada y pasa de la cuenta bancaria a la cuenta de reserva en los supuestos. Aquí no se transfiere nada.', pt: '$1 para «$2»: a prestação conta como poupada e passa da conta bancária para a conta de reserva nos pressupostos. Aqui nada é transferido.'}]
   ].reverse().forEach(function (m) { I.muster.unshift(m); });
 })();
+// Kanu v13.23: Vario-Teilung als eigener Schaft
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  [
+    ['Schaft', 'Shaft', 'Manche', 'Caña', 'Haste'],
+    ['weich', 'soft', 'souple', 'blanda', 'macia'],
+    ['mittel', 'medium', 'moyen', 'media', 'média'],
+    ['hart', 'hard', 'rigide', 'dura', 'dura'],
+    ['Vario-Teilung', 'Vario joint', 'Raccord Vario', 'Unión Vario', 'União Vario'],
+    ['Neue Option, z. B. Drehwinkel', 'New option, e.g. feather angle', 'Nouvelle option, p. ex. angle de croisement', 'Nueva opción, p. ej. ángulo de giro', 'Nova opção, p. ex. ângulo de rotação']
+  ].forEach(function (r) { if (!I.dict[r[0]]) I.dict[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+})();

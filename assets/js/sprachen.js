@@ -864,7 +864,7 @@ EAN entfernt.|EAN removed.|EAN supprimé.|EAN eliminado.
 Noch kein EAN-Scan in dieser Sitzung|No EAN scan in this session yet|Aucun scan EAN dans cette session|Aún no hay escaneos EAN en esta sesión
 Noch kein Artikel mit EAN|No product with an EAN yet|Aucun article avec EAN|Aún no hay artículos con EAN
 Eingangsrechnungen|Supplier invoices|Factures fournisseurs|Facturas de proveedores
-Noch kein Lieferant angelegt – zuerst unter Warenwirtschaft › Lieferanten „Lieferant hinzufügen“.|No supplier yet – first use “Add supplier” under Inventory › Suppliers.|Aucun fournisseur – utilisez d’abord « Ajouter un fournisseur » sous Gestion des stocks › Fournisseurs.|Aún no hay proveedores: primero «Añadir proveedor» en Inventario › Proveedores.|Ainda sem fornecedor – primeiro «Adicionar fornecedor» em Gestão de stock › Fornecedores.
+Noch kein Lieferant angelegt – zuerst unter Lager › Lieferanten „Lieferant hinzufügen“.|No supplier yet – first use “Add supplier” under Warehouse › Suppliers.|Aucun fournisseur – utilisez d’abord « Ajouter un fournisseur » sous Entrepôt › Fournisseurs.|Aún no hay proveedores: primero «Añadir proveedor» en Almacén › Proveedores.|Ainda sem fornecedor – primeiro «Adicionar fornecedor» em Armazém › Fornecedores.
 Eingangsrechnung erfassen|Record supplier invoice|Saisir une facture fournisseur|Registrar factura de proveedor
 Eingangsrechnung buchen|Post supplier invoice|Comptabiliser la facture fournisseur|Contabilizar factura de proveedor
 Kundenrechnungen|Customer invoices|Factures clients|Facturas de clientes
@@ -4567,5 +4567,24 @@ Verlauf|Histórico
     [/^Zahlungsziel laut Kunde\.$/, {en: 'Payment term as stored for the customer.', fr: 'Délai de paiement selon la fiche client.', es: 'Plazo de pago según la ficha del cliente.', pt: 'Prazo de pagamento conforme a ficha do cliente.'}],
     [/^laut Kunde$/, {en: 'from customer', fr: 'selon client', es: 'según cliente', pt: 'conforme cliente'}],
     [/^(\d+) \(laut Angebot\)$/, {en: '$1 (from quote)', fr: '$1 (selon devis)', es: '$1 (según presupuesto)', pt: '$1 (conforme orçamento)'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });
+})();
+
+// Kanu v13.20: fehlende Übersetzungen
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict || !I.muster) return;
+  [
+    ['Gezählt und mit dem Soll verglichen wird das Bargeld im nächsten Schritt „Bargeld zählen“.', 'Cash is counted and compared with the expected amount in the next step, “Count cash”.', 'Les espèces sont comptées et comparées au montant attendu à l’étape suivante, « Compter les espèces ».', 'El efectivo se cuenta y se compara con el importe previsto en el siguiente paso, «Contar efectivo».', 'O dinheiro é contado e comparado com o valor previsto no passo seguinte, «Contar dinheiro».'],
+    ['Noch nicht fällig', 'Not yet due', 'Pas encore échu', 'Aún no vencido', 'Ainda não vencido'],
+    ['Rechnung vom', 'Invoice of', 'Facture du', 'Factura del', 'Fatura de'],
+    ['im Prototyp simuliert', 'simulated in the prototype', 'simulé dans le prototype', 'simulado en el prototipo', 'simulado no protótipo'],
+    ['noch nicht berechnet', 'not yet invoiced', 'pas encore facturé', 'aún no facturado', 'ainda não faturado']
+  ].forEach(function (r) { if (!I.dict[r[0]]) I.dict[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Noch nicht fällig \((\d+)\)$/, {en: 'Not yet due ($1)', fr: 'Pas encore échu ($1)', es: 'Aún no vencido ($1)', pt: 'Ainda não vencido ($1)'}],
+    [/^Prognose bis (\S+)$/, {en: 'forecast until $1', fr: 'prévision jusqu’au $1', es: 'previsión hasta $1', pt: 'previsão até $1'}],
+    [/^(\d+) Einträge offen$/, {en: '$1 items open', fr: '$1 entrées ouvertes', es: '$1 entradas abiertas', pt: '$1 entradas em aberto'}],
+    [/^Kunde (K-\d+)$/, {en: 'Customer $1', fr: 'Client $1', es: 'Cliente $1', pt: 'Cliente $1'}],
+    [/^Webshop · Bestellung (\S+)$/, {en: 'Web shop · order $1', fr: 'Boutique en ligne · commande $1', es: 'Tienda web · pedido $1', pt: 'Loja online · encomenda $1'}]
   ].reverse().forEach(function (m) { I.muster.unshift(m); });
 })();

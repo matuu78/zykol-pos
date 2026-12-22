@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 22.12.2026 · Version v13.19 · neueste Version oben
+Stand: 22.12.2026 · Version v13.20 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,16 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.20 · 22.12.2026 · Neues Menü und Rechnungskorrekturen zusammengeführt
+- **Neues Menü:** sieben Bereiche mit Reitern darüber: Dashboard, Kasse, Verkauf, Lager, Werkstatt, Planung, Finanzen. Einstellungen stehen unten in der Leiste. Jeder sieht nur, wofür Recht und Modul da sind. „Menü sortieren“ steht in den Einstellungen.
+- **root-PIN je Gerät:** Sie steht nicht mehr im Code. Bei der ersten root-Anmeldung wird sie zweimal eingegeben und nur als Hash im Browser gespeichert. Die bisherige feste root-PIN gilt nicht mehr.
+- Enthält alle Korrekturen aus v13.18 und v13.19 (siehe unten). Hinweis: Auf dem Mac gab es einen zweiten Stand „v13.18“ mit dem neuen Menü; er ist hier eingearbeitet.
+- **Konto auf Tablet und Handy:** Ein Tipp auf das Kürzel öffnet jetzt ein Fenster mit Hell/Dunkel, „PIN ändern“ und „Abmelden“. Vorher wurde sofort abgemeldet, Hell/Dunkel war nicht erreichbar.
+- **PIN-Länge** bleibt nach dem Neuladen erhalten. Eine geänderte Länge sperrt root nicht mehr aus; auch der Sperrbildschirm nimmt längere root-PINs an.
+- Handy: Der offene Reiter ist in der Reiterleiste immer sichtbar. Liquidität: Betragsfelder passen bei 360 px Breite.
+- Dunkle Ansicht: Texte in gelben Hinweisfeldern sind lesbar.
+- Fehlende Übersetzungen ergänzt, Hinweis „Lager › Lieferanten“ und deutsche Bedienungsanleitung an das neue Menü angepasst. Die Anleitung in EN, FR, ES und PT beschreibt noch das alte Menü.
 
 ### v13.19 · 22.12.2026 · Zahlungsart und Zahlungsziel aus dem Kunden
 - **Zahlungsziel laut Kunde:** Jede Rechnung (Kasse, Werkstatt, Bestellung, „Rechnungen“) übernimmt Zahlungsart und Zahlungsziel aus dem Kundenstamm, auch im PDF, in der E-Rechnung und in den Offenen Posten. Feste 14 oder 30 Tage gibt es nicht mehr; nur ohne Angabe beim Kunden gilt das Zahlungsziel der Firmendaten. Sofort-, Direkt- und Barzahlung sowie Vorkasse heißen auf der Rechnung „sofort fällig“. Im Angebot vereinbarte Bedingungen gehen vor. Das Ziel wird am Beleg gespeichert, spätere Kundenänderungen ändern alte Rechnungen nicht.

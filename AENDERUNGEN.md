@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 22.12.2026 · Version v13.23 · neueste Version oben
+Stand: 22.12.2026 · Version v13.26 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -13,11 +13,19 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 
 ## Dezember 2026
 
-### v13.23 · 22.12.2026 · Vario-Teilung als eigener Schaft
+### v13.26 · 22.12.2026 · Vario-Teilung als eigener Schaft
 - **Paddel:** Die Option „Schafthärte“ heißt jetzt **„Schaft“** und hat vier Werte: weich, mittel, hart und **Vario-Teilung**. Vario ist damit ein eigener Schaft mit eigenem Bestand und Lagerplatz je Länge.
 - Im Demobestand hat das Jantex Beta 810 die neue Auswahl. Andere Paddel bekommen sie unter Lager › Artikel & Bestand am Artikel. Dort zuerst den bisherigen Schaft hinzufügen, dann die Vario-Teilung: Der vorhandene Bestand geht auf den ersten Schaft über.
 - Schon im Browser gespeicherte Optionen werden einmalig ergänzt. Wer die Vario-Teilung dort löscht, bekommt sie nicht wieder.
 - Der Preis ist für alle Schäfte gleich; Aufpreise je Ausführung kennt der Prototyp nicht.
+
+### v13.25 · 22.12.2026 · E-Mail-Postfächer in den Einstellungen
+- Neuer Reiter **„E-Mail“** (Einstellungen): Mailserver anbinden. Anbieter wählen (All-Inkl, IONOS, STRATO, Google, Microsoft 365 oder anderer), Absender, Benutzername und Passwort eintragen, „Verbindung testen“, „Speichern“.
+- **Mehrere Postfächer:** Das erste ist der Standard. Unter „Welches Postfach sendet was?“ lässt sich für Rechnungen, Angebote, Mahnungen, Bestellungen und Werkstatt ein eigenes wählen.
+- Das Fenster „Mahnung per E-Mail“ nennt den Absender oder weist darauf hin, dass noch kein Postfach eingerichtet ist.
+- Neues Kapitel in der Bedienungsanleitung, alle Texte in fünf Sprachen.
+- Simuliert: Es geht keine E-Mail hinaus, „Verbindung testen“ prüft nur die Angaben. Das Passwort wird nicht gespeichert.
+- v13.24 (Anleitung zum neuen Menü) liegt in einem eigenen Pull-Request. Die Vario-Teilung (zuerst als v13.23 vorbereitet) kommt mit v13.26.
 
 ### v13.22 · 22.12.2026 · Überweisungsvorschlag auf das Unterkonto
 - Neue Karte **„Überweisung auf das Unterkonto“** (Finanzen › Rückstellungen): IBAN des Unterkontos einmal eintragen (wird geprüft). Danach steht der fertige Vorschlag da: Empfänger, IBAN, Betrag, Verwendungszweck zum Kopieren und als QR-Code für die Banking-App.

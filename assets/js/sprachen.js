@@ -4588,3 +4588,51 @@ Verlauf|Histórico
     [/^Webshop · Bestellung (\S+)$/, {en: 'Web shop · order $1', fr: 'Boutique en ligne · commande $1', es: 'Tienda web · pedido $1', pt: 'Loja online · encomenda $1'}]
   ].reverse().forEach(function (m) { I.muster.unshift(m); });
 })();
+
+// Kanu v13.21 / neutral v1.60: Sparziel für Rücklagen (Zielbetrag, Zieldatum, Mindestrate)
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict || !I.muster) return;
+  [
+    ['Sparziel anlegen', 'Add savings goal', 'Créer un objectif d’épargne', 'Crear objetivo de ahorro', 'Criar objetivo de poupança'],
+    ['Neues Sparziel', 'New savings goal', 'Nouvel objectif d’épargne', 'Nuevo objetivo de ahorro', 'Novo objetivo de poupança'],
+    ['Zielbetrag (€)', 'Target amount (€)', 'Montant cible (€)', 'Importe objetivo (€)', 'Valor objetivo (€)'],
+    ['Zieldatum', 'Target date', 'Date cible', 'Fecha objetivo', 'Data objetivo'],
+    ['Eigene Monatsrate (€)', 'Own monthly instalment (€)', 'Mensualité choisie (€)', 'Cuota mensual propia (€)', 'Prestação mensal própria (€)'],
+    ['Mindestrate', 'Minimum', 'Minimum', 'Mínimo', 'Mínimo'],
+    ['Rate vermerken', 'Record instalment', 'Noter la mensualité', 'Anotar cuota', 'Registar prestação'],
+    ['Rate vermerken?', 'Record instalment?', 'Noter la mensualité ?', '¿Anotar cuota?', 'Registar prestação?'],
+    ['Sonderzahlung', 'Extra payment', 'Versement exceptionnel', 'Aportación extra', 'Pagamento extra'],
+    ['Sonderzahlung (€)', 'Extra payment (€)', 'Versement exceptionnel (€)', 'Aportación extra (€)', 'Pagamento extra (€)'],
+    ['Einzahlungen', 'Payments', 'Versements', 'Aportaciones', 'Pagamentos'],
+    ['Vermerkte Einzahlungen', 'Recorded payments', 'Versements notés', 'Aportaciones anotadas', 'Pagamentos registados'],
+    ['Notiz (optional)', 'Note (optional)', 'Note (facultatif)', 'Nota (opcional)', 'Nota (opcional)'],
+    ['Rate', 'Instalment', 'Mensualité', 'Cuota', 'Prestação'],
+    ['Schließen', 'Close', 'Fermer', 'Cerrar', 'Fechar'],
+    ['Zurücknehmen', 'Undo', 'Annuler', 'Deshacer', 'Anular'],
+    ['Einzahlung zurücknehmen?', 'Undo payment?', 'Annuler le versement ?', '¿Deshacer la aportación?', 'Anular o pagamento?'],
+    ['Zusätzlich zur Monatsrate, z. B. nach einem guten Monat. Die Mindestrate sinkt danach.', 'On top of the monthly instalment, e.g. after a good month. The minimum instalment drops afterwards.', 'En plus de la mensualité, p. ex. après un bon mois. La mensualité minimale baisse ensuite.', 'Además de la cuota mensual, p. ej. tras un buen mes. La cuota mínima baja después.', 'Além da prestação mensal, p. ex. depois de um bom mês. A prestação mínima desce depois.'],
+    ['Bitte einen Betrag über 0 € eintragen.', 'Please enter an amount above €0.', 'Veuillez saisir un montant supérieur à 0 €.', 'Indique un importe superior a 0 €.', 'Indique um valor superior a 0 €.'],
+    ['Damit ist das Ziel erreicht.', 'This reaches the goal.', 'L’objectif est ainsi atteint.', 'Con esto se alcanza el objetivo.', 'Com isto o objetivo é atingido.'],
+    ['Ziel erreicht', 'Goal reached', 'Objectif atteint', 'Objetivo alcanzado', 'Objetivo atingido'],
+    ['Sparziel erreicht', 'savings goal reached', 'objectif d’épargne atteint', 'objetivo de ahorro alcanzado', 'objetivo de poupança atingido'],
+    ['Zielbetrag und Zieldatum eintragen – die Monatsrate wird ausgerechnet.', 'Enter target amount and target date – the monthly instalment is worked out.', 'Saisissez le montant et la date cibles – la mensualité est calculée.', 'Indique importe y fecha objetivo: la cuota mensual se calcula sola.', 'Indique valor e data objetivo – a prestação mensal é calculada.'],
+    ['Monatsrate: kein gültiger Betrag – gerechnet wird mit der Mindestrate.', 'Monthly instalment: not a valid amount – the minimum is used.', 'Mensualité : montant non valide – le minimum est utilisé.', 'Cuota mensual: importe no válido; se usa la mínima.', 'Prestação mensal: valor inválido – é usada a mínima.']
+  ].forEach(function (r) { if (!I.dict[r[0]]) I.dict[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Sparziele \((\d+)\)$/, {en: 'Savings goals ($1)', fr: 'Objectifs d’épargne ($1)', es: 'Objetivos de ahorro ($1)', pt: 'Objetivos de poupança ($1)'}],
+    [/^Bis zum Ziel fehlen nur noch (.+)\.$/, {en: 'Only $1 is missing to reach the goal.', fr: 'Il ne manque plus que $1 pour atteindre l’objectif.', es: 'Solo faltan $1 para el objetivo.', pt: 'Só faltam $1 para o objetivo.'}],
+    [/^Danach mindestens (.+) im Monat statt (.+)\.$/, {en: 'Afterwards at least $1 a month instead of $2.', fr: 'Ensuite au moins $1 par mois au lieu de $2.', es: 'Después, al menos $1 al mes en lugar de $2.', pt: 'Depois, pelo menos $1 por mês em vez de $2.'}],
+    [/^(.+) vom (\S+) werden wieder abgezogen\.$/, {en: '$1 from $2 will be deducted again.', fr: '$1 du $2 seront de nouveau déduits.', es: 'Se restarán de nuevo $1 del $2.', pt: '$1 de $2 voltam a ser deduzidos.'}],
+    [/^Mindestens (.+) im Monat zurücklegen$/, {en: 'Set aside at least $1 a month', fr: 'Mettre de côté au moins $1 par mois', es: 'Ahorrar al menos $1 al mes', pt: 'Poupar pelo menos $1 por mês'}],
+    [/^Noch einmal (.+) zurücklegen$/, {en: 'Set aside $1 once more', fr: 'Mettre encore une fois $1 de côté', es: 'Ahorrar $1 una vez más', pt: 'Poupar $1 mais uma vez'}],
+    [/^(.+) ÷ 1 Monat bis (\S+)$/, {en: '$1 ÷ 1 month until $2', fr: '$1 ÷ 1 mois jusqu’au $2', es: '$1 ÷ 1 mes hasta $2', pt: '$1 ÷ 1 mês até $2'}],
+    [/^(.+) ÷ (\d+) Monate bis (\S+), jeweils zum 1\.$/, {en: '$1 ÷ $2 months until $3, on the 1st of each month', fr: '$1 ÷ $2 mois jusqu’au $3, le 1er de chaque mois', es: '$1 ÷ $2 meses hasta $3, el día 1 de cada mes', pt: '$1 ÷ $2 meses até $3, no dia 1 de cada mês'}],
+    [/^(.+) ÷ (\d+) Monate bis (\S+)$/, {en: '$1 ÷ $2 months until $3', fr: '$1 ÷ $2 mois jusqu’au $3', es: '$1 ÷ $2 meses hasta $3', pt: '$1 ÷ $2 meses até $3'}],
+    [/^Mit (.+) im Monat ist das Ziel am (\S+) erreicht\.$/, {en: 'With $1 a month the goal is reached on $2.', fr: 'Avec $1 par mois, l’objectif est atteint le $2.', es: 'Con $1 al mes el objetivo se alcanza el $2.', pt: 'Com $1 por mês, o objetivo é atingido a $2.'}],
+    [/^(.+) von (.+) angespart \((\d+) %\)$/, {en: '$1 of $2 set aside ($3 %)', fr: '$1 sur $2 mis de côté ($3 %)', es: '$1 de $2 ahorrados ($3 %)', pt: '$1 de $2 poupados ($3 %)'}],
+    [/^nächste Rate (.+) am (\S+)$/, {en: 'next instalment $1 on $2', fr: 'prochaine mensualité $1 le $2', es: 'próxima cuota $1 el $2', pt: 'próxima prestação $1 a $2'}],
+    [/^Rate (.+) fällig seit (\S+)$/, {en: 'instalment $1 due since $2', fr: 'mensualité $1 due depuis le $2', es: 'cuota $1 vencida desde el $2', pt: 'prestação $1 vencida desde $2'}],
+    [/^Monatsrate zu niedrig: mindestens (.+) je Monat, sonst fehlen am (\S+) noch (.+)\. Gerechnet wird mit der Mindestrate\.$/, {en: 'Monthly instalment too low: at least $1 a month, otherwise $3 is still missing on $2. The minimum is used.', fr: 'Mensualité trop faible : au moins $1 par mois, sinon il manque encore $3 le $2. Le minimum est utilisé.', es: 'Cuota mensual demasiado baja: al menos $1 al mes; si no, el $2 faltan todavía $3. Se usa la mínima.', pt: 'Prestação mensal demasiado baixa: pelo menos $1 por mês, senão a $2 ainda faltam $3. É usada a mínima.'}],
+    [/^(.+) für „(.+)“ als zurückgelegt vermerken\. Im Prototyp wird nichts überwiesen\.$/, {en: 'Record $1 for “$2” as set aside. In the prototype nothing is transferred.', fr: 'Noter $1 comme mis de côté pour « $2 ». Dans le prototype, rien n’est viré.', es: 'Anotar $1 como ahorrado para «$2». En el prototipo no se transfiere nada.', pt: 'Registar $1 como poupado para «$2». No protótipo nada é transferido.'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });
+})();

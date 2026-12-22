@@ -26,6 +26,7 @@
     weitere: ['weitere folgen', 'more to follow', 'd’autres suivent', 'siguen más', 'seguem mais'],
     fehler: ['Fehler', 'Error', 'Erreur', 'Error', 'Erro'],
     fehlerText: ['PDF konnte nicht erstellt werden', 'PDF could not be created', 'Impossible de créer le PDF', 'No se pudo crear el PDF', 'Não foi possível criar o PDF'],
+    ohneVorschau: ['Das PDF ist fertig. Die Vorschau ist hier gesperrt, bitte „PDF speichern“ antippen.', 'The PDF is ready. The preview is blocked here, please tap “Save PDF”.', 'Le PDF est prêt. L’aperçu est bloqué ici, touchez « Enregistrer le PDF ».', 'El PDF está listo. La vista previa está bloqueada aquí, pulse «Guardar PDF».', 'O PDF está pronto. A pré-visualização está bloqueada aqui, toque em «Guardar PDF».'],
     vorschau: ['PDF-Vorschau', 'PDF preview', 'Aperçu PDF', 'Vista previa PDF', 'Pré-visualização PDF'],
     dokument: ['Dokument', 'Document', 'Document', 'Documento', 'Documento'],
     bon: ['Bon', 'Receipt', 'Ticket', 'Ticket', 'Talão'],
@@ -111,7 +112,39 @@
     return f;
   }
   function warten(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  // Dokumentvorlage, Bilder und Schriften liegen als Skript bei (zk-dokument.js, zk-pdf-schriften.js). So klappt das PDF auch,
+  // wenn der Browser Unterseiten im Rahmen sperrt: Datei direkt vom Rechner geöffnet (file://) oder Seite mit strengen Regeln.
+  var skripte = {};
+  function skript(name) {
+    if (!skripte[name]) skripte[name] = new Promise(function (ok, nein) {
+      var s = document.createElement('script'); s.src = BASIS + name;
+      s.onload = ok; s.onerror = function () { delete skripte[name]; nein(new Error(name + ' fehlt')); };
+      document.head.appendChild(s);
+    });
+    return skripte[name];
+  }
+  function bilderEinsetzen(html) {
+    var B = window.ZK_DOKUMENT.bilder;
+    Object.keys(B).forEach(function (p) {
+      var abs = new URL(p, document.baseURI).href;
+      html = html.split(abs).join(B[p]).split(p).join(B[p]);
+    });
+    return html;
+  }
   function geladen(f, url, html) {
+    var arg = /^(?:\.\/)?dokumentvorlage\.html(\?[^#]*)?(#.*)?$/.exec(url || '');
+    if (!arg && url) return rahmenFuellen(f, url, html);
+    return skript('zk-dokument.js?v=72dc83c20e').then(function () {
+      if (!arg) return rahmenFuellen(f, '', bilderEinsetzen(html || ''));
+      var a = JSON.stringify({search: arg[1] || '', hash: arg[2] || ''}).replace(/</g, '\\u003c');
+      return rahmenFuellen(f, '', bilderEinsetzen(window.ZK_DOKUMENT.html).replace('<head>', function () { return '<head><script>window.ZK_ARG=' + a + '</' + 'script>'; })).then(function () {
+        // warten, bis die Vorlage gezeichnet ist (höchstens 8 s)
+        var ende = Date.now() + 8000;
+        return (function pruefen() { var r = f.contentDocument.getElementById('dc-root'); return (r && r.children.length) || Date.now() > ende ? 0 : warten(80).then(pruefen); })();
+      });
+    }, function () { return rahmenFuellen(f, url, html); });
+  }
+  function rahmenFuellen(f, url, html) {
     return new Promise(function (ok) {
       f.onload = function () { ok(); };
       if (url) f.src = url;
@@ -474,6 +507,8 @@
     if (!schriftCache[k]) schriftCache[k] = fetch(SCHRIFT_BASIS + SCHRIFT[k] + '.ttf').then(function (r) {
       if (!r.ok) throw new Error('Schrift ' + SCHRIFT[k] + ' fehlt');
       return r.arrayBuffer();
+    }).catch(function () {   // Abruf gesperrt (file://): beiliegende Schriften nehmen
+      return skript('zk-pdf-schriften.js?v=7ff0d90433').then(function () { var b = atob(window.ZK_PDF_TTF[SCHRIFT[k]]), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; });
     }).then(function (b) { var f = ttfLesen(b); f.name = SCHRIFT[k]; f.key = k; return f; });
     return schriftCache[k];
   }
@@ -1042,6 +1077,10 @@
       var fr = document.createElement('iframe');
       fr.title = 'PDF'; fr.src = url;
       fr.setAttribute('style', 'width:100%;height:100%;border:0;background:#eef0f2');
+      // Sperrt die Seite die eingebettete Vorschau, bleibt das PDF über „In neuem Tab“ und „PDF speichern“ erreichbar
+      var gesperrt = function (e) { if (/^blob/.test(e.blockedURI || '') && fr.isConnected) inhalt.textContent = t('ohneVorschau'); };
+      document.addEventListener('securitypolicyviolation', gesperrt);
+      setTimeout(function () { document.removeEventListener('securitypolicyviolation', gesperrt); }, 4000);
       inhalt.appendChild(fr);
       var k = el.querySelector('.k'), zu = k.lastChild;
       var neu = knopf(t('neuerTab')); neu.onclick = function () { window.open(url, '_blank'); };

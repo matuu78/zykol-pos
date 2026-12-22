@@ -4677,3 +4677,76 @@ Verlauf|Histórico
     [/^(.+) für „(.+)“: Die Rate gilt als zurückgelegt und wandert in den Annahmen vom Bankkonto auf das Rücklagenkonto\. Hier wird nichts überwiesen\.$/, {en: '$1 for “$2”: the instalment counts as set aside and moves from the bank account to the reserve account in the assumptions. No money is transferred here.', fr: '$1 pour « $2 » : la mensualité est considérée comme mise de côté et passe du compte bancaire au compte de réserve dans les hypothèses. Aucun virement n’est effectué ici.', es: '$1 para «$2»: la cuota se considera ahorrada y pasa de la cuenta bancaria a la cuenta de reserva en los supuestos. Aquí no se transfiere nada.', pt: '$1 para «$2»: a prestação conta como poupada e passa da conta bancária para a conta de reserva nos pressupostos. Aqui nada é transferido.'}]
   ].reverse().forEach(function (m) { I.muster.unshift(m); });
 })();
+
+// Kanu v13.25 / neutral v1.63: E-Mail-Postfächer (Einstellungen › E-Mail)
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict || !I.muster) return;
+  [
+    ['E-Mail', 'Email', 'E-mail', 'Correo', 'E-mail'],
+    ['Mailserver anbinden und Absender festlegen', 'Connect mail servers and set senders', 'Connecter les serveurs de messagerie et définir les expéditeurs', 'Conectar servidores de correo y definir remitentes', 'Ligar servidores de e-mail e definir remetentes'],
+    ['Postfächer', 'Mailboxes', 'Boîtes mail', 'Buzones', 'Caixas de correio'],
+    ['Über diese Mailserver gehen Rechnungen, Angebote und Mahnungen hinaus. Das erste Postfach ist der Standard.', 'Invoices, quotes and reminders are sent via these mail servers. The first mailbox is the default.', 'Factures, devis et relances partent par ces serveurs. La première boîte est celle par défaut.', 'Las facturas, ofertas y reclamaciones salen por estos servidores. El primer buzón es el predeterminado.', 'Faturas, orçamentos e avisos saem por estes servidores. A primeira caixa é a predefinida.'],
+    ['Postfach hinzufügen', 'Add mailbox', 'Ajouter une boîte mail', 'Añadir buzón', 'Adicionar caixa de correio'],
+    ['Noch kein Postfach eingerichtet.', 'No mailbox set up yet.', 'Aucune boîte mail configurée.', 'Todavía no hay ningún buzón.', 'Ainda sem caixa de correio.'],
+    ['Noch kein Postfach eingerichtet (Einstellungen › E-Mail).', 'No mailbox set up yet (Settings › Email).', 'Aucune boîte mail configurée (Paramètres › E-mail).', 'Todavía no hay ningún buzón (Ajustes › Correo).', 'Ainda sem caixa de correio (Definições › E-mail).'],
+    ['Standard', 'Default', 'Par défaut', 'Predeterminado', 'Predefinida'],
+    ['Als Standard', 'Make default', 'Par défaut', 'Como predeterminado', 'Predefinir'],
+    ['Bearbeiten', 'Edit', 'Modifier', 'Editar', 'Editar'],
+    ['Entfernen', 'Remove', 'Supprimer', 'Quitar', 'Remover'],
+    ['Speichern', 'Save', 'Enregistrer', 'Guardar', 'Guardar'],
+    ['Abbrechen', 'Cancel', 'Annuler', 'Cancelar', 'Cancelar'],
+    ['Noch nicht geprüft', 'Not tested yet', 'Pas encore testée', 'Aún sin probar', 'Ainda não testada'],
+    ['Neues Postfach', 'New mailbox', 'Nouvelle boîte mail', 'Nuevo buzón', 'Nova caixa de correio'],
+    ['Postfach bearbeiten', 'Edit mailbox', 'Modifier la boîte mail', 'Editar buzón', 'Editar caixa de correio'],
+    ['Anbieter', 'Provider', 'Fournisseur', 'Proveedor', 'Fornecedor'],
+    ['Anderer Anbieter', 'Other provider', 'Autre fournisseur', 'Otro proveedor', 'Outro fornecedor'],
+    ['Bezeichnung', 'Description', 'Désignation', 'Denominación', 'Designação'],
+    ['z. B. Rechnungen', 'e.g. Invoices', 'p. ex. Factures', 'p. ej. Facturas', 'p. ex. Faturas'],
+    ['Absender-E-Mail', 'Sender email', 'E-mail de l’expéditeur', 'Correo del remitente', 'E-mail do remetente'],
+    ['Postausgangsserver (SMTP)', 'Outgoing mail server (SMTP)', 'Serveur sortant (SMTP)', 'Servidor de salida (SMTP)', 'Servidor de saída (SMTP)'],
+    ['Port', 'Port', 'Port', 'Puerto', 'Porta'],
+    ['Benutzername', 'User name', 'Nom d’utilisateur', 'Nombre de usuario', 'Nome de utilizador'],
+    ['Passwort', 'Password', 'Mot de passe', 'Contraseña', 'Palavra-passe'],
+    ['unverändert', 'unchanged', 'inchangé', 'sin cambios', 'sem alterações'],
+    ['Verschlüsselt mit SSL/TLS', 'Encrypted with SSL/TLS', 'Chiffré avec SSL/TLS', 'Cifrado con SSL/TLS', 'Encriptado com SSL/TLS'],
+    ['Verschlüsselt mit STARTTLS', 'Encrypted with STARTTLS', 'Chiffré avec STARTTLS', 'Cifrado con STARTTLS', 'Encriptado com STARTTLS'],
+    ['Den Servernamen zeigt das KAS bei den E-Mail-Einstellungen. Er endet auf „.kasserver.com“.', 'You will find the server name in the KAS under the email settings. It ends in “.kasserver.com”.', 'Le nom du serveur figure dans le KAS, réglages e-mail. Il se termine par « .kasserver.com ».', 'El nombre del servidor está en el KAS, en los ajustes de correo. Termina en «.kasserver.com».', 'O nome do servidor está no KAS, nas definições de e-mail. Termina em «.kasserver.com».'],
+    ['Benutzername ist die vollständige E-Mail-Adresse.', 'The user name is the full email address.', 'Le nom d’utilisateur est l’adresse e-mail complète.', 'El nombre de usuario es la dirección de correo completa.', 'O nome de utilizador é o endereço de e-mail completo.'],
+    ['Google verlangt ein App-Passwort. Das normale Passwort des Kontos geht nicht.', 'Google requires an app password. The normal account password does not work.', 'Google exige un mot de passe d’application. Le mot de passe normal du compte ne fonctionne pas.', 'Google exige una contraseña de aplicación. La contraseña normal de la cuenta no sirve.', 'A Google exige uma palavra-passe de aplicação. A palavra-passe normal da conta não funciona.'],
+    ['Microsoft schaltet die Anmeldung mit Passwort ab Ende Dezember 2026 standardmäßig aus. Die Verwaltung des Kontos muss sie dann freigeben.', 'Microsoft switches off password sign-in by default from the end of December 2026. The account administrator must then enable it.', 'Microsoft désactive par défaut la connexion par mot de passe à partir de fin décembre 2026. L’administrateur du compte doit alors l’autoriser.', 'Microsoft desactiva por defecto el acceso con contraseña a partir de finales de diciembre de 2026. El administrador de la cuenta debe entonces permitirlo.', 'A Microsoft desativa por predefinição o acesso com palavra-passe a partir do final de dezembro de 2026. O administrador da conta tem então de o autorizar.'],
+    ['Servername, Port und Benutzername stehen in der Hilfe Ihres Anbieters unter „Postausgangsserver“ oder „SMTP“.', 'Server name, port and user name are in your provider’s help under “outgoing mail server” or “SMTP”.', 'Serveur, port et nom d’utilisateur figurent dans l’aide de votre fournisseur, sous « serveur sortant » ou « SMTP ».', 'El servidor, el puerto y el usuario están en la ayuda de su proveedor, en «servidor de salida» o «SMTP».', 'Servidor, porta e utilizador estão na ajuda do seu fornecedor, em «servidor de saída» ou «SMTP».'],
+    ['Bitte eine Bezeichnung eintragen.', 'Please enter a description.', 'Saisissez une désignation.', 'Indique una denominación.', 'Indique uma designação.'],
+    ['Diese Bezeichnung gibt es schon.', 'This description already exists.', 'Cette désignation existe déjà.', 'Esta denominación ya existe.', 'Esta designação já existe.'],
+    ['Bitte eine gültige Absender-E-Mail eintragen.', 'Please enter a valid sender email.', 'Saisissez un e-mail d’expéditeur valide.', 'Indique un correo de remitente válido.', 'Indique um e-mail de remetente válido.'],
+    ['Der Servername fehlt oder ist ungültig, z. B. smtp.example.de.', 'The server name is missing or invalid, e.g. smtp.example.de.', 'Le nom du serveur manque ou n’est pas valide, p. ex. smtp.example.de.', 'Falta el nombre del servidor o no es válido, p. ej. smtp.example.de.', 'O nome do servidor falta ou é inválido, p. ex. smtp.example.de.'],
+    ['Bitte Port 465 oder 587 eintragen.', 'Please enter port 465 or 587.', 'Saisissez le port 465 ou 587.', 'Indique el puerto 465 o 587.', 'Indique a porta 465 ou 587.'],
+    ['Bitte den Benutzernamen eintragen.', 'Please enter the user name.', 'Saisissez le nom d’utilisateur.', 'Indique el nombre de usuario.', 'Indique o nome de utilizador.'],
+    ['Bitte das Passwort eintragen.', 'Please enter the password.', 'Saisissez le mot de passe.', 'Indique la contraseña.', 'Indique a palavra-passe.'],
+    ['Server oder Benutzername geändert: bitte das Passwort neu eintragen.', 'Server or user name changed: please enter the password again.', 'Serveur ou nom d’utilisateur modifié : saisissez à nouveau le mot de passe.', 'Servidor o usuario modificado: indique de nuevo la contraseña.', 'Servidor ou utilizador alterado: indique novamente a palavra-passe.'],
+    ['Verbindung testen', 'Test connection', 'Tester la connexion', 'Probar conexión', 'Testar ligação'],
+    ['Verbindung wird geprüft …', 'Testing connection …', 'Test de la connexion …', 'Probando la conexión …', 'A testar a ligação …'],
+    ['Angaben vollständig (simuliert, im Prototyp gibt es keine Verbindung zum Mailserver).', 'Details complete (simulated, the prototype does not connect to the mail server).', 'Données complètes (simulé, le prototype ne se connecte pas au serveur).', 'Datos completos (simulado, el prototipo no se conecta al servidor).', 'Dados completos (simulado, o protótipo não se liga ao servidor).'],
+    ['Postfach gespeichert.', 'Mailbox saved.', 'Boîte mail enregistrée.', 'Buzón guardado.', 'Caixa de correio guardada.'],
+    ['Postfach entfernt.', 'Mailbox removed.', 'Boîte mail supprimée.', 'Buzón eliminado.', 'Caixa de correio removida.'],
+    ['Postfach entfernen?', 'Remove mailbox?', 'Supprimer la boîte mail ?', '¿Quitar el buzón?', 'Remover a caixa de correio?'],
+    ['Welches Postfach sendet was?', 'Which mailbox sends what?', 'Quelle boîte envoie quoi ?', '¿Qué buzón envía qué?', 'Que caixa envia o quê?'],
+    ['Ohne eigene Auswahl geht alles über das Standard-Postfach.', 'Without a choice of its own, everything goes through the default mailbox.', 'Sans choix particulier, tout passe par la boîte par défaut.', 'Sin una elección propia, todo sale por el buzón predeterminado.', 'Sem escolha própria, tudo sai pela caixa predefinida.'],
+    ['Standard-Postfach', 'Default mailbox', 'Boîte par défaut', 'Buzón predeterminado', 'Caixa predefinida'],
+    ['Rechnungen und Belege', 'Invoices and receipts', 'Factures et tickets', 'Facturas y recibos', 'Faturas e recibos'],
+    ['Rechnung, Storno, Gutschrift, Kassenbon', 'Invoice, cancellation, credit note, receipt', 'Facture, annulation, avoir, ticket', 'Factura, anulación, abono, recibo', 'Fatura, anulação, nota de crédito, talão'],
+    ['Angebote und Aufträge', 'Quotes and orders', 'Devis et commandes', 'Ofertas y pedidos', 'Orçamentos e encomendas'],
+    ['Angebot, Auftrag, Lieferschein', 'Quote, order, delivery note', 'Devis, commande, bon de livraison', 'Oferta, pedido, albarán', 'Orçamento, encomenda, guia de remessa'],
+    ['Mahnungen', 'Reminders', 'Relances', 'Reclamaciones', 'Avisos de pagamento'],
+    ['Zahlungserinnerung und Mahnung aus der OP-Liste', 'Payment reminders from the open items list', 'Rappels et relances de la liste des postes ouverts', 'Recordatorios de pago de la lista de partidas abiertas', 'Lembretes de pagamento da lista de valores em aberto'],
+    ['Bestellungen an Lieferanten', 'Orders to suppliers', 'Commandes aux fournisseurs', 'Pedidos a proveedores', 'Encomendas a fornecedores'],
+    ['Bestellung und Rückfragen zur Lieferung', 'Orders and delivery queries', 'Commande et questions de livraison', 'Pedido y consultas sobre la entrega', 'Encomenda e perguntas sobre a entrega'],
+    ['Voranschlag und Abholbereit-Nachricht', 'Estimate and ready-for-pickup message', 'Devis d’atelier et avis de mise à disposition', 'Presupuesto y aviso de recogida', 'Orçamento de oficina e aviso de levantamento'],
+    ['Simuliert: Im Prototyp geht keine E-Mail hinaus und das Passwort wird nicht gespeichert. Im Betrieb liegt es nur auf dem Server, nie im Browser.', 'Simulated: the prototype sends no email and does not store the password. In live operation it is kept only on the server, never in the browser.', 'Simulé : le prototype n’envoie aucun e-mail et n’enregistre pas le mot de passe. En exploitation, il reste uniquement sur le serveur, jamais dans le navigateur.', 'Simulado: el prototipo no envía correos ni guarda la contraseña. En producción solo está en el servidor, nunca en el navegador.', 'Simulado: o protótipo não envia e-mails nem guarda a palavra-passe. Em produção fica apenas no servidor, nunca no navegador.']
+  ].forEach(function (r) { if (!I.dict[r[0]]) I.dict[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Absender: (.+)$/, {en: 'Sender: $1', fr: 'Expéditeur : $1', es: 'Remitente: $1', pt: 'Remetente: $1'}],
+    [/^(\S+) · Port (\d+)$/, {en: '$1 · port $2', fr: '$1 · port $2', es: '$1 · puerto $2', pt: '$1 · porta $2'}],
+    [/^Geprüft am (\S+)$/, {en: 'Tested on $1', fr: 'Testée le $1', es: 'Probado el $1', pt: 'Testada em $1'}],
+    [/^„(.+)“ wird entfernt\. Was dieses Postfach gesendet hat, geht danach über das Standard-Postfach\.$/, {en: '“$1” will be removed. Whatever this mailbox sent will then go through the default mailbox.', fr: '« $1 » sera supprimée. Ses envois passeront ensuite par la boîte par défaut.', es: 'Se quitará «$1». Lo que enviaba este buzón saldrá después por el predeterminado.', pt: '«$1» será removida. O que esta caixa enviava passa a sair pela predefinida.'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });
+})();

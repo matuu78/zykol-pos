@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 22.12.2026 · Version v13.22 · neueste Version oben
+Stand: 22.12.2026 · Version v13.25 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,14 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.25 · 22.12.2026 · E-Mail-Postfächer in den Einstellungen
+- Neuer Reiter **„E-Mail“** (Einstellungen): Mailserver anbinden. Anbieter wählen (All-Inkl, IONOS, STRATO, Google, Microsoft 365 oder anderer), Absender, Benutzername und Passwort eintragen, „Verbindung testen“, „Speichern“.
+- **Mehrere Postfächer:** Das erste ist der Standard. Unter „Welches Postfach sendet was?“ lässt sich für Rechnungen, Angebote, Mahnungen, Bestellungen und Werkstatt ein eigenes wählen.
+- Das Fenster „Mahnung per E-Mail“ nennt den Absender oder weist darauf hin, dass noch kein Postfach eingerichtet ist.
+- Neues Kapitel in der Bedienungsanleitung, alle Texte in fünf Sprachen.
+- Simuliert: Es geht keine E-Mail hinaus, „Verbindung testen“ prüft nur die Angaben. Das Passwort wird nicht gespeichert.
+- v13.23 (Vario-Teilung) und v13.24 (Anleitung zum neuen Menü) liegen in eigenen Pull-Requests und sind hier nicht enthalten.
 
 ### v13.22 · 22.12.2026 · Überweisungsvorschlag auf das Unterkonto
 - Neue Karte **„Überweisung auf das Unterkonto“** (Finanzen › Rückstellungen): IBAN des Unterkontos einmal eintragen (wird geprüft). Danach steht der fertige Vorschlag da: Empfänger, IBAN, Betrag, Verwendungszweck zum Kopieren und als QR-Code für die Banking-App.

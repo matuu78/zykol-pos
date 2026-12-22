@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 21.12.2026 · Version v13.17 · neueste Version oben
+Stand: 22.12.2026 · Version v13.19 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,21 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.19 · 22.12.2026 · Zahlungsart und Zahlungsziel aus dem Kunden
+- **Zahlungsziel laut Kunde:** Jede Rechnung (Kasse, Werkstatt, Bestellung, „Rechnungen“) übernimmt Zahlungsart und Zahlungsziel aus dem Kundenstamm, auch im PDF, in der E-Rechnung und in den Offenen Posten. Feste 14 oder 30 Tage gibt es nicht mehr; nur ohne Angabe beim Kunden gilt das Zahlungsziel der Firmendaten. Sofort-, Direkt- und Barzahlung sowie Vorkasse heißen auf der Rechnung „sofort fällig“. Im Angebot vereinbarte Bedingungen gehen vor. Das Ziel wird am Beleg gespeichert, spätere Kundenänderungen ändern alte Rechnungen nicht.
+- **Kunde zahlt vor Ort:** Knopf **„Zahlungsart ändern“** im Zahlungsfenster, Warenkorb und Kunde bleiben. Bei Bar, Karte oder PayPal kommt nur der Bon, eine Rechnung nur auf Wunsch.
+- Bestellungen „auf Rechnung“ lassen sich bis zur Übergabe auf Bezahlung vor Ort umstellen. Vorgemerkt wird „Rechnung“ nur noch, wenn es beim Kunden so hinterlegt ist, nicht mehr nach Kundenart.
+- Werkstatt: Bei direkter Zahlung ist der Bon vorgewählt, nicht mehr die Rechnung.
+- Neuer Kunde an der Kasse: Feld „Zahlungsart / Zahlungsziel“.
+- **Bedienungsanleitung** in allen fünf Sprachen angepasst: Bezahlen, Bestellbeleg, Bestellungen, Angebote, Rechnungen, Kunden, Werkstatt, Transaktionen, Offene Posten.
+
+### v13.18 · 22.12.2026 · Korrekturen bei Rechnungen
+- **Rechnungs-PDF:** zeigt das eingetragene Zahlungsziel (vorher immer 30 Tage), auch in der E-Rechnung. Rechnungen ohne Kasse tragen keinen TSE-Block mehr. Mengen mit Komma (1,5) stehen richtig im PDF.
+- **Keine doppelte Rechnung:** Bestellungen, die schon bezahlt sind, lassen sich nicht mehr berechnen. Ein berechnetes Angebot bietet weder „Rechnung schreiben“ noch „In Kasse übernehmen“ an, auch wenn es noch geöffnet war; „Änderungen speichern“ behält den Rechnungsvermerk.
+- **Kunde fest:** Bei Rechnungen aus Angebot oder Bestellung lässt sich der Kunde nicht mehr wechseln. Eine andere Grundlage setzt das Formular zurück.
+- **Tausenderpunkt:** „1.500“ zählt als 1.500,00 €, ungültige Eingaben wie „12,5x“ werden gemeldet.
+- **Storno** einer Rechnung ohne Kasse: Stornorechnung ohne Kasse und TSE, nicht im Kassenabschluss; Angebot oder Bestellung lassen sich danach neu berechnen.
 
 ### v13.17 · 21.12.2026 · Rechnungen im Kern, Module neu zugeschnitten
 - **Neu im Kern: Menüpunkt „Rechnungen“.** Alle Ausgangsrechnungen (Kasse, Werkstatt, hier geschrieben) mit Zustand Offen, Überfällig, Bezahlt, Storniert, Suche, Filter und Kennzahlen. **„Neue Rechnung“** schreibt eine Rechnung ohne Kasse: ohne Vorlage, **aus einem Angebot** oder **aus einer Kundenbestellung** (Anzahlung als Abzugszeile, Versandkosten als eigene Zeile). Artikel mit Kundenrabatt oder freie Positionen, Steuersatz je Zeile, Zahlungsziel je Rechnung (sonst wie beim Kunden). Die Rechnung bekommt die nächste Nummer (R-…), öffnet sich als PDF und steht offen im Journal und in den Offenen Posten. Kein Bon, keine TSE, nicht im Kassenabschluss.

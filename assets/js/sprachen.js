@@ -4539,3 +4539,33 @@ Verlauf|Histórico
     [/^Alle (\d+) anzeigen$/, {en: 'Show all $1', fr: 'Afficher les $1', es: 'Mostrar las $1', pt: 'Mostrar as $1'}]
   ].reverse().forEach(function (m) { I.muster.unshift(m); });
 })();
+
+// neutral v1.56 / Kanu v13.18: Korrekturen Rechnungen (Storno ohne Kasse, Hinweise)
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.muster) return;
+  [
+    [/^Rechnung (\S+) stornieren\?$/, {en: 'Cancel invoice $1?', fr: 'Annuler la facture $1 ?', es: '¿Anular la factura $1?', pt: 'Anular a fatura $1?'}],
+    [/^Es wird eine Stornorechnung über (.+) mit eigener Nummer erstellt, ohne Kasse und TSE\. .+$/, {en: 'A cancellation invoice for $1 with its own number is created, without till and TSE. The invoice stays unchanged and is marked as cancelled. Deducted products return to stock. The quote or order can then be invoiced again.', fr: 'Une facture d’annulation de $1 avec son propre numéro est créée, sans caisse ni TSE. La facture reste inchangée et est marquée comme annulée. Les articles déduits reviennent en stock. Le devis ou la commande peut ensuite être facturé à nouveau.', es: 'Se crea una factura de anulación por $1 con número propio, sin caja ni TSE. La factura no cambia y queda marcada como anulada. Los artículos descontados vuelven a existencias. El presupuesto o pedido se puede facturar de nuevo.', pt: 'É criada uma fatura de anulação de $1 com número próprio, sem caixa nem TSE. A fatura mantém-se e fica marcada como anulada. Os artigos abatidos voltam ao stock. O orçamento ou a encomenda pode ser faturado de novo.'}],
+    [/^Zu (?:Angebot|Bestellung) (\S+) gibt es schon die Rechnung (\S+)\.$/, {en: 'Invoice $2 already exists for $1.', fr: 'La facture $2 existe déjà pour $1.', es: 'Ya existe la factura $2 para $1.', pt: 'Já existe a fatura $2 para $1.'}],
+    [/^Bestellung (\S+) ist schon bezahlt oder storniert\.$/, {en: 'Order $1 is already paid or cancelled.', fr: 'La commande $1 est déjà payée ou annulée.', es: 'El pedido $1 ya está pagado o anulado.', pt: 'A encomenda $1 já está paga ou anulada.'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });
+})();
+
+// neutral v1.57 / Kanu v13.19: Zahlungsart und Zahlungsziel aus dem Kunden, Zahlungsart an der Kasse ändern
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.muster) return;
+  [
+    [/^Zahlungsart ändern$/, {en: 'Change payment method', fr: 'Changer le mode de paiement', es: 'Cambiar forma de pago', pt: 'Alterar forma de pagamento'}],
+    [/^Zahlungsart \/ Zahlungsziel$/, {en: 'Payment method / payment term', fr: 'Mode / délai de paiement', es: 'Forma / plazo de pago', pt: 'Forma / prazo de pagamento'}],
+    [/^Rechnung (\d+) Tage$/, {en: 'Invoice $1 days', fr: 'Facture $1 jours', es: 'Factura $1 días', pt: 'Fatura $1 dias'}],
+    [/^fällig am (\S+)$/, {en: 'due on $1', fr: 'échéance le $1', es: 'vence el $1', pt: 'vence a $1'}],
+    [/^sofort fällig$/, {en: 'due immediately', fr: 'exigible immédiatement', es: 'vencimiento inmediato', pt: 'vencimento imediato'}],
+    [/^Auf Rechnung \((\d+) Tage\)$/, {en: 'On invoice ($1 days)', fr: 'Sur facture ($1 jours)', es: 'Con factura ($1 días)', pt: 'Com fatura ($1 dias)'}],
+    [/^Auf Rechnung \(sofort fällig\)$/, {en: 'On invoice (due immediately)', fr: 'Sur facture (exigible immédiatement)', es: 'Con factura (vencimiento inmediato)', pt: 'Com fatura (vencimento imediato)'}],
+    [/^Auf Rechnung vorgemerkt\. Zahlt der Kunde direkt, hier umstellen – dann gibt es nur den Bon\.$/, {en: 'Set to invoice. If the customer pays directly, change it here – then only a receipt is printed.', fr: 'Prévu sur facture. Si le client paie directement, modifiez ici – seul le ticket est alors imprimé.', es: 'Previsto con factura. Si el cliente paga directamente, cámbielo aquí: solo se imprime el tique.', pt: 'Previsto com fatura. Se o cliente pagar diretamente, altere aqui – só é impresso o talão.'}],
+    [/^Zahlt der Kunde direkt, gibt es nur den Bon\. Rechnung nur mit Zahlart Rechnung oder auf Wunsch\.$/, {en: 'If the customer pays directly, only a receipt is printed. Invoice only with payment by invoice or on request.', fr: 'Si le client paie directement, seul le ticket est imprimé. Facture uniquement en paiement sur facture ou sur demande.', es: 'Si el cliente paga directamente, solo se imprime el tique. Factura solo con pago por factura o a petición.', pt: 'Se o cliente pagar diretamente, só é impresso o talão. Fatura apenas com pagamento por fatura ou a pedido.'}],
+    [/^Zahlungsziel laut Kunde\.$/, {en: 'Payment term as stored for the customer.', fr: 'Délai de paiement selon la fiche client.', es: 'Plazo de pago según la ficha del cliente.', pt: 'Prazo de pagamento conforme a ficha do cliente.'}],
+    [/^laut Kunde$/, {en: 'from customer', fr: 'selon client', es: 'según cliente', pt: 'conforme cliente'}],
+    [/^(\d+) \(laut Angebot\)$/, {en: '$1 (from quote)', fr: '$1 (selon devis)', es: '$1 (según presupuesto)', pt: '$1 (conforme orçamento)'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });
+})();

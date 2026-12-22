@@ -4588,3 +4588,92 @@ Verlauf|Histórico
     [/^Webshop · Bestellung (\S+)$/, {en: 'Web shop · order $1', fr: 'Boutique en ligne · commande $1', es: 'Tienda web · pedido $1', pt: 'Loja online · encomenda $1'}]
   ].reverse().forEach(function (m) { I.muster.unshift(m); });
 })();
+
+// Kanu v13.21 / neutral v1.60: Sparziel für Rücklagen (Zielbetrag, Zieldatum, Mindestrate)
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict || !I.muster) return;
+  [
+    ['Sparziel anlegen', 'Add savings goal', 'Créer un objectif d’épargne', 'Crear objetivo de ahorro', 'Criar objetivo de poupança'],
+    ['Neues Sparziel', 'New savings goal', 'Nouvel objectif d’épargne', 'Nuevo objetivo de ahorro', 'Novo objetivo de poupança'],
+    ['Zielbetrag (€)', 'Target amount (€)', 'Montant cible (€)', 'Importe objetivo (€)', 'Valor objetivo (€)'],
+    ['Zieldatum', 'Target date', 'Date cible', 'Fecha objetivo', 'Data objetivo'],
+    ['Eigene Monatsrate (€)', 'Own monthly instalment (€)', 'Mensualité choisie (€)', 'Cuota mensual propia (€)', 'Prestação mensal própria (€)'],
+    ['Mindestrate', 'Minimum', 'Minimum', 'Mínimo', 'Mínimo'],
+    ['Rate vermerken', 'Record instalment', 'Noter la mensualité', 'Anotar cuota', 'Registar prestação'],
+    ['Rate vermerken?', 'Record instalment?', 'Noter la mensualité ?', '¿Anotar cuota?', 'Registar prestação?'],
+    ['Sonderzahlung', 'Extra payment', 'Versement exceptionnel', 'Aportación extra', 'Pagamento extra'],
+    ['Sonderzahlung (€)', 'Extra payment (€)', 'Versement exceptionnel (€)', 'Aportación extra (€)', 'Pagamento extra (€)'],
+    ['Einzahlungen', 'Payments', 'Versements', 'Aportaciones', 'Pagamentos'],
+    ['Vermerkte Einzahlungen', 'Recorded payments', 'Versements notés', 'Aportaciones anotadas', 'Pagamentos registados'],
+    ['Notiz (optional)', 'Note (optional)', 'Note (facultatif)', 'Nota (opcional)', 'Nota (opcional)'],
+    ['Rate', 'Instalment', 'Mensualité', 'Cuota', 'Prestação'],
+    ['Schließen', 'Close', 'Fermer', 'Cerrar', 'Fechar'],
+    ['Zurücknehmen', 'Undo', 'Annuler', 'Deshacer', 'Anular'],
+    ['Einzahlung zurücknehmen?', 'Undo payment?', 'Annuler le versement ?', '¿Deshacer la aportación?', 'Anular o pagamento?'],
+    ['Zusätzlich zur Monatsrate, z. B. nach einem guten Monat. Die Mindestrate sinkt danach.', 'On top of the monthly instalment, e.g. after a good month. The minimum instalment drops afterwards.', 'En plus de la mensualité, p. ex. après un bon mois. La mensualité minimale baisse ensuite.', 'Además de la cuota mensual, p. ej. tras un buen mes. La cuota mínima baja después.', 'Além da prestação mensal, p. ex. depois de um bom mês. A prestação mínima desce depois.'],
+    ['Bitte einen Betrag über 0 € eintragen.', 'Please enter an amount above €0.', 'Veuillez saisir un montant supérieur à 0 €.', 'Indique un importe superior a 0 €.', 'Indique um valor superior a 0 €.'],
+    ['Damit ist das Ziel erreicht.', 'This reaches the goal.', 'L’objectif est ainsi atteint.', 'Con esto se alcanza el objetivo.', 'Com isto o objetivo é atingido.'],
+    ['Ziel erreicht', 'Goal reached', 'Objectif atteint', 'Objetivo alcanzado', 'Objetivo atingido'],
+    ['Sparziel erreicht', 'savings goal reached', 'objectif d’épargne atteint', 'objetivo de ahorro alcanzado', 'objetivo de poupança atingido'],
+    ['Zielbetrag und Zieldatum eintragen – die Monatsrate wird ausgerechnet.', 'Enter target amount and target date – the monthly instalment is worked out.', 'Saisissez le montant et la date cibles – la mensualité est calculée.', 'Indique importe y fecha objetivo: la cuota mensual se calcula sola.', 'Indique valor e data objetivo – a prestação mensal é calculada.'],
+    ['Monatsrate: kein gültiger Betrag – gerechnet wird mit der Mindestrate.', 'Monthly instalment: not a valid amount – the minimum is used.', 'Mensualité : montant non valide – le minimum est utilisé.', 'Cuota mensual: importe no válido; se usa la mínima.', 'Prestação mensal: valor inválido – é usada a mínima.']
+  ].forEach(function (r) { if (!I.dict[r[0]]) I.dict[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Sparziele \((\d+)\)$/, {en: 'Savings goals ($1)', fr: 'Objectifs d’épargne ($1)', es: 'Objetivos de ahorro ($1)', pt: 'Objetivos de poupança ($1)'}],
+    [/^Bis zum Ziel fehlen nur noch (.+)\.$/, {en: 'Only $1 is missing to reach the goal.', fr: 'Il ne manque plus que $1 pour atteindre l’objectif.', es: 'Solo faltan $1 para el objetivo.', pt: 'Só faltam $1 para o objetivo.'}],
+    [/^Danach mindestens (.+) im Monat statt (.+)\.$/, {en: 'Afterwards at least $1 a month instead of $2.', fr: 'Ensuite au moins $1 par mois au lieu de $2.', es: 'Después, al menos $1 al mes en lugar de $2.', pt: 'Depois, pelo menos $1 por mês em vez de $2.'}],
+    [/^(.+) vom (\S+) werden wieder abgezogen\.$/, {en: '$1 from $2 will be deducted again.', fr: '$1 du $2 seront de nouveau déduits.', es: 'Se restarán de nuevo $1 del $2.', pt: '$1 de $2 voltam a ser deduzidos.'}],
+    [/^Mindestens (.+) im Monat zurücklegen$/, {en: 'Set aside at least $1 a month', fr: 'Mettre de côté au moins $1 par mois', es: 'Ahorrar al menos $1 al mes', pt: 'Poupar pelo menos $1 por mês'}],
+    [/^Noch einmal (.+) zurücklegen$/, {en: 'Set aside $1 once more', fr: 'Mettre encore une fois $1 de côté', es: 'Ahorrar $1 una vez más', pt: 'Poupar $1 mais uma vez'}],
+    [/^(.+) ÷ 1 Monat bis (\S+)$/, {en: '$1 ÷ 1 month until $2', fr: '$1 ÷ 1 mois jusqu’au $2', es: '$1 ÷ 1 mes hasta $2', pt: '$1 ÷ 1 mês até $2'}],
+    [/^(.+) ÷ (\d+) Monate bis (\S+), jeweils zum 1\.$/, {en: '$1 ÷ $2 months until $3, on the 1st of each month', fr: '$1 ÷ $2 mois jusqu’au $3, le 1er de chaque mois', es: '$1 ÷ $2 meses hasta $3, el día 1 de cada mes', pt: '$1 ÷ $2 meses até $3, no dia 1 de cada mês'}],
+    [/^(.+) ÷ (\d+) Monate bis (\S+)$/, {en: '$1 ÷ $2 months until $3', fr: '$1 ÷ $2 mois jusqu’au $3', es: '$1 ÷ $2 meses hasta $3', pt: '$1 ÷ $2 meses até $3'}],
+    [/^Mit (.+) im Monat ist das Ziel am (\S+) erreicht\.$/, {en: 'With $1 a month the goal is reached on $2.', fr: 'Avec $1 par mois, l’objectif est atteint le $2.', es: 'Con $1 al mes el objetivo se alcanza el $2.', pt: 'Com $1 por mês, o objetivo é atingido a $2.'}],
+    [/^(.+) von (.+) angespart \((\d+) %\)$/, {en: '$1 of $2 set aside ($3 %)', fr: '$1 sur $2 mis de côté ($3 %)', es: '$1 de $2 ahorrados ($3 %)', pt: '$1 de $2 poupados ($3 %)'}],
+    [/^nächste Rate (.+) am (\S+)$/, {en: 'next instalment $1 on $2', fr: 'prochaine mensualité $1 le $2', es: 'próxima cuota $1 el $2', pt: 'próxima prestação $1 a $2'}],
+    [/^Rate (.+) fällig seit (\S+)$/, {en: 'instalment $1 due since $2', fr: 'mensualité $1 due depuis le $2', es: 'cuota $1 vencida desde el $2', pt: 'prestação $1 vencida desde $2'}],
+    [/^Monatsrate zu niedrig: mindestens (.+) je Monat, sonst fehlen am (\S+) noch (.+)\. Gerechnet wird mit der Mindestrate\.$/, {en: 'Monthly instalment too low: at least $1 a month, otherwise $3 is still missing on $2. The minimum is used.', fr: 'Mensualité trop faible : au moins $1 par mois, sinon il manque encore $3 le $2. Le minimum est utilisé.', es: 'Cuota mensual demasiado baja: al menos $1 al mes; si no, el $2 faltan todavía $3. Se usa la mínima.', pt: 'Prestação mensal demasiado baixa: pelo menos $1 por mês, senão a $2 ainda faltam $3. É usada a mínima.'}],
+    [/^(.+) für „(.+)“ als zurückgelegt vermerken\. Im Prototyp wird nichts überwiesen\.$/, {en: 'Record $1 for “$2” as set aside. In the prototype nothing is transferred.', fr: 'Noter $1 comme mis de côté pour « $2 ». Dans le prototype, rien n’est viré.', es: 'Anotar $1 como ahorrado para «$2». En el prototipo no se transfiere nada.', pt: 'Registar $1 como poupado para «$2». No protótipo nada é transferido.'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });
+})();
+
+// Kanu v13.22 / neutral v1.61: Überweisungsvorschlag auf das Unterkonto
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict || !I.muster) return;
+  [
+    ['Überweisung auf das Unterkonto', 'Transfer to the sub-account', 'Virement vers le sous-compte', 'Transferencia a la subcuenta', 'Transferência para a subconta'],
+    ['Noch kein Unterkonto eingetragen.', 'No sub-account entered yet.', 'Aucun sous-compte saisi.', 'Todavía no hay subcuenta.', 'Ainda sem subconta.'],
+    ['Unterkonto ändern', 'Change sub-account', 'Modifier le sous-compte', 'Cambiar subcuenta', 'Alterar subconta'],
+    ['Fertig', 'Done', 'Terminé', 'Listo', 'Concluído'],
+    ['Kontoinhaber', 'Account holder', 'Titulaire du compte', 'Titular de la cuenta', 'Titular da conta'],
+    ['Bank (optional)', 'Bank (optional)', 'Banque (facultatif)', 'Banco (opcional)', 'Banco (opcional)'],
+    ['IBAN des Unterkontos', 'IBAN of the sub-account', 'IBAN du sous-compte', 'IBAN de la subcuenta', 'IBAN da subconta'],
+    ['Das ist die IBAN des Geschäftskontos – bitte die IBAN des Unterkontos eintragen.', 'This is the IBAN of the business account – please enter the IBAN of the sub-account.', 'C’est l’IBAN du compte professionnel – saisissez celui du sous-compte.', 'Es el IBAN de la cuenta de la empresa: indique el de la subcuenta.', 'É o IBAN da conta da empresa – indique o da subconta.'],
+    ['IBAN ist noch nicht vollständig oder nicht gültig.', 'IBAN is incomplete or not valid.', 'IBAN incomplet ou non valide.', 'IBAN incompleto o no válido.', 'IBAN incompleto ou inválido.'],
+    ['IBAN ist gültig.', 'IBAN is valid.', 'IBAN valide.', 'IBAN válido.', 'IBAN válido.'],
+    ['IBAN des Unterkontos eintragen – dann entsteht der fertige Überweisungsvorschlag.', 'Enter the IBAN of the sub-account – the transfer suggestion is then ready to use.', 'Saisissez l’IBAN du sous-compte – la proposition de virement est alors prête.', 'Indique el IBAN de la subcuenta y la propuesta de transferencia estará lista.', 'Indique o IBAN da subconta – a sugestão de transferência fica pronta.'],
+    ['Zurzeit ist nichts zu überweisen.', 'Nothing to transfer at the moment.', 'Rien à virer pour le moment.', 'Ahora no hay nada que transferir.', 'De momento não há nada a transferir.'],
+    ['Empfänger', 'Payee', 'Bénéficiaire', 'Beneficiario', 'Beneficiário'],
+    ['Betrag', 'Amount', 'Montant', 'Importe', 'Valor'],
+    ['Verwendungszweck', 'Reference', 'Motif', 'Concepto', 'Descritivo'],
+    ['Kopieren', 'Copy', 'Copier', 'Copiar', 'Copiar'],
+    ['Kopiert', 'Copied', 'Copié', 'Copiado', 'Copiado'],
+    ['Die IBAN des Geschäftskontos fehlt – bitte unter Einstellungen › Firma & Kasse eintragen.', 'The IBAN of the business account is missing – please enter it under Settings › Company & till.', 'L’IBAN du compte professionnel manque – saisissez-le sous Paramètres › Société & caisse.', 'Falta el IBAN de la cuenta de la empresa: indíquelo en Ajustes › Empresa y caja.', 'Falta o IBAN da conta da empresa – indique-o em Definições › Empresa e caixa.'],
+    ['Kein QR-Code: Das ist eine Muster-IBAN. Bitte nicht dorthin überweisen.', 'No QR code: this is a sample IBAN. Please do not transfer money to it.', 'Pas de QR code : c’est un IBAN d’exemple. N’y virez pas d’argent.', 'Sin código QR: es un IBAN de muestra. No transfiera dinero allí.', 'Sem código QR: é um IBAN de exemplo. Não transfira dinheiro para lá.'],
+    ['In der Banking-App vom Unterkonto aus überweisen.', 'Make the transfer from the sub-account in your banking app.', 'Effectuez le virement depuis le sous-compte dans l’application bancaire.', 'Haga la transferencia desde la subcuenta en la app del banco.', 'Faça a transferência a partir da subconta na app do banco.'],
+    ['QR-Code mit der Banking-App scannen oder die Felder kopieren. Freigegeben wird nur in der Bank.', 'Scan the QR code with your banking app or copy the fields. Approval happens only at your bank.', 'Scannez le QR code avec l’application bancaire ou copiez les champs. La validation se fait uniquement à la banque.', 'Escanee el código QR con la app del banco o copie los campos. Se autoriza solo en el banco.', 'Leia o código QR com a app do banco ou copie os campos. A autorização é dada apenas no banco.'],
+    ['Überwiesen – vermerken', 'Transferred – record', 'Viré – noter', 'Transferido: anotar', 'Transferido – registar'],
+    ['Überweisung vermerken?', 'Record transfer?', 'Noter le virement ?', '¿Anotar transferencia?', 'Registar transferência?'],
+    ['Oder als Dauerauftrag bei der Bank', 'Or as a standing order at your bank', 'Ou en ordre permanent à la banque', 'O como orden permanente en el banco', 'Ou como ordem permanente no banco']
+  ].forEach(function (r) { if (!I.dict[r[0]]) I.dict[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+  [
+    [/^Jetzt umbuchen (.+)$/, {en: 'Transfer now $1', fr: 'Virer maintenant $1', es: 'Traspasar ahora $1', pt: 'Transferir agora $1'}],
+    [/^Zurückbuchen (.+)$/, {en: 'Transfer back $1', fr: 'Rapatrier $1', es: 'Devolver $1', pt: 'Devolver $1'}],
+    [/^Rate (.+) ([\d.,]+\s€)$/, {en: 'Instalment $1 $2', fr: 'Mensualité $1 $2', es: 'Cuota $1 $2', pt: 'Prestação $1 $2'}],
+    [/^Auf dem Bankkonto liegen laut Annahmen nur (.+) – die Überweisung würde es überziehen\.$/, {en: 'According to the assumptions the bank account holds only $1 – the transfer would overdraw it.', fr: 'Selon les hypothèses, le compte bancaire ne contient que $1 – le virement le mettrait à découvert.', es: 'Según los supuestos, en la cuenta bancaria solo hay $1; la transferencia la dejaría en descubierto.', pt: 'Segundo os pressupostos, a conta bancária só tem $1 – a transferência deixá-la-ia a descoberto.'}],
+    [/^(.+) monatlich zum 1\.$/, {en: '$1 monthly on the 1st', fr: '$1 par mois, le 1er', es: '$1 al mes, el día 1', pt: '$1 por mês, no dia 1'}],
+    [/^erste Ausführung (\S+), letzte (\S+)$/, {en: 'first payment $1, last $2', fr: 'première exécution $1, dernière $2', es: 'primera ejecución $1, última $2', pt: 'primeira execução $1, última $2'}],
+    [/^Verwendungszweck: (.+)$/, {en: 'Reference: $1', fr: 'Motif : $1', es: 'Concepto: $1', pt: 'Descritivo: $1'}],
+    [/^(.+) für „(.+)“: Die Rate gilt als zurückgelegt und wandert in den Annahmen vom Bankkonto auf das Rücklagenkonto\. Hier wird nichts überwiesen\.$/, {en: '$1 for “$2”: the instalment counts as set aside and moves from the bank account to the reserve account in the assumptions. No money is transferred here.', fr: '$1 pour « $2 » : la mensualité est considérée comme mise de côté et passe du compte bancaire au compte de réserve dans les hypothèses. Aucun virement n’est effectué ici.', es: '$1 para «$2»: la cuota se considera ahorrada y pasa de la cuenta bancaria a la cuenta de reserva en los supuestos. Aquí no se transfiere nada.', pt: '$1 para «$2»: a prestação conta como poupada e passa da conta bancária para a conta de reserva nos pressupostos. Aqui nada é transferido.'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });
+})();

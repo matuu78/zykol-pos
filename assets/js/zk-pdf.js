@@ -134,7 +134,7 @@
   function geladen(f, url, html) {
     var arg = /^(?:\.\/)?dokumentvorlage\.html(\?[^#]*)?(#.*)?$/.exec(url || '');
     if (!arg && url) return rahmenFuellen(f, url, html);
-    return skript('zk-dokument.js?v=72dc83c20e').then(function () {
+    return skript('zk-dokument.js?v=1b63ee57fa').then(function () {
       if (!arg) return rahmenFuellen(f, '', bilderEinsetzen(html || ''));
       var a = JSON.stringify({search: arg[1] || '', hash: arg[2] || ''}).replace(/</g, '\\u003c');
       return rahmenFuellen(f, '', bilderEinsetzen(window.ZK_DOKUMENT.html).replace('<head>', function () { return '<head><script>window.ZK_ARG=' + a + '</' + 'script>'; })).then(function () {

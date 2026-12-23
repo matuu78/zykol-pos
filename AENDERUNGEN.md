@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 23.12.2026 · Version v13.29 · neueste Version oben
+Stand: 23.12.2026 · Version v13.32 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -13,11 +13,23 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 
 ## Dezember 2026
 
-### v13.29 · 23.12.2026 · Vario-Teilung als eigener Schaft
+### v13.32 · 23.12.2026 · Vario-Teilung als eigener Schaft
 - **Paddel:** Die Option „Schafthärte“ heißt jetzt **„Schaft“** und hat vier Werte: weich, mittel, hart und **Vario-Teilung**. Vario ist damit ein eigener Schaft mit eigenem Bestand und Lagerplatz je Länge.
 - Im Demobestand hat das Jantex Beta 810 die neue Auswahl. Andere Paddel bekommen sie unter Lager › Artikel & Bestand am Artikel. Dort zuerst den bisherigen Schaft hinzufügen, dann die Vario-Teilung: Der vorhandene Bestand geht auf den ersten Schaft über.
 - Schon im Browser gespeicherte Optionen werden einmalig ergänzt. Wer die Vario-Teilung dort löscht, bekommt sie nicht wieder.
 - Der Preis ist für alle Schäfte gleich; Aufpreise je Ausführung kennt der Prototyp nicht.
+
+### v13.31 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 2: Rechnungen, offene Posten, Einstellungen)
+- **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
+- Verbunden sind jetzt auch **Rechnungen**, **Offene Posten** und **Einstellungen** zu sehen. Lager und Einkauf folgen.
+- **Rechnungen:** ohne Kasse schreiben (Artikel mit Ausführung und Seriennummer, freie Positionen, eigenes Zahlungsziel), ansehen, per E-Mail senden und stornieren. Nummer und PDF kommen aus dem ERP.
+- **„Zahlung erfassen“** bucht auch Teilzahlungen, mit Datum und Zahlungsweg. Der Rest bleibt offen, eine falsche Zahlung lässt sich zurücknehmen. Bargeld läuft weiter über die Kasse.
+- **Mahnungen** druckt oder verschickt das ERP. Läuft die Frist der letzten Mahnung noch, fragt die Kasse vorher nach.
+- **Einstellungen:** E-Mail-Postfächer mit echter Verbindungsprüfung, Firma, Aussehen der Dokumente (Logo, Schriften, Farbe) mit Musterrechnung, Mahnfristen.
+- **TSE (fiskaly):** Zugang eintragen und mit „Verbindung prüfen“ testen. Das Geheimnis bleibt auf dem Server und wird nicht mehr angezeigt.
+- **DATEV:** Berater- und Mandantennummer, Konten (SKR03 und SKR04 als Vorlage) und der Buchungsstapel als Datei fürs Steuerbüro, jetzt mit Zahlungseingängen.
+- ⚠️ fiskaly und DATEV sind noch nicht mit echtem Konto oder beim Steuerbüro geprüft.
+- Die Nummern v13.29 und v13.30 gehören zu offenen Pull-Requests und sind hier nicht enthalten.
 
 ### v13.28 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 1)
 - **„Kasse verbinden“** (Einstellungen › ERP, oder die Adresse mit `?koppeln` öffnen): Server, Mandant und einmaligen Code eintragen. **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
@@ -27,7 +39,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - Verbunden sind zunächst nur Kasse, Kassenabschluss, Transaktionen, Artikel und Kunden zu sehen. Rechnungen, Offene Posten, Lager, Einkauf und die übrigen Bereiche folgen.
 - Für alle Kassen: „Umsatz heute“ zieht Stornos nicht mehr doppelt ab, das Journal zeigt „Storno“ und „Retoure“ als Status, „Öffnen“ steht in Hinweisen nur noch, wenn es einen Beleg dazu gibt.
 - Weiter simuliert: Kartenterminal und PayPal. Die TSE des ERP läuft im Testbetrieb, der Bon weist darauf hin.
-- v13.27 (Anleitung zum neuen Menü) liegt in einem eigenen Pull-Request. Die Vario-Teilung (zuerst als v13.23 und v13.26 vorbereitet) kommt mit v13.29.
+- v13.27 (Anleitung zum neuen Menü) liegt in einem eigenen Pull-Request. Die Vario-Teilung kommt in einer späteren Version.
 
 ### v13.25 · 22.12.2026 · E-Mail-Postfächer in den Einstellungen
 - Neuer Reiter **„E-Mail“** (Einstellungen): Mailserver anbinden. Anbieter wählen (All-Inkl, IONOS, STRATO, Google, Microsoft 365 oder anderer), Absender, Benutzername und Passwort eintragen, „Verbindung testen“, „Speichern“.
@@ -35,7 +47,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - Das Fenster „Mahnung per E-Mail“ nennt den Absender oder weist darauf hin, dass noch kein Postfach eingerichtet ist.
 - Neues Kapitel in der Bedienungsanleitung, alle Texte in fünf Sprachen.
 - Simuliert: Es geht keine E-Mail hinaus, „Verbindung testen“ prüft nur die Angaben. Das Passwort wird nicht gespeichert.
-- v13.24 (Anleitung zum neuen Menü) liegt in einem eigenen Pull-Request. Die Vario-Teilung kommt mit v13.29.
+- v13.24 (Anleitung zum neuen Menü) liegt in einem eigenen Pull-Request. Die Vario-Teilung kommt in einer späteren Version.
 
 ### v13.22 · 22.12.2026 · Überweisungsvorschlag auf das Unterkonto
 - Neue Karte **„Überweisung auf das Unterkonto“** (Finanzen › Rückstellungen): IBAN des Unterkontos einmal eintragen (wird geprüft). Danach steht der fertige Vorschlag da: Empfänger, IBAN, Betrag, Verwendungszweck zum Kopieren und als QR-Code für die Banking-App.

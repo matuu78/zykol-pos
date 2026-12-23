@@ -18,7 +18,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - **Mit ERP sind jetzt alle Bereiche sichtbar, für die Modul und Recht da sind.** Eine Änderung an einer Kasse erscheint auch an den anderen. Ohne Internet wird sie gesendet, sobald die Verbindung wieder steht.
 - **Verkauf:** Angebote als PDF und per E-Mail, Übernahme in Rechnung oder Auftrag. Kundenbestellungen mit Anzahlung und Bestellung beim Lieferanten. Ausschreibungen.
 - **Werkstatt:** Eingebaute Teile gehen sofort vom Bestand ab. Abgerechnet wird mit echtem Bon oder echter Rechnung.
-- **Versand:** Auftrag aus dem Beleg, Packstation, Retoure zurück in den Bestand. Das Etikett entsteht im Portal des Dienstleisters, die Sendungsnummer wird eingetragen.
+- **Versand:** Auftrag aus dem Beleg, Packstation, Retoure zurück in den Bestand. DHL-Etiketten kommen aus der DHL-Sandbox über das ERP, der Zugang steht unter Einstellungen › Versand. Sonst wird die Sendungsnummer eingetragen.
 - **Planung:** Kalender, Aufgaben, Schichtplan, Urlaub mit Genehmigung, Krankmeldung, Zeiterfassung mit echten Stempelzeiten.
 - **Auswertung:** Dashboard, Umsatz, Berichte und Liquidität rechnen mit den Belegen aus dem ERP.
 - **Einstellungen:** Benutzer mit PIN, Rollen und Rechte, neue Kassen verbinden und verlorene Geräte sperren, Lagerorte, Öffnungszeiten, Schriften, Protokoll. Der Reiter „Module“ zeigt, was freigeschaltet ist. Geschaltet wird auf der root-Seite des ERP.

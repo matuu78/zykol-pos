@@ -17,7 +17,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - **EN, FR, ES und PT** beschreiben jetzt das neue Menü mit sieben Bereichen und Reitern, das Konto-Fenster am eigenen Namen, die root-PIN je Gerät und „Menü sortieren“ in den Einstellungen. Bisher stand dort noch das alte Menü.
 - **Alle fünf Sprachen, auch Deutsch:** Jedes Kapitel nennt den Weg über Bereich und Reiter, zum Beispiel „Unter ‚Verkauf‘ den Reiter ‚Bestellungen‘ öffnen“. Lieferantenbestellungen stehen richtig unter Lager.
 - Englisch: Der Kassenabschluss heißt in der Anleitung wie in der Kasse „Cash-up“.
-- Nur Anleitung, keine Funktion geändert. Die Vario-Teilung (v13.42) ist ein eigener, noch offener Pull-Request und hier nicht enthalten.
+- Nur Anleitung, keine Funktion geändert. Die Vario-Teilung (v13.44) ist ein eigener, noch offener Pull-Request und hier nicht enthalten.
 
 ### v13.41 · 23.12.2026 · Alle Bereiche an der verbundenen Kasse
 - **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.

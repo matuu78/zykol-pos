@@ -141,7 +141,7 @@
     };
     // Gekoppelte Kasse: Vorlage als echte Seite laden. Nur dann liefert der Service Worker ihre Dateien, wenn das Internet fehlt.
     if (arg && navigator.serviceWorker && navigator.serviceWorker.controller) return rahmenFuellen(f, url, html).then(gezeichnet);
-    return skript('zk-dokument.js?v=61d01a62eb').then(function () {
+    return skript('zk-dokument.js?v=9b3af4311c').then(function () {
       if (!arg) return rahmenFuellen(f, '', bilderEinsetzen(html || ''));
       var a = JSON.stringify({search: arg[1] || '', hash: arg[2] || ''}).replace(/</g, '\\u003c');
       return rahmenFuellen(f, '', bilderEinsetzen(window.ZK_DOKUMENT.html).replace('<head>', function () { return '<head><script>window.ZK_ARG=' + a + '</' + 'script>'; })).then(gezeichnet);

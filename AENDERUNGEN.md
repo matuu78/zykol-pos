@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 23.12.2026 · Version v13.32 · neueste Version oben
+Stand: 23.12.2026 · Version v13.35 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -13,11 +13,22 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 
 ## Dezember 2026
 
-### v13.32 · 23.12.2026 · Vario-Teilung als eigener Schaft
+### v13.35 · 23.12.2026 · Vario-Teilung als eigener Schaft
 - **Paddel:** Die Option „Schafthärte“ heißt jetzt **„Schaft“** und hat vier Werte: weich, mittel, hart und **Vario-Teilung**. Vario ist damit ein eigener Schaft mit eigenem Bestand und Lagerplatz je Länge.
 - Im Demobestand hat das Jantex Beta 810 die neue Auswahl. Andere Paddel bekommen sie unter Lager › Artikel & Bestand am Artikel. Dort zuerst den bisherigen Schaft hinzufügen, dann die Vario-Teilung: Der vorhandene Bestand geht auf den ersten Schaft über.
 - Schon im Browser gespeicherte Optionen werden einmalig ergänzt. Wer die Vario-Teilung dort löscht, bekommt sie nicht wieder.
 - Der Preis ist für alle Schäfte gleich; Aufpreise je Ausführung kennt der Prototyp nicht.
+
+### v13.34 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 3: Lager, Einkauf, Eingangsrechnungen)
+- **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
+- Verbunden sind jetzt auch **Lager & Historie**, **Inventur**, **Lieferanten** und **Lieferantenbestellungen** zu sehen, je nach Rechten der Person.
+- **Lager:** Bestand je Lagerort und Ausführung, Zu- und Abgang mit Grund buchen, umlagern, für Kunden reservieren, Lagerorte anlegen, Bewegungen ansehen.
+- **Inventur:** für alle Lagerorte oder einen starten, scannen oder Mengen eintragen, Differenzen begründen, abschließen. Zählliste und Protokoll zum Drucken.
+- **Einkauf:** Lieferanten pflegen, bestellen, Bestellung als PDF ansehen oder per E-Mail senden, Auftragsbestätigung eintragen. „Ware einbuchen“ geht auch für Teillieferungen und mit Seriennummern.
+- **Eingangsrechnungen:** zur Bestellung erfassen, mit PDF oder Foto. E-Rechnungen liest das ERP selbst. Zahlungen auch in Teilen buchen und zurücknehmen. Offene Rechnungen stehen unter Lieferantenbestellungen und sind auch aus „Offene Posten“ erreichbar.
+- **DATEV:** Der Buchungsstapel enthält jetzt auch Eingangsrechnungen und ihre Zahlungen, mit eigenen Konten für den Wareneingang.
+- ⚠️ Noch nicht an der verbundenen Kasse: Artikel anlegen oder ändern, Bestand per CSV importieren. DATEV ist noch nicht beim Steuerbüro geprüft.
+- Die Nummern v13.32 und v13.33 gehören zu offenen Pull-Requests und sind hier nicht enthalten.
 
 ### v13.31 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 2: Rechnungen, offene Posten, Einstellungen)
 - **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.

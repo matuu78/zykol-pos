@@ -4750,3 +4750,42 @@ Verlauf|Histórico
     [/^„(.+)“ wird entfernt\. Was dieses Postfach gesendet hat, geht danach über das Standard-Postfach\.$/, {en: '“$1” will be removed. Whatever this mailbox sent will then go through the default mailbox.', fr: '« $1 » sera supprimée. Ses envois passeront ensuite par la boîte par défaut.', es: 'Se quitará «$1». Lo que enviaba este buzón saldrá después por el predeterminado.', pt: '«$1» será removida. O que esta caixa enviava passa a sair pela predefinida.'}]
   ].reverse().forEach(function (m) { I.muster.unshift(m); });
 })();
+
+// Kanu v13.28 / neutral v1.65: Kasse am zykol ERP
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict || !I.muster) return;
+  [
+    ['Kasse verbinden', 'Connect register', 'Connecter la caisse', 'Conectar caja', 'Ligar caixa'],
+    ['TSE Test', 'TSE test', 'TSE test', 'TSE prueba', 'TSE teste'],
+    ['ERP abgeglichen', 'ERP synced', 'ERP synchronisé', 'ERP sincronizado', 'ERP sincronizado'],
+    ['Bitte Benutzer wählen und PIN eingeben. Benutzer und Rechte kommen aus dem ERP.', 'Please choose a user and enter your PIN. Users and permissions come from the ERP.', 'Choisissez un utilisateur et saisissez le code PIN. Les utilisateurs et droits viennent de l’ERP.', 'Elija un usuario e introduzca el PIN. Usuarios y permisos vienen del ERP.', 'Escolha um utilizador e introduza o PIN. Utilizadores e permissões vêm do ERP.'],
+    ['Im ERP hat noch niemand eine PIN für diese Kasse.', 'Nobody has a PIN for this register in the ERP yet.', 'Personne n’a encore de code PIN pour cette caisse dans l’ERP.', 'Nadie tiene todavía un PIN para esta caja en el ERP.', 'Ainda ninguém tem um PIN para esta caixa no ERP.'],
+    ['Bitte neu mit der PIN anmelden.', 'Please sign in again with your PIN.', 'Veuillez vous reconnecter avec votre code PIN.', 'Vuelva a iniciar sesión con su PIN.', 'Inicie sessão novamente com o PIN.'],
+    ['PIN muss mindestens 4 Stellen haben.', 'The PIN needs at least 4 digits.', 'Le code PIN doit comporter au moins 4 chiffres.', 'El PIN debe tener al menos 4 cifras.', 'O PIN deve ter pelo menos 4 dígitos.'],
+    ['Eine neue PIN vergibt die Verwaltung im ERP.', 'The office sets a new PIN in the ERP.', 'L’administration attribue un nouveau code PIN dans l’ERP.', 'La administración asigna un PIN nuevo en el ERP.', 'A administração atribui um novo PIN no ERP.'],
+    ['Diese Ausführung gibt es nicht', 'This version does not exist', 'Cette version n’existe pas', 'Esta versión no existe', 'Esta versão não existe'],
+    ['Wird gebucht …', 'Posting …', 'Enregistrement …', 'Registrando …', 'A registar …'],
+    ['Nach einer Teilzahlung geht der Rest nicht auf Rechnung. Bitte den Rest kassieren.', 'After a partial payment the rest cannot be invoiced. Please collect the rest.', 'Après un paiement partiel, le reste ne peut pas être facturé. Veuillez encaisser le reste.', 'Tras un pago parcial, el resto no puede ir a factura. Cobre el resto.', 'Após um pagamento parcial, o resto não pode ir para fatura. Cobre o resto.'],
+    ['Für die Rechnung bitte zuerst einen Kunden wählen.', 'Please choose a customer for the invoice first.', 'Veuillez d’abord choisir un client pour la facture.', 'Elija primero un cliente para la factura.', 'Escolha primeiro um cliente para a fatura.'],
+    ['Die Rechnung gibt es, sobald der Verkauf ans ERP übertragen ist.', 'The invoice is available once the sale has reached the ERP.', 'La facture sera disponible dès que la vente aura été transmise à l’ERP.', 'La factura estará disponible cuando la venta haya llegado al ERP.', 'A fatura fica disponível assim que a venda chegar ao ERP.'],
+    ['Dieser Verkauf ist noch nicht ans ERP übertragen. Storno geht erst danach.', 'This sale has not reached the ERP yet. It can only be cancelled afterwards.', 'Cette vente n’a pas encore été transmise à l’ERP. L’annulation est possible ensuite.', 'Esta venta aún no ha llegado al ERP. Solo después se puede anular.', 'Esta venda ainda não chegou ao ERP. Só depois pode ser anulada.'],
+    ['Ohne Verbindung zum ERP ist der Kunde gespeichert, der Rabatt aber nicht.', 'Without a connection to the ERP the customer is saved, but not the discount.', 'Sans liaison avec l’ERP, le client est enregistré, mais pas la remise.', 'Sin conexión con el ERP, el cliente queda guardado, pero no el descuento.', 'Sem ligação ao ERP, o cliente fica guardado, mas o desconto não.'],
+    ['aus dem ERP', 'from the ERP', 'depuis l’ERP', 'del ERP', 'do ERP'],
+    ['noch nicht übertragen', 'not transferred yet', 'pas encore transmis', 'aún no transferido', 'ainda não transferido'],
+    ['vom ERP abgelehnt', 'rejected by the ERP', 'refusé par l’ERP', 'rechazado por el ERP', 'rejeitado pelo ERP'],
+    ['Der Tagesabschluss braucht eine Verbindung zum ERP.', 'The daily closing needs a connection to the ERP.', 'La clôture journalière nécessite une liaison avec l’ERP.', 'El cierre diario necesita conexión con el ERP.', 'O fecho diário precisa de ligação ao ERP.'],
+    ['Es sind noch nicht alle Verkäufe übertragen. Bitte gleich noch einmal versuchen.', 'Not all sales have been transferred yet. Please try again in a moment.', 'Toutes les ventes ne sont pas encore transmises. Veuillez réessayer dans un instant.', 'Aún no se han transferido todas las ventas. Inténtelo de nuevo enseguida.', 'Ainda não foram transferidas todas as vendas. Tente novamente dentro de momentos.'],
+    ['Wechselgeld aus dem letzten Abschluss laut ERP. Bei Abweichung hier den gezählten Betrag eintragen und speichern.', 'Change from the last closing according to the ERP. If it differs, enter the counted amount here and save.', 'Fond de caisse de la dernière clôture selon l’ERP. En cas d’écart, saisir ici le montant compté et enregistrer.', 'Cambio del último cierre según el ERP. Si difiere, introduzca aquí el importe contado y guarde.', 'Fundo de caixa do último fecho segundo o ERP. Se diferir, introduza aqui o montante contado e guarde.'],
+    ['Entnahme gebucht.', 'Withdrawal posted.', 'Retrait enregistré.', 'Retirada registrada.', 'Retirada registada.']
+  ].forEach(function (z) { I.dict[z[0]] = {en: z[1], fr: z[2], es: z[3], pt: z[4]}; });
+  [
+    [/^(\d+) ausstehend$/, {en: '$1 pending', fr: '$1 en attente', es: '$1 pendientes', pt: '$1 pendentes'}],
+    [/^(\d+) abgelehnt$/, {en: '$1 rejected', fr: '$1 refusés', es: '$1 rechazados', pt: '$1 rejeitados'}],
+    [/^Vorgang (\S+) abgeschlossen\. Bon gedruckt$/, {en: 'Sale $1 completed. Receipt printed', fr: 'Opération $1 terminée. Ticket imprimé', es: 'Operación $1 finalizada. Tique impreso', pt: 'Operação $1 concluída. Talão impresso'}],
+    [/^Rechnung (\S+) abgeschlossen\.$/, {en: 'Invoice $1 completed.', fr: 'Facture $1 terminée.', es: 'Factura $1 finalizada.', pt: 'Fatura $1 concluída.'}],
+    [/^Retoure (\S+) abgeschlossen\. Bon gedruckt$/, {en: 'Return $1 completed. Receipt printed', fr: 'Retour $1 terminé. Ticket imprimé', es: 'Devolución $1 finalizada. Tique impreso', pt: 'Devolução $1 concluída. Talão impresso'}],
+    [/^(?:Vorgang|Rechnung|Retoure) (\S+) abgeschlossen\. (?:.*auszahlen\. )?Keine Verbindung zum ERP: Die Nummer ist vorläufig, der Verkauf wird automatisch übertragen\.(.*)$/, {en: 'Sale $1 completed. No connection to the ERP: the number is provisional, the sale will be transferred automatically.', fr: 'Opération $1 terminée. Pas de liaison avec l’ERP : numéro provisoire, la vente sera transmise automatiquement.', es: 'Operación $1 finalizada. Sin conexión con el ERP: el número es provisional, la venta se transferirá automáticamente.', pt: 'Operação $1 concluída. Sem ligação ao ERP: o número é provisório, a venda será transferida automaticamente.'}],
+    [/^Beleg (\S+) storniert, Stornobeleg (\S+)\.$/, {en: 'Receipt $1 cancelled, cancellation receipt $2.', fr: 'Ticket $1 annulé, ticket d’annulation $2.', es: 'Tique $1 anulado, tique de anulación $2.', pt: 'Talão $1 anulado, talão de anulação $2.'}],
+    [/^Rechnung an (\S+) gesendet\.$/, {en: 'Invoice sent to $1.', fr: 'Facture envoyée à $1.', es: 'Factura enviada a $1.', pt: 'Fatura enviada para $1.'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });
+})();

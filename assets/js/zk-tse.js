@@ -106,14 +106,14 @@
     zeilen: function (d) {
       if (d.f) return [{k: 'TSE', v: 'ausgefallen'}, {k: 'Vorgangsbeginn', v: de(d.a)}, {k: 'Vorgangsende', v: de(d.e)}, {k: 'Kassen-Seriennr.', v: d.k}, {k: 'TSE-Seriennr.', v: d.s}];
       return [{k: 'Kassen-Seriennr.', v: d.k}, {k: 'TSE-Seriennr.', v: d.s}, {k: 'TSE-Transaktion', v: String(d.t)}, {k: 'Signaturzähler', v: String(d.z)},
-        {k: 'Vorgangsbeginn', v: de(d.a)}, {k: 'Vorgangsende', v: de(d.e)}, {k: 'Signaturalgorithmus', v: d.alg}, {k: 'Zeitformat', v: d.fmt}, {k: 'Signatur', v: d.sig}];
+        {k: 'Vorgangsbeginn', v: de(d.a)}, {k: 'Vorgangsende', v: de(d.e)}, {k: 'Signaturalgorithmus', v: d.alg}, {k: 'Zeitformat', v: d.fmt}, {k: 'Signatur', v: d.sig}].concat(d.test ? [{k: 'TSE', v: 'Testbetrieb, nicht zertifiziert'}] : []);
     },
     de: de,
     // kompakt für die Adresszeile (Parameter tse=)
-    packe: function (d) { return btoa(unescape(encodeURIComponent(JSON.stringify({k: d.k, t: d.t, z: d.z, a: d.a, e: d.e, pd: d.pd, f: d.f, sig: d.sig})))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
+    packe: function (d) { return btoa(unescape(encodeURIComponent(JSON.stringify({k: d.k, t: d.t, z: d.z, a: d.a, e: d.e, pd: d.pd, f: d.f, sig: d.sig, s: d.s === TSE_SN ? undefined : d.s, alg: d.pk === PK ? undefined : d.alg, fmt: d.pk === PK ? undefined : d.fmt, pk: d.pk === PK ? undefined : d.pk, test: d.test || undefined})))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
     entpacke: function (s) {
       try { var j = JSON.parse(decodeURIComponent(escape(atob(String(s).replace(/-/g, '+').replace(/_/g, '/'))))); if (!j || !j.k) return null;
-        return {v: 1, typ: 'Kassenbeleg-V1', k: String(j.k).slice(0, 60), s: TSE_SN, t: +j.t || 0, z: +j.z || 0, a: String(j.a), e: String(j.e), alg: 'ecdsa-plain-SHA384', fmt: 'unixTime', pk: PK, pd: String(j.pd || ''), f: j.f ? 1 : 0, sig: String(j.sig || '')};
+        return {v: 1, typ: 'Kassenbeleg-V1', k: String(j.k).slice(0, 60), s: j.s === undefined ? TSE_SN : String(j.s), t: +j.t || 0, z: +j.z || 0, a: String(j.a), e: String(j.e), alg: j.pk === undefined ? 'ecdsa-plain-SHA384' : String(j.alg || ''), fmt: j.pk === undefined ? 'unixTime' : String(j.fmt || ''), pk: j.pk === undefined ? PK : String(j.pk), test: j.test ? 1 : 0, erp: j.s !== undefined ? 1 : 0, pd: String(j.pd || ''), f: j.f ? 1 : 0, sig: String(j.sig || '')};
       } catch (e) { return null; }
     }
   };

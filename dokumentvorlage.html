@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="assets/js/dc-runtime.js"></script>
 <style>/* Bon in Libertad Mono (seit Kanu v13.02 / neutral v1.41) */@font-face{font-family:'Libertad Mono';font-style:normal;font-weight:400;src:url(assets/fonts/libertad-mono-400.woff2) format('woff2')}@font-face{font-family:'Libertad Mono';font-style:normal;font-weight:700;src:url(assets/fonts/libertad-mono-700.woff2) format('woff2')}</style>
-<script src="assets/js/zk-schriften.js?v=13.25" data-nur="bon"></script>
+<script src="assets/js/zk-schriften.js?v=13.28" data-nur="bon"></script>
 </head>
 <body>
 
@@ -301,7 +301,7 @@
     .doc-seite-screen{display:none;}
   }
 </style>
-<script src="assets/js/doc-page.js?v=13.25"></script>
+<script src="assets/js/doc-page.js?v=13.28"></script>
 <script src="assets/js/qrcode.js"></script>
 <script src="assets/js/zk-tse.js"></script>
 <script src="assets/js/zk-dsfinvk.js"></script>
@@ -401,7 +401,7 @@
         </sc-for>
       </div>
       <div style="border-top:1px dashed #101010;margin:8px 0 6px;"></div>
-      <div style="font-size:10.5px;font-weight:600;letter-spacing:.06em;">TSE · fiskaly SIGN DE</div>
+      <div style="font-size:10.5px;font-weight:600;letter-spacing:.06em;">{{ tseKopf }}</div>
       <sc-if value="{{ tseAusfall }}" hint-placeholder-val="{{ false }}">
         <div style="margin:3px 0 4px;padding:4px 6px;border:1px solid #101010;font-size:10.5px;font-weight:700;text-align:center;">TSE AUSGEFALLEN – OHNE SIGNATUR</div>
       </sc-if>
@@ -417,11 +417,14 @@
           <div style="font-size:9.5px;">TSE-Prüfwert (QR nach DSFinV-K)</div>
         </div>
       </sc-if>
+      <sc-if value="{{ vorlaeufig }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;text-align:center;font-size:10.5px;font-weight:600;">Vorläufige Belegnummer (ohne Verbindung erstellt)</div></sc-if>
+      <sc-if value="{{ hatQr }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:10px;text-align:center;">
         <img src="{{ qrSrc }}" alt="QR-Code zum Beleg" style="width:30mm;height:30mm;display:block;">
         <div style="font-size:10.5px;font-weight:600;">{{ qrTitel }}</div>
         <div style="font-size:10px;word-break:break-all;">{{ qrUrl }}</div>
       </div>
+      </sc-if>
       <div style="border-top:1px dashed #101010;margin:9px 0 6px;"></div>
       <div style="display:flex;flex-direction:column;gap:2px;text-align:center;font-size:10.5px;">
         <sc-for list="{{ hinweise }}" as="h" hint-placeholder-count="3"><div>{{ h }}</div></sc-for>
@@ -1197,7 +1200,7 @@ class Component extends DCLogic {
       hatWs: !!this.state.ws && (this.state.typ === 'beleg' || this.state.typ === 'rechnung'), wsZeilen: this.state.ws || [],
       paddelZeilen: this.state.paddel || [],
       paddelRef: 'Rechnung ' + (this.state.rg || ''),
-      hatQr: this.state.typ === 'beleg',
+      hatQr: this.state.typ === 'beleg' && _ZQ.get('ohneqr') !== '1', vorlaeufig: _ZQ.get('vorl') === '1', tseKopf: Z_TSE && Z_TSE.erp ? 'TSE' : 'TSE · fiskaly SIGN DE', // gekoppelte Kasse
       // v12.61: „online abrufen“ nur noch auf dem Bon; auf offenen Rechnungen (Zahlart Rechnung) steht der GiroCode zum Bezahlen
       hatBrief: !!d.brief, briefZeilen: d.brief ? d.brief.slice(0, -1) : [], briefGruss: d.brief ? d.brief[d.brief.length - 1] + ' · ' + (g.firma || '') : '',
       hatGiro: (this.state.typ === 'rechnung' && !Z_RG_INFO && !Z_STORNO) || this.state.typ === 'mahnung',

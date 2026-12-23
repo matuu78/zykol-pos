@@ -88,7 +88,7 @@
 <script>
 /* Laufzeit erst starten, wenn der lokale Stand des ERP geladen ist (gekoppelte Kasse, auch ohne Internet) */
 (function () {
-  var dateien = ['assets/js/dc-runtime.js?v=ee4a33f0ac', 'assets/js/zk-schriften.js?v=57ce0e12f6', 'assets/js/zk-pdf.js?v=51fe669bca'];
+  var dateien = ['assets/js/dc-runtime.js?v=ee4a33f0ac', 'assets/js/zk-schriften.js?v=57ce0e12f6', 'assets/js/zk-pdf.js?v=45a56979df'];
   var los = function () { dateien.forEach(function (d) { var s = document.createElement('script'); s.src = d; s.async = false; document.body.appendChild(s); }); };
   (window.ZK_ERP ? ZK_ERP.bereit() : Promise.resolve()).then(los, los);
 })();

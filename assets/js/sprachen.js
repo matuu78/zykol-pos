@@ -5370,10 +5370,22 @@ Verlauf|Histórico
     ['TSE-Ausfall', 'TSE outage', 'Panne TSE', 'Fallo de TSE', 'Falha da TSE'],
     ['Einstellungen geändert', 'Settings changed', 'Paramètres modifiés', 'Ajustes modificados', 'Definições alteradas'],
     ['TSE', 'TSE', 'TSE', 'TSE', 'TSE'],
-    ['Öffnungszeiten & Fristen', 'Opening hours & deadlines', 'Horaires et délais', 'Horarios y plazos', 'Horários e prazos'],
-    ['Öffnungszeiten, Sondertage, Angebots- und Rückgabefrist', 'Opening hours, special days, quote and return periods', 'Horaires, jours spéciaux, délais de devis et de retour', 'Horarios, días especiales, plazos de oferta y devolución', 'Horários, dias especiais, prazos de orçamento e devolução'],
-    ['Fristen', 'Deadlines', 'Délais', 'Plazos', 'Prazos'],
-    ['Vorgaben für neue Angebote und den Hinweis zur Rückgabe.', 'Defaults for new quotes and the return notice.', 'Valeurs par défaut des devis et de la mention de retour.', 'Valores para ofertas nuevas y la nota de devolución.', 'Valores para novos orçamentos e a nota de devolução.'],
+    ['Logo, Schriften, Farbe und Fristen', 'Logo, fonts, colour and periods', 'Logo, polices, couleur et délais', 'Logotipo, fuentes, color y plazos', 'Logótipo, tipos de letra, cor e prazos'],
+    ["Firma und Anschrift", "Company and address", "Entreprise et adresse", "Empresa y dirección", "Empresa e morada"],
+    ["Steuern und Register", "Tax and register", "Impôts et registre", "Impuestos y registro", "Impostos e registo"],
+    ["Speichern und weiter", "Save and continue", "Enregistrer et continuer", "Guardar y continuar", "Guardar e continuar"],
+    ["Speichern und fertig", "Save and finish", "Enregistrer et terminer", "Guardar y terminar", "Guardar e terminar"],
+    ["Wird gespeichert …", "Saving …", "Enregistrement …", "Guardando …", "A guardar …"],
+    ["Bitte Firma, Straße, PLZ und Ort eintragen.", "Please enter company, street, postcode and city.", "Veuillez saisir entreprise, rue, code postal et ville.", "Introduzca empresa, calle, código postal y ciudad.", "Introduza empresa, rua, código postal e localidade."],
+    ["Bitte USt-IdNr. oder Steuernummer eintragen. Ohne sie bucht das ERP keine Rechnung.", "Please enter VAT ID or tax number. Without it the ERP posts no invoices.", "Veuillez saisir le n° de TVA ou le numéro fiscal. Sans lui, l’ERP n’enregistre aucune facture.", "Introduzca el NIF-IVA o el número fiscal. Sin él, el ERP no registra facturas.", "Introduza o NIF-IVA ou o número fiscal. Sem ele, o ERP não regista faturas."],
+    ["Die IBAN stimmt nicht. Bitte noch einmal prüfen.", "The IBAN is not correct. Please check it.", "L’IBAN n’est pas correct. Veuillez vérifier.", "El IBAN no es correcto. Compruébelo.", "O IBAN não está correto. Verifique."],
+    ["Das Zahlungsziel bitte als ganze Zahl eintragen.", "Please enter the payment term as a whole number.", "Veuillez saisir le délai de paiement en nombre entier.", "Introduzca el plazo de pago como número entero.", "Introduza o prazo de pagamento como número inteiro."],
+    ["Bitte ganze Zahlen eintragen.", "Please enter whole numbers.", "Veuillez saisir des nombres entiers.", "Introduzca números enteros.", "Introduza números inteiros."],
+    ["Zum Beispiel „9–18 Uhr“, „9–13, 14–18 Uhr“ oder „geschlossen“.", "For example “9–18 Uhr”, “9–13, 14–18 Uhr” or “geschlossen”.", "Par exemple « 9–18 Uhr », « 9–13, 14–18 Uhr » ou « geschlossen ».", "Por ejemplo «9–18 Uhr», «9–13, 14–18 Uhr» o «geschlossen».", "Por exemplo «9–18 Uhr», «9–13, 14–18 Uhr» ou «geschlossen»."],
+    ["Einrichtung gespeichert. Logo und Farbe stehen unter Einstellungen › Dokumente.", "Setup saved. Logo and colour are under Settings › Documents.", "Configuration enregistrée. Logo et couleur se trouvent sous Réglages › Documents.", "Configuración guardada. Logotipo y color están en Ajustes › Documentos.", "Configuração guardada. Logótipo e cor estão em Definições › Documentos."],
+    ['Angebote und Rückgabe', 'Quotes and returns', 'Devis et retours', 'Presupuestos y devoluciones', 'Orçamentos e devoluções'],
+    ['So lange gilt ein neues Angebot, und so lange nehmen Sie Ware zurück. Schon erstellte Angebote bleiben, wie sie sind.', 'How long a new quote is valid and how long you take goods back. Existing quotes stay as they are.', 'Durée de validité d’un nouveau devis et délai de reprise des articles. Les devis existants ne changent pas.', 'Cuánto vale un presupuesto nuevo y hasta cuándo se aceptan devoluciones. Los presupuestos existentes no cambian.', 'Validade de um novo orçamento e prazo de devolução. Os orçamentos existentes não mudam.'],
+    ['Je Wochentag, dazu Sondertage', 'Per weekday, plus special days', 'Par jour, avec jours spéciaux', 'Por día, con días especiales', 'Por dia, com dias especiais'],
     ['Newsletter', 'Newsletter', 'Newsletter', 'Boletín', 'Newsletter'],
     ['Einwilligungen ansehen und als Datei ausgeben', 'View consents and export them as a file', 'Voir les consentements et les exporter', 'Ver consentimientos y exportarlos', 'Ver consentimentos e exportá-los'],
     ['Kassen & Geräte', 'Registers & devices', 'Caisses et appareils', 'Cajas y dispositivos', 'Caixas e dispositivos'],
@@ -5464,11 +5476,16 @@ Verlauf|Histórico
     [/^Lagerort „(.+)“ angelegt\.$/, {en: 'Location “$1” added.', fr: 'Emplacement « $1 » créé.', es: 'Ubicación «$1» creada.', pt: 'Local «$1» criado.'}],
     [/^([\d.,]+) Stück$/, {en: '$1 pcs', fr: '$1 pièces', es: '$1 unidades', pt: '$1 unidades'}],
     [/^Kunden mit Einwilligung: (\d+)$/, {en: 'Customers with consent: $1', fr: 'Clients ayant donné leur accord : $1', es: 'Clientes con consentimiento: $1', pt: 'Clientes com consentimento: $1'}],
+    [/^Schritt (\d) von (\d): Firma und Anschrift$/, {en: 'Step $1 of $2: Company and address', fr: 'Étape $1 sur $2 : Entreprise et adresse', es: 'Paso $1 de $2: Empresa y dirección', pt: 'Passo $1 de $2: Empresa e morada'}],
+    [/^Schritt (\d) von (\d): Steuern und Register$/, {en: 'Step $1 of $2: Tax and register', fr: 'Étape $1 sur $2 : Impôts et registre', es: 'Paso $1 de $2: Impuestos y registro', pt: 'Passo $1 de $2: Impostos e registo'}],
+    [/^Schritt (\d) von (\d): Bankverbindung$/, {en: 'Step $1 of $2: Bank details', fr: 'Étape $1 sur $2 : Coordonnées bancaires', es: 'Paso $1 de $2: Datos bancarios', pt: 'Passo $1 de $2: Dados bancários'}],
+    [/^Schritt (\d) von (\d): Öffnungszeiten$/, {en: 'Step $1 of $2: Opening hours', fr: 'Étape $1 sur $2 : Horaires', es: 'Paso $1 de $2: Horario', pt: 'Passo $1 de $2: Horário'}],
+    [/^Schritt (\d) von (\d): Angebote und Rückgabe$/, {en: 'Step $1 of $2: Quotes and returns', fr: 'Étape $1 sur $2 : Devis et retours', es: 'Paso $1 de $2: Presupuestos y devoluciones', pt: 'Passo $1 de $2: Orçamentos e devoluções'}],
     [/^Kontakte als CSV \((\d+)\)$/, {en: 'Contacts as CSV ($1)', fr: 'Contacts en CSV ($1)', es: 'Contactos en CSV ($1)', pt: 'Contactos em CSV ($1)'}]
   ].reverse().forEach(function (m) { I.muster.unshift(m); });
 })();
 
-// Kanu v13.42: Vario-Teilung als eigener Schaft
+// Kanu v13.44: Vario-Teilung als eigener Schaft
 (function () {
   var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
   [

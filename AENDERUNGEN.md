@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 23.12.2026 · Version v13.42 · neueste Version oben
+Stand: 23.12.2026 · Version v13.44 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -13,7 +13,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 
 ## Dezember 2026
 
-### v13.42 · 23.12.2026 · Vario-Teilung als eigener Schaft
+### v13.44 · 23.12.2026 · Vario-Teilung als eigener Schaft
 - **Paddel:** Die Option „Schafthärte“ heißt jetzt **„Schaft“** und hat vier Werte: weich, mittel, hart und **Vario-Teilung**. Vario ist damit ein eigener Schaft mit eigenem Bestand und Lagerplatz je Länge.
 - Im Demobestand hat das Jantex Beta 810 die neue Auswahl. Andere Paddel bekommen sie unter Lager › Artikel & Bestand am Artikel. Dort zuerst den bisherigen Schaft hinzufügen, dann die Vario-Teilung: Der vorhandene Bestand geht auf den ersten Schaft über.
 - Schon im Browser gespeicherte Optionen werden einmalig ergänzt. Wer die Vario-Teilung dort löscht, bekommt sie nicht wieder.

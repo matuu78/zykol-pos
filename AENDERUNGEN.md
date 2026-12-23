@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 23.12.2026 · Version v13.33 · neueste Version oben
+Stand: 23.12.2026 · Version v13.36 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -13,11 +13,22 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 
 ## Dezember 2026
 
-### v13.33 · 23.12.2026 · Bedienungsanleitung in allen Sprachen auf dem neuen Menü
+### v13.36 · 23.12.2026 · Bedienungsanleitung in allen Sprachen auf dem neuen Menü
 - **EN, FR, ES und PT** beschreiben jetzt das neue Menü mit sieben Bereichen und Reitern, das Konto-Fenster am eigenen Namen, die root-PIN je Gerät und „Menü sortieren“ in den Einstellungen. Bisher stand dort noch das alte Menü.
 - **Alle fünf Sprachen, auch Deutsch:** Jedes Kapitel nennt den Weg über Bereich und Reiter, zum Beispiel „Unter ‚Verkauf‘ den Reiter ‚Bestellungen‘ öffnen“. Lieferantenbestellungen stehen richtig unter Lager.
 - Englisch: Der Kassenabschluss heißt in der Anleitung wie in der Kasse „Cash-up“.
-- Nur Anleitung, keine Funktion geändert. Die Vario-Teilung (v13.32) ist ein eigener, noch offener Pull-Request und hier nicht enthalten.
+- Nur Anleitung, keine Funktion geändert. Die Vario-Teilung (v13.35) ist ein eigener, noch offener Pull-Request und hier nicht enthalten.
+
+### v13.34 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 3: Lager, Einkauf, Eingangsrechnungen)
+- **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
+- Verbunden sind jetzt auch **Lager & Historie**, **Inventur**, **Lieferanten** und **Lieferantenbestellungen** zu sehen, je nach Rechten der Person.
+- **Lager:** Bestand je Lagerort und Ausführung, Zu- und Abgang mit Grund buchen, umlagern, für Kunden reservieren, Lagerorte anlegen, Bewegungen ansehen.
+- **Inventur:** für alle Lagerorte oder einen starten, scannen oder Mengen eintragen, Differenzen begründen, abschließen. Zählliste und Protokoll zum Drucken.
+- **Einkauf:** Lieferanten pflegen, bestellen, Bestellung als PDF ansehen oder per E-Mail senden, Auftragsbestätigung eintragen. „Ware einbuchen“ geht auch für Teillieferungen und mit Seriennummern.
+- **Eingangsrechnungen:** zur Bestellung erfassen, mit PDF oder Foto. E-Rechnungen liest das ERP selbst. Zahlungen auch in Teilen buchen und zurücknehmen. Offene Rechnungen stehen unter Lieferantenbestellungen und sind auch aus „Offene Posten“ erreichbar.
+- **DATEV:** Der Buchungsstapel enthält jetzt auch Eingangsrechnungen und ihre Zahlungen, mit eigenen Konten für den Wareneingang.
+- ⚠️ Noch nicht an der verbundenen Kasse: Artikel anlegen oder ändern, Bestand per CSV importieren. DATEV ist noch nicht beim Steuerbüro geprüft.
+- Die Nummern v13.32 und v13.33 wurden nicht veröffentlicht (Vario-Teilung ist jetzt v13.35, die Anleitung v13.36).
 
 ### v13.31 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 2: Rechnungen, offene Posten, Einstellungen)
 - **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
@@ -29,7 +40,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - **TSE (fiskaly):** Zugang eintragen und mit „Verbindung prüfen“ testen. Das Geheimnis bleibt auf dem Server und wird nicht mehr angezeigt.
 - **DATEV:** Berater- und Mandantennummer, Konten (SKR03 und SKR04 als Vorlage) und der Buchungsstapel als Datei fürs Steuerbüro, jetzt mit Zahlungseingängen.
 - ⚠️ fiskaly und DATEV sind noch nicht mit echtem Konto oder beim Steuerbüro geprüft.
-- Die Nummern v13.29 und v13.30 wurden nicht veröffentlicht (Vario-Teilung ist jetzt v13.32, die Anleitung v13.33).
+- Die Nummern v13.29 und v13.30 wurden nicht veröffentlicht.
 
 ### v13.28 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 1)
 - **„Kasse verbinden“** (Einstellungen › ERP, oder die Adresse mit `?koppeln` öffnen): Server, Mandant und einmaligen Code eintragen. **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.

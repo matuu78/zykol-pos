@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 23.12.2026 · Version v13.37 · neueste Version oben
+Stand: 23.12.2026 · Version v13.41 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,23 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.41 · 23.12.2026 · Alle Bereiche an der verbundenen Kasse
+- **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
+- **Mit ERP sind jetzt alle Bereiche sichtbar, für die Modul und Recht da sind.** Eine Änderung an einer Kasse erscheint auch an den anderen. Ohne Internet wird sie gesendet, sobald die Verbindung wieder steht.
+- **Verkauf:** Angebote als PDF und per E-Mail, Übernahme in Rechnung oder Auftrag. Kundenbestellungen mit Anzahlung und Bestellung beim Lieferanten. Ausschreibungen.
+- **Werkstatt:** Eingebaute Teile gehen sofort vom Bestand ab. Abgerechnet wird mit echtem Bon oder echter Rechnung.
+- **Versand:** Auftrag aus dem Beleg, Packstation, Retoure zurück in den Bestand. DHL-Etiketten kommen aus der DHL-Sandbox über das ERP, der Zugang steht unter Einstellungen › Versand. Sonst wird die Sendungsnummer eingetragen.
+- **Planung:** Kalender, Aufgaben, Schichtplan, Urlaub mit Genehmigung, Krankmeldung, Zeiterfassung mit echten Stempelzeiten.
+- **Auswertung:** Dashboard, Umsatz, Berichte und Liquidität rechnen mit den Belegen aus dem ERP.
+- **Einstellungen:** Benutzer mit PIN, Rollen und Rechte, neue Kassen verbinden und verlorene Geräte sperren, Lagerorte, Öffnungszeiten, Schriften, Protokoll. Der Reiter „Module“ zeigt, was freigeschaltet ist. Geschaltet wird auf der root-Seite des ERP.
+- An der verbundenen Kasse ausgeblendet, weil es sie nur als Ansicht gibt: Drucker, Barcode-Scanner, Kartenterminal, Webshops, Fremd-ERP. Newsletter: Einwilligungen und Kontaktliste als Datei.
+
+### v13.40 · 23.12.2026 · Rechnung an der Kasse abschließen
+- **Die Knöpfe „Zurück“, „Bezahlen“ und „Abschließen“ stehen im Bezahlfenster jetzt immer sichtbar am unteren Rand.** Bisher lagen sie auf Laptop-Bildschirmen unterhalb des sichtbaren Bereichs.
+- **Rechnung auch bei Bar, Karte und PayPal:** Fehlt der Kunde, erscheint die Kundenauswahl direkt im selben Fenster. Ohne Kunden ist der Knopf grau und sagt, was fehlt.
+- Mit ERP: Lehnt das ERP eine Rechnung ab, steht der genaue Grund dabei. Sie lässt sich danach unter „Transaktionen“ am Bon nachholen. Fehlen die eigenen Firmendaten auf einer Rechnung, weist die Kasse darauf hin.
+- v13.38 und v13.39 sind für andere, noch offene Änderungen vergeben und hier nicht enthalten.
 
 ### v13.37 · 23.12.2026 · Artikel an der verbundenen Kasse pflegen
 - **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.

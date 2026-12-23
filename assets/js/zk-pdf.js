@@ -134,14 +134,17 @@
   function geladen(f, url, html) {
     var arg = /^(?:\.\/)?dokumentvorlage\.html(\?[^#]*)?(#.*)?$/.exec(url || '');
     if (!arg && url) return rahmenFuellen(f, url, html);
-    return skript('zk-dokument.js?v=41b7c6577c').then(function () {
+    var gezeichnet = function () {
+      // warten, bis die Vorlage gezeichnet ist (höchstens 8 s)
+      var ende = Date.now() + 8000;
+      return (function pruefen() { var r = f.contentDocument.getElementById('dc-root'); return (r && r.children.length) || Date.now() > ende ? 0 : warten(80).then(pruefen); })();
+    };
+    // Gekoppelte Kasse: Vorlage als echte Seite laden. Nur dann liefert der Service Worker ihre Dateien, wenn das Internet fehlt.
+    if (arg && navigator.serviceWorker && navigator.serviceWorker.controller) return rahmenFuellen(f, url, html).then(gezeichnet);
+    return skript('zk-dokument.js?v=05652c429a').then(function () {
       if (!arg) return rahmenFuellen(f, '', bilderEinsetzen(html || ''));
       var a = JSON.stringify({search: arg[1] || '', hash: arg[2] || ''}).replace(/</g, '\\u003c');
-      return rahmenFuellen(f, '', bilderEinsetzen(window.ZK_DOKUMENT.html).replace('<head>', function () { return '<head><script>window.ZK_ARG=' + a + '</' + 'script>'; })).then(function () {
-        // warten, bis die Vorlage gezeichnet ist (höchstens 8 s)
-        var ende = Date.now() + 8000;
-        return (function pruefen() { var r = f.contentDocument.getElementById('dc-root'); return (r && r.children.length) || Date.now() > ende ? 0 : warten(80).then(pruefen); })();
-      });
+      return rahmenFuellen(f, '', bilderEinsetzen(window.ZK_DOKUMENT.html).replace('<head>', function () { return '<head><script>window.ZK_ARG=' + a + '</' + 'script>'; })).then(gezeichnet);
     }, function () { return rahmenFuellen(f, url, html); });
   }
   function rahmenFuellen(f, url, html) {
@@ -1018,6 +1021,7 @@
   }
 
   function erzeugen(o) {
+    if (o.blob) return Promise.resolve({blob: o.blob, format: o.format || 'a4', fertig: true}); // fertiges PDF, z. B. aus dem ERP
     if (o.raster) return erzeugenRaster(o);
     return erzeugenVektor(o).catch(function (e) {
       if (window.console) console.warn('zk-pdf: Vektor-PDF fehlgeschlagen, nehme Bildweg', e);
@@ -1071,7 +1075,7 @@
       if (offen !== mein) return r;
       var url = URL.createObjectURL(r.blob); offen.url = url;
       var F = r.F || FORMATE[r.format];
-      el.querySelector('.f').textContent = F.label() + ' · ' + r.seiten + ' ' + (r.format === 'etikett' ? t('etiketten') : t(r.seiten === 1 ? 'seite' : 'seiten')) + (schlange.length ? ' · ' + t('weitere') : '');
+      el.querySelector('.f').textContent = F.label() + (r.fertig ? '' : ' · ' + r.seiten + ' ' + (r.format === 'etikett' ? t('etiketten') : t(r.seiten === 1 ? 'seite' : 'seiten'))) + (schlange.length ? ' · ' + t('weitere') : '');
       var inhalt = el.querySelector('.inhalt');
       inhalt.textContent = '';
       var fr = document.createElement('iframe');

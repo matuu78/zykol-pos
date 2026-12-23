@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 23.12.2026 · Version v13.36 · neueste Version oben
+Stand: 23.12.2026 · Version v13.39 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -13,11 +13,21 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 
 ## Dezember 2026
 
-### v13.36 · 23.12.2026 · Bedienungsanleitung in allen Sprachen auf dem neuen Menü
+### v13.39 · 23.12.2026 · Bedienungsanleitung in allen Sprachen auf dem neuen Menü
 - **EN, FR, ES und PT** beschreiben jetzt das neue Menü mit sieben Bereichen und Reitern, das Konto-Fenster am eigenen Namen, die root-PIN je Gerät und „Menü sortieren“ in den Einstellungen. Bisher stand dort noch das alte Menü.
 - **Alle fünf Sprachen, auch Deutsch:** Jedes Kapitel nennt den Weg über Bereich und Reiter, zum Beispiel „Unter ‚Verkauf‘ den Reiter ‚Bestellungen‘ öffnen“. Lieferantenbestellungen stehen richtig unter Lager.
 - Englisch: Der Kassenabschluss heißt in der Anleitung wie in der Kasse „Cash-up“.
-- Nur Anleitung, keine Funktion geändert. Die Vario-Teilung (v13.35) ist ein eigener, noch offener Pull-Request und hier nicht enthalten.
+- Nur Anleitung, keine Funktion geändert. Die Vario-Teilung (v13.38) ist ein eigener, noch offener Pull-Request und hier nicht enthalten.
+
+### v13.37 · 23.12.2026 · Artikel an der verbundenen Kasse pflegen
+- **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
+- **Neuer Artikel** unter Artikel & Bestand: Marke, Bezeichnung, Artikelnummer (leer = automatisch), EAN, Warengruppe, Preise, Umsatzsteuer, Lieferant, Lagerort, Anfangsbestand.
+- **Ausführungen:** bis zu drei Merkmale wie Farbe und Größe, je Ausführung eigene EAN, Nummer und eigener Preis. Einzelne Ausführungen lassen sich ausblenden.
+- **Ändern** über den Stift in der Artikelliste oder „Bearbeiten“ unter Lager & Historie. Nicht mehr geführte Artikel lassen sich ausblenden und wiederfinden.
+- **CSV-Import** für den Bestand: Spalten werden erkannt, erst kommt die Vorschau, dann wird gebucht. Zeilen mit Fehler werden übersprungen und genannt. Unbekannte Artikel und Lagerorte legt der Import auf Wunsch an. Den aktuellen Bestand gibt es als passende Datei.
+- Bestand „ohne Ausführung“ lässt sich auf die Ausführungen umbuchen.
+- Fehlermeldungen in den Lager-Fenstern stehen jetzt fest über den Knöpfen und gehen beim Rollen nicht unter.
+- Die Nummern v13.35 und v13.36 wurden nicht veröffentlicht.
 
 ### v13.34 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 3: Lager, Einkauf, Eingangsrechnungen)
 - **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
@@ -28,7 +38,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - **Eingangsrechnungen:** zur Bestellung erfassen, mit PDF oder Foto. E-Rechnungen liest das ERP selbst. Zahlungen auch in Teilen buchen und zurücknehmen. Offene Rechnungen stehen unter Lieferantenbestellungen und sind auch aus „Offene Posten“ erreichbar.
 - **DATEV:** Der Buchungsstapel enthält jetzt auch Eingangsrechnungen und ihre Zahlungen, mit eigenen Konten für den Wareneingang.
 - ⚠️ Noch nicht an der verbundenen Kasse: Artikel anlegen oder ändern, Bestand per CSV importieren. DATEV ist noch nicht beim Steuerbüro geprüft.
-- Die Nummern v13.32 und v13.33 wurden nicht veröffentlicht (Vario-Teilung ist jetzt v13.35, die Anleitung v13.36).
+- Die Nummern v13.32 und v13.33 wurden nicht veröffentlicht.
 
 ### v13.31 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 2: Rechnungen, offene Posten, Einstellungen)
 - **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.

@@ -85,7 +85,7 @@
   function melden(grund) { S.hoerer.forEach(function (f) { try { f(status(), grund || ''); } catch (e) { console.error(e); } }); }
   function status() {
     return {gekoppelt: !!S.kopplung, online: S.online, ausstehend: S.ausgang.length, abgelehnt: (S.meta.abgelehnt || []).length,
-      letzter: S.letzter, fehler: S.fehler, kasse: S.kopplung && S.kopplung.kasse, mandant: S.kopplung && S.kopplung.mandant, tse: S.tse};
+      letzter: S.letzter, fehler: S.fehler, kasse: S.kopplung && S.kopplung.kasse, mandant: S.kopplung && S.kopplung.mandant, server: S.kopplung && S.kopplung.server || '', geraet: S.kopplung && S.kopplung.geraet, tse: S.tse};
   }
 
   /* ---------- Server ---------- */
@@ -169,6 +169,7 @@
   function moduleUebernehmen(m) {
     if (!m || typeof m !== 'object') return;
     try { localStorage.setItem(LS_MODULE, JSON.stringify(m)); } catch (e) { /* Speicher voll oder gesperrt */ }
+    if (window.zkModulNeu) window.zkModulNeu();
   }
 
   // Firmenangaben des Servers für Bon und Kopfzeilen; die Demo-Angaben kommen nach dem Trennen zurück
@@ -206,6 +207,7 @@
     var k = S.kopplung;
     localStorage.removeItem(LS_KOPPLUNG);
     localStorage.removeItem(LS_MODULE);
+    Object.keys(localStorage).filter(function (x) { return x.indexOf('zykolPOS.erp.') === 0; }).forEach(function (x) { localStorage.removeItem(x); });
     var demo = localStorage.getItem(LS_FIRMA_ALT);
     if (demo !== null) { if (demo) localStorage.setItem(LS_FIRMA, demo); else localStorage.removeItem(LS_FIRMA); localStorage.removeItem(LS_FIRMA_ALT); }
     personSetzen(null);
@@ -388,7 +390,7 @@
     return Promise.all([
       api('GET', '/ich').then(function (ich) {
         S.mandantName = ich.mandant && ich.mandant.name;
-        return Promise.all([merken('module', ich.module).then(function (neu) { if (neu) moduleUebernehmen(ich.module); }), // wirkt beim nächsten Laden der Oberfläche
+        return Promise.all([merken('module', ich.module).then(function (neu) { if (neu) moduleUebernehmen(ich.module); }), // wirkt sofort
           merken('mandant', ich.mandant), merken('firma', ich.firma || null).then(function (neu) { if (neu) firmaUebernehmen(ich.firma); })]);
       }, function () {}),
       api('GET', '/kassen/personen').then(function (l) { return merken('personen', l); }).then(function (neu) { if (neu) S.stand++; }, function () {}),

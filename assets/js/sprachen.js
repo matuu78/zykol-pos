@@ -5217,3 +5217,16 @@ Verlauf|Histórico
     [/^„(.+)“ ist noch reserviert und kann nicht entfernt werden$/, {en: '“$1” is still reserved and cannot be removed', fr: '« $1 » est encore réservé et ne peut pas être supprimé', es: '«$1» aún está reservado y no se puede quitar', pt: '«$1» ainda está reservado e não pode ser removido'}]
   ].reverse().forEach(function (m) { I.muster.unshift(m); });
 })();
+
+// Kanu v13.40 / neutral v1.73: Rechnung an der Kasse nur mit Empfänger
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict || !I.muster) return;
+  [
+    ['Zuerst oben den Kunden wählen', 'Choose the customer above first', 'Choisissez d’abord le client ci-dessus', 'Elija primero el cliente arriba', 'Escolha primeiro o cliente acima'],
+    ['noch nicht erstellt', 'not created yet', 'pas encore créée', 'aún no creada', 'ainda não criada']
+  ].forEach(function (z) { if (I.dict[z[0]]) return; I.dict[z[0]] = {en: z[1], fr: z[2], es: z[3], pt: z[4]}; });
+  [
+    [/^Der Verkauf ist gebucht, die Rechnung nicht ausgegeben: (.+)\. Danach unter „Transaktionen“ am Bon nachholen\.$/, {en: 'The sale is booked, the invoice was not issued: §1. Afterwards create it from the receipt under “Transactions”.', fr: 'La vente est enregistrée, la facture n’a pas été émise : §1. Ensuite, créez-la depuis le ticket sous « Transactions ».', es: 'La venta está registrada, la factura no se emitió: §1. Después créela desde el ticket en «Transacciones».', pt: 'A venda está registada, a fatura não foi emitida: §1. Depois crie-a a partir do talão em «Transações».'}],
+    [/^Rechnung (\S+) abgeschlossen\. Auf der Rechnung fehlen Angaben zur Firma: bitte unter Einstellungen › Firma eintragen\.$/, {en: 'Invoice $1 completed. Company details are missing on the invoice: please enter them under Settings › Company.', fr: 'Facture $1 terminée. Il manque les données de l’entreprise sur la facture : saisissez-les sous Paramètres › Entreprise.', es: 'Factura $1 finalizada. Faltan los datos de la empresa en la factura: introdúzcalos en Ajustes › Empresa.', pt: 'Fatura $1 concluída. Faltam os dados da empresa na fatura: introduza-os em Definições › Empresa.'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });
+})();

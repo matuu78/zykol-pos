@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 23.12.2026 · Version v13.37 · neueste Version oben
+Stand: 23.12.2026 · Version v13.40 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.40 · 23.12.2026 · Rechnung an der Kasse abschließen
+- **Die Knöpfe „Zurück“, „Bezahlen“ und „Abschließen“ stehen im Bezahlfenster jetzt immer sichtbar am unteren Rand.** Bisher lagen sie auf Laptop-Bildschirmen unterhalb des sichtbaren Bereichs.
+- **Rechnung auch bei Bar, Karte und PayPal:** Fehlt der Kunde, erscheint die Kundenauswahl direkt im selben Fenster. Ohne Kunden ist der Knopf grau und sagt, was fehlt.
+- Mit ERP: Lehnt das ERP eine Rechnung ab, steht der genaue Grund dabei. Sie lässt sich danach unter „Transaktionen“ am Bon nachholen. Fehlen die eigenen Firmendaten auf einer Rechnung, weist die Kasse darauf hin.
+- v13.38 und v13.39 sind für andere, noch offene Änderungen vergeben und hier nicht enthalten.
 
 ### v13.37 · 23.12.2026 · Artikel an der verbundenen Kasse pflegen
 - **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.

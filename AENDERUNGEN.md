@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 22.12.2026 · Version v13.27 · neueste Version oben
+Stand: 23.12.2026 · Version v13.30 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -13,11 +13,21 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 
 ## Dezember 2026
 
-### v13.27 · 22.12.2026 · Bedienungsanleitung in allen Sprachen auf dem neuen Menü
+### v13.30 · 23.12.2026 · Bedienungsanleitung in allen Sprachen auf dem neuen Menü
 - **EN, FR, ES und PT** beschreiben jetzt das neue Menü mit sieben Bereichen und Reitern, das Konto-Fenster am eigenen Namen, die root-PIN je Gerät und „Menü sortieren“ in den Einstellungen. Bisher stand dort noch das alte Menü.
 - **Alle fünf Sprachen, auch Deutsch:** Jedes Kapitel nennt den Weg über Bereich und Reiter, zum Beispiel „Unter ‚Verkauf‘ den Reiter ‚Bestellungen‘ öffnen“. Lieferantenbestellungen stehen richtig unter Lager.
 - Englisch: Der Kassenabschluss heißt in der Anleitung wie in der Kasse „Cash-up“.
-- Nur Anleitung, keine Funktion geändert. Die Nummer v13.24 war für diese Änderung vorgesehen und wird nicht einzeln veröffentlicht. Die Vario-Teilung (v13.26) ist ein eigener, noch offener Pull-Request und hier nicht enthalten.
+- Nur Anleitung, keine Funktion geändert. Die Vario-Teilung (v13.26/v13.29) ist ein eigener, noch offener Pull-Request und hier nicht enthalten.
+
+### v13.28 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 1)
+- **„Kasse verbinden“** (Einstellungen › ERP, oder die Adresse mit `?koppeln` öffnen): Server, Mandant und einmaligen Code eintragen. **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
+- Verbunden arbeitet die Kasse mit echten Daten aus dem ERP: Artikel mit Ausführungen, eigenen Preisen und EAN, Kunden, Seriennummern, Bestand und Journal. Personen melden sich mit der PIN aus dem ERP an, auch die Rechte kommen von dort.
+- **Verkauf:** Belegnummer und TSE-Angaben vergibt das ERP, Rechnungen kommen als fertiges PDF von dort. Storno, Tagesabschluss mit Z-Bericht und DSFinV-K-Export laufen ebenfalls über das ERP.
+- **Ohne Internet** wird weiter verkauft: Der Bon trägt eine vorläufige Nummer und den Hinweis auf den TSE-Ausfall. Sobald die Verbindung da ist, werden die Verkäufe übertragen. Die Kasse öffnet und entsperrt auch ohne Internet. Rechnung, Storno, Rabattänderung und Tagesabschluss brauchen eine Verbindung.
+- Verbunden sind zunächst nur Kasse, Kassenabschluss, Transaktionen, Artikel und Kunden zu sehen. Rechnungen, Offene Posten, Lager, Einkauf und die übrigen Bereiche folgen.
+- Für alle Kassen: „Umsatz heute“ zieht Stornos nicht mehr doppelt ab, das Journal zeigt „Storno“ und „Retoure“ als Status, „Öffnen“ steht in Hinweisen nur noch, wenn es einen Beleg dazu gibt.
+- Weiter simuliert: Kartenterminal und PayPal. Die TSE des ERP läuft im Testbetrieb, der Bon weist darauf hin.
+- v13.26 (Vario-Teilung) und v13.27 (Anleitung zum neuen Menü) liegen in eigenen Pull-Requests und sind hier nicht enthalten.
 
 ### v13.25 · 22.12.2026 · E-Mail-Postfächer in den Einstellungen
 - Neuer Reiter **„E-Mail“** (Einstellungen): Mailserver anbinden. Anbieter wählen (All-Inkl, IONOS, STRATO, Google, Microsoft 365 oder anderer), Absender, Benutzername und Passwort eintragen, „Verbindung testen“, „Speichern“.

@@ -23,11 +23,11 @@
 <x-dc></x-dc>
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;featureLeiste&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}"></script>
 <noscript>zykol.POS benötigt JavaScript.</noscript>
-<script>window.ZK_V = '13.27'; window.ZK_H = {bedienungsanleitung: '0b1c57385e', sprachen: 'c20bfbaa9b'};</script>
+<script>window.ZK_V = '13.30'; window.ZK_H = {bedienungsanleitung: 'acec6dab2b', sprachen: '428a9b639c'};</script>
 <!--zk-teile-->
-<script src="assets/app/01-stile.js?v=61ad129b96"></script>
+<script src="assets/app/01-stile.js?v=f9d9f8be14"></script>
 <script src="assets/app/02-anmeldung-navigation.js?v=0571606b68"></script>
-<script src="assets/app/03-kasse-bis-boote.js?v=141abcaf16"></script>
+<script src="assets/app/03-kasse-bis-boote.js?v=7688e7021b"></script>
 <script src="assets/app/03b-opliste.js?v=8ba9a5ad13"></script>
 <script src="assets/app/03c-eingangsrechnung.js?v=aea46b5d51"></script>
 <script src="assets/app/03d-liquiditaet.js?v=65060d78cc"></script>
@@ -37,15 +37,15 @@
 <script src="assets/app/045-werkstatt.js?v=c956892679"></script>
 <script src="assets/app/046-ausschreibungen.js?v=271ad5cd51"></script>
 <script src="assets/app/047-versand.js?v=77a2eb77ba"></script>
-<script src="assets/app/048-kassenabschluss.js?v=e564b32839"></script>
+<script src="assets/app/048-kassenabschluss.js?v=f60d4aed3c"></script>
 <script src="assets/app/049-inventur.js?v=8b7ef79480"></script>
-<script src="assets/app/05-einstellungen.js?v=8ded16b9b3"></script>
+<script src="assets/app/05-einstellungen.js?v=b2857cad26"></script>
 <script src="assets/app/05a-einstellungen-personal.js?v=399e900823"></script>
-<script src="assets/app/06-dialoge.js?v=cb7ce0ed8b"></script>
+<script src="assets/app/06-dialoge.js?v=105a80cab2"></script>
 <script src="assets/app/07-fusszeile-overlays.js?v=84c836d9a3"></script>
-<script src="assets/app/11-daten-artikel-lieferanten.js?v=511df723cf"></script>
+<script src="assets/app/11-daten-artikel-lieferanten.js?v=ce37eb70ad"></script>
 <script src="assets/app/12-daten-transaktionen.js?v=f14fa8ac7b"></script>
-<script src="assets/app/13-daten-kunden-kalender-rechte.js?v=5319c14562"></script>
+<script src="assets/app/13-daten-kunden-kalender-rechte.js?v=42a01b4d74"></script>
 <script src="assets/app/14-umsatz-dashboard.js?v=460f95ce8c"></script>
 <script src="assets/app/145-werkstatt.js?v=9805e391cc"></script>
 <script src="assets/app/146-versand.js?v=3350c08404"></script>
@@ -57,7 +57,7 @@
 <script src="assets/app/149e-einkauf.js?v=48a85ba97f"></script>
 <script src="assets/app/149f-faktura.js?v=35cb58d674"></script>
 <script src="assets/app/149i-inventur.js?v=821e3e878e"></script>
-<script src="assets/app/149k-kassenabschluss.js?v=ce0df019f4"></script>
+<script src="assets/app/149k-kassenabschluss.js?v=94e8cee4b3"></script>
 <script src="assets/app/149l-liquiditaet.js?v=52088d1e9e"></script>
 <script src="assets/app/149m-module.js?v=4c9b592d57"></script>
 <script src="assets/app/149n-news.js?v=00c6f18cca"></script>
@@ -66,9 +66,10 @@
 <script src="assets/app/149r-eingangsrechnung.js?v=08a5ad8eb7"></script>
 <script src="assets/app/149s-schriften.js?v=fae338b117"></script>
 <script src="assets/app/149w-wetter.js?v=a63f0367f5"></script>
-<script src="assets/app/15-komponente.js?v=ede59b27f3"></script>
-<script src="assets/app/16-ansichtswerte.js?v=4f3af0d67a"></script>
-<script src="assets/app/16b-ansichtswerte.js?v=a1ccc34559"></script>
+<script src="assets/app/149z-erp.js?v=12b0da7bc6"></script>
+<script src="assets/app/15-komponente.js?v=42a41edb3d"></script>
+<script src="assets/app/16-ansichtswerte.js?v=6b45e5dc1c"></script>
+<script src="assets/app/16b-ansichtswerte.js?v=da6893a7e7"></script>
 <!--/zk-teile-->
 <script>
 /* zykol.POS – Lader: Teile aus assets/app/ zu Oberfläche und Logik zusammensetzen, dann die Laufzeit starten */
@@ -82,10 +83,16 @@
 })();
 </script>
 <script src="assets/js/zk-dsfinvk.js?v=e2a2e2e06b"></script>
-<script src="assets/js/zk-tse.js?v=c1d0968517"></script>
-<script src="assets/js/dc-runtime.js?v=ee4a33f0ac"></script>
-<script src="assets/js/zk-schriften.js?v=57ce0e12f6"></script>
-<script src="assets/js/zk-pdf.js?v=71a3314ecf"></script>
+<script src="assets/js/zk-tse.js?v=cad68ccc76"></script>
+<script src="assets/js/zk-erp.js?v=4b8acb81a9"></script>
+<script>
+/* Laufzeit erst starten, wenn der lokale Stand des ERP geladen ist (gekoppelte Kasse, auch ohne Internet) */
+(function () {
+  var dateien = ['assets/js/dc-runtime.js?v=ee4a33f0ac', 'assets/js/zk-schriften.js?v=57ce0e12f6', 'assets/js/zk-pdf.js?v=9105e4d371'];
+  var los = function () { dateien.forEach(function (d) { var s = document.createElement('script'); s.src = d; s.async = false; document.body.appendChild(s); }); };
+  (window.ZK_ERP ? ZK_ERP.bereit() : Promise.resolve()).then(los, los);
+})();
+</script>
 </body></html>
 
 </body></html>

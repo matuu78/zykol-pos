@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 23.12.2026 · Version v13.28 · neueste Version oben
+Stand: 23.12.2026 · Version v13.31 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,18 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.31 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 2: Rechnungen, offene Posten, Einstellungen)
+- **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
+- Verbunden sind jetzt auch **Rechnungen**, **Offene Posten** und **Einstellungen** zu sehen. Lager und Einkauf folgen.
+- **Rechnungen:** ohne Kasse schreiben (Artikel mit Ausführung und Seriennummer, freie Positionen, eigenes Zahlungsziel), ansehen, per E-Mail senden und stornieren. Nummer und PDF kommen aus dem ERP.
+- **„Zahlung erfassen“** bucht auch Teilzahlungen, mit Datum und Zahlungsweg. Der Rest bleibt offen, eine falsche Zahlung lässt sich zurücknehmen. Bargeld läuft weiter über die Kasse.
+- **Mahnungen** druckt oder verschickt das ERP. Läuft die Frist der letzten Mahnung noch, fragt die Kasse vorher nach.
+- **Einstellungen:** E-Mail-Postfächer mit echter Verbindungsprüfung, Firma, Aussehen der Dokumente (Logo, Schriften, Farbe) mit Musterrechnung, Mahnfristen.
+- **TSE (fiskaly):** Zugang eintragen und mit „Verbindung prüfen“ testen. Das Geheimnis bleibt auf dem Server und wird nicht mehr angezeigt.
+- **DATEV:** Berater- und Mandantennummer, Konten (SKR03 und SKR04 als Vorlage) und der Buchungsstapel als Datei fürs Steuerbüro, jetzt mit Zahlungseingängen.
+- ⚠️ fiskaly und DATEV sind noch nicht mit echtem Konto oder beim Steuerbüro geprüft.
+- Die Nummern v13.29 und v13.30 gehören zu offenen Pull-Requests und sind hier nicht enthalten.
 
 ### v13.28 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 1)
 - **„Kasse verbinden“** (Einstellungen › ERP, oder die Adresse mit `?koppeln` öffnen): Server, Mandant und einmaligen Code eintragen. **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.

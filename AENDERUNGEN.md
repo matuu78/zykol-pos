@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 23.12.2026 · Version v13.43 · neueste Version oben
+Stand: 23.12.2026 · Version v13.44 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -13,11 +13,17 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 
 ## Dezember 2026
 
+### v13.44 · 23.12.2026 · Vario-Teilung als eigener Schaft
+- **Paddel:** Die Option „Schafthärte“ heißt jetzt **„Schaft“** und hat vier Werte: weich, mittel, hart und **Vario-Teilung**. Vario ist damit ein eigener Schaft mit eigenem Bestand und Lagerplatz je Länge.
+- Im Demobestand hat das Jantex Beta 810 die neue Auswahl. Andere Paddel bekommen sie unter Lager › Artikel & Bestand am Artikel. Dort zuerst den bisherigen Schaft hinzufügen, dann die Vario-Teilung: Der vorhandene Bestand geht auf den ersten Schaft über.
+- Schon im Browser gespeicherte Optionen werden einmalig ergänzt. Wer die Vario-Teilung dort löscht, bekommt sie nicht wieder.
+- Der Preis ist für alle Schäfte gleich; Aufpreise je Ausführung kennt der Prototyp nicht.
+
 ### v13.43 · 23.12.2026 · Bedienungsanleitung in allen Sprachen auf dem neuen Menü
 - **EN, FR, ES und PT** beschreiben jetzt das neue Menü mit sieben Bereichen und Reitern, das Konto-Fenster am eigenen Namen, die root-PIN je Gerät und „Menü sortieren“ in den Einstellungen. Bisher stand dort noch das alte Menü.
 - **Alle fünf Sprachen, auch Deutsch:** Jedes Kapitel nennt den Weg über Bereich und Reiter, zum Beispiel „Unter ‚Verkauf‘ den Reiter ‚Bestellungen‘ öffnen“. Lieferantenbestellungen stehen richtig unter Lager.
 - Englisch: Der Kassenabschluss heißt in der Anleitung wie in der Kasse „Cash-up“.
-- Nur Anleitung, keine Funktion geändert. Die Vario-Teilung (v13.44) ist ein eigener, noch offener Pull-Request und hier nicht enthalten.
+- Nur Anleitung, keine Funktion geändert.
 
 ### v13.41 · 23.12.2026 · Alle Bereiche an der verbundenen Kasse
 - **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
@@ -77,7 +83,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - Verbunden sind zunächst nur Kasse, Kassenabschluss, Transaktionen, Artikel und Kunden zu sehen. Rechnungen, Offene Posten, Lager, Einkauf und die übrigen Bereiche folgen.
 - Für alle Kassen: „Umsatz heute“ zieht Stornos nicht mehr doppelt ab, das Journal zeigt „Storno“ und „Retoure“ als Status, „Öffnen“ steht in Hinweisen nur noch, wenn es einen Beleg dazu gibt.
 - Weiter simuliert: Kartenterminal und PayPal. Die TSE des ERP läuft im Testbetrieb, der Bon weist darauf hin.
-- v13.26 (Vario-Teilung) und v13.27 (Anleitung zum neuen Menü) liegen in eigenen Pull-Requests und sind hier nicht enthalten.
+- v13.27 (Anleitung zum neuen Menü) liegt in einem eigenen Pull-Request. Die Vario-Teilung kommt in einer späteren Version.
 
 ### v13.25 · 22.12.2026 · E-Mail-Postfächer in den Einstellungen
 - Neuer Reiter **„E-Mail“** (Einstellungen): Mailserver anbinden. Anbieter wählen (All-Inkl, IONOS, STRATO, Google, Microsoft 365 oder anderer), Absender, Benutzername und Passwort eintragen, „Verbindung testen“, „Speichern“.
@@ -85,7 +91,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - Das Fenster „Mahnung per E-Mail“ nennt den Absender oder weist darauf hin, dass noch kein Postfach eingerichtet ist.
 - Neues Kapitel in der Bedienungsanleitung, alle Texte in fünf Sprachen.
 - Simuliert: Es geht keine E-Mail hinaus, „Verbindung testen“ prüft nur die Angaben. Das Passwort wird nicht gespeichert.
-- v13.23 (Vario-Teilung) und v13.24 (Anleitung zum neuen Menü) liegen in eigenen Pull-Requests und sind hier nicht enthalten.
+- v13.24 (Anleitung zum neuen Menü) liegt in einem eigenen Pull-Request. Die Vario-Teilung kommt in einer späteren Version.
 
 ### v13.22 · 22.12.2026 · Überweisungsvorschlag auf das Unterkonto
 - Neue Karte **„Überweisung auf das Unterkonto“** (Finanzen › Rückstellungen): IBAN des Unterkontos einmal eintragen (wird geprüft). Danach steht der fertige Vorschlag da: Empfänger, IBAN, Betrag, Verwendungszweck zum Kopieren und als QR-Code für die Banking-App.

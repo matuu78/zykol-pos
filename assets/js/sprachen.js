@@ -5484,3 +5484,16 @@ Verlauf|Histórico
     [/^Kontakte als CSV \((\d+)\)$/, {en: 'Contacts as CSV ($1)', fr: 'Contacts en CSV ($1)', es: 'Contactos en CSV ($1)', pt: 'Contactos em CSV ($1)'}]
   ].reverse().forEach(function (m) { I.muster.unshift(m); });
 })();
+
+// Kanu v13.44: Vario-Teilung als eigener Schaft
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  [
+    ['Schaft', 'Shaft', 'Manche', 'Caña', 'Haste'],
+    ['weich', 'soft', 'souple', 'blanda', 'macia'],
+    ['mittel', 'medium', 'moyen', 'media', 'média'],
+    ['hart', 'hard', 'rigide', 'dura', 'dura'],
+    ['Vario-Teilung', 'Vario joint', 'Raccord Vario', 'Unión Vario', 'União Vario'],
+    ['Neue Option, z. B. Drehwinkel', 'New option, e.g. feather angle', 'Nouvelle option, p. ex. angle de croisement', 'Nueva opción, p. ej. ángulo de giro', 'Nova opção, p. ex. ângulo de rotação']
+  ].forEach(function (r) { if (!I.dict[r[0]]) I.dict[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
+})();

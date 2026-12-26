@@ -23,7 +23,7 @@
 <x-dc></x-dc>
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;featureLeiste&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}"></script>
 <noscript>zykol.POS benötigt JavaScript.</noscript>
-<script>window.ZK_V = '13.42'; window.ZK_H = {bedienungsanleitung: 'e62ff32f57', sprachen: '8e6c81c97b'};</script>
+<script>window.ZK_V = '13.43'; window.ZK_H = {bedienungsanleitung: 'b291179d8c', sprachen: '8e6c81c97b'};</script>
 <!--zk-teile-->
 <script src="assets/app/01-stile.js?v=f9d9f8be14"></script>
 <script src="assets/app/02-anmeldung-navigation.js?v=0571606b68"></script>
@@ -96,7 +96,7 @@
 <script>
 /* Laufzeit erst starten, wenn der lokale Stand des ERP geladen ist (gekoppelte Kasse, auch ohne Internet) */
 (function () {
-  var dateien = ['assets/js/dc-runtime.js?v=ee4a33f0ac', 'assets/js/zk-schriften.js?v=57ce0e12f6', 'assets/js/zk-pdf.js?v=aaa5f359d6'];
+  var dateien = ['assets/js/dc-runtime.js?v=ee4a33f0ac', 'assets/js/zk-schriften.js?v=57ce0e12f6', 'assets/js/zk-pdf.js?v=2d584bd31c'];
   var los = function () { dateien.forEach(function (d) { var s = document.createElement('script'); s.src = d; s.async = false; document.body.appendChild(s); }); };
   (window.ZK_ERP ? ZK_ERP.bereit() : Promise.resolve()).then(los, los);
 })();

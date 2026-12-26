@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 23.12.2026 · Version v13.41 · neueste Version oben
+Stand: 23.12.2026 · Version v13.43 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.43 · 23.12.2026 · Bedienungsanleitung in allen Sprachen auf dem neuen Menü
+- **EN, FR, ES und PT** beschreiben jetzt das neue Menü mit sieben Bereichen und Reitern, das Konto-Fenster am eigenen Namen, die root-PIN je Gerät und „Menü sortieren“ in den Einstellungen. Bisher stand dort noch das alte Menü.
+- **Alle fünf Sprachen, auch Deutsch:** Jedes Kapitel nennt den Weg über Bereich und Reiter, zum Beispiel „Unter ‚Verkauf‘ den Reiter ‚Bestellungen‘ öffnen“. Lieferantenbestellungen stehen richtig unter Lager.
+- Englisch: Der Kassenabschluss heißt in der Anleitung wie in der Kasse „Cash-up“.
+- Nur Anleitung, keine Funktion geändert. Die Vario-Teilung (v13.44) ist ein eigener, noch offener Pull-Request und hier nicht enthalten.
 
 ### v13.41 · 23.12.2026 · Alle Bereiche an der verbundenen Kasse
 - **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
@@ -28,7 +34,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - **Die Knöpfe „Zurück“, „Bezahlen“ und „Abschließen“ stehen im Bezahlfenster jetzt immer sichtbar am unteren Rand.** Bisher lagen sie auf Laptop-Bildschirmen unterhalb des sichtbaren Bereichs.
 - **Rechnung auch bei Bar, Karte und PayPal:** Fehlt der Kunde, erscheint die Kundenauswahl direkt im selben Fenster. Ohne Kunden ist der Knopf grau und sagt, was fehlt.
 - Mit ERP: Lehnt das ERP eine Rechnung ab, steht der genaue Grund dabei. Sie lässt sich danach unter „Transaktionen“ am Bon nachholen. Fehlen die eigenen Firmendaten auf einer Rechnung, weist die Kasse darauf hin.
-- v13.38 und v13.39 sind für andere, noch offene Änderungen vergeben und hier nicht enthalten.
+- Die Nummern v13.38 und v13.39 wurden nicht veröffentlicht.
 
 ### v13.37 · 23.12.2026 · Artikel an der verbundenen Kasse pflegen
 - **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
@@ -38,7 +44,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - **CSV-Import** für den Bestand: Spalten werden erkannt, erst kommt die Vorschau, dann wird gebucht. Zeilen mit Fehler werden übersprungen und genannt. Unbekannte Artikel und Lagerorte legt der Import auf Wunsch an. Den aktuellen Bestand gibt es als passende Datei.
 - Bestand „ohne Ausführung“ lässt sich auf die Ausführungen umbuchen.
 - Fehlermeldungen in den Lager-Fenstern stehen jetzt fest über den Knöpfen und gehen beim Rollen nicht unter.
-- v13.35 und v13.36 sind für andere, noch offene Änderungen vergeben und hier nicht enthalten.
+- Die Nummern v13.35 und v13.36 wurden nicht veröffentlicht.
 
 ### v13.34 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 3: Lager, Einkauf, Eingangsrechnungen)
 - **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
@@ -49,7 +55,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - **Eingangsrechnungen:** zur Bestellung erfassen, mit PDF oder Foto. E-Rechnungen liest das ERP selbst. Zahlungen auch in Teilen buchen und zurücknehmen. Offene Rechnungen stehen unter Lieferantenbestellungen und sind auch aus „Offene Posten“ erreichbar.
 - **DATEV:** Der Buchungsstapel enthält jetzt auch Eingangsrechnungen und ihre Zahlungen, mit eigenen Konten für den Wareneingang.
 - ⚠️ Noch nicht an der verbundenen Kasse: Artikel anlegen oder ändern, Bestand per CSV importieren. DATEV ist noch nicht beim Steuerbüro geprüft.
-- Die Nummern v13.32 und v13.33 gehören zu offenen Pull-Requests und sind hier nicht enthalten.
+- Die Nummern v13.32 und v13.33 wurden nicht veröffentlicht.
 
 ### v13.31 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 2: Rechnungen, offene Posten, Einstellungen)
 - **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.
@@ -61,7 +67,7 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 - **TSE (fiskaly):** Zugang eintragen und mit „Verbindung prüfen“ testen. Das Geheimnis bleibt auf dem Server und wird nicht mehr angezeigt.
 - **DATEV:** Berater- und Mandantennummer, Konten (SKR03 und SKR04 als Vorlage) und der Buchungsstapel als Datei fürs Steuerbüro, jetzt mit Zahlungseingängen.
 - ⚠️ fiskaly und DATEV sind noch nicht mit echtem Konto oder beim Steuerbüro geprüft.
-- Die Nummern v13.29 und v13.30 gehören zu offenen Pull-Requests und sind hier nicht enthalten.
+- Die Nummern v13.29 und v13.30 wurden nicht veröffentlicht.
 
 ### v13.28 · 23.12.2026 · Kasse mit dem ERP verbinden (Teil 1)
 - **„Kasse verbinden“** (Einstellungen › ERP, oder die Adresse mit `?koppeln` öffnen): Server, Mandant und einmaligen Code eintragen. **Ohne Verbindung bleibt alles wie bisher** im Demo-Betrieb.

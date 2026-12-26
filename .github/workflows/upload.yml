@@ -1,0 +1,100 @@
+# Lädt die Kasse nach jedem Merge in main per FTPS auf den Webspace.
+#
+# Einmalig einzurichten (Settings › Secrets and variables › Actions):
+#   Secrets   FTP_HOST, FTP_BENUTZER, FTP_PASSWORT  (eigener FTP-Benutzer nur für diese Adresse)
+#   Variables UPLOAD_AKTIV = ja                     (ohne „ja“ wird nur geprobt, nie hochgeladen)
+#
+# Von Hand: Actions › „Upload“ › Run workflow (Probelauf, Hochladen oder Rückfall auf vX.Y).
+name: Upload
+
+on:
+  push:
+    branches: [main]
+    paths: [index.html, dokumentvorlage.html, sw.js, .htaccess, "assets/**", "api/**"]
+  workflow_dispatch:
+    inputs:
+      aktion:
+        description: Was soll passieren?
+        type: choice
+        options: [probelauf, hochladen, rueckfall]
+        default: probelauf
+      version:
+        description: Nur für rueckfall, z. B. v13.22
+        type: string
+
+permissions:
+  contents: write # nur für den Tag vX.Y
+
+concurrency:
+  group: upload
+  cancel-in-progress: false
+
+env:
+  ADRESSE: https://pos.zykol.de/
+  ORDNER: ""
+
+jobs:
+  upload:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Hochladen
+        id: hochladen
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_BENUTZER: ${{ secrets.FTP_BENUTZER }}
+          FTP_PASSWORT: ${{ secrets.FTP_PASSWORT }}
+          AKTIV: ${{ vars.UPLOAD_AKTIV }}
+          AKTION: ${{ inputs.aktion || 'automatisch' }}
+          VERSION: ${{ inputs.version }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          args=(--adresse "$ADRESSE" --ordner "$ORDNER")
+          befehl=hochladen
+          case "$AKTION" in
+            automatisch)
+              if [ -z "$FTP_HOST$FTP_BENUTZER$FTP_PASSWORT" ]; then
+                echo "::notice::Noch keine Zugänge eingetragen, nichts hochgeladen."
+                exit 0
+              fi
+              if [ "$AKTIV" != "ja" ]; then befehl=probelauf; fi ;;
+            probelauf)
+              befehl=probelauf ;;
+            hochladen|rueckfall)
+              if [ "$AKTIV" != "ja" ]; then
+                echo "::error::Upload ist nicht freigegeben (Variable UPLOAD_AKTIV = ja fehlt)."
+                exit 1
+              fi ;;
+          esac
+          if [ "$AKTION" = rueckfall ]; then
+            if ! [[ "$VERSION" =~ ^v[0-9]+(\.[0-9]+)+$ ]] || ! git rev-parse -q --verify "refs/tags/$VERSION^{commit}" >/dev/null; then
+              echo "::error::Version fehlt oder hat keinen Tag. Schreibweise: v13.22"
+              exit 1
+            fi
+            args+=(--stand "refs/tags/$VERSION" --rueckfall)
+          fi
+          python3 .github/upload/upload.py "$befehl" "${args[@]}"
+          if [ "$befehl" = hochladen ] && [ "$AKTION" != rueckfall ]; then
+            echo "tag=ja" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Tag setzen
+        if: steps.hochladen.outputs.tag == 'ja'
+        continue-on-error: true
+        run: |
+          version=$(sed -nE "s/.*ZK_V = '([0-9.]+)'.*/\1/p" "${ORDNER:+$ORDNER/}index.html" | head -1)
+          if [ -z "$version" ]; then echo "::error::Keine Version gefunden."; exit 1; fi
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "Tag v$version gibt es schon."
+            exit 0
+          fi
+          # Ziel: letzter Commit, der die App geändert hat (nicht der Merge)
+          ziel=$(git log -1 --no-merges --format=%H -- "${ORDNER:-.}" ':(exclude).github' ':(exclude)*.md')
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            tag -a "v$version" "$ziel" -m "zykol-pos v$version"
+          git push origin "refs/tags/v$version"

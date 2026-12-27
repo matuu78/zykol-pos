@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 27.12.2026 · Version v13.50 · neueste Version oben
+Stand: 27.12.2026 · Version v13.51 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.51 · 27.12.2026 · Neue Bedienungsanleitung
+- **Bedienungsanleitung in fünf Sprachen erneuert** (Einstellungen › Bedienungsanleitung): Alle Wege passen zum neuen Menü, auch für Handy und Tablet. Jetzt 40 statt 35 Kapitel.
+- **Fünf neue Kapitel:** Menü und Statusanzeige, Kasse mit dem ERP verbinden, Geräte im ERP freigeben, Module bestellen, Arbeiten mit dem ERP (Karte und PayPal von Hand bestätigen, ohne Internet verkaufen, DATEV, TSE).
+- Knopf- und Reiternamen stehen in Englisch, Französisch, Spanisch und Portugiesisch jetzt genauso da wie in der Kasse.
+- **Behoben:** Auf dem Tablet ragten die Knöpfe über der Artikelliste rechts hinaus. Zwei portugiesische Bezeichnungen ergänzt.
 
 ### v13.50 · 27.12.2026 · Oberfläche im Apple-Stil, Menü neu sortiert
 - **Menü nach Arbeitsablauf:** Dashboard (Übersicht, Umsatz, Berichte) · Kasse (Kasse, Transaktionen, Kassenabschluss) · Verkauf (Kunden, Angebote, Bestellungen, Versand, Packstation, Rechnungen, Ausschreibungen) · Lager (Artikel, Bestand, Inventur & Import, Lieferantenbestellungen, Lieferanten) · Werkstatt (Werkstatt, Verkaufte Artikel) · Planung · Finanzen (Offene Posten, Liquidität, Rückstellungen). Die doppelte Reiterleiste unter „Artikel & Bestand“ entfällt, „OP-Liste“ heißt im Menü „Offene Posten“, „Lager & Historie“ heißt „Bestand“.

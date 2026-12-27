@@ -23,7 +23,7 @@
 <x-dc></x-dc>
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;featureLeiste&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}"></script>
 <noscript>zykol.POS benötigt JavaScript.</noscript>
-<script>window.ZK_V = '13.45'; window.ZK_H = {bedienungsanleitung: '277796b24f', sprachen: '7211f8b705'};</script>
+<script>window.ZK_V = '13.46'; window.ZK_H = {bedienungsanleitung: '277796b24f', sprachen: '8d446f4233'};</script>
 <!--zk-teile-->
 <script src="assets/app/01-stile.js?v=4eb207e6c4"></script>
 <script src="assets/app/02-anmeldung-navigation.js?v=0571606b68"></script>
@@ -74,7 +74,7 @@
 <script src="assets/app/149z5-erp-bereiche.js?v=9217c77da1"></script>
 <script src="assets/app/149z6-erp-bruecken.js?v=a91f725c47"></script>
 <script src="assets/app/149z7-erp-fach.js?v=4675d9b1a8"></script>
-<script src="assets/app/149z8-erp-verwaltung.js?v=929e62e70c"></script>
+<script src="assets/app/149z8-erp-verwaltung.js?v=cf0b20b782"></script>
 <script src="assets/app/15-komponente.js?v=4baa92360f"></script>
 <script src="assets/app/16-ansichtswerte.js?v=e31ba9be01"></script>
 <script src="assets/app/16b-ansichtswerte.js?v=edc0897aa1"></script>
@@ -96,7 +96,7 @@
 <script>
 /* Laufzeit erst starten, wenn der lokale Stand des ERP geladen ist (gekoppelte Kasse, auch ohne Internet) */
 (function () {
-  var dateien = ['assets/js/dc-runtime.js?v=ee4a33f0ac', 'assets/js/zk-schriften.js?v=57ce0e12f6', 'assets/js/zk-pdf.js?v=36e6cd58e2'];
+  var dateien = ['assets/js/dc-runtime.js?v=ee4a33f0ac', 'assets/js/zk-schriften.js?v=57ce0e12f6', 'assets/js/zk-pdf.js?v=ab8255fe01'];
   var los = function () { dateien.forEach(function (d) { var s = document.createElement('script'); s.src = d; s.async = false; document.body.appendChild(s); }); };
   (window.ZK_ERP ? ZK_ERP.bereit() : Promise.resolve()).then(los, los);
 })();

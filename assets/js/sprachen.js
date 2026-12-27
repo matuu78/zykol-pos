@@ -5612,3 +5612,42 @@ Verlauf|Histórico
     [/^Jedes Gerät hat ein eigenes Zertifikat und ist im ERP fest mit einer Kasse verbunden\. Diese Kasse ist (\S+)\. Ein verlorenes Gerät bitte sofort sperren\.$/, {en: 'Each device has its own certificate and is tied to one register in the ERP. This register is $1. Please lock a lost device at once.', fr: 'Chaque appareil a son propre certificat et est lié à une caisse dans l’ERP. Cette caisse est $1. Veuillez bloquer immédiatement un appareil perdu.', es: 'Cada dispositivo tiene su propio certificado y está vinculado a una caja en el ERP. Esta caja es $1. Bloquee enseguida un dispositivo perdido.', pt: 'Cada dispositivo tem o seu próprio certificado e está ligado a uma caixa no ERP. Esta caixa é $1. Bloqueie de imediato um dispositivo perdido.'}]
   ]).reverse().forEach(function (m) { I.muster.unshift(m); });
 })();
+
+// Kanu v13.48 / neutral v1.80: Karten- und PayPal-Zahlung an der verbundenen Kasse von Hand bestätigen
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  [
+    ['Betrag am Kartenterminal eingeben, der Kunde zahlt dort', 'Enter the amount on the card terminal; the customer pays there', 'Saisir le montant sur le terminal, le client y paie', 'Introduzca el importe en el terminal; el cliente paga allí', 'Introduza o montante no terminal; o cliente paga aí'],
+    ['Gutschrift am Kartenterminal auslösen', 'Trigger the refund on the card terminal', 'Déclencher le remboursement sur le terminal', 'Realice el abono en el terminal', 'Efetue o reembolso no terminal'],
+    ['Terminal zeigt „Zahlung genehmigt“', 'Terminal shows “Payment approved”', 'Le terminal affiche « Paiement autorisé »', 'El terminal muestra «Pago autorizado»', 'O terminal mostra «Pagamento aprovado»'],
+    ['Terminal zeigt „Gutschrift erfolgt“', 'Terminal shows “Refund completed”', 'Le terminal affiche « Remboursement effectué »', 'El terminal muestra «Abono realizado»', 'O terminal mostra «Reembolso efetuado»'],
+    ['Zahlung am Terminal genehmigt', 'Payment approved on terminal', 'Paiement autorisé sur le terminal', 'Pago autorizado en el terminal', 'Pagamento aprovado no terminal'],
+    ['Gutschrift am Terminal erfolgt', 'Refund completed on terminal', 'Remboursement effectué sur le terminal', 'Abono realizado en el terminal', 'Reembolso efetuado no terminal'],
+    ['Von Hand bestätigt – jetzt abschließen.', 'Confirmed by hand – complete now.', 'Confirmé manuellement – finalisez maintenant.', 'Confirmado a mano: finalice ahora.', 'Confirmado manualmente – conclua agora.'],
+    ['PayPal-Zahlung prüfen', 'Check PayPal payment', 'Vérifier le paiement PayPal', 'Comprobar pago con PayPal', 'Verificar pagamento PayPal'],
+    ['Die Kasse ist nicht mit PayPal verbunden. Bitte den Eingang im PayPal-Händlerkonto prüfen und erst dann bestätigen.', 'The register is not connected to PayPal. Please check the payment in the PayPal merchant account and only then confirm.', 'La caisse n’est pas reliée à PayPal. Vérifiez la réception dans le compte marchand PayPal avant de confirmer.', 'La caja no está conectada con PayPal. Compruebe el ingreso en la cuenta de comercio de PayPal y confirme solo después.', 'A caixa não está ligada ao PayPal. Verifique a receção na conta comercial PayPal e só depois confirme.'],
+    ['Zahlung ist eingegangen', 'Payment has been received', 'Le paiement est reçu', 'El pago ha llegado', 'O pagamento foi recebido'],
+    ['Für eine Rechnung fehlen Angaben zur Firma. Bitte Anschrift und Steuernummer oder USt-IdNr. unter Einstellungen › Firma eintragen oder eine andere Zahlungsart wählen.', 'Company details for an invoice are missing. Please enter the address and tax number or VAT ID under Settings › Company, or choose another payment method.', 'Des informations sur l’entreprise manquent pour la facture. Saisissez l’adresse et le numéro fiscal ou le n° de TVA sous Paramètres › Entreprise, ou choisissez un autre mode de paiement.', 'Faltan datos de la empresa para la factura. Introduzca la dirección y el número fiscal o NIF-IVA en Ajustes › Empresa, o elija otra forma de pago.', 'Faltam dados da empresa para a fatura. Introduza a morada e o número fiscal ou NIF-IVA em Definições › Empresa, ou escolha outro meio de pagamento.'],
+    // Lücken an der verbundenen Kasse
+    ['Mahnung fällig', 'Reminder due', 'Relance à envoyer', 'Reclamación pendiente', 'Cobrança pendente'],
+    ['· fällig', '· due', '· échéance', '· vence', '· vence'],
+    ['Ohne Zertifikat', 'No certificate', 'Sans certificat', 'Sin certificado', 'Sem certificado'],
+    ['erstes Gerät', 'first device', 'premier appareil', 'primer dispositivo', 'primeiro dispositivo'],
+    ['Kunde zahlt (€ brutto)', 'Customer pays (€ gross)', 'Le client paie (€ TTC)', 'El cliente paga (€ bruto)', 'O cliente paga (€ bruto)'],
+    ['PNG oder JPEG, höchstens 300 KB', 'PNG or JPEG, 300 KB at most', 'PNG ou JPEG, 300 Ko maximum', 'PNG o JPEG, máximo 300 KB', 'PNG ou JPEG, no máximo 300 KB'],
+    ['Newsticker im Dashboard und Einstellung der n8n-Quelle.', 'News ticker on the dashboard and setting of the n8n source.', 'Fil d’actualités sur le tableau de bord et réglage de la source n8n.', 'Noticias en el panel y ajuste de la fuente n8n.', 'Notícias no painel e definição da fonte n8n.'],
+    ['Eingangsrechnungen in der OP-Liste sehen', 'See supplier invoices in the open items list', 'Voir les factures fournisseurs dans les postes ouverts', 'Ver facturas de proveedores en la lista de partidas abiertas', 'Ver faturas de fornecedores na lista de valores em aberto'],
+    ['Je Wochentag, z. B. „9–18 Uhr“, mit Mittagspause „9–13, 14–18 Uhr“ oder „geschlossen“. Für Bestellbelege, Abholscheine und den Dokumentfuß.', 'Per weekday, e.g. “9–18 Uhr”, with a lunch break “9–13, 14–18 Uhr” or “geschlossen” (closed). Used on order slips, pick-up slips and the document footer.', 'Par jour, p. ex. « 9–18 Uhr », avec pause « 9–13, 14–18 Uhr » ou « geschlossen » (fermé). Pour les bons de commande, bons de retrait et le pied des documents.', 'Por día, p. ej. «9–18 Uhr», con pausa «9–13, 14–18 Uhr» o «geschlossen» (cerrado). Para comprobantes de pedido, de recogida y el pie de los documentos.', 'Por dia, p. ex. «9–18 Uhr», com pausa «9–13, 14–18 Uhr» ou «geschlossen» (fechado). Para talões de encomenda, de levantamento e o rodapé dos documentos.'],
+    ['Sondertage – eine Zeile je Tag, z. B. „24.12. 9–12 Uhr“ (ohne Jahr: jedes Jahr) oder „31.12.2026 geschlossen“', 'Special days – one line per day, e.g. “24.12. 9–12 Uhr” (no year: every year) or “31.12.2026 geschlossen”', 'Jours spéciaux – une ligne par jour, p. ex. « 24.12. 9–12 Uhr » (sans année : chaque année) ou « 31.12.2026 geschlossen »', 'Días especiales: una línea por día, p. ej. «24.12. 9–12 Uhr» (sin año: cada año) o «31.12.2026 geschlossen»', 'Dias especiais – uma linha por dia, p. ex. «24.12. 9–12 Uhr» (sem ano: todos os anos) ou «31.12.2026 geschlossen»']
+  ].forEach(function (z) { if (!I.dict[z[0]]) I.dict[z[0]] = {en: z[1], fr: z[2], es: z[3], pt: z[4]}; });
+  if (!I.muster) return;
+  // Zeilen mit „ · “ übersetzt die Kasse Stück für Stück, darum je Stück ein Muster
+  [
+    [/^Zertifikat gültig bis (\S+)$/, {en: 'Certificate valid until $1', fr: 'Certificat valable jusqu’au $1', es: 'Certificado válido hasta $1', pt: 'Certificado válido até $1'}],
+    [/^Angefragt: (.+)$/, {en: 'Requested: $1', fr: 'Demandé : $1', es: 'Solicitado: $1', pt: 'Pedido: $1'}],
+    [/^Kunde zahlt (.+ €)$/, {en: 'Customer pays $1', fr: 'Le client paie $1', es: 'El cliente paga $1', pt: 'O cliente paga $1'}],
+    [/^uns kostet (.+ €) brutto$/, {en: 'costs us $1 gross', fr: 'nous coûte $1 TTC', es: 'nos cuesta $1 bruto', pt: 'custa-nos $1 bruto'}],
+    [/^Aufschlag (.+ €)$/, {en: 'markup $1', fr: 'marge $1', es: 'recargo $1', pt: 'margem $1'}],
+    [/^Zuschuss (.+ €)$/, {en: 'subsidy $1', fr: 'subvention $1', es: 'subvención $1', pt: 'comparticipação $1'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });
+})();

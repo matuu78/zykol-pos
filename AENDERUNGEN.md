@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 27.12.2026 · Version v13.47 · neueste Version oben
+Stand: 27.12.2026 · Version v13.48 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,14 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.48 · 27.12.2026 · Fehler aus dem Komplett-Test
+- **Karte und PayPal, nur mit ERP:** Bisher meldete die Kasse nach ein paar Sekunden von selbst „genehmigt“ und buchte, obwohl kein Kartenterminal und kein PayPal angeschlossen ist. Jetzt wird erst gebucht, wenn die Bedienung **„Am Terminal genehmigt“** bzw. **„Zahlung eingegangen“** drückt. Der nachgemachte PayPal-QR-Code entfällt.
+- Mit ERP steht „TSE-Signatur erstellt“ nicht mehr schon vor dem Buchen im Zahlungsfenster.
+- **Rechnung an der Kasse, nur mit ERP:** Fehlen Anschrift oder Steuerdaten der Firma, wird die Rechnung vor dem Buchen abgelehnt, mit Hinweis auf Einstellungen › Firma.
+- Meldet sich jemand während des Abgleichs ab oder um, gelten die Rechte nicht mehr für die nächste Person, und es gibt keinen Programmfehler mehr.
+- Rund 20 fehlende Übersetzungen (EN, FR, ES, PT) ergänzt.
+- Der Demo-Betrieb ist unverändert.
 
 ### v13.47 · 27.12.2026 · Zertifikat je Gerät, Freigabe durch den Admin
 - **Nur mit ERP (ab ERP 0.16):** Jedes Gerät (Mac, PC, Android, iPhone, iPad) bekommt ein eigenes Zertifikat. Ein neues Gerät wartet nach dem Verbindungscode mit einem **Prüfcode**, bis ein Admin es unter Einstellungen › Kassen & Geräte **freigibt oder ablehnt**. Bis dahin hat es keinen Zugang.

@@ -499,6 +499,7 @@
   // Eigenschaft des Servers merken; true, wenn sie sich geändert hat
   function merken(k, v) { return JSON.stringify(v) === JSON.stringify(S.meta[k] === undefined ? null : S.meta[k]) ? Promise.resolve(false) : metaSetzen(k, v).then(function () { return true; }); }
   function rahmenHolen() {
+    var p = S.person;
     return Promise.all([
       api('GET', '/ich').then(function (ich) {
         S.mandantName = ich.mandant && ich.mandant.name;
@@ -509,7 +510,8 @@
       S.meta.praefixe ? null : api('GET', '/belegarten').then(function (l) { var p = {}; l.forEach(function (a) { p[a.art] = a.praefix; }); return merken('praefixe', p); }).catch(function () {}),
       zertifikatHolen(),
       S.tse ? null : api('GET', '/tse/status').then(function (x) { S.tse = x; }, function () {}),
-      S.person ? api('GET', '/ich', null, {person: true}).then(function (ich) {
+      p ? api('GET', '/ich', null, {person: true}).then(function (ich) {
+        if (!S.person || S.person.token !== p.token) return;
         if (JSON.stringify([ich.rechte, ich.menue]) === JSON.stringify([S.person.rechte, S.person.menue])) return;
         personAktualisieren({rechte: ich.rechte || [], menue: ich.menue || null}); melden('person');
       }, function () {}) : null

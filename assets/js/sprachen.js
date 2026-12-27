@@ -5550,3 +5550,65 @@ Verlauf|Histórico
   ].reverse().forEach(function (m) { I.muster.unshift(m); });
   I.muster.push([/^(.+) bestellen$/, {en: 'Order §1', fr: 'Commander §1', es: 'Pedir §1', pt: 'Encomendar §1'}]); // allgemein, darum nach allen anderen
 })();
+
+// Kanu v13.47 / neutral v1.79: Zertifikat je Gerät, Freigabe durch den Admin (verbundene Kasse)
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  [
+    ['Neue Geräte freigeben, verlorene sperren', 'Approve new devices, lock lost ones', 'Autoriser les nouveaux appareils, bloquer les appareils perdus', 'Autorizar dispositivos nuevos, bloquear los perdidos', 'Autorizar novos dispositivos, bloquear os perdidos'],
+    ['Danach wartet das Gerät hier auf die Freigabe durch einen Admin.', 'The device then waits here for approval by an admin.', 'L’appareil attend ensuite ici l’autorisation d’un admin.', 'Después el dispositivo espera aquí la autorización de un admin.', 'Depois o dispositivo aguarda aqui a autorização de um admin.'],
+    ['Gerät freigeben?', 'Approve device?', 'Autoriser l’appareil ?', '¿Autorizar dispositivo?', 'Autorizar dispositivo?'],
+    ['Freigeben', 'Approve', 'Autoriser', 'Autorizar', 'Autorizar'],
+    ['Ablehnen', 'Decline', 'Refuser', 'Rechazar', 'Recusar'],
+    ['Wartet', 'Waiting', 'En attente', 'En espera', 'Em espera'],
+    ['Dieses Gerät kann kein Zertifikat speichern, weil die Kasse dort nicht über https läuft.', 'This device cannot store a certificate because the register does not run over https there.', 'Cet appareil ne peut pas enregistrer de certificat, car la caisse n’y fonctionne pas en https.', 'Este dispositivo no puede guardar un certificado porque la caja no funciona allí con https.', 'Este dispositivo não pode guardar um certificado porque a caixa não funciona aí com https.'],
+    ['Nur freigeben, wenn am neuen Gerät derselbe Prüfcode steht.', 'Only approve if the new device shows the same check code.', 'N’autoriser que si le nouvel appareil affiche le même code de contrôle.', 'Autorizar solo si el dispositivo nuevo muestra el mismo código de control.', 'Autorizar apenas se o novo dispositivo mostrar o mesmo código de controlo.'],
+    ['Gerät freigegeben.', 'Device approved.', 'Appareil autorisé.', 'Dispositivo autorizado.', 'Dispositivo autorizado.'],
+    ['Gerät ablehnen?', 'Decline device?', 'Refuser l’appareil ?', '¿Rechazar dispositivo?', 'Recusar dispositivo?'],
+    ['Das Gerät bekommt keinen Zugang. Für einen neuen Versuch braucht es einen neuen Code.', 'The device gets no access. A new attempt needs a new code.', 'L’appareil n’obtient pas d’accès. Un nouvel essai nécessite un nouveau code.', 'El dispositivo no obtiene acceso. Para un nuevo intento hace falta un código nuevo.', 'O dispositivo não obtém acesso. Para nova tentativa é preciso um novo código.'],
+    ['Gerät abgelehnt.', 'Device declined.', 'Appareil refusé.', 'Dispositivo rechazado.', 'Dispositivo recusado.'],
+    ['Warten auf Freigabe', 'Waiting for approval', 'En attente d’autorisation', 'Pendientes de autorización', 'A aguardar autorização'],
+    ['Diese Geräte haben noch keinen Zugang. Bitte vor dem Freigeben den Prüfcode am Gerät vergleichen.', 'These devices have no access yet. Please compare the check code on the device before approving.', 'Ces appareils n’ont pas encore accès. Veuillez comparer le code de contrôle sur l’appareil avant d’autoriser.', 'Estos dispositivos aún no tienen acceso. Compare el código de control en el dispositivo antes de autorizar.', 'Estes dispositivos ainda não têm acesso. Compare o código de controlo no dispositivo antes de autorizar.'],
+    ['Diese Geräte haben noch keinen Zugang. Freigeben kann nur ein Admin.', 'These devices have no access yet. Only an admin can approve them.', 'Ces appareils n’ont pas encore accès. Seul un admin peut les autoriser.', 'Estos dispositivos aún no tienen acceso. Solo un admin puede autorizarlos.', 'Estes dispositivos ainda não têm acesso. Só um admin os pode autorizar.'],
+    ['Jedes Gerät bekommt ein eigenes Kürzel, zum Beispiel K3.', 'Each device gets its own short code, for example K3.', 'Chaque appareil reçoit son propre sigle, par exemple K3.', 'Cada dispositivo recibe su propia sigla, por ejemplo K3.', 'Cada dispositivo recebe a sua própria sigla, por exemplo K3.'],
+    ['Zugang nur mit Zertifikat', 'Access only with a certificate', 'Accès uniquement avec certificat', 'Acceso solo con certificado', 'Acesso só com certificado'],
+    ['Eingeschaltet kommen nur freigegebene Geräte mit Zertifikat ans ERP. Alles andere ist gesperrt, auch die Anmeldung mit Passwort von einem fremden Rechner.', 'When on, only approved devices with a certificate reach the ERP. Everything else is blocked, including password sign-in from another computer.', 'Si activé, seuls les appareils autorisés avec certificat accèdent à l’ERP. Tout le reste est bloqué, y compris la connexion par mot de passe depuis un autre ordinateur.', 'Activado, solo los dispositivos autorizados con certificado acceden al ERP. Todo lo demás queda bloqueado, también el inicio de sesión con contraseña desde otro ordenador.', 'Ativado, só os dispositivos autorizados com certificado acedem ao ERP. Tudo o resto fica bloqueado, incluindo o início de sessão com palavra-passe noutro computador.'],
+    ['Nur Geräte mit Zertifikat', 'Only devices with a certificate', 'Uniquement les appareils avec certificat', 'Solo dispositivos con certificado', 'Só dispositivos com certificado'],
+    ['Einschalten', 'Turn on', 'Activer', 'Activar', 'Ativar'],
+    ['Ausschalten', 'Turn off', 'Désactiver', 'Desactivar', 'Desativar'],
+    ['Zugang ohne Zertifikat erlauben?', 'Allow access without a certificate?', 'Autoriser l’accès sans certificat ?', '¿Permitir acceso sin certificado?', 'Permitir acesso sem certificado?'],
+    ['Dann reicht für die Anmeldung mit Passwort wieder jeder Rechner.', 'Password sign-in then works from any computer again.', 'La connexion par mot de passe est alors de nouveau possible depuis n’importe quel ordinateur.', 'Entonces se podrá volver a iniciar sesión con contraseña desde cualquier ordenador.', 'Então será novamente possível iniciar sessão com palavra-passe em qualquer computador.'],
+    ['Zugang ohne Zertifikat ist wieder möglich.', 'Access without a certificate is possible again.', 'L’accès sans certificat est de nouveau possible.', 'El acceso sin certificado vuelve a ser posible.', 'O acesso sem certificado é novamente possível.'],
+    ['Nur Geräte mit Zertifikat zulassen?', 'Allow only devices with a certificate?', 'N’autoriser que les appareils avec certificat ?', '¿Permitir solo dispositivos con certificado?', 'Permitir só dispositivos com certificado?'],
+    ['Gilt sofort für den ganzen Betrieb', 'Takes effect at once for the whole business', 'S’applique immédiatement à toute l’entreprise', 'Se aplica enseguida a toda la empresa', 'Aplica-se de imediato a toda a empresa'],
+    ['Alle verbundenen Geräte haben ein Zertifikat.', 'All connected devices have a certificate.', 'Tous les appareils connectés ont un certificat.', 'Todos los dispositivos conectados tienen un certificado.', 'Todos os dispositivos ligados têm um certificado.'],
+    ['Ab jetzt kommen nur noch Geräte mit Zertifikat ans ERP.', 'From now on only devices with a certificate reach the ERP.', 'Désormais, seuls les appareils avec certificat accèdent à l’ERP.', 'A partir de ahora solo los dispositivos con certificado acceden al ERP.', 'A partir de agora só os dispositivos com certificado acedem ao ERP.'],
+    ['Neues Gerät wartet auf Freigabe', 'New device waiting for approval', 'Nouvel appareil en attente d’autorisation', 'Dispositivo nuevo pendiente de autorización', 'Novo dispositivo a aguardar autorização'],
+    ['Gerät freigegeben', 'Device approved', 'Appareil autorisé', 'Dispositivo autorizado', 'Dispositivo autorizado'],
+    ['Gerät abgelehnt', 'Device declined', 'Appareil refusé', 'Dispositivo rechazado', 'Dispositivo recusado'],
+    ['Gerät gesperrt', 'Device locked', 'Appareil bloqué', 'Dispositivo bloqueado', 'Dispositivo bloqueado'],
+    ['Zertifikat ausgestellt', 'Certificate issued', 'Certificat délivré', 'Certificado emitido', 'Certificado emitido'],
+    ['Zertifikat erneuert', 'Certificate renewed', 'Certificat renouvelé', 'Certificado renovado', 'Certificado renovado'],
+    ['Zugang nur mit Zertifikat umgestellt', 'Certificate-only access changed', 'Accès avec certificat uniquement modifié', 'Acceso solo con certificado modificado', 'Acesso só com certificado alterado']
+  ].forEach(function (z) { if (!I.dict[z[0]]) I.dict[z[0]] = {en: z[1], fr: z[2], es: z[3], pt: z[4]}; });
+  if (!I.muster) return;
+  // Zeile unter dem Gerätenamen: die mit „ · “ verbundenen Angaben einzeln übersetzen
+  var SEIT = {en: 'Last seen: ', fr: 'Vu le : ', es: 'Visto: ', pt: 'Visto: '}, NIE = {en: 'Last seen: never', fr: 'Vu : jamais', es: 'Visto: nunca', pt: 'Visto: nunca'};
+  var BIS = {en: 'Certificate valid until ', fr: 'Certificat valable jusqu’au ', es: 'Certificado válido hasta ', pt: 'Certificado válido até '}, OHNE = {en: 'No certificate', fr: 'Sans certificat', es: 'Sin certificado', pt: 'Sem certificado'};
+  var CODE = {en: 'Check code: ', fr: 'Code de contrôle : ', es: 'Código de control: ', pt: 'Código de controlo: '}, AM = {en: 'Requested: ', fr: 'Demandé : ', es: 'Solicitado: ', pt: 'Pedido: '};
+  var je = function (vorn, a, m, b, n) { var o = {}; ['en', 'fr', 'es', 'pt'].forEach(function (s) { o[s] = (vorn ? '$1 · ' : '') + a[s] + (m ? '$' + (vorn ? 2 : 1) : '') + ' · ' + b[s] + (n ? '$' + ((vorn ? 1 : 0) + (m ? 1 : 0) + 1) : ''); }); return o; };
+  var regeln = [];
+  [true, false].forEach(function (v) {
+    var p = v ? '^(.+) · ' : '^';
+    regeln.push([new RegExp(p + 'Zertifikat gültig bis (\\S+) · Zuletzt gesehen: noch nie$'), je(v, BIS, true, NIE, false)], [new RegExp(p + 'Zertifikat gültig bis (\\S+) · Zuletzt gesehen: (.+)$'), je(v, BIS, true, SEIT, true)],
+      [new RegExp(p + 'Ohne Zertifikat · Zuletzt gesehen: noch nie$'), je(v, OHNE, false, NIE, false)], [new RegExp(p + 'Ohne Zertifikat · Zuletzt gesehen: (.+)$'), je(v, OHNE, false, SEIT, true)],
+      [new RegExp(p + 'Prüfcode: (\\S+) · Angefragt: (.+)$'), je(v, CODE, true, AM, true)], [new RegExp(p + 'Ohne Zertifikat · Angefragt: (.+)$'), je(v, OHNE, false, AM, true)]);
+  });
+  regeln.concat([
+    [/^Prüfcode: (\S+)$/, {en: 'Check code: $1', fr: 'Code de contrôle : $1', es: 'Código de control: $1', pt: 'Código de controlo: $1'}],
+    [/^(.+) an Kasse (\S+)$/, {en: '$1 at register $2', fr: '$1 à la caisse $2', es: '$1 en la caja $2', pt: '$1 na caixa $2'}],
+    [/^Das bisherige Gerät an Kasse (\S+) verliert dann den Zugang: (.+)$/, {en: 'The previous device at register $1 then loses access: $2', fr: 'L’appareil actuel de la caisse $1 perd alors l’accès : $2', es: 'El dispositivo anterior de la caja $1 pierde entonces el acceso: $2', pt: 'O dispositivo anterior da caixa $1 perde então o acesso: $2'}],
+    [/^Diese Geräte haben noch kein Zertifikat und verlieren den Zugang: (.+)$/, {en: 'These devices have no certificate yet and lose access: $1', fr: 'Ces appareils n’ont pas encore de certificat et perdent l’accès : $1', es: 'Estos dispositivos aún no tienen certificado y pierden el acceso: $1', pt: 'Estes dispositivos ainda não têm certificado e perdem o acesso: $1'}],
+    [/^Jedes Gerät hat ein eigenes Zertifikat und ist im ERP fest mit einer Kasse verbunden\. Diese Kasse ist (\S+)\. Ein verlorenes Gerät bitte sofort sperren\.$/, {en: 'Each device has its own certificate and is tied to one register in the ERP. This register is $1. Please lock a lost device at once.', fr: 'Chaque appareil a son propre certificat et est lié à une caisse dans l’ERP. Cette caisse est $1. Veuillez bloquer immédiatement un appareil perdu.', es: 'Cada dispositivo tiene su propio certificado y está vinculado a una caja en el ERP. Esta caja es $1. Bloquee enseguida un dispositivo perdido.', pt: 'Cada dispositivo tem o seu próprio certificado e está ligado a uma caixa no ERP. Esta caixa é $1. Bloqueie de imediato um dispositivo perdido.'}]
+  ]).reverse().forEach(function (m) { I.muster.unshift(m); });
+})();

@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 27.12.2026 · Version v13.46 · neueste Version oben
+Stand: 27.12.2026 · Version v13.47 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,13 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.47 · 27.12.2026 · Zertifikat je Gerät, Freigabe durch den Admin
+- **Nur mit ERP (ab ERP 0.16):** Jedes Gerät (Mac, PC, Android, iPhone, iPad) bekommt ein eigenes Zertifikat. Ein neues Gerät wartet nach dem Verbindungscode mit einem **Prüfcode**, bis ein Admin es unter Einstellungen › Kassen & Geräte **freigibt oder ablehnt**. Bis dahin hat es keinen Zugang.
+- Das Zertifikat liegt im Browser des Geräts und erneuert sich selbst. Kopierte Zugangsdaten funktionieren auf einem anderen Rechner nicht.
+- In der Geräteliste stehen System, Gültigkeit des Zertifikats und letzter Kontakt. Gesperrte Geräte verlieren sofort den Zugang.
+- Neuer Schalter **„Nur Geräte mit Zertifikat“** (nur Admin): sperrt alles andere, auch die Anmeldung mit Passwort von einem fremden Rechner.
+- Schon verbundene Kassen gelten als freigegeben und bekommen ihr Zertifikat von selbst. Der Demo-Betrieb ist unverändert.
 
 ### v13.46 · 27.12.2026 · Module bestellen
 - **Nur mit ERP (ab ERP 0.15):** Unter Einstellungen › Module kann ein Admin ausgeschaltete Module bestellen und die Bestellung zurücknehmen. **Freischalten kann nur root** auf der root-Seite des ERP, dort lässt sich eine Bestellung auch ablehnen.

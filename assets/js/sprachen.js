@@ -5651,3 +5651,24 @@ Verlauf|Histórico
     [/^Zuschuss (.+ €)$/, {en: 'subsidy $1', fr: 'subvention $1', es: 'subvención $1', pt: 'comparticipação $1'}]
   ].reverse().forEach(function (m) { I.muster.unshift(m); });
 })();
+
+// Kanu v13.50 / neutral v1.82: Apple-Look, neue Menüsortierung, gruppierte Einstellungen
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  [
+    ['Mehr', 'More', 'Plus', 'Más', 'Mais'],
+    ['Betrieb', 'Business', 'Entreprise', 'Empresa', 'Empresa'],
+    ['Team & Zugang', 'Team & access', 'Équipe & accès', 'Equipo y acceso', 'Equipa e acesso'],
+    ['Kasse & Belege', 'Checkout & receipts', 'Caisse & documents', 'Caja y documentos', 'Caixa e documentos'],
+    ['Geräte', 'Devices', 'Appareils', 'Dispositivos', 'Dispositivos'],
+    ['Versand & Service', 'Shipping & service', 'Expédition & service', 'Envíos y servicio', 'Envios e assistência'],
+    ['Verbindungen', 'Connections', 'Connexions', 'Conexiones', 'Ligações'],
+    ['Darstellung & Hilfe', 'Appearance & help', 'Affichage & aide', 'Apariencia y ayuda', 'Apresentação e ajuda'],
+    ['Weitere', 'Other', 'Autres', 'Otros', 'Outros'],
+    ['Lagerorte, Regale und Meldebestände', 'Storage locations, shelves and reorder levels', 'Emplacements, étagères et seuils de réapprovisionnement', 'Ubicaciones, estanterías y existencias mínimas', 'Locais, prateleiras e stocks mínimos'],
+    ['Arbeitspreise, Schritte und Vorlagen', 'Labour prices, steps and templates', 'Tarifs de main-d’œuvre, étapes et modèles', 'Precios de trabajo, pasos y plantillas', 'Preços de mão de obra, passos e modelos'],
+    ['XRechnung und ZUGFeRD', 'XRechnung and ZUGFeRD', 'XRechnung et ZUGFeRD', 'XRechnung y ZUGFeRD', 'XRechnung e ZUGFeRD'],
+    ['Alles, was für diesen Betrieb und dieses Gerät gilt.', 'Everything that applies to this business and this device.', 'Tout ce qui concerne cette entreprise et cet appareil.', 'Todo lo que se aplica a esta empresa y a este dispositivo.', 'Tudo o que se aplica a esta empresa e a este dispositivo.'],
+    ['Warenkorb öffnen', 'Open cart', 'Ouvrir le panier', 'Abrir cesta', 'Abrir cesto']
+  ].forEach(function (z) { if (!I.dict[z[0]]) I.dict[z[0]] = {en: z[1], fr: z[2], es: z[3], pt: z[4]}; });
+})();

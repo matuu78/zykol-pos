@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 27.12.2026 · Version v13.45 · neueste Version oben
+Stand: 27.12.2026 · Version v13.46 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,11 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.46 · 27.12.2026 · Module bestellen
+- **Nur mit ERP (ab ERP 0.15):** Unter Einstellungen › Module kann ein Admin ausgeschaltete Module bestellen und die Bestellung zurücknehmen. **Freischalten kann nur root** auf der root-Seite des ERP, dort lässt sich eine Bestellung auch ablehnen.
+- Fehlt eine Voraussetzung, zum Beispiel der Versand für die Packstation, wird sie mitbestellt.
+- Andere Rollen sehen nur, was freigeschaltet ist. Der Demo-Betrieb ist unverändert.
 
 ### v13.45 · 27.12.2026 · Statusanzeige zeigt den echten Zustand
 - **Ohne ERP** stehen in der Fußzeile jetzt gelb „Demo-Betrieb“, „TSE simuliert“ und „Ohne ERP“. Bisher stand dort grün „Online“, „TSE“ und „Cloud synchron“, obwohl nichts verbunden war. Auch an der Anmeldung steht „Demo-Betrieb“. Der Demo-Betrieb selbst ist unverändert.

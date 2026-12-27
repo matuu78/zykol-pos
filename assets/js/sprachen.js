@@ -5521,3 +5521,32 @@ Verlauf|Histórico
     ['Keine Verbindung zum ERP', 'No connection to the ERP', 'Pas de liaison avec l’ERP', 'Sin conexión con el ERP', 'Sem ligação ao ERP']
   ].forEach(function (z) { I.dict[z[0]] = {en: z[1], fr: z[2], es: z[3], pt: z[4]}; });
 })();
+
+// Kanu v13.46 / neutral v1.78: Module bestellen (verbundene Kasse)
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  [
+    ['Zeigt, was für Ihren Betrieb freigeschaltet ist. Ein Admin kann weitere Module bestellen. Freischalten kann nur root im ERP.', 'Shows what is enabled for your business. An admin can order more modules. Only root can enable them in the ERP.', 'Montre ce qui est activé pour votre entreprise. Un admin peut commander d’autres modules. Seul root peut les activer dans l’ERP.', 'Muestra lo que está activado para su empresa. Un admin puede pedir más módulos. Solo root puede activarlos en el ERP.', 'Mostra o que está ativo para a sua empresa. Um admin pode encomendar mais módulos. Só o root os pode ativar no ERP.'],
+    ['Freigeschaltete Bereiche ansehen, weitere bestellen', 'See enabled areas, order more', 'Voir les domaines activés, en commander d’autres', 'Ver las áreas activadas, pedir más', 'Ver as áreas ativas, encomendar mais'],
+    ['Bestellung an root', 'Order to root', 'Commande à root', 'Pedido a root', 'Encomenda ao root'],
+    ['Nutzbar ist das Modul erst, wenn root es im ERP freigeschaltet hat.', 'The module can only be used once root has enabled it in the ERP.', 'Le module n’est utilisable qu’une fois activé par root dans l’ERP.', 'El módulo solo se puede usar cuando root lo haya activado en el ERP.', 'O módulo só pode ser usado depois de o root o ativar no ERP.'],
+    ['Bestellen', 'Order', 'Commander', 'Pedir', 'Encomendar'],
+    ['Erneut bestellen', 'Order again', 'Commander à nouveau', 'Pedir de nuevo', 'Encomendar de novo'],
+    ['Zurücknehmen', 'Withdraw', 'Retirer', 'Retirar', 'Retirar'],
+    ['Abgelehnt', 'Declined', 'Refusé', 'Rechazado', 'Recusado'],
+    ['In Vorbereitung', 'In preparation', 'En préparation', 'En preparación', 'Em preparação'],
+    ['Bestellung zurücknehmen?', 'Withdraw order?', 'Retirer la commande ?', '¿Retirar el pedido?', 'Retirar a encomenda?'],
+    ['Modul bestellt', 'Module ordered', 'Module commandé', 'Módulo pedido', 'Módulo encomendado'],
+    ['Modulbestellung zurückgenommen', 'Module order withdrawn', 'Commande de module retirée', 'Pedido de módulo retirado', 'Encomenda de módulo retirada'],
+    ['Modulbestellung abgelehnt', 'Module order declined', 'Commande de module refusée', 'Pedido de módulo rechazado', 'Encomenda de módulo recusada'],
+    ['Bestellung zurückgenommen.', 'Order withdrawn.', 'Commande retirée.', 'Pedido retirado.', 'Encomenda retirada.']
+  ].forEach(function (z) { if (!I.dict[z[0]]) I.dict[z[0]] = {en: z[1], fr: z[2], es: z[3], pt: z[4]}; });
+  if (!I.muster) return;
+  [
+    [/^Bestellt am (.+)$/, {en: 'Ordered on $1', fr: 'Commandé le $1', es: 'Pedido el $1', pt: 'Encomendado em $1'}],
+    [/^(.+) ist bestellt\. root muss noch freischalten\.$/, {en: '§1 has been ordered. root still has to enable it.', fr: '§1 est commandé. root doit encore l’activer.', es: '§1 está pedido. root todavía debe activarlo.', pt: '§1 está encomendado. O root ainda tem de o ativar.'}],
+    [/^(.+) wird dann nicht freigeschaltet\.$/, {en: '§1 will then not be enabled.', fr: '§1 ne sera alors pas activé.', es: '§1 no se activará.', pt: '§1 não será ativado.'}],
+    [/^Wird mitbestellt, weil es gebraucht wird: (.+)$/, {en: 'Also ordered because it is required: §1', fr: 'Commandé aussi, car nécessaire : §1', es: 'Se pide también porque es necesario: §1', pt: 'Também encomendado por ser necessário: §1'}]
+  ].reverse().forEach(function (m) { I.muster.unshift(m); });
+  I.muster.push([/^(.+) bestellen$/, {en: 'Order §1', fr: 'Commander §1', es: 'Pedir §1', pt: 'Encomendar §1'}]); // allgemein, darum nach allen anderen
+})();

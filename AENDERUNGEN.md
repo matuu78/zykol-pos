@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 27.12.2026 · Version v13.48 · neueste Version oben
+Stand: 27.12.2026 · Version v13.50 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,14 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.50 · 27.12.2026 · Oberfläche im Apple-Stil, Menü neu sortiert
+- **Menü nach Arbeitsablauf:** Dashboard (Übersicht, Umsatz, Berichte) · Kasse (Kasse, Transaktionen, Kassenabschluss) · Verkauf (Kunden, Angebote, Bestellungen, Versand, Packstation, Rechnungen, Ausschreibungen) · Lager (Artikel, Bestand, Inventur & Import, Lieferantenbestellungen, Lieferanten) · Werkstatt (Werkstatt, Verkaufte Artikel) · Planung · Finanzen (Offene Posten, Liquidität, Rückstellungen). Die doppelte Reiterleiste unter „Artikel & Bestand“ entfällt, „OP-Liste“ heißt im Menü „Offene Posten“, „Lager & Historie“ heißt „Bestand“.
+- **Einstellungen in sieben Gruppen** statt einer langen Reiterleiste: Betrieb, Team & Zugang, Kasse & Belege, Geräte, Versand & Service, Verbindungen, Darstellung & Hilfe. Auf einer Unterseite führt „‹ Einstellungen“ zurück.
+- **Handy:** Die Bereiche stehen unten in einer Leiste (Dashboard, Kasse, Verkauf, Lager, Mehr), alles Weitere samt Konto unter „Mehr“. Status, Kassenwahl und Sperren stehen oben. Der Warenkorb öffnet sich in der Kasse über den roten Knopf; auf den anderen Seiten zeigt eine Zahl am Reiter „Kasse“, wie viele Artikel darin liegen.
+- **Ruhigeres Bild in allen Bereichen:** einheitliche Rundungen, Umschalter als Kapsel, graue Nebenknöpfe ohne Umriss, je Seite ein roter Hauptknopf, keine gesperrten Großbuchstaben, weiche Fenster und Druckrückmeldung. Farben, Schriften und Logo bleiben im zykol Designsystem.
+- **Behoben:** Umsatz-Dashboard und markierte Zeilen waren in der dunklen Ansicht unlesbar. „Buchen“ war unter Bestand rechts abgeschnitten. Seitenfenster (z. B. Kunde bearbeiten) gingen am großen Bildschirm über fast die ganze Breite. Beim Wechsel des Bereichs beginnt die Seite wieder oben.
+- Die Bedienungsanleitung nennt noch die alten Wege und wird als Nächstes nachgezogen.
 
 ### v13.48 · 27.12.2026 · Fehler aus dem Komplett-Test
 - **Karte und PayPal, nur mit ERP:** Bisher meldete die Kasse nach ein paar Sekunden von selbst „genehmigt“ und buchte, obwohl kein Kartenterminal und kein PayPal angeschlossen ist. Jetzt wird erst gebucht, wenn die Bedienung **„Am Terminal genehmigt“** bzw. **„Zahlung eingegangen“** drückt. Der nachgemachte PayPal-QR-Code entfällt.

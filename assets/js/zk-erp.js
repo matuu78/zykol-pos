@@ -24,6 +24,7 @@
     schliessen: ['Schließen', 'Close', 'Fermer', 'Cerrar', 'Fechar'],
     online: ['Online', 'Online', 'En ligne', 'En línea', 'Online'],
     offline: ['Offline', 'Offline', 'Hors ligne', 'Sin conexión', 'Offline'],
+    ungeprueft: ['Nicht abgeglichen', 'Not synced', 'Non synchronisé', 'Sin sincronizar', 'Não sincronizado'],
     synchron: ['Abgeglichen', 'Synced', 'Synchronisé', 'Sincronizado', 'Sincronizado'],
     ausstehend: ['ausstehend', 'pending', 'en attente', 'pendientes', 'pendentes'],
     abgelehnt: ['abgelehnt', 'rejected', 'refusés', 'rechazados', 'rejeitados'],
@@ -76,7 +77,7 @@
   function metaSetzen(k, v) { S.meta[k] = v; return tx(['meta'], 'readwrite', function (x) { x.objectStore('meta').put({k: k, v: v}); }); }
 
   /* ---------- Zustand ---------- */
-  var S = {kopplung: null, meta: {}, daten: new Map(), ausgang: [], online: navigator.onLine, letzter: null, fehler: null, tse: null, hoerer: [], ergebnisse: {}, lauf: null, person: null, stand: 0};
+  var S = {kopplung: null, meta: {}, daten: new Map(), ausgang: [], online: navigator.onLine, geprueft: false, letzter: null, fehler: null, tse: null, hoerer: [], ergebnisse: {}, lauf: null, person: null, stand: 0};
   try { S.kopplung = JSON.parse(localStorage.getItem(LS_KOPPLUNG) || 'null'); } catch (e) { S.kopplung = null; }
 
   try { S.person = S.kopplung ? JSON.parse(sessionStorage.getItem(SS_PERSON) || 'null') : null; } catch (e) { S.person = null; }
@@ -84,7 +85,7 @@
   // grund: 'daten' (neue Daten vom Server), 'person' (Anmeldung abgelaufen oder Rechte geändert), sonst nur der Verbindungsstand
   function melden(grund) { S.hoerer.forEach(function (f) { try { f(status(), grund || ''); } catch (e) { console.error(e); } }); }
   function status() {
-    return {gekoppelt: !!S.kopplung, online: S.online, ausstehend: S.ausgang.length, abgelehnt: (S.meta.abgelehnt || []).length,
+    return {gekoppelt: !!S.kopplung, online: S.online, geprueft: S.geprueft, ausstehend: S.ausgang.length, abgelehnt: (S.meta.abgelehnt || []).length,
       letzter: S.letzter, fehler: S.fehler, kasse: S.kopplung && S.kopplung.kasse, mandant: S.kopplung && S.kopplung.mandant, server: S.kopplung && S.kopplung.server || '', geraet: S.kopplung && S.kopplung.geraet, tse: S.tse};
   }
 
@@ -153,8 +154,8 @@
     }).catch(function (e) { S.fehler = 'Lokaler Speicher: ' + e.message; }) : Promise.resolve())
       .then(function () {
         if (S.kopplung) {
-          window.addEventListener('online', function () { S.online = true; melden(); abgleichen(); });
-          window.addEventListener('offline', function () { S.online = false; melden(); });
+          window.addEventListener('online', function () { S.online = true; S.geprueft = false; melden(); abgleichen(); });
+          window.addEventListener('offline', function () { S.online = false; S.geprueft = false; melden(); });
           document.addEventListener('visibilitychange', function () { if (!document.hidden) abgleichen(); });
           setInterval(abgleichen, TAKT_MS);
           setTimeout(abgleichen, 500);
@@ -408,10 +409,11 @@
     if (S.lauf) return S.folge || (S.folge = S.lauf.then(function () { S.folge = null; return abgleichen(); }));
     var vorher = S.stand;
     S.lauf = hochladen().then(abholen).then(function () {
-      S.online = true; S.fehler = null; S.letzter = new Date();
+      S.online = true; S.geprueft = true; S.fehler = null; S.letzter = new Date();
       return S.rahmen && Date.now() - S.rahmen < TAKT_MS - 2000 ? null : rahmenHolen().then(function () { S.rahmen = Date.now(); });
     }, function (e) {
-      if (!e.status) S.online = false;
+      S.geprueft = false;
+      if (!e.status || e.status >= 502 && e.status <= 504) S.online = false; // 502–504: Webserver da, ERP dahinter nicht
       S.fehler = e.message;
     }).then(function () { S.lauf = null; melden(S.stand !== vorher ? 'daten' : ''); return status(); });
     return S.lauf;
@@ -512,7 +514,7 @@
       var z = function (a, b) { d.appendChild(el('div', {'class': 'zeile'}, [el('span', {text: a}), el('span', {text: b})])); };
       z(t('kasse'), s.kasse + ' · ' + s.mandant);
       z('Server', S.kopplung.server);
-      z('Status', (s.online ? t('online') : t('offline')) + (s.fehler ? ' – ' + s.fehler : ''));
+      z('Status', (!s.online ? t('offline') : s.geprueft ? t('online') : t('ungeprueft')) + (s.fehler ? ' – ' + s.fehler : ''));
       z(t('ausstehend'), String(s.ausstehend));
       if (s.abgelehnt) z(t('abgelehnt'), String(s.abgelehnt) + ' – ' + ((S.meta.abgelehnt || []).slice(-1)[0] || {}).fehler);
       z(t('letzter'), s.letzter ? s.letzter.toLocaleString('de-DE') : '—');

@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 23.12.2026 · Version v13.44 · neueste Version oben
+Stand: 27.12.2026 · Version v13.45 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,13 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.45 · 27.12.2026 · Statusanzeige zeigt den echten Zustand
+- **Ohne ERP** stehen in der Fußzeile jetzt gelb „Demo-Betrieb“, „TSE simuliert“ und „Ohne ERP“. Bisher stand dort grün „Online“, „TSE“ und „Cloud synchron“, obwohl nichts verbunden war. Auch an der Anmeldung steht „Demo-Betrieb“. Der Demo-Betrieb selbst ist unverändert.
+- Ohne Internet erscheint zusätzlich rot „Kein Internet“. Eine simulierte TSE-Störung steht rot als „TSE ausgefallen“ da.
+- root und Admin öffnen mit „Ohne ERP“ das Fenster zum Verbinden. root simuliert wie bisher mit dem ersten Feld den Offline-Betrieb.
+- **Mit ERP** wird die Anzeige erst nach einem gelungenen Abgleich grün, vorher steht „Verbinde …“. Ist das ERP nicht erreichbar, obwohl der Webserver antwortet, steht rot „Offline“; lehnt das ERP die Kasse ab, steht „ERP-Fehler“.
+- Auf dem Handy ist das erste Feld im Demo-Betrieb und bei einer Störung ausgeschrieben, nicht nur ein Punkt.
 
 ### v13.44 · 23.12.2026 · Vario-Teilung als eigener Schaft
 - **Paddel:** Die Option „Schafthärte“ heißt jetzt **„Schaft“** und hat vier Werte: weich, mittel, hart und **Vario-Teilung**. Vario ist damit ein eigener Schaft mit eigenem Bestand und Lagerplatz je Länge.

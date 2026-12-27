@@ -5497,3 +5497,27 @@ Verlauf|Histórico
     ['Neue Option, z. B. Drehwinkel', 'New option, e.g. feather angle', 'Nouvelle option, p. ex. angle de croisement', 'Nueva opción, p. ej. ángulo de giro', 'Nova opção, p. ex. ângulo de rotação']
   ].forEach(function (r) { if (!I.dict[r[0]]) I.dict[r[0]] = {en: r[1], fr: r[2], es: r[3], pt: r[4]}; });
 })();
+
+// Kanu v13.45 / neutral v1.77: Statusanzeige zeigt den echten Zustand
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  [
+    ['Demo-Betrieb', 'Demo mode', 'Mode démo', 'Modo demo', 'Modo demo'],
+    ['Offline (simuliert)', 'Offline (simulated)', 'Hors ligne (simulé)', 'Sin conexión (simulado)', 'Offline (simulado)'],
+    ['Demo-Betrieb: Verkäufe bleiben nur in diesem Browser.', 'Demo mode: sales stay in this browser only.', 'Mode démo : les ventes restent uniquement dans ce navigateur.', 'Modo demo: las ventas solo quedan en este navegador.', 'Modo demo: as vendas ficam apenas neste navegador.'],
+    ['Kein Internet', 'No internet', 'Pas d’Internet', 'Sin Internet', 'Sem Internet'],
+    ['Dieses Gerät hat keine Internetverbindung.', 'This device has no internet connection.', 'Cet appareil n’a pas de connexion Internet.', 'Este dispositivo no tiene conexión a Internet.', 'Este dispositivo não tem ligação à Internet.'],
+    ['TSE simuliert', 'TSE simulated', 'TSE simulée', 'TSE simulada', 'TSE simulada'],
+    ['TSE ausgefallen', 'TSE failed', 'TSE en panne', 'TSE averiada', 'TSE avariada'],
+    ['Die TSE ist nur simuliert. Belege sind nicht gültig signiert.', 'The TSE is only simulated. Receipts are not validly signed.', 'La TSE est seulement simulée. Les tickets ne sont pas signés valablement.', 'La TSE es solo simulada. Los tiques no tienen firma válida.', 'A TSE é apenas simulada. Os recibos não têm assinatura válida.'],
+    ['Ohne ERP', 'No ERP', 'Sans ERP', 'Sin ERP', 'Sem ERP'],
+    ['Diese Kasse ist nicht mit dem ERP verbunden.', 'This register is not connected to the ERP.', 'Cette caisse n’est pas connectée à l’ERP.', 'Esta caja no está conectada al ERP.', 'Esta caixa não está ligada ao ERP.'],
+    ['Offline', 'Offline', 'Hors ligne', 'Sin conexión', 'Offline'],
+    ['Online', 'Online', 'En ligne', 'En línea', 'Online'],
+    ['Verbinde …', 'Connecting …', 'Connexion …', 'Conectando …', 'A ligar …'],
+    ['ERP-Fehler', 'ERP error', 'Erreur ERP', 'Error del ERP', 'Erro do ERP'],
+    ['Nicht abgeglichen', 'Not synced', 'Non synchronisé', 'Sin sincronizar', 'Não sincronizado'],
+    ['ERP verbunden', 'ERP connected', 'ERP connecté', 'ERP conectado', 'ERP ligado'],
+    ['Keine Verbindung zum ERP', 'No connection to the ERP', 'Pas de liaison avec l’ERP', 'Sin conexión con el ERP', 'Sem ligação ao ERP']
+  ].forEach(function (z) { I.dict[z[0]] = {en: z[1], fr: z[2], es: z[3], pt: z[4]}; });
+})();

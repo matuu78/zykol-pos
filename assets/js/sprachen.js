@@ -5672,3 +5672,10 @@ Verlauf|Histórico
     ['Warenkorb öffnen', 'Open cart', 'Ouvrir le panier', 'Abrir cesta', 'Abrir cesto']
   ].forEach(function (z) { if (!I.dict[z[0]]) I.dict[z[0]] = {en: z[1], fr: z[2], es: z[3], pt: z[4]}; });
 })();
+
+// Kanu v13.51 / neutral v1.83
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  if (I.dict['Geräte']) I.dict['Geräte'].pt = 'Equipamentos';
+  if (!I.dict['Einrichtungsassistent']) I.dict['Einrichtungsassistent'] = {en: 'Setup assistant', fr: 'Assistant de configuration', es: 'Asistente de configuración', pt: 'Assistente de configuração'};
+})();

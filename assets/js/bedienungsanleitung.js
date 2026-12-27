@@ -557,7 +557,7 @@ window.ZYKOL_ANLEITUNG = {
             "Genehmigter Urlaub und Ausschreibungsfristen erscheinen automatisch.",
             "Reiter „Schichtplan“: zeigt, wer wann arbeitet. Er ist nur zur Ansicht; geplant wird unter Einstellungen → Schichtplanung."
           ],
-          "tipp": "Den Kalender der mobilen Kasse sehen Sie, wenn Sie in der Fußleiste die Kasse wechseln. Den Ort für das Wetter legen Admins unter Einstellungen → Lagerorte & Standorte fest. Je Kasse lässt sich ein eigener Wetter-Standort festlegen, per Ortssuche (Name oder PLZ) oder Koordinaten; ohne Auswahl gilt der Standard-Ort. Das Dashboard zeigt das Wetter als Kachel mit Ortsnamen. Ohne Internet erscheint nur ein kurzer Hinweis."
+          "tipp": "Den Kalender der mobilen Kasse sehen Sie, wenn Sie in der Fußleiste die Kasse wechseln. Das Wetter ist ein kostenloses Modul und erscheint erst, wenn der Betrieb unter Einstellungen → Lagerorte & Standorte einen Wetterdienst angebunden hat. Den Ort für das Wetter legen Admins unter Einstellungen → Lagerorte & Standorte fest. Je Kasse lässt sich ein eigener Wetter-Standort festlegen, per Ortssuche (Name oder PLZ) oder Koordinaten; ohne Auswahl gilt der Standard-Ort. Das Dashboard zeigt das Wetter als Kachel mit Ortsnamen. Ohne Internet erscheint nur ein kurzer Hinweis."
         },
         "zeiterfassung": {
           "titel": "Zeiterfassung, Urlaub, Krankheit und Schichten",
@@ -1157,7 +1157,7 @@ window.ZYKOL_ANLEITUNG = {
             "Approved leave and tender deadlines appear automatically.",
             "Tab “Shift plan”: shows who works when. It is view-only; planning is done under Settings → Shift planning."
           ],
-          "tipp": "To see the calendar of the mobile register, switch register in the footer. Admins set the weather location under Settings → Storage locations & sites. Each register can have its own weather location, found by place search (name or postcode) or coordinates; without one the default location applies. The dashboard shows the weather as a tile with the place name. Without internet only a short notice appears."
+          "tipp": "To see the calendar of the mobile register, switch register in the footer. Weather is a free module and only appears once the business has connected a weather service under Settings → Storage locations & sites. Admins set the weather location under Settings → Storage locations & sites. Each register can have its own weather location, found by place search (name or postcode) or coordinates; without one the default location applies. The dashboard shows the weather as a tile with the place name. Without internet only a short notice appears."
         },
         "zeiterfassung": {
           "titel": "Time tracking, leave, sickness and shifts",
@@ -1757,7 +1757,7 @@ window.ZYKOL_ANLEITUNG = {
             "Les congés approuvés et les délais d’appels d’offres apparaissent automatiquement.",
             "Onglet « Planning » : montre qui travaille quand. Il est en lecture seule ; la planification se fait sous Paramètres → Planning."
           ],
-          "tipp": "Pour voir le calendrier de la caisse mobile, changez de caisse dans le pied de page. Les admins définissent le lieu pour la météo sous Paramètres → Emplacements & sites. Chaque caisse peut avoir son propre lieu météo, par recherche de lieu (nom ou code postal) ou coordonnées ; sinon le lieu par défaut s’applique. Le tableau de bord affiche la météo sous forme de tuile avec le nom du lieu. Sans internet, seul un court message apparaît."
+          "tipp": "Pour voir le calendrier de la caisse mobile, changez de caisse dans le pied de page. La météo est un module gratuit et n’apparaît que lorsque l’entreprise a connecté un service météo sous Paramètres → Emplacements & sites. Les admins définissent le lieu pour la météo sous Paramètres → Emplacements & sites. Chaque caisse peut avoir son propre lieu météo, par recherche de lieu (nom ou code postal) ou coordonnées ; sinon le lieu par défaut s’applique. Le tableau de bord affiche la météo sous forme de tuile avec le nom du lieu. Sans internet, seul un court message apparaît."
         },
         "zeiterfassung": {
           "titel": "Pointage, congés, maladie et planning",
@@ -2357,7 +2357,7 @@ window.ZYKOL_ANLEITUNG = {
             "Las vacaciones aprobadas y los plazos de licitaciones aparecen automáticamente.",
             "Pestaña «Plan de turnos»: muestra quién trabaja y cuándo. Es solo de consulta; se planifica en Ajustes → Turnos."
           ],
-          "tipp": "Para ver el calendario de la caja móvil, cambie de caja en el pie. Los administradores fijan la localidad del tiempo en Ajustes → Ubicaciones y sedes. Cada caja puede tener su propia ubicación del tiempo, mediante búsqueda de lugar (nombre o código postal) o coordenadas; si no, se usa la ubicación predeterminada. El panel muestra el tiempo como mosaico con el nombre del lugar. Sin internet solo aparece un breve aviso."
+          "tipp": "Para ver el calendario de la caja móvil, cambie de caja en el pie. El tiempo es un módulo gratuito y solo aparece cuando la empresa ha conectado un servicio meteorológico en Ajustes → Ubicaciones y sedes. Los administradores fijan la localidad del tiempo en Ajustes → Ubicaciones y sedes. Cada caja puede tener su propia ubicación del tiempo, mediante búsqueda de lugar (nombre o código postal) o coordenadas; si no, se usa la ubicación predeterminada. El panel muestra el tiempo como mosaico con el nombre del lugar. Sin internet solo aparece un breve aviso."
         },
         "zeiterfassung": {
           "titel": "Control horario, vacaciones, bajas y turnos",
@@ -2957,7 +2957,7 @@ window.ZYKOL_ANLEITUNG = {
             "As férias aprovadas e os prazos de concursos aparecem automaticamente.",
             "Separador «Plano de turnos»: mostra quem trabalha e quando. É só de consulta; o planeamento faz-se em Definições → Turnos."
           ],
-          "tipp": "Para ver o calendário da caixa móvel, mude de caixa no rodapé. Os administradores definem a localidade da meteorologia em Definições → Localizações e locais. Cada caixa pode ter o seu próprio local do tempo, por pesquisa de local (nome ou código postal) ou coordenadas; sem escolha aplica-se o local predefinido. O painel mostra o tempo como mosaico com o nome do local. Sem internet aparece só um aviso curto."
+          "tipp": "Para ver o calendário da caixa móvel, mude de caixa no rodapé. A meteorologia é um módulo gratuito e só aparece quando a empresa liga um serviço meteorológico em Definições → Localizações e locais. Os administradores definem a localidade da meteorologia em Definições → Localizações e locais. Cada caixa pode ter o seu próprio local do tempo, por pesquisa de local (nome ou código postal) ou coordenadas; sem escolha aplica-se o local predefinido. O painel mostra o tempo como mosaico com o nome do local. Sem internet aparece só um aviso curto."
         },
         "zeiterfassung": {
           "titel": "Registo de horas, férias, doença e turnos",

@@ -5679,3 +5679,25 @@ Verlauf|Histórico
   if (I.dict['Geräte']) I.dict['Geräte'].pt = 'Equipamentos';
   if (!I.dict['Einrichtungsassistent']) I.dict['Einrichtungsassistent'] = {en: 'Setup assistant', fr: 'Assistant de configuration', es: 'Asistente de configuración', pt: 'Assistente de configuração'};
 })();
+
+// Kanu v13.52 / neutral v1.84: Wetter als Modul, Wetterdienst selbst anbinden
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  [
+    ['Wetter', 'Weather', 'Météo', 'Tiempo', 'Meteorologia'],
+    ['Wetter im Kalender und im Dashboard, kostenlos. Den Wetterdienst bindet der Betrieb selbst an (Einstellungen › Lagerorte & Standorte).', 'Weather in the calendar and on the dashboard, free of charge. The business connects the weather service itself (Settings › Storage locations & sites).', 'Météo dans le calendrier et le tableau de bord, gratuit. L’entreprise connecte elle-même le service météo (Paramètres › Emplacements & sites).', 'Tiempo en el calendario y en el panel, gratuito. La empresa conecta ella misma el servicio meteorológico (Ajustes › Ubicaciones y sedes).', 'Meteorologia no calendário e no painel, gratuita. A própria empresa liga o serviço meteorológico (Definições › Localizações e locais).'],
+    ['Wetterdienst', 'Weather service', 'Service météo', 'Servicio meteorológico', 'Serviço meteorológico'],
+    ['Kein Dienst', 'No service', 'Aucun service', 'Sin servicio', 'Sem serviço'],
+    ['Open-Meteo kostenlos', 'Open-Meteo free', 'Open-Meteo gratuit', 'Open-Meteo gratuito', 'Open-Meteo gratuito'],
+    ['Open-Meteo mit Vertrag', 'Open-Meteo with contract', 'Open-Meteo avec contrat', 'Open-Meteo con contrato', 'Open-Meteo com contrato'],
+    ['Ohne Wetterdienst ruft die Kasse kein Wetter ab.', 'Without a weather service the till does not fetch any weather.', 'Sans service météo, la caisse ne récupère aucune météo.', 'Sin servicio meteorológico, la caja no consulta el tiempo.', 'Sem serviço meteorológico, a caixa não obtém a meteorologia.'],
+    ['Ohne Schlüssel. Laut Open-Meteo nur für nicht gewerbliche Nutzung, zum Beispiel zum Ausprobieren.', 'No key needed. According to Open-Meteo for non-commercial use only, for example to try it out.', 'Sans clé. Selon Open-Meteo, uniquement pour un usage non commercial, par exemple pour essayer.', 'Sin clave. Según Open-Meteo, solo para uso no comercial, por ejemplo para probarlo.', 'Sem chave. Segundo a Open-Meteo, apenas para uso não comercial, por exemplo para experimentar.'],
+    ['Vertrag bei open-meteo.com abschließen und den API-Schlüssel hier eintragen. Er bleibt an dieser Kasse gespeichert, jede Kasse braucht ihn einmal.', 'Sign up at open-meteo.com and enter the API key here. It stays stored on this till; every till needs it once.', 'Souscrivez un contrat sur open-meteo.com et saisissez la clé API ici. Elle reste enregistrée sur cette caisse ; chaque caisse en a besoin une fois.', 'Contrate el servicio en open-meteo.com e introduzca aquí la clave API. Se guarda en esta caja; cada caja la necesita una vez.', 'Subscreva em open-meteo.com e introduza aqui a chave API. Fica guardada nesta caixa; cada caixa precisa dela uma vez.'],
+    ['API-Schlüssel', 'API key', 'Clé API', 'Clave API', 'Chave API'],
+    ['API-Schlüssel fehlt an dieser Kasse.', 'API key missing on this till.', 'Clé API manquante sur cette caisse.', 'Falta la clave API en esta caja.', 'Falta a chave API nesta caixa.'],
+    ['Kein Wetterdienst angebunden.', 'No weather service connected.', 'Aucun service météo connecté.', 'Ningún servicio meteorológico conectado.', 'Nenhum serviço meteorológico ligado.'],
+    ['Bitte zuerst den Wetterdienst anbinden.', 'Please connect the weather service first.', 'Veuillez d’abord connecter le service météo.', 'Conecte primero el servicio meteorológico.', 'Ligue primeiro o serviço meteorológico.'],
+    ['Wetter gerade nicht abrufbar (API-Schlüssel prüfen)', 'Weather currently unavailable (check API key)', 'Météo indisponible (vérifier la clé API)', 'Tiempo no disponible (comprobar la clave API)', 'Meteorologia indisponível (verificar a chave API)'],
+    ['Immer an (Kern = ERP und Rechnungen): Kunden, Artikel, Angebote, Kundenbestellungen, Rechnungen (auch ohne Kasse), Journal, Dashboard und Kalender.', 'Always on (core = ERP and invoices): customers, products, quotes, customer orders, invoices (even without a till), journal, dashboard and calendar.', 'Toujours actifs (noyau = ERP et factures) : clients, articles, devis, commandes clients, factures (même sans caisse), journal, tableau de bord et calendrier.', 'Siempre activos (núcleo = ERP y facturas): clientes, artículos, presupuestos, pedidos, facturas (incluso sin caja), diario, panel y calendario.', 'Sempre ativos (núcleo = ERP e faturas): clientes, artigos, orçamentos, encomendas, faturas (mesmo sem caixa), diário, painel e calendário.']
+  ].forEach(function (z) { if (!I.dict[z[0]]) I.dict[z[0]] = {en: z[1], fr: z[2], es: z[3], pt: z[4]}; });
+})();

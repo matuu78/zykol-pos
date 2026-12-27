@@ -5679,3 +5679,12 @@ Verlauf|Histórico
   if (I.dict['Geräte']) I.dict['Geräte'].pt = 'Equipamentos';
   if (!I.dict['Einrichtungsassistent']) I.dict['Einrichtungsassistent'] = {en: 'Setup assistant', fr: 'Assistant de configuration', es: 'Asistente de configuración', pt: 'Assistente de configuração'};
 })();
+
+// Kanu v13.52 / neutral v1.84 – gesperrtes Gerät
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict) return;
+  [
+    ['Dieses Gerät wurde gesperrt', 'This device has been locked', 'Cet appareil a été bloqué', 'Este dispositivo ha sido bloqueado', 'Este dispositivo foi bloqueado'],
+    ['Dieses Gerät wurde gesperrt. Bitte an einen Admin wenden.', 'This device has been locked. Please contact an admin.', 'Cet appareil a été bloqué. Veuillez contacter un admin.', 'Este dispositivo ha sido bloqueado. Contacte con un admin.', 'Este dispositivo foi bloqueado. Contacte um admin.']
+  ].forEach(function (z) { I.dict[z[0]] = {en: z[1], fr: z[2], es: z[3], pt: z[4]}; });
+})();

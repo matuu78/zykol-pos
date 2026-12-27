@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 27.12.2026 · Version v13.51 · neueste Version oben
+Stand: 27.12.2026 · Version v13.52 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,9 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.52 · 27.12.2026 · Gesperrtes Gerät sagt es deutlich
+- **Nur mit ERP:** Hat ein Admin ein Gerät gesperrt, steht dort „Dieses Gerät wurde gesperrt. Bitte an einen Admin wenden.“ statt „ERP-Fehler“. Wer angemeldet ist, wird beim nächsten Abgleich abgemeldet. Ein Fenster erklärt den nächsten Schritt: „Kasse trennen“, dann mit einem neuen Code verbinden.
 
 ### v13.51 · 27.12.2026 · Neue Bedienungsanleitung
 - **Bedienungsanleitung in fünf Sprachen erneuert** (Einstellungen › Bedienungsanleitung): Alle Wege passen zum neuen Menü, auch für Handy und Tablet. Jetzt 40 statt 35 Kapitel.

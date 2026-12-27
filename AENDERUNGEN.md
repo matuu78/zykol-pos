@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 27.12.2026 · Version v13.52 · neueste Version oben
+Stand: 27.12.2026 · Version v13.53 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -13,10 +13,13 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 
 ## Dezember 2026
 
-### v13.52 · 27.12.2026 · Schriften lokal, Wetter als Modul
+### v13.53 · 27.12.2026 · Schriften lokal, Wetter als Modul
 - **Keine Schriften mehr von Google:** Belege, Lieferantenbestellungen, Bestellbelege und Z-Berichte werden mit den Schriften gedruckt, die in der Kasse liegen. Das geht damit auch ohne Internet im richtigen Schriftbild.
 - **Wetter ist ein eigenes, kostenloses Modul** und lässt sich abschalten. Mit ERP bestellt es der Admin wie die anderen Module (ab ERP 0.17).
 - **Den Wetterdienst bindet der Betrieb selbst an** (Einstellungen › Lagerorte & Standorte › Wetter im Kalender): Open-Meteo kostenlos (laut Anbieter nur für nicht gewerbliche Nutzung) oder mit eigenem Vertrag und API-Schlüssel. ⚠️ Nach dem Update zeigt die Kasse erst wieder Wetter, wenn ein Dienst gewählt ist. Der Schlüssel bleibt an der Kasse und muss an jeder Kasse einmal eingetragen werden.
+
+### v13.52 · 27.12.2026 · Gesperrtes Gerät sagt es deutlich
+- **Nur mit ERP:** Hat ein Admin ein Gerät gesperrt, steht dort „Dieses Gerät wurde gesperrt. Bitte an einen Admin wenden.“ statt „ERP-Fehler“. Wer angemeldet ist, wird beim nächsten Abgleich abgemeldet. Ein Fenster erklärt den nächsten Schritt: „Kasse trennen“, dann mit einem neuen Code verbinden.
 
 ### v13.51 · 27.12.2026 · Neue Bedienungsanleitung
 - **Bedienungsanleitung in fünf Sprachen erneuert** (Einstellungen › Bedienungsanleitung): Alle Wege passen zum neuen Menü, auch für Handy und Tablet. Jetzt 40 statt 35 Kapitel.

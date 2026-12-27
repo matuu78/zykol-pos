@@ -47,6 +47,8 @@
     zertifikat: ['Zertifikat', 'Certificate', 'Certificat', 'Certificado', 'Certificado'],
     zertBis: ['gültig bis', 'valid until', 'valable jusqu’au', 'válido hasta', 'válido até'],
     zertKeins: ['keins', 'none', 'aucun', 'ninguno', 'nenhum'],
+    gesperrt: ['Dieses Gerät wurde gesperrt', 'This device has been locked', 'Cet appareil a été bloqué', 'Este dispositivo ha sido bloqueado', 'Este dispositivo foi bloqueado'],
+    gesperrtInfo: ['Es hat keinen Zugang zum ERP mehr. Zum Wiederverbinden braucht es einen neuen Code von einem Admin: hier „Kasse trennen“ und danach neu verbinden.', 'It no longer has access to the ERP. To reconnect, it needs a new code from an admin: choose “Disconnect register” here, then connect again.', 'Il n’a plus accès à l’ERP. Pour le reconnecter, il faut un nouveau code d’un admin : choisissez ici « Déconnecter la caisse », puis reconnectez-la.', 'Ya no tiene acceso al ERP. Para volver a conectarlo hace falta un código nuevo de un admin: elija aquí «Desconectar caja» y conéctela de nuevo.', 'Já não tem acesso ao ERP. Para voltar a ligar, é preciso um novo código de um admin: escolha aqui «Desligar caixa» e ligue de novo.'],
     fehlerKopplung: ['Verbinden fehlgeschlagen', 'Connection failed', 'Échec de la connexion', 'Error al conectar', 'Falha na ligação'],
   };
   var SPR = ['de', 'en', 'fr', 'es', 'pt'];
@@ -86,7 +88,7 @@
   function metaSetzen(k, v) { S.meta[k] = v; return tx(['meta'], 'readwrite', function (x) { x.objectStore('meta').put({k: k, v: v}); }); }
 
   /* ---------- Zustand ---------- */
-  var S = {kopplung: null, meta: {}, daten: new Map(), ausgang: [], online: navigator.onLine, geprueft: false, letzter: null, fehler: null, tse: null, hoerer: [], ergebnisse: {}, lauf: null, person: null, stand: 0};
+  var S = {kopplung: null, meta: {}, daten: new Map(), ausgang: [], online: navigator.onLine, geprueft: false, gesperrt: false, letzter: null, fehler: null, tse: null, hoerer: [], ergebnisse: {}, lauf: null, person: null, stand: 0};
   try { S.kopplung = JSON.parse(localStorage.getItem(LS_KOPPLUNG) || 'null'); } catch (e) { S.kopplung = null; }
 
   try { S.person = S.kopplung ? JSON.parse(sessionStorage.getItem(SS_PERSON) || 'null') : null; } catch (e) { S.person = null; }
@@ -94,7 +96,7 @@
   // grund: 'daten' (neue Daten vom Server), 'person' (Anmeldung abgelaufen oder Rechte geändert), sonst nur der Verbindungsstand
   function melden(grund) { S.hoerer.forEach(function (f) { try { f(status(), grund || ''); } catch (e) { console.error(e); } }); }
   function status() {
-    return {gekoppelt: !!S.kopplung, online: S.online, geprueft: S.geprueft, ausstehend: S.ausgang.length, abgelehnt: (S.meta.abgelehnt || []).length,
+    return {gekoppelt: !!S.kopplung, online: S.online, geprueft: S.geprueft, gesperrt: S.gesperrt, ausstehend: S.ausgang.length, abgelehnt: (S.meta.abgelehnt || []).length,
       letzter: S.letzter, fehler: S.fehler, kasse: S.kopplung && S.kopplung.kasse, mandant: S.kopplung && S.kopplung.mandant, server: S.kopplung && S.kopplung.server || '', geraet: S.kopplung && S.kopplung.geraet, tse: S.tse, pruefcode: S.geraet && S.geraet.pruefcode, zertifikatBis: S.geraet && S.geraet.zertifikat ? S.geraet.bis : null};
   }
 
@@ -197,7 +199,7 @@
           var j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) { j = null; }
           if (r.ok) return j;
           if (r.status === 401 && opt.person && S.person && S.person.token === token) { personSetzen(null); melden('person'); }
-          else if (r.status === 401 && pfad !== '/anmelden/pin') S.fehler = 'Anmeldung ungültig – Kasse neu verbinden';
+          else if (r.status === 401 && !opt.person && j && pfad !== '/anmelden/pin') { if (!S.gesperrt) setTimeout(dialog, 0); S.gesperrt = true; if (S.person) { personSetzen(null); melden('person'); } }
           var f = new Error((j && j.fehler) || ('HTTP ' + r.status)); f.status = r.status; f.details = j && j.details; throw f;
         });
       }).then(function (x) { ende(); return x; }, function (e) {
@@ -357,6 +359,7 @@
       return pinHash(pin, neu.salz).then(function (h) { neu.hash = h; return neu; });
     }).then(function (p) { personSetzen(p); return p; }, function (e) {
       S.person = alt;
+      if (e.status === 401) abgleichen();
       if (!e.status) e = new Error(t('anmeldungOffline'));
       throw e;
     });
@@ -523,7 +526,7 @@
     if (S.lauf) return S.folge || (S.folge = S.lauf.then(function () { S.folge = null; return abgleichen(); }));
     var vorher = S.stand;
     S.lauf = hochladen().then(abholen).then(function () {
-      S.online = true; S.geprueft = true; S.fehler = null; S.letzter = new Date();
+      S.online = true; S.geprueft = true; S.gesperrt = false; S.fehler = null; S.letzter = new Date();
       return S.rahmen && Date.now() - S.rahmen < TAKT_MS - 2000 ? null : rahmenHolen().then(function () { S.rahmen = Date.now(); });
     }, function (e) {
       S.geprueft = false;
@@ -647,11 +650,12 @@
       d.appendChild(el('div', {'class': 'knoepfe'}, [los, knopf(t('schliessen'), zu)]));
     } else {
       var z = function (a, b) { d.appendChild(el('div', {'class': 'zeile'}, [el('span', {text: a}), el('span', {text: b})])); };
+      if (s.gesperrt) { d.querySelector('h2').textContent = t('gesperrt'); d.appendChild(el('div', {'class': 'hinweis', text: t('gesperrtInfo')})); }
       z(t('kasse'), s.kasse + ' · ' + s.mandant);
       z(t('zertifikat'), s.zertifikatBis ? t('zertBis') + ' ' + new Date(s.zertifikatBis).toLocaleDateString('de-DE') : t('zertKeins'));
       if (s.zertifikatBis) z(t('pruefcode'), s.pruefcode);
       z('Server', S.kopplung.server);
-      z('Status', (!s.online ? t('offline') : s.geprueft ? t('online') : t('ungeprueft')) + (s.fehler ? ' – ' + s.fehler : ''));
+      z('Status', (!s.online ? t('offline') : s.geprueft ? t('online') : t('ungeprueft')) + (s.gesperrt ? ' – ' + t('gesperrt') : s.fehler ? ' – ' + s.fehler : ''));
       z(t('ausstehend'), String(s.ausstehend));
       if (s.abgelehnt) z(t('abgelehnt'), String(s.abgelehnt) + ' – ' + ((S.meta.abgelehnt || []).slice(-1)[0] || {}).fehler);
       z(t('letzter'), s.letzter ? s.letzter.toLocaleString('de-DE') : '—');
@@ -661,7 +665,7 @@
         if (S.ausgang.length && !confirm(t('warnTrennen'))) return;
         entkoppeln().then(function () { location.reload(); });
       });
-      d.appendChild(el('div', {'class': 'knoepfe'}, [ab].concat(opt && opt.trennen ? [tr] : [], [knopf(t('schliessen'), zu)])));
+      d.appendChild(el('div', {'class': 'knoepfe'}, [ab].concat(s.gesperrt || opt && opt.trennen ? [tr] : [], [knopf(t('schliessen'), zu)])));
     }
     document.body.appendChild(hg);
   }

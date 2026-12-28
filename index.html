@@ -23,7 +23,7 @@
 <x-dc></x-dc>
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;featureLeiste&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}"></script>
 <noscript>zykol.POS benötigt JavaScript.</noscript>
-<script>window.ZK_V = '13.53'; window.ZK_H = {bedienungsanleitung: '39ff93c1a3', sprachen: '252e014067'};</script>
+<script>window.ZK_V = '13.54'; window.ZK_H = {bedienungsanleitung: '39ff93c1a3', sprachen: '252e014067'};</script>
 <!--zk-teile-->
 <script src="assets/app/01-stile.js?v=195dffe3a4"></script>
 <script src="assets/app/02-anmeldung-navigation.js?v=8b7864318f"></script>
@@ -77,7 +77,7 @@
 <script src="assets/app/149z8-erp-verwaltung.js?v=d427a2bb2b"></script>
 <script src="assets/app/15-komponente.js?v=75b8510c09"></script>
 <script src="assets/app/16-ansichtswerte.js?v=26420d81d8"></script>
-<script src="assets/app/16b-ansichtswerte.js?v=2f9e96d15c"></script>
+<script src="assets/app/16b-ansichtswerte.js?v=adc88e51dd"></script>
 <!--/zk-teile-->
 <script>
 /* zykol.POS – Lader: Teile aus assets/app/ zu Oberfläche und Logik zusammensetzen, dann die Laufzeit starten */
@@ -96,7 +96,7 @@
 <script>
 /* Laufzeit erst starten, wenn der lokale Stand des ERP geladen ist (gekoppelte Kasse, auch ohne Internet) */
 (function () {
-  var dateien = ['assets/js/dc-runtime.js?v=ee4a33f0ac', 'assets/js/zk-schriften.js?v=57ce0e12f6', 'assets/js/zk-pdf.js?v=8c6a7d4c51'];
+  var dateien = ['assets/js/dc-runtime.js?v=ee4a33f0ac', 'assets/js/zk-schriften.js?v=57ce0e12f6', 'assets/js/zk-pdf.js?v=94442e94a3'];
   var los = function () { dateien.forEach(function (d) { var s = document.createElement('script'); s.src = d; s.async = false; document.body.appendChild(s); }); };
   (window.ZK_ERP ? ZK_ERP.bereit() : Promise.resolve()).then(los, los);
 })();

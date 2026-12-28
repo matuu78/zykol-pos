@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 28.12.2026 · Version v13.54 · neueste Version oben
+Stand: 28.12.2026 · Version v13.55 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,9 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.55 · 28.12.2026 · Nach jedem Verkauf wieder „Barkunde“
+- **Behoben:** Nach „Abschließen“ blieb der Kunde gewählt, der nächste bekam dessen Rabatt und Zahlungsziel. Jetzt steht die Kasse nach jedem Verkauf, jeder Rechnung und jeder Retoure wieder auf „Barkunde“, mit und ohne ERP.
 
 ### v13.54 · 28.12.2026 · Boote mit Seriennummer lassen sich ohne ERP verkaufen
 - **Behoben:** Ohne ERP passierte beim Verkauf eines Boots mit Seriennummer nach „Abschließen“ nichts, der Vorgang blieb offen. Jetzt wird er abgeschlossen, und die Bootsakte steht unter Werkstatt › Verkaufte Artikel. Kassen mit ERP waren nicht betroffen.

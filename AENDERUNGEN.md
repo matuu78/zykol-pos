@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 28.12.2026 · Version v13.55 · neueste Version oben
+Stand: 28.12.2026 · Version v13.56 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,12 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.56 · 28.12.2026 · Paddellängen überall sichtbar
+- **Kachel, Artikelliste und Bestand** nennen die Paddellängen, zum Beispiel „Paddellänge 207,5–217,5 cm · Schaft (4)“. Bei Booten und Bekleidung stehen dort Farbe und Größe mit Anzahl.
+- **Warenkorb:** Die gewählte Länge mit Schaft („210 cm · hart“) steht schon in der zugeklappten Zeile, bei Booten und Bekleidung Farbe und Größe.
+- **QR-Etikett des Paddels** trägt Länge und Schaft.
+- **Bon und Rechnung** nennen bei Booten mit Seriennummer auch Farbe und Größe, die Käufe in der Kundenakte die Ausführung.
 
 ### v13.55 · 28.12.2026 · Nach jedem Verkauf wieder „Barkunde“
 - **Behoben:** Nach „Abschließen“ blieb der Kunde gewählt, der nächste bekam dessen Rabatt und Zahlungsziel. Jetzt steht die Kasse nach jedem Verkauf, jeder Rechnung und jeder Retoure wieder auf „Barkunde“, mit und ohne ERP.

@@ -1,6 +1,6 @@
 # zykol.POS Kanu – Änderungen je Version
 
-Stand: 27.12.2026 · Version v13.53 · neueste Version oben
+Stand: 28.12.2026 · Version v13.54 · neueste Version oben
 
 Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind die Git-Historie und die Pull-Requests von `matuu78/zykol-pos` sowie die Projektnotizen.
 
@@ -12,6 +12,9 @@ Diese Liste beschreibt, was sich für die Bedienung geändert hat. Quellen sind 
 ---
 
 ## Dezember 2026
+
+### v13.54 · 28.12.2026 · Boote mit Seriennummer lassen sich ohne ERP verkaufen
+- **Behoben:** Ohne ERP passierte beim Verkauf eines Boots mit Seriennummer nach „Abschließen“ nichts, der Vorgang blieb offen. Jetzt wird er abgeschlossen, und die Bootsakte steht unter Werkstatt › Verkaufte Artikel. Kassen mit ERP waren nicht betroffen.
 
 ### v13.53 · 27.12.2026 · Schriften lokal, Wetter als Modul
 - **Keine Schriften mehr von Google:** Belege, Lieferantenbestellungen, Bestellbelege und Z-Berichte werden mit den Schriften gedruckt, die in der Kasse liegen. Das geht damit auch ohne Internet im richtigen Schriftbild.

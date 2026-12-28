@@ -5710,3 +5710,18 @@ Verlauf|Histórico
     ['Immer an (Kern = ERP und Rechnungen): Kunden, Artikel, Angebote, Kundenbestellungen, Rechnungen (auch ohne Kasse), Journal, Dashboard und Kalender.', 'Always on (core = ERP and invoices): customers, products, quotes, customer orders, invoices (even without a till), journal, dashboard and calendar.', 'Toujours actifs (noyau = ERP et factures) : clients, articles, devis, commandes clients, factures (même sans caisse), journal, tableau de bord et calendrier.', 'Siempre activos (núcleo = ERP y facturas): clientes, artículos, presupuestos, pedidos, facturas (incluso sin caja), diario, panel y calendario.', 'Sempre ativos (núcleo = ERP e faturas): clientes, artigos, orçamentos, encomendas, faturas (mesmo sem caixa), diário, painel e calendário.']
   ].forEach(function (z) { if (!I.dict[z[0]]) I.dict[z[0]] = {en: z[1], fr: z[2], es: z[3], pt: z[4]}; });
 })();
+
+// Kanu v13.56: Ausführungen in Kachel, Artikelliste und Bestand: „Paddellänge 207,5–217,5 cm“, „Schaft (4)“
+(function () {
+  var I = window.ZYKOL_I18N; if (!I || !I.dict || !I.muster) return;
+  [
+    ['Größe', 'Size', 'Taille', 'Talla', 'Tamanho'],
+    ['Schuhgröße', 'Shoe size', 'Pointure', 'Número de calzado', 'Número do calçado'],
+    ['Rumpfgröße', 'Hull size', 'Taille de coque', 'Tamaño de casco', 'Tamanho do casco'],
+    ['Blattfläche', 'Blade area', 'Surface de pale', 'Superficie de hoja', 'Área da pá'],
+    ['Paddellänge', 'Paddle length', 'Longueur de pagaie', 'Longitud de pala', 'Comprimento da pagaia'],
+    ['Westengröße', 'Vest size', 'Taille de gilet', 'Talla de chaleco', 'Tamanho do colete']
+  ].forEach(function (z) { if (!I.dict[z[0]]) I.dict[z[0]] = {en: z[1], fr: z[2], es: z[3], pt: z[4]}; });
+  I.muster.push([/^(\D+) (\d+(?:,\d+)?–\d+(?:,\d+)? (?:cm²|cm|mm|m))$/, {en: '§1 $2', fr: '§1 $2', es: '§1 $2', pt: '§1 $2'}]);
+  I.muster.push([/^(Farbe|Größe|Schuhgröße|Rumpfgröße|Westengröße|Blattfläche|Paddellänge|Schaft) \((\d+)\)$/, {en: '§1 ($2)', fr: '§1 ($2)', es: '§1 ($2)', pt: '§1 ($2)'}]);
+})();
